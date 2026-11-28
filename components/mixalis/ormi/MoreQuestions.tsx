@@ -10,7 +10,7 @@ const INK = "#5b3f8f";
  * «Τι άλλο μπορεί να ρωτήσει ο καθηγητής»: questions on the same phenomenon, each with a
  * small figure. The explanation and the answer stay hidden until asked for.
  */
-export function MoreQuestions({ n, title, items, asCard = false }: { n: number; title: string; items: MoreQuestion[]; asCard?: boolean }) {
+export function MoreQuestions({ n, title, items, asCard = false, label }: { n: number; title: string; items: MoreQuestion[]; asCard?: boolean; label?: string }) {
   const [open, setOpen] = useState<Set<number>>(new Set());
   const toggle = (i: number) =>
     setOpen((prev) => {
@@ -24,11 +24,11 @@ export function MoreQuestions({ n, title, items, asCard = false }: { n: number; 
     <aside
       className={asCard ? "self-start overflow-hidden rounded-3xl border bg-white shadow-sm" : "border-t border-black/5"}
       style={{ borderColor: "rgba(91, 63, 143, 0.25)" }}
-      aria-label={`Ερωτήσεις καθηγητή για το κουτάκι ${n}`}
+      aria-label={`Ερωτήσεις καθηγητή για ${label ?? `το κουτάκι ${n}`}`}
     >
       <div className="px-4 py-3 sm:px-5" style={{ backgroundColor: "#f4f1fa" }}>
         <p className="text-xs font-semibold uppercase tracking-[0.16em]" style={{ color: INK }}>
-          Κουτάκι {n} · {title}
+          {label ?? `Κουτάκι ${n}`} · {title}
         </p>
         <h3 className="mt-0.5 text-lg font-semibold tracking-tight text-[#1c2433]">Τι άλλο μπορεί να ρωτήσει ο καθηγητής</h3>
         <p className="mt-0.5 text-sm text-[#5b6577]">Ίδιο φαινόμενο, άλλο ερώτημα. Σκέψου πρώτα, μετά άνοιξε την απάντηση.</p>
