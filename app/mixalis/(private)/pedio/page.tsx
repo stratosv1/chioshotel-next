@@ -4,6 +4,8 @@ import { StudyBar } from "@/components/mixalis/study/StudyBar";
 import { StudyMark } from "@/components/mixalis/study/StudyMark";
 import { Note } from "@/components/mixalis/omali/shared";
 import { PedioAnimationsClient } from "@/components/mixalis/pedio/PedioAnimationsClient";
+import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
+import { PosterCells, PosterRevisionNote } from "@/components/mixalis/ormi/PosterCells";
 import { PedioGraphs } from "@/components/mixalis/pedio/PedioGraphs";
 import { PedioIntroEmbed } from "@/components/mixalis/pedio/PedioIntroEmbed";
 import { PedioKaratzikosClient } from "@/components/mixalis/pedio/PedioKaratzikosClient";
@@ -63,11 +65,13 @@ const cells = Array.from({ length: 44 }, (_, i) => {
   return { n: i + 1, href: `#k${KARATZIKOS_BOX[i + 1] ?? i + 1}`, x: 17 + 238 * col, y: 146 + 256 * section, w: 226, h: 212 };
 });
 
-const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(3)}%`;
+/** Card number → poster cell, for the floating «Πίσω στο τυπολόγιο» button. */
+const CARD_TO_CELL: Record<number, number> = Object.fromEntries(cells.map((c) => [Number(c.href.slice(2)), c.n]));
 
 export default function PedioPage() {
   return (
     <main className="min-h-screen bg-[#f3efe8] px-4 py-5 text-[#2c2825] sm:px-8 sm:py-8">
+      <BackToPoster cardToCell={CARD_TO_CELL} posterId="typologio" />
       <div className="mx-auto max-w-6xl space-y-6">
         <header className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap gap-x-5 gap-y-1">
@@ -115,7 +119,7 @@ export default function PedioPage() {
           <StudyMark lesson="pedio" id="eisagogi" title="Εισαγωγή στο ηλεκτρικό πεδίο" path="/mixalis/pedio" className="mt-4 px-2 sm:px-1" />
         </section>
 
-        <section className="rounded-3xl border border-black/10 bg-white p-3 shadow-sm sm:p-5">
+        <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-3 shadow-sm sm:p-5">
           <div className="relative overflow-hidden rounded-2xl border border-black/10 bg-[#fbfaf7]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -126,16 +130,9 @@ export default function PedioPage() {
               decoding="async"
               className="mx-auto h-auto w-full"
             />
-            {cells.map((c) => (
-              <a
-                key={c.n}
-                href={c.href}
-                aria-label={`Κινούμενο σχέδιο για το κουτάκι ${c.n}`}
-                className="absolute rounded-lg outline-none ring-[#c9822f] transition hover:bg-[#c9822f]/10 hover:ring-2 focus-visible:ring-2"
-                style={{ left: pct(c.x, POSTER_W), top: pct(c.y, POSTER_H), width: pct(c.w, POSTER_W), height: pct(c.h, POSTER_H) }}
-              />
-            ))}
+            <PosterCells cells={cells} posterW={POSTER_W} posterH={POSTER_H} lesson="pedio" />
           </div>
+          <PosterRevisionNote lesson="pedio" cells={cells} />
         </section>
 
         <nav className="sticky top-2 z-10 rounded-2xl border border-black/10 bg-white/90 p-2 shadow-sm backdrop-blur" aria-label="Ενότητες">

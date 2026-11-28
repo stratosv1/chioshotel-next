@@ -25,6 +25,8 @@ function markKey(cell: Cell, lesson: string): [string, string] {
   if (m) return ["ormi", m[1]];
   m = /^\/mixalis\/pedio#(k\d+)$/.exec(href);
   if (m) return ["pedio", m[1]];
+  m = /^#(k\d+)$/.exec(href);
+  if (m) return [lesson, m[1]];
   return [lesson, `k${cell.n}`];
 }
 
