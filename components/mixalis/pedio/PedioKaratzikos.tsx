@@ -1,5 +1,6 @@
 "use client";
 
+import { PEDIO_STEPS } from "./solutions";
 import type { ReactNode } from "react";
 import { AnimCard, rich } from "./AnimCard";
 import { KINDS, karatzikos7, karatzikos8 } from "./scenes-karatzikos";
@@ -333,7 +334,7 @@ function Unit({ unit, pages, title, color, intro, cards }: { unit: number; pages
       <div className="mt-2 max-w-3xl text-[15px] leading-7 text-[#3d4452]">{intro}</div>
       <div className="mt-5 grid gap-5 lg:grid-cols-2">
         {cards.map((c) => (
-          <AnimCard key={c.n} data={c} accent={color} study={{ lesson: "pedio", path: "/mixalis/pedio" }} />
+          <AnimCard key={c.n} data={c.steps || !PEDIO_STEPS[c.n] ? c : { ...c, steps: PEDIO_STEPS[c.n] }} accent={color} study={{ lesson: "pedio", path: "/mixalis/pedio" }} />
         ))}
       </div>
     </div>

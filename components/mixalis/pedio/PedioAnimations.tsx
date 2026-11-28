@@ -1,5 +1,6 @@
 "use client";
 
+import { PEDIO_STEPS } from "./solutions";
 import { AnimCard } from "./AnimCard";
 import type { ECase } from "./kitE";
 import { QUIZ, QuickCheck, THEORY_LINKS, TheoryLink } from "./PedioExtras";
@@ -81,7 +82,7 @@ export function PedioAnimations() {
             {theory ? <TheoryLink id={theory.id} slides={theory.slides} color={s.color} /> : null}
             <div className="mt-5 grid gap-5 lg:grid-cols-2">
               {s.cases.map((c) => (
-                <AnimCard key={c.n} data={c} accent={s.color} study={{ lesson: "pedio", path: "/mixalis/pedio" }} />
+                <AnimCard key={c.n} data={c.steps || !PEDIO_STEPS[c.n] ? c : { ...c, steps: PEDIO_STEPS[c.n] }} accent={s.color} study={{ lesson: "pedio", path: "/mixalis/pedio" }} />
               ))}
             </div>
             {quiz ? <QuickCheck items={quiz} color={s.color} /> : null}
