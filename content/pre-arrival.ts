@@ -67,9 +67,10 @@ export const preArrivalContact = {
   phoneHref: "tel:+306944764654",
   whatsappDisplay: "+306944474226",
   whatsappBase: "https://wa.me/306944474226",
-  smsDisplay: "+6944474226",
-  smsBase: "sms:+6944474226",
-  email: "chioshotel@gmail.com",
+  smsDisplay: "+306944474226",
+  smsBase: "sms:+306944474226",
+  // The reservations inbox: the CRM reads guest messages from here (Gmail script).
+  email: "vhouse.reservations@gmail.com",
 };
 
 export const preArrivalDirectionsUrl =

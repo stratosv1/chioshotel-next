@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { PreArrivalPageData } from "@/content/pre-arrival";
 import {
   preArrivalContact,
@@ -692,15 +692,45 @@ function RoutesCarousel({ routes, pageCopy, locale }: { routes: RouteSection[]; 
   );
 }
 
+const bookingLabels: Record<string, { booking: string; arrival: string }> = {
+  en: { booking: "Booking", arrival: "arrival" },
+  el: { booking: "Κράτηση", arrival: "άφιξη" },
+  fr: { booking: "Réservation", arrival: "arrivée" },
+  de: { booking: "Buchung", arrival: "Anreise" },
+  it: { booking: "Prenotazione", arrival: "arrivo" },
+  es: { booking: "Reserva", arrival: "llegada" },
+  tr: { booking: "Rezervasyon", arrival: "giriş" },
+};
+
+/** Booking number and check-in date from the CRM email link (?b=92640049&d=2027-03-12). */
+function useBookingFromLink() {
+  const [booking, setBooking] = useState<{ id: string; date: string } | null>(null);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("b") ?? "";
+    const date = params.get("d") ?? "";
+    if (/^\d{6,10}$/.test(id)) setBooking({ id, date: /^\d{4}-\d{2}-\d{2}$/.test(date) ? date : "" });
+  }, []);
+  return booking;
+}
+
 export function PreArrivalPage({ data }: PreArrivalPageProps) {
   const pageCopy = copy[data.locale] ?? copy.en;
   const homeHref = homeLinks[data.locale] ?? homeLinks.en;
+  const booking = useBookingFromLink();
 
-  const whatsappHref = `${preArrivalContact.whatsappBase}?text=${encodeURIComponent(pageCopy.message)}`;
-  const smsHref = `${preArrivalContact.smsBase}?body=${encodeURIComponent(pageCopy.message)}`;
+  // With a booking from the email link, every message says which booking it is,
+  // and the email subject starts "✅ <booking>" so it lands on the booking in the CRM.
+  const labels = bookingLabels[data.locale] ?? bookingLabels.en;
+  const bookingLine = booking
+    ? `${labels.booking} ${booking.id}${booking.date ? `, ${labels.arrival} ${booking.date.split("-").reverse().join("/")}` : ""}. `
+    : "";
+  const message = `${bookingLine}${pageCopy.message}`;
+  const whatsappHref = `${preArrivalContact.whatsappBase}?text=${encodeURIComponent(message)}`;
+  const smsHref = `${preArrivalContact.smsBase}?body=${encodeURIComponent(message)}`;
   const emailHref = `mailto:${preArrivalContact.email}?subject=${encodeURIComponent(
-    pageCopy.emailSubject,
-  )}&body=${encodeURIComponent(pageCopy.message)}`;
+    booking ? `✅ ${booking.id} - ${pageCopy.emailSubject}` : pageCopy.emailSubject,
+  )}&body=${encodeURIComponent(message)}`;
 
   return (
     <main className="min-h-screen bg-[#eef7f4] px-3 py-3 text-slate-950 md:px-6 md:py-6">

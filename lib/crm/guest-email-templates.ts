@@ -57,7 +57,19 @@ export type EmailContext = {
   agencyPaid?: boolean;
 };
 
-const PRE_ARRIVAL_URL = `${SITE_URL}/pre-arrival/`;
+/**
+ * Arrival guide in the guest's language. The booking number and check-in date
+ * ride along so the page can put them in the guest's message and email subject
+ * ("✅ 92640049 - …"): the Gmail script then files the reply under the booking.
+ * No names in the link (it can end up in analytics).
+ */
+function preArrivalUrl(language: EmailLanguage, ctx: EmailContext) {
+  const params = new URLSearchParams();
+  if (ctx.bookingIds[0]) params.set("b", ctx.bookingIds[0]);
+  if (ctx.rooms[0]?.checkin) params.set("d", ctx.rooms[0].checkin.slice(0, 10));
+  const query = params.toString();
+  return `${SITE_URL}${language === "en" ? "" : `/${language}`}/pre-arrival/${query ? `?${query}` : ""}`;
+}
 const WELCOME_URL = `${SITE_URL}/welcome/`;
 const AI_URL = `${SITE_URL}/ai-assistant/`;
 const BREAKFAST_IMAGE = `${SITE_URL}/images/welcome/voulamandis-breakfast.jpg`;
@@ -163,6 +175,7 @@ function entries(language: EmailLanguage, ctx: EmailContext): Record<EmailType, 
   const ticket = ctx.rooms.length ? stayTicket(language, ctx.rooms, reference) : "";
   const leaving = ctx.rooms[0] ? esc(dateLabel(ctx.rooms[0].checkout, language, true)) : "";
   const island = ISLAND_LINKS[language].map((group) => sectionTitle(group.title) + linkList(group.items)).join("");
+  const PRE_ARRIVAL_URL = preArrivalUrl(language, ctx);
 
   return {
     arrival: {
@@ -170,21 +183,21 @@ function entries(language: EmailLanguage, ctx: EmailContext): Record<EmailType, 
         subject: "Your arrival is approaching", eyebrow: "Your stay is coming up", heading: "See you in a few days", preheader: "Two quick things for a smooth arrival.",
         body: p(`Dear ${full},`) + p(`We are truly excited to welcome you to Voulamandis House in just a few days! Here is everything for a smooth arrival and a great stay.`) + ticket + sectionTitle("Two things we need from you") + steps([
           { title: "Tell us when you arrive", html: "Simply reply to this email with your estimated arrival time and whether you are coming by car, ferry or plane." },
-          { title: "Use our directions", html: `Google Maps can lead you through confusing back roads. <a href="${PRE_ARRIVAL_URL}" style="color:#2f6b4f;font-weight:700">Follow our custom directions</a> for an easy arrival.` },
+          { title: "Use our directions", html: `Google Maps can lead you through confusing back roads. <a href="${esc(PRE_ARRIVAL_URL)}" style="color:#2f6b4f;font-weight:700">Follow our custom directions</a> for an easy arrival.` },
         ]) + button(PRE_ARRIVAL_URL, "Directions to Voulamandis House") + callout("More on the way", "We will soon send you our tips for beaches, villages and authentic Chios experiences.") + p("If you have any questions or special requests, we are always here to help. We want you to feel at home from the moment you arrive."),
       },
       el: {
         subject: "Η άφιξή σας πλησιάζει", eyebrow: "Η διαμονή σας πλησιάζει", heading: "Τα λέμε σε λίγες μέρες", preheader: "Δύο μικρά πράγματα για μια εύκολη άφιξη.",
         body: p(`Αγαπητέ/ή ${full},`) + p(`Ανυπομονούμε να σας υποδεχτούμε στο Voulamandis House σε λίγες μέρες! Εδώ θα βρείτε ό,τι χρειάζεστε για μια εύκολη άφιξη και μια υπέροχη διαμονή.`) + ticket + sectionTitle("Δύο πράγματα που χρειαζόμαστε") + steps([
           { title: "Πείτε μας πότε φτάνετε", html: "Απαντήστε σε αυτό το email με την ώρα άφιξης και αν έρχεστε με αυτοκίνητο, πλοίο ή αεροπλάνο." },
-          { title: "Ακολουθήστε τις οδηγίες μας", html: `Το Google Maps μπορεί να σας οδηγήσει σε μπερδεμένους δρόμους. <a href="${PRE_ARRIVAL_URL}" style="color:#2f6b4f;font-weight:700">Δείτε τη διαδρομή που προτείνουμε</a> για να φτάσετε εύκολα.` },
+          { title: "Ακολουθήστε τις οδηγίες μας", html: `Το Google Maps μπορεί να σας οδηγήσει σε μπερδεμένους δρόμους. <a href="${esc(PRE_ARRIVAL_URL)}" style="color:#2f6b4f;font-weight:700">Δείτε τη διαδρομή που προτείνουμε</a> για να φτάσετε εύκολα.` },
         ]) + button(PRE_ARRIVAL_URL, "Οδηγίες για το Voulamandis House") + callout("Έρχονται κι άλλα", "Σύντομα θα σας στείλουμε τις προτάσεις μας για παραλίες, χωριά και αυθεντικές εμπειρίες στη Χίο.") + p("Για οποιαδήποτε ερώτηση ή ιδιαίτερο αίτημα, είμαστε εδώ. Θέλουμε να νιώσετε σαν στο σπίτι σας από την πρώτη στιγμή."),
       },
       tr: {
         subject: "Varışınız yaklaşıyor", eyebrow: "Konaklamanız yaklaşıyor", heading: "Birkaç gün sonra görüşmek üzere", preheader: "Kolay bir varış için iki küçük adım.",
         body: p(`Sevgili ${full},`) + p(`Sizi birkaç gün sonra Voulamandis House’ta ağırlamak için sabırsızlanıyoruz! Kolay bir varış ve güzel bir konaklama için ihtiyacınız olan her şey burada.`) + ticket + sectionTitle("Sizden iki ricamız var") + steps([
           { title: "Ne zaman geleceğinizi bildirin", html: "Bu e-postayı yanıtlayarak tahmini varış saatinizi ve araba, feribot veya uçakla mı geleceğinizi yazın." },
-          { title: "Yol tarifimizi kullanın", html: `Google Maps sizi karışık ara yollara götürebilir. Kolayca ulaşmak için <a href="${PRE_ARRIVAL_URL}" style="color:#2f6b4f;font-weight:700">özel yol tarifimizi</a> izleyin.` },
+          { title: "Yol tarifimizi kullanın", html: `Google Maps sizi karışık ara yollara götürebilir. Kolayca ulaşmak için <a href="${esc(PRE_ARRIVAL_URL)}" style="color:#2f6b4f;font-weight:700">özel yol tarifimizi</a> izleyin.` },
         ]) + button(PRE_ARRIVAL_URL, "Voulamandis House yol tarifi") + callout("Devamı geliyor", "Yakında size plajlar, köyler ve gerçek Sakız deneyimleri için önerilerimizi göndereceğiz.") + p("Her türlü soru veya özel isteğiniz için buradayız. İlk andan itibaren kendinizi evinizde hissetmenizi istiyoruz."),
       },
     }[language],
