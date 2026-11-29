@@ -43,6 +43,10 @@
     {
       "path": "/api/cron/campaign-queue/",
       "schedule": "41 6 * * *"
+    },
+    {
+      "path": "/api/cron/seo-dynamic-titles/",
+      "schedule": "13 22 * * *"
     }
   ]
 }

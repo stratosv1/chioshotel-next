@@ -5,8 +5,9 @@ export type SeoSnippetOverride = {
 
 /**
  * CTR-focused overrides for pages with strong impressions and room to improve.
- * Keep these evergreen: do not add an automatically changing month or year
- * unless the visible page content is genuinely time-sensitive.
+ * Keep these evergreen. Year/month-bearing titles for the Greek and Turkish
+ * village, beach, event and deals pages live in lib/seo-ctr-refresh.ts, which
+ * takes priority over this map and is revalidated daily by a cron.
  */
 export const seoSnippetOverrides = new Map<string, SeoSnippetOverride>([
   [

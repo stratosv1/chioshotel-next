@@ -51,12 +51,51 @@ function getAthensDateParts(now: Date) {
     timeZone: "Europe/Athens",
     year: "numeric",
     month: "numeric",
+    day: "numeric",
   });
   const parts = formatter.formatToParts(now);
   const year = Number(parts.find((part) => part.type === "year")?.value || now.getUTCFullYear());
   const month = Number(parts.find((part) => part.type === "month")?.value || now.getUTCMonth() + 1);
+  const day = Number(parts.find((part) => part.type === "day")?.value || now.getUTCDate());
 
-  return { year, monthIndex: Math.max(0, Math.min(11, month - 1)) };
+  return { year, monthIndex: Math.max(0, Math.min(11, month - 1)), day };
+}
+
+/**
+ * Greek Orthodox Easter Sunday (Gregorian calendar) for a given year.
+ * Meeus Julian algorithm + 13 days (valid 1900–2099).
+ */
+export function getOrthodoxEaster(year: number): { month: number; day: number } {
+  const a = year % 4;
+  const b = year % 7;
+  const c = year % 19;
+  const d = (19 * c + 15) % 30;
+  const e = (2 * a + 4 * b - d + 34) % 7;
+  const julianMonth = Math.floor((d + e + 114) / 31);
+  const julianDay = ((d + e + 114) % 31) + 1;
+  const date = new Date(Date.UTC(year, julianMonth - 1, julianDay + 13));
+  return { month: date.getUTCMonth() + 1, day: date.getUTCDate() };
+}
+
+/**
+ * Year of the travel season people are planning for. The season runs
+ * March–October, so from November onward searchers plan next summer.
+ */
+export function getSeasonYear(now = new Date()): number {
+  const { year, monthIndex } = getAthensDateParts(now);
+  return monthIndex >= 10 ? year + 1 : year;
+}
+
+/**
+ * Year of the next Orthodox Easter (Rocket War, Mostra carnival). Switches to
+ * the following year the day after Easter Monday.
+ */
+export function getEasterYear(now = new Date()): number {
+  const { year, monthIndex, day } = getAthensDateParts(now);
+  const easter = getOrthodoxEaster(year);
+  const today = Date.UTC(year, monthIndex, day);
+  const easterMonday = Date.UTC(year, easter.month - 1, easter.day + 1);
+  return today > easterMonday ? year + 1 : year;
 }
 
 export function resolveSeoDynamicTokens(value: string, path: string, now = new Date()) {
@@ -68,6 +107,8 @@ export function resolveSeoDynamicTokens(value: string, path: string, now = new D
 
   return value
     .replaceAll("{{currentYear}}", String(year))
+    .replaceAll("{{seasonYear}}", String(getSeasonYear(now)))
+    .replaceAll("{{easterYear}}", String(getEasterYear(now)))
     .replaceAll("{{currentMonth}}", labels.nominative[monthIndex])
     .replaceAll("{{currentMonthGenitive}}", labels.genitive[monthIndex]);
 }

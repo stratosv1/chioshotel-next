@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { languages, normalizePath, type LanguageCode } from "./languages";
 import { seoSnippetOverrides } from "./seo-snippet-overrides";
+import { seoCtrRefreshOverrides } from "./seo-ctr-refresh";
 import { preferredMetadataTitles } from "./seo-title-overrides";
 import { resolveSeoDynamicTokens } from "./seo-dynamic-tokens";
 import { siteImageAssets } from "./site-assets";
@@ -134,7 +135,10 @@ const polishAlternateGroups: ReadonlyArray<{
 
 
 export function normalizeMetadataTitle(path: string, title: string): string {
-  const pathOverride = seoSnippetOverrides.get(normalizePath(path));
+  const normalizedPath = normalizePath(path);
+  const pathOverride =
+    seoCtrRefreshOverrides.get(normalizedPath) ||
+    seoSnippetOverrides.get(normalizedPath);
 
   if (pathOverride) {
     return resolveSeoDynamicTokens(pathOverride.title, path);
@@ -154,7 +158,9 @@ export function normalizeMetadataTitle(path: string, title: string): string {
 
 export function normalizeMetadataDescription(path: string, description: string): string {
   return resolveSeoDynamicTokens(
-    seoSnippetOverrides.get(normalizePath(path))?.description || description.trim(),
+    seoCtrRefreshOverrides.get(normalizePath(path))?.description ||
+      seoSnippetOverrides.get(normalizePath(path))?.description ||
+      description.trim(),
     path,
   );
 }
