@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Monitor } from "lucide-react";
 import { listPhysicsCourses } from "@/lib/mixalis/db";
 import { LessonProgress, StudyOverview } from "@/components/mixalis/study/StudyOverview";
 
@@ -221,6 +222,21 @@ const SUBJECTS: Subject[] = [
     ],
   },
   {
+    key: "pliroforiki",
+    name: "Πληροφορική",
+    badge: "IT",
+    accent: "bg-[#235b80] text-white",
+    soft: "bg-[#e0eef6] text-[#235b80]",
+    lessons: [
+      {
+        title: "Βασικές έννοιες αλγορίθμων",
+        subtitle: "Ενότητα 2 · 7 διαδραστικά μαθήματα, διαγράμματα ροής, DIV/MOD, τελεστές, ασκήσεις και διαγωνίσματα.",
+        href: "/mixalis/it",
+        links: [],
+      },
+    ],
+  },
+  {
     key: "diploma",
     name: "Δίπλωμα μηχανής",
     badge: "🏍",
@@ -278,7 +294,10 @@ export default async function MixalisDashboardPage() {
         <StudyOverview />
 
         <nav aria-label="Αντικείμενα" className="mb-8 flex flex-wrap gap-2">
-          {SUBJECTS.map((s) => (
+          <Link href="/mixalis/it" prefetch={false} className="inline-flex items-center gap-2 rounded-full bg-[#235b80] px-4 py-2 text-sm font-semibold text-white hover:bg-[#19435f]">
+            <Monitor className="h-5 w-5" aria-hidden="true" /> Πληροφορική
+          </Link>
+          {SUBJECTS.filter((s) => s.key !== "pliroforiki").map((s) => (
             <a key={s.key} href={`#${s.key}`} className={`rounded-full px-4 py-2 text-sm font-semibold ${s.soft}`}>
               {s.name}
             </a>
@@ -289,7 +308,7 @@ export default async function MixalisDashboardPage() {
           {SUBJECTS.map((s) => (
             <section key={s.key} id={s.key} className="scroll-mt-6">
               <div className="mb-4 flex items-center gap-3">
-                <span className={`grid h-10 w-10 place-items-center rounded-xl text-lg font-bold ${s.accent}`}>{s.badge}</span>
+                <span className={`grid h-10 w-10 place-items-center rounded-xl text-lg font-bold ${s.accent}`}>{s.key === "pliroforiki" ? <Link href="/mixalis/it" prefetch={false} aria-label="Άνοιγμα Πληροφορικής" className="grid h-full w-full place-items-center rounded-xl focus-visible:outline-2 focus-visible:outline-offset-2"><Monitor className="h-6 w-6" aria-hidden="true" /></Link> : s.badge}</span>
                 <h2 className="text-2xl font-semibold tracking-tight">{s.name}</h2>
               </div>
 
