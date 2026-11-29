@@ -77,6 +77,7 @@ type ContactPrivacyCopy = {
   firstName: string;
   lastName: string;
   contactHelp: string;
+  notBookingYet: string;
   privacyNotice: string;
   privacyAccepted: string;
 };
@@ -86,6 +87,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "Όνομα",
     lastName: "Επώνυμο",
     contactHelp: "Συμπληρώστε όνομα, επώνυμο και τηλέφωνο. Το email είναι προαιρετικό.",
+    notBookingYet: "Δεν είναι ακόμα κράτηση και δεν γίνεται καμία χρέωση. Η reception θα σας επιβεβαιώσει διαθεσιμότητα και τιμή.",
     privacyNotice: "Έχω ενημερωθεί ότι το Voulamandis House θα χρησιμοποιήσει τα στοιχεία μου (όνομα, επώνυμο, τηλέφωνο και email) αποκλειστικά για τη διαχείριση και απάντηση στο αίτημα διαμονής μου. Δεν θα χρησιμοποιηθούν για marketing χωρίς ξεχωριστή συγκατάθεση.",
     privacyAccepted: "Αποδοχή ενημέρωσης προσωπικών δεδομένων",
   },
@@ -93,6 +95,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "First name",
     lastName: "Last name",
     contactHelp: "Enter your first name, last name and phone number. Email is optional.",
+    notBookingYet: "This is not a booking yet and nothing will be charged. Reception will confirm availability and price with you.",
     privacyNotice: "I understand that Voulamandis House will use my personal details (first name, last name, phone number and email) solely to manage and respond to my accommodation request. They will not be used for marketing without separate consent.",
     privacyAccepted: "Privacy notice accepted",
   },
@@ -100,6 +103,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "Vorname",
     lastName: "Nachname",
     contactHelp: "Geben Sie Vorname, Nachname und Telefonnummer ein. Die E-Mail-Adresse ist optional.",
+    notBookingYet: "Dies ist noch keine Buchung und es wird nichts berechnet. Die Rezeption bestätigt Ihnen Verfügbarkeit und Preis.",
     privacyNotice: "Ich bin darüber informiert, dass Voulamandis House meine Daten (Vorname, Nachname, Telefonnummer und E-Mail-Adresse) ausschließlich zur Bearbeitung und Beantwortung meiner Unterkunftsanfrage verwendet. Sie werden ohne gesonderte Einwilligung nicht für Marketingzwecke verwendet.",
     privacyAccepted: "Datenschutzhinweis akzeptiert",
   },
@@ -107,6 +111,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "Prénom",
     lastName: "Nom",
     contactHelp: "Indiquez votre prénom, nom et numéro de téléphone. L’e-mail est facultatif.",
+    notBookingYet: "Ce n’est pas encore une réservation et aucun montant ne sera débité. La réception vous confirmera la disponibilité et le prix.",
     privacyNotice: "Je suis informé(e) que Voulamandis House utilisera mes données (prénom, nom, téléphone et e-mail) uniquement pour traiter et répondre à ma demande de séjour. Elles ne seront pas utilisées à des fins de marketing sans consentement séparé.",
     privacyAccepted: "Information sur la confidentialité acceptée",
   },
@@ -114,6 +119,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "Nome",
     lastName: "Cognome",
     contactHelp: "Inserite nome, cognome e numero di telefono. L’email è facoltativa.",
+    notBookingYet: "Non è ancora una prenotazione e non viene addebitato nulla. La reception vi confermerà disponibilità e prezzo.",
     privacyNotice: "Sono informato/a che Voulamandis House utilizzerà i miei dati (nome, cognome, telefono ed email) esclusivamente per gestire e rispondere alla mia richiesta di soggiorno. Non saranno utilizzati per finalità di marketing senza un consenso separato.",
     privacyAccepted: "Informativa privacy accettata",
   },
@@ -121,6 +127,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "Nombre",
     lastName: "Apellidos",
     contactHelp: "Indiquen nombre, apellidos y teléfono. El email es opcional.",
+    notBookingYet: "Todavía no es una reserva y no se cobrará nada. Recepción les confirmará la disponibilidad y el precio.",
     privacyNotice: "He sido informado/a de que Voulamandis House utilizará mis datos (nombre, apellidos, teléfono y email) únicamente para gestionar y responder a mi solicitud de estancia. No se utilizarán con fines de marketing sin un consentimiento por separado.",
     privacyAccepted: "Aviso de privacidad aceptado",
   },
@@ -128,6 +135,7 @@ const CONTACT_PRIVACY_COPY: Record<RoomFinderLanguage, ContactPrivacyCopy> = {
     firstName: "Ad",
     lastName: "Soyad",
     contactHelp: "Adınızı, soyadınızı ve telefon numaranızı girin. E-posta isteğe bağlıdır.",
+    notBookingYet: "Bu henüz bir rezervasyon değildir ve herhangi bir ücret alınmaz. Resepsiyon müsaitliği ve fiyatı sizinle teyit edecektir.",
     privacyNotice: "Voulamandis House’un kişisel bilgilerimi (ad, soyad, telefon ve e-posta) yalnızca konaklama talebimi yönetmek ve yanıtlamak amacıyla kullanacağı konusunda bilgilendirildim. Ayrı bir onayım olmadan pazarlama amacıyla kullanılmayacaktır.",
     privacyAccepted: "Gizlilik bildirimi kabul edildi",
   },
@@ -1420,6 +1428,7 @@ export function RoomFinderProduction({
                       </div>
                     </div>
                   </div>
+                  <p className="mt-3 rounded-2xl border border-[#eadfce] bg-white px-3.5 py-2.5 text-[13px] font-semibold leading-[18px] text-[#625b52]">ℹ️ {contactCopy.notBookingYet}</p>
                   <div className="mt-3.5 grid grid-cols-1 gap-2 min-[400px]:grid-cols-[1fr_auto]">
                     <button
                       type="button"

@@ -61,7 +61,7 @@ export const ROOM_FINDER_TONE: Record<RoomFinderLanguage, RoomFinderTone> = {
     guests: room => `Combien de personnes séjourneront dans la chambre ${room} ?`,
     searching: "Je vérifie maintenant les disponibilités en direct…",
     results: (room, guests, total) => `J’ai trouvé ces options disponibles pour ${total > 1 ? `la chambre ${room} sur ${total} · ` : ""}${guests} ${guests === 1 ? "personne" : "personnes"}.`,
-    selected: room => `J’ai enregistré ${room} comme votre choix.`,
+    selected: room => `J’ai noté ${room} comme votre choix.`,
     finalizing: "Je prépare le récapitulatif de votre demande.",
     invalidDate: "Quand souhaitez-vous faire le check-in ?",
     invalidCheckout: "Le check-out doit être après le check-in. Quelle date de départ souhaitez-vous ?",
