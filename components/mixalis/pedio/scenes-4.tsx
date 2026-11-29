@@ -42,8 +42,9 @@ const case16: ECase = {
         {[0.1, 0.2, 0.4].map((rr) => (
           <circle key={rr} cx={qx} cy={y} r={rr * 260} fill="none" stroke={EC.U} strokeDasharray="3 3" opacity={0.6} />
         ))}
-        <TE x={qx + 26} y={y - 30} s="−1,8·10⁶ V" size={8.5} color={EC.U} />
-        <TE x={qx + 52} y={y - 56} s="−9·10⁵ V" size={8.5} color={EC.U} />
+        {/* Each label sits just above the top of its own circle: r = 10 cm and r = 20 cm. */}
+        <TE x={qx} y={y - 29} s="−1,8·10⁶ V" size={8.5} color={EC.U} />
+        <TE x={qx} y={y - 55} s="−9·10⁵ V" size={8.5} color={EC.U} />
         <Charge x={qx} y={y} sign={-1} r={11} />
         {t >= 3.6 ? <Charge x={px} y={y} sign={1} r={5} /> : <Dot x={px} y={y} r={3} />}
         <TE x={px} y={y + 16} s="A" size={10} />
