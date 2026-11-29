@@ -13,7 +13,6 @@ const wordpressGonePrefixes = [
   "/wp-content/themes",
   "/wp-includes",
   "/wp-sitemap.xml",
-  "/elementor-landing-page-4251",
   "/.cloud/rum",
   // Retired Cloudflare challenge artifacts retained in Google's historical crawl set.
   "/cdn-cgi/content",
@@ -58,6 +57,9 @@ const wordpressArchiveGonePrefixes = [
 const legacyRedirects: Record<string, string> = {
   "/en": "/",
   "/book the room you like": "/ai-assistant/",
+  // Old Elementor landing page "Chios Rooms at Voulamandis House" (WP post 4251),
+  // ~65k hits in Rank Math — likely an old ad/link destination. Send to rooms.
+  "/elementor-landing-page-4251": "/chios-rooms/",
 
   // GA4 404 report (Sep 19 – Oct 16, 2026): old WP-era URLs still receiving visits
   "/en/chios-hotels-voulamandis-house": "/",
