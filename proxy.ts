@@ -88,7 +88,7 @@ const legacyRedirects: Record<string, string> = {
   "/el/epikoinonia": "/el/epikoinonia-voulamandis-house/",
   "/erotisis-voulamandis-house-2": "/el/syxnes-erotiseis/",
   "/best-room-selection-wizard": "/ai-assistant/",
-  "/language/el/ΞΊΟΞ±Ο„Ξ·ΟƒΞ·": "/el/amesi-kratisi-voulamandis-house/",
+  "/language/el/κρατηση": "/el/amesi-kratisi-voulamandis-house/",
   "/el/amesi-kratisi-voulamandis-house":
     "/el/amesi-kratisi-voulamandis-house/",
   "/el/direct-booking-to-voulamandis-house":
@@ -105,12 +105,12 @@ const legacyRedirects: Record<string, string> = {
     "/chios/chios-beaches/agia-dynami-beach-chios/",
   "/chios/chios-beaches/agia-dynami-beach-voulamandis-house-chios-hotels":
     "/chios/chios-beaches/agia-dynami-beach-chios/",
-  "/language/el/Ο€Ξ±ΟΞ±Ξ»Ξ―ΞµΟ‚-Ο‡Ξ―ΞΏΟ…/Ο€Ξ±ΟΞ±Ξ»Ξ―Ξ±-Ξ±Ξ³Ξ―Ξ±-Ξ΄ΟΞ½Ξ±ΞΌΞ·":
+  "/language/el/παραλίες-χίου/παραλία-αγία-δύναμη":
     "/el/paralies-xios/paralia-agia-dynami/",
 
   "/chios/chios-beaches/avlonia-beach2":
     "/chios/chios-beaches/avlonia-beach/",
-  "/de/chios-insel/Ο€Ξ±ΟΞ±Ξ»Ξ―ΞµΟ‚-Ο‡Ξ―ΞΏΟ‚/avlonia-strand":
+  "/de/chios-insel/παραλίες-χίος/avlonia-strand":
     "/de/straende-chios/avlonia-strand/",
 
   "/chios/chios-beaches/the-authentic-beach-agia-fotini":
@@ -125,7 +125,7 @@ const legacyRedirects: Record<string, string> = {
     "/chios/chios-beaches/lefkathia-beach/",
   "/chios/chios-beaches/the-promising-lefkathia-beach":
     "/chios/chios-beaches/lefkathia-beach/",
-  "/language/el/Ο€Ξ±ΟΞ±Ξ»Ξ―ΞµΟ‚-Ο‡Ξ―ΞΏΟ…/Ξ»ΞµΟ…ΞΊΞ¬ΞΈΞΉΞ±":
+  "/language/el/παραλίες-χίου/λευκάθια":
     "/el/paralies-xios/paralia-lefkathia/",
 
   "/chios/chios-beaches/mavra-volia":
@@ -136,7 +136,7 @@ const legacyRedirects: Record<string, string> = {
     "/chios/chios-beaches/mavra-volia-beach/",
 
   // Villages hubs
-  "/language/el/Ο‡Ο‰ΟΞΉΞ±-Ο‡ΞΉΞΏΟ‚": "/el/xoria-xios/",
+  "/language/el/χωρια-χιος": "/el/xoria-xios/",
   "/chios/the-eye-caching-chios-villages": "/chios/chios-villages/",
   "/fr/chios/villages-de-chios": "/fr/villages-de-chios/",
   "/de/uncategorized-de/dorfer-von-chios": "/de/doerfer-chios/",
@@ -148,7 +148,7 @@ const legacyRedirects: Record<string, string> = {
     "/chios/chios-villages/chios-pyrgi/",
   "/chios/chios-villages/pyrgi-voulamandis-house-chios-hotels":
     "/chios/chios-villages/chios-pyrgi/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ο‡Ο‰ΟΞΉΞ¬-Ο‡Ξ―ΞΏΟ‚/Ο€Ο…ΟΞ³Ξ―": "/el/xoria-xios/pyrgi-xios/",
+  "/language/el/χίος/χωριά-χίος/πυργί": "/el/xoria-xios/pyrgi-xios/",
   "/el/chios-el/chios-pyrgi-village": "/el/xoria-xios/pyrgi-xios/",
   "/de/chios-insel/pyrgi-chios": "/de/doerfer-chios/pyrgi-dorf/",
   "/tr/chios-odalari/pyrgi-sakiz-adasi-koyu":
@@ -185,10 +185,10 @@ const legacyRedirects: Record<string, string> = {
   // Armolia
   "/chios/chios-villages/the-village-of-armolia":
     "/chios/chios-villages/armolia-chios/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ο‡Ο‰ΟΞΉΞ¬-Ο‡Ξ―ΞΏΟ‚/Ξ±ΟΞΌΟΞ»ΞΉΞ±":
+  "/language/el/χίος/χωριά-χίος/αρμόλια":
     "/el/xoria-xios/armolia-xios/",
   "/el/chios-el/chios-armolia-village": "/el/xoria-xios/armolia-xios/",
-  "/el/chios-el/chios-villages-el/armolia-xios/Ξ±ΟΞΌΟΞ»ΞΉΞ± Ο‡Ξ―ΞΏΟ‚":
+  "/el/chios-el/chios-villages-el/armolia-xios/αρμόλια χίος":
     "/el/xoria-xios/armolia-xios/",
   "/chios-el/chios-villages-el/chios-armolia-village":
     "/el/xoria-xios/armolia-xios/",
@@ -214,7 +214,7 @@ const legacyRedirects: Record<string, string> = {
 
   // Museums detail
   "/chios/mastic-gum": "/chios/chios-museums/the-mastic-museum-chios/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/ΞΌΞΏΟ…ΟƒΞµΞ―Ξ±-Ο‡Ξ―ΞΏΟ‚/ΞΌΞΏΟ…ΟƒΞµΞ―ΞΏ-ΞΌΞ±ΟƒΟ„Ξ―Ο‡Ξ±Ο‚":
+  "/language/el/χίος/μουσεία-χίος/μουσείο-μαστίχας":
     "/el/mouseia-xios/mouseio-mastichas-xios/",
   "/language/el/chios-el/chios-museums-el/chios-archaeological-museum":
     "/el/mouseia-xios/arxaiologiko-mouseio-xios/",
@@ -251,9 +251,9 @@ const legacyRedirects: Record<string, string> = {
     "/chios/chios-museums/the-mastic-museum-chios/",
   "/el/chios-el/chios-mastic-museum-2":
     "/el/mouseia-xios/mouseio-mastichas-xios/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/ΞΌΞΏΟ…ΟƒΞµΞ―ΞΏ-ΞΌΞ±ΟƒΟ„Ξ―Ο‡Ξ±Ο‚":
+  "/language/el/χίος/μουσείο-μαστίχας":
     "/el/mouseia-xios/mouseio-mastichas-xios/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ξ±ΟΟ‡Ξ±ΞΉΞΏΞ»ΞΏΞ³ΞΉΞΊΟ-ΞΌΞΏΟ…ΟƒΞµΞ―ΞΏ":
+  "/language/el/χίος/αρχαιολογικό-μουσείο":
     "/el/mouseia-xios/arxaiologiko-mouseio-xios/",
   "/el/chios-el/chios-archaeological":
     "/el/mouseia-xios/arxaiologiko-mouseio-xios/",
@@ -293,24 +293,24 @@ const legacyRedirects: Record<string, string> = {
   "/es/uncategorized-es/las-orquideas-de-chios": "/es/orquideas-de-quios/",
 
   // Final safe legacy redirects from last GSC sample - villages
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ο‡Ο‰ΟΞΉΞ¬-Ο‡Ξ―ΞΏΟ‚/Ξ²ΞΏΞ»ΞΉΟƒΟƒΟΟ‚":
+  "/language/el/χίος/χωριά-χίος/βολισσός":
     "/el/xoria-xios/volissos-xios/",
   "/el/chios-el/chios-volissos": "/el/xoria-xios/volissos-xios/",
   "/chios/chios-villages/volissos-voulamandis-house-chios-hotels":
     "/chios/chios-villages/volissos-chios/",
   "/de/chios-insel/volissos-chios-2": "/de/doerfer-chios/volissos-dorf/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ο‡Ο‰ΟΞΉΞ¬-Ο‡Ξ―ΞΏΟ‚/ΞΏΞ»ΟΞΌΟ€ΞΏΞΉ":
+  "/language/el/χίος/χωριά-χίος/ολύμποι":
     "/el/xoria-xios/olympoi-xios/",
   "/chios/chios-villages/olympoi-voulamandis-house-chios-hotels":
     "/chios/chios-villages/olympoi-chios/",
   "/chios/chios-villages/the-hospitable-village-olympoi":
     "/chios/chios-villages/olympoi-chios/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ο‡Ο‰ΟΞΉΞ¬-Ο‡Ξ―ΞΏΟ‚/ΞΌΞµΟƒΟ„Ξ¬": "/el/xoria-xios/mesta-xios/",
+  "/language/el/χίος/χωριά-χίος/μεστά": "/el/xoria-xios/mesta-xios/",
   "/chios/chios-villages/mesta-voulamandis-house-chios-hotels":
     "/chios/chios-villages/mesta-chios/",
   "/chios/chios-villages/the-village-of-mesta":
     "/chios/chios-villages/mesta-chios/",
-  "/language/el/Ο‡Ξ―ΞΏΟ‚/Ο‡Ο‰ΟΞΉΞ¬-Ο‡Ξ―ΞΏΟ‚/Ξ²Ξ­ΟƒΟƒΞ±": "/el/xoria-xios/vessa-xios/",
+  "/language/el/χίος/χωριά-χίος/βέσσα": "/el/xoria-xios/vessa-xios/",
   "/chios/chios-villages/the-village-of-lagada":
     "/chios/chios-villages/lagada-chios/",
   "/tr/chios-el/chios-villages-el/lagada-chios":
@@ -327,8 +327,8 @@ const legacyRedirects: Record<string, string> = {
   "/language/en/chios/chios-beaches": "/chios/chios-beaches/",
   "/chios-el/chios-beaches-el/agia-dynami-beach-2":
     "/el/paralies-xios/paralia-agia-dynami/",
-  "/language/el/Ο€Ξ±ΟΞ±Ξ»Ξ―ΞµΟ‚-Ο‡Ξ―ΞΏΟ…/Ξ»ΞΉΞΈΞ―": "/el/paralies-xios/paralia-lithi/",
-  "/language/el/Ο€Ξ±ΟΞ±Ξ»Ξ―ΞµΟ‚-Ο‡Ξ―ΞΏΟ…/Ξ½Ξ±Ξ³ΟΟ‚": "/el/paralies-xios/paralia-nagos/",
+  "/language/el/παραλίες-χίου/λιθί": "/el/paralies-xios/paralia-lithi/",
+  "/language/el/παραλίες-χίου/ναγός": "/el/paralies-xios/paralia-nagos/",
   "/chios-el/chios-beaches-el/chios-beach-nagos":
     "/el/paralies-xios/paralia-nagos/",
   "/el/chios-el/chios-beaches-el/chios-beach-komi":
@@ -377,7 +377,7 @@ const legacyRedirects: Record<string, string> = {
   "/reservations": "/ai-assistant/",
   "/voulamandis-house-contact-form":
     "/voulamandis-house-contact-us-form-fill-in-the-form/",
-  "/el/ΞµΟ€ΞΉΞΊΞΏΞΉΞ½Ο‰Ξ½Ξ―Ξ±": "/el/epikoinonia-voulamandis-house/",
+  "/el/επικοινωνία": "/el/epikoinonia-voulamandis-house/",
 
   // Final safe legacy redirects from last GSC sample - island / Kampos / home
   "/chios": "/chios-island/",
@@ -385,7 +385,7 @@ const legacyRedirects: Record<string, string> = {
     "/chios/kampos-chios/",
   "/es/uncategorized-es/kambos-en-chios": "/es/chios/kampos-chios/",
   "/tr/uncategorized-tr/kambos-sakiz-adasi": "/tr/chios/kampos-chios/",
-  "/language/el/Ξ±ΟΟ‡ΞΉΞΊΞ®": "/el/",
+  "/language/el/αρχική": "/el/",
 
   // Old static URLs
   "/de/chios-ist-die-beste-insel-griechenlands": "/de/chios-insel/",
@@ -491,6 +491,88 @@ const legacyRedirects: Record<string, string> = {
   "/video-sitemap.xml": "/sitemap.xml",
   // Legacy malformed URL: /pre%20arrival/ -> canonical private pre-arrival page
   "/pre arrival": "/pre-arrival/",
+
+  // Rank Math redirect list check (Nov 2026): old WP URLs that returned 404/410
+  // although a matching page exists on the new site.
+  "/chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/",
+  "/chios-rooms/chios-voulamandis-house-chios-hotels": "/chios-rooms/",
+  "/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/economy-double-rooms/",
+  "/chios-rooms/family-chios-apartments/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/economy-double-rooms/",
+  "/chios-rooms/standard-double-room/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/economy-double-rooms/",
+  "/chios-rooms/double-trible-rooms-voulamandis-house-chios-hotels/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/economy-double-rooms/",
+  "/chios-rooms/double-trible-rooms/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/standard-double-room/",
+  "/our-rooms/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/economy-double-rooms/",
+  "/topics/chios-rooms": "/chios-rooms/",
+  "/topics/chios-rooms/chios-rooms/economy-double-chios-rooms-voulamandis-house-chios-hotels": "/chios-rooms/economy-double-rooms/",
+  "/language/en/rooms/economy-double-chios-rooms": "/chios-rooms/economy-double-rooms/",
+  "/book-now": "/chios-hotels-rates/",
+  "/chios-booking": "/chios-hotels-rates/",
+  "/en/posts/120": "/",
+  "/en/albums": "/",
+  "/en/post/197": "/chios-rooms/family-chios-apartments/",
+  "/en/post/699": "/chios-island/",
+  "/en/article/188": "/chios-island/",
+  "/en/articles/55": "/chios-island/",
+  "/en/article/189": "/chios-orchids/",
+  "/en/article/193": "/chios-activities/",
+  "/language/en/chios-map": "/chios-island/",
+  "/sitemap.xml.gz": "/sitemap.xml",
+  "/sitemapindex.xml": "/sitemap.xml",
+  "/chios/chios-villages/lagada-chios-village": "/chios/chios-villages/lagada-chios/",
+  "/chios/chios-villages/pyrgi": "/chios/chios-villages/chios-pyrgi/",
+  "/chios-villages/pyrgi": "/chios/chios-villages/chios-pyrgi/",
+  "/language/en/chios/chios-villages/pyrgi": "/chios/chios-villages/chios-pyrgi/",
+  "/language/en/chios-villages/pyrgi": "/chios/chios-villages/chios-pyrgi/",
+  "/language/en/chios-villages/mesta-chios": "/chios/chios-villages/mesta-chios/",
+  "/chios/chios-villages/olympoi": "/chios/chios-villages/olympoi-chios/",
+  "/chios/chios-villages-voulamandis-house-chios-hotels": "/chios/chios-villages/",
+  "/chios/chios-museums-voulamandis-house-chios-hotels": "/chios/chios-museums/",
+  "/chios/chios-museums/kallimasia-folklore-museum-voulamandis-house-chios-hotels": "/chios/chios-museums/kallimasia-folklore-museum/",
+  "/chios/chios-mastic-voulamandis-house-chios-hotels": "/chios/chios-museums/the-mastic-museum-chios/",
+  "/chios/chios-activities/chios-thermal-baths-voulamandis-house-chios-hotels": "/chios-thermal-baths/",
+  "/chios/chios-activities/chios-greek-language-courses-voulamandis-house-chios-hotels": "/greek-language-courses-chios/",
+  "/chios/exciting-mostra-the-carnival-fiesta-of-chios": "/chios-festival-mostra/",
+  "/chios-rooms/the-unique-event-of-rocket-war-in-chios-island": "/rocket-war-chios/",
+  "/el/chios-booking": "/el/amesi-kratisi-voulamandis-house/",
+  "/el/voulamandis-house-2": "/el/",
+  "/el/chios-el/chios-beaches-el/chios-beach-agia-dynami": "/el/paralies-xios/paralia-agia-dynami/",
+  "/el/chios-el/chios-beaches-el/chios-black-stone-beach": "/el/paralies-xios/paralia-mavra-volia/",
+  "/el/chios-el/chios-museums-el/chios-archaeological-museum": "/el/mouseia-xios/arxaiologiko-mouseio-xios/",
+  "/el/chios-el/chios-museums-el/chios-byzantine-museum-2": "/el/mouseia-xios/vyzantino-mouseio-xios/",
+  "/el/chios-el/chios-villages-el/chios-volissos-village": "/el/xoria-xios/volissos-xios/",
+  "/el/chios-el/chios-villages-el/chios-lagkada-village": "/el/xoria-xios/lagada-xios/",
+  "/el/chios-el/chios-volissos-village": "/el/xoria-xios/volissos-xios/",
+  "/el/chios-el/chios-lagkada-village": "/el/xoria-xios/lagada-xios/",
+  "/el/chios-el/chios-activities-el/chios-thermal-springs": "/el/iamatika-loutra-xiou/",
+  "/el/chios-el/chios-thermal-springs": "/el/iamatika-loutra-xiou/",
+  "/el/chios-el/chios-activities-el/chios-learn-greek-language": "/el/mathimata-ellinikon-sti-xio/",
+  "/el/chios-el/chios-learn-greek-language": "/el/mathimata-ellinikon-sti-xio/",
+  "/el/chios-2/el/chios-el/chios-villages-2": "/el/xoria-xios/",
+  "/el/domatia-xios/chios-2/el/chios-el/chios-villages-2": "/el/xoria-xios/",
+  "/el/voulamandis-houses/el/chios-el/chios-villages-2": "/el/xoria-xios/",
+  "/language/el/δωματια-χιος": "/el/domatia-xios/",
+  "/language/el/δωμάτια-χίος/δίκλινα-τρίκλινα-δωμάτια": "/el/domatia-xios/diklina-triklina-domatia/",
+  "/language/el/δωμάτια-χίος/δίκλινα-τρίκλινα-δωμάτια-χίος": "/el/domatia-xios/diklina-triklina-domatia/",
+  "/language/el/δωμάτια-χίος/οικογενειακό-διαμέρισμα": "/el/domatia-xios/oikogeneiako-diamerisma/",
+  "/language/el/δωμάτια-χίος/oικονομικό-δίκλινο-δωμάτιο": "/el/domatia-xios/oikonomiko-diklino-domatio/",
+  "/language/el/δωμάτια-χίος/οικονομικό-δίκλινο-δωμάτιο": "/el/domatia-xios/oikonomiko-diklino-domatio/",
+  "/language/el/domatia-xios/chios-rooms-economy-double": "/el/domatia-xios/oikonomiko-diklino-domatio/",
+  "/language/el/topics/domatia-xios": "/el/domatia-xios/",
+  "/language/el/topics/chios-el/chios-villages-el": "/el/xoria-xios/",
+  "/language/el/κάμπος-χίος": "/el/chios/kampos-chios/",
+  "/language/el/χιος-video": "/el/ti-na-do-sti-xio/",
+  "/language/el/vh-φωτογραφίες/vh-περιβόλι": "/el/",
+  "/language/el/εικόνες": "/el/",
+  "/language/el/παραλίες-χίου/σαλάγωνα": "/el/paralies-xios/paralia-salagona/",
+  "/language/el/χίος/χωριά-χίος/λαγκάδα": "/el/xoria-xios/lagada-xios/",
+  "/language/el/χίος/μουσεία-χίος/βυζαντινό-μουσείο": "/el/mouseia-xios/vyzantino-mouseio-xios/",
+  "/language/el/χίος/παραλίες-χίου/παραλία-λιθί": "/el/paralies-xios/paralia-lithi/",
+  "/language/el/χίος/παραλίες-χίου/παραλία-σαλάγωνα": "/el/paralies-xios/paralia-salagona/",
+  "/language/el/χίος/παραλίες-χίου/παραλία-αγία-φωτιά": "/el/paralies-xios/paralia-agia-fotia/",
+  "/language/el/χίος/παραλίες-χίου/παραλία-λευκάθια": "/el/paralies-xios/paralia-lefkathia/",
+  "/language/el/χίος/παραλίες-χίου/παραλία-ναγός": "/el/paralies-xios/paralia-nagos/",
+  "/language/el/χίος/παραλίες-χίου/παραλία-μαύρα-βόλια": "/el/paralies-xios/paralia-mavra-volia/",
+  "/language/el/chios-el/chios-beaches-el/chios-beach-komi": "/el/paralies-xios/paralia-komi/",
 };
 
 function normalizeLegacyPathname(pathname: string) {
