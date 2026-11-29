@@ -6,7 +6,6 @@ import { buildChiosBeachesSchema } from "@/content/chios-beaches-schema";
 import { buildPageMetadata } from "@/lib/seo";
 
 const PATH = "/el/paralies-xios/";
-const CTR_TEST_TITLE = "Παραλίες Χίου: Οι 11 καλύτερες + κύμα & αέρας σήμερα";
 
 function getPageData() {
   const data = getLocalizedChiosBeachesPageByPath(PATH);
@@ -16,23 +15,13 @@ function getPageData() {
 
 export function generateMetadata(): Metadata {
   const data = getPageData();
-  const base = buildPageMetadata({
+  // Title/description come from lib/seo-ctr-refresh.ts ({{seasonYear}}).
+  return buildPageMetadata({
     path: data.seo.canonicalPath,
     title: data.seo.title,
     description: data.seo.description,
     image: data.seo.ogImage,
   });
-
-  return {
-    ...base,
-    title: { absolute: CTR_TEST_TITLE },
-    openGraph: base.openGraph
-      ? { ...base.openGraph, title: CTR_TEST_TITLE }
-      : undefined,
-    twitter: base.twitter
-      ? { ...base.twitter, title: CTR_TEST_TITLE }
-      : undefined,
-  };
 }
 
 export default function GreekChiosBeachesPage() {
