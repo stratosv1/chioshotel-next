@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MATH_CHAPTERS } from "@/lib/sideris/math";
 import { PHYSICS_CHAPTERS } from "@/lib/sideris/physics";
+import { BIOLOGY_CHAPTERS } from "@/lib/sideris/biology";
 
 type SubLink = { label: string; href: string };
 type Lesson = {
@@ -45,6 +46,19 @@ const SUBJECTS: Subject[] = [
       subtitle: c.summary,
       href: `/sideris/fysiki/${c.slug}`,
       links: c.sections.map((s) => ({ label: s.title, href: `/sideris/fysiki/${c.slug}#${s.id}` })),
+    })),
+  },
+  {
+    key: "viologia",
+    name: "Βιολογία",
+    badge: "🌿",
+    accent: "bg-[#2f7d4f] text-white",
+    soft: "bg-[#e5f3e8] text-[#1f5a37]",
+    lessons: BIOLOGY_CHAPTERS.map((c) => ({
+      title: `Κεφάλαιο ${c.number}: ${c.title}`,
+      subtitle: c.summary,
+      href: `/sideris/viologia/${c.slug}`,
+      links: c.sections.map((s) => ({ label: s.title, href: `/sideris/viologia/${c.slug}#${s.id}` })),
     })),
   },
   {
