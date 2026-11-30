@@ -168,18 +168,18 @@ const SUBJECTS: Subject[] = [
     lessons: [
       {
         title: "Οργανική χημεία · όλα σε μία σελίδα",
-        subtitle: "Σαββάλας κεφάλαια 1–3 με απλά λόγια: εισαγωγή, ομόλογες σειρές (αλκύλια, πρωτοταγές–δευτεροταγές–τριτοταγές), ονοματολογία. Μαζεμένα σχολικό, Σαββάλας, Τριπολίτης και Γιαπουτζής, με κουίζ σε κάθε ενότητα.",
+        subtitle: "Σαββάλας κεφάλαια 1–3 σε 22 σταθμούς: με απλά λόγια, 🔬 εργαστήριο (χτίσε μόριο, σκάλα ομόλογης σειράς, πάτα άνθρακα για την ταγή, χτίσε όνομα), 🎮 παιχνίδι και κουίζ σε κάθε σταθμό, κάρτες με 54 ασκήσεις και τελικό τεστ.",
         href: "/mixalis/organiki",
         study: "organiki",
         plain: true,
         links: [
-          { label: "1 · Εισαγωγή", href: "/mixalis/organiki#k1" },
+          { label: "1 · Εισαγωγή", href: "/mixalis/organiki#s1-1" },
           { label: "Χαρακτηριστικές ομάδες", href: "/mixalis/organiki#s1-6" },
-          { label: "2 · Ομόλογες σειρές", href: "/mixalis/organiki#k2" },
+          { label: "2 · Ομόλογες σειρές", href: "/mixalis/organiki#s2-1" },
           { label: "Αλκύλια", href: "/mixalis/organiki#s2-6" },
           { label: "Πρωτοταγές…", href: "/mixalis/organiki#s2-7" },
-          { label: "3 · Ονοματολογία", href: "/mixalis/organiki#k3" },
-          { label: "Μεγάλο κουίζ", href: "/mixalis/organiki#telos" },
+          { label: "3 · Ονοματολογία", href: "/mixalis/organiki#s3-1" },
+          { label: "Τελικό τεστ", href: "/mixalis/organiki#test" },
           { label: "Λάθη στις σημειώσεις", href: "/mixalis/organiki#lathi" },
         ],
       },
