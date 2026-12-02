@@ -79,7 +79,9 @@ let bookings = [
   { id: 2, roomId: 268803, unitId: 2, arrival: T(3), departure: T(5), status: 'cancelled' },
   { id: 3, roomId: 265595, unitId: 3, arrival: T(3), departure: T(5), status: 'inquiry' },
   { id: 4, roomId: 345347, unitId: 1, arrival: T(1), departure: T(4), status: 'new', guestName: 'Γιώργος', referer: 'Booking.com' },
-  { id: 4, roomId: 345347, unitId: 1, arrival: T(1), departure: T(4), status: 'new' } // duplicate
+  { id: 4, roomId: 345347, unitId: 1, arrival: T(1), departure: T(4), status: 'new' }, // duplicate
+  { id: 5, roomId: 265595, unitId: 1, arrival: T(30), departure: T(32), status: 'confirmed' },
+  { id: 6, roomId: 265595, unitId: 0, arrival: T(30), departure: T(33), status: 'confirmed' } // no unit assigned
 ];
 let calendarApiFails = false, pushes = [], fetchLog = [];
 function calendarResponse(url) {

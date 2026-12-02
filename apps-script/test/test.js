@@ -45,6 +45,11 @@ assert.strictEqual(at(T(10), '268803', '1').reason, 'CLOSED');            // num
 assert.strictEqual(at(T(10), '268803', '1').price, 60);                   // reference price kept
 assert.strictEqual(at(T(2), '345347', '1').reason, 'BOOKED');
 assert.strictEqual(at(T(300), '345347', '1').price, 90);                  // fixed
+assert.strictEqual(at(T(30), '265595', '2').bookingId, '6');             // unassigned → first unit free all nights
+assert.strictEqual(at(T(32), '265595', '2').bookingId, '6');
+assert.strictEqual(at(T(32), '265595', '1').reason, 'PRICE_OK');
+assert.strictEqual(at(T(30), '265595', '3').reason, 'PRICE_OK');           // only one unit taken
+assert.strictEqual(at(T(33), '265595', '2').reason, 'PRICE_OK');           // departure day free
 const avail = sheets.Availability.getDataRange().getValues();
 const evil = avail.find(r => r[15] === 1 || r[15] === '1');
 assert.strictEqual(evil[17], '=EVIL Guest'.replace(/^/, '') , 'sheets strip the leading quote');
