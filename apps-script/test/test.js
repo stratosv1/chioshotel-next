@@ -1,4 +1,4 @@
-// Τοπικό test του Apps Script με ψεύτικες υπηρεσίες Google: node apps-script/test/test.js [path/to/Code.js]
+// Τοπικό test του Apps Script με ψεύτικες υπηρεσίες Google: node apps-script/test/test.js [path/to/script.js]  (default: apps-script/src)
 const assert = require('assert');
 const H = require('./harness.js');
 const { ctx, props, sheets, pushes, T } = H;
@@ -51,9 +51,10 @@ assert.strictEqual(at(T(32), '265595', '1').reason, 'PRICE_OK');
 assert.strictEqual(at(T(30), '265595', '3').reason, 'PRICE_OK');           // only one unit taken
 assert.strictEqual(at(T(33), '265595', '2').reason, 'PRICE_OK');           // departure day free
 const avail = sheets.Availability.getDataRange().getValues();
-const evil = avail.find(r => r[15] === 1 || r[15] === '1');
-assert.strictEqual(evil[17], '=EVIL Guest'.replace(/^/, '') , 'sheets strip the leading quote');
-assert.strictEqual(evil[21], 'a@b.gr'); assert.strictEqual(evil[22], '+30 6900000000');
+assert.deepStrictEqual(avail[0], ['date', 'roomId', 'roomName', 'unitId', 'unitName', 'price', 'available', 'reason', 'bookingId']);
+assert(avail.some(r => r[8] === 1), 'bookingId written');
+assert(!JSON.stringify(avail).includes('EVIL') && !JSON.stringify(avail).includes('a@b.gr'), 'no guest data in the sheet');
+assert.deepStrictEqual(Object.keys(sheets), ['Availability'], 'only the Availability sheet is written');
 const writes1 = sheets.Availability.writes;
 
 // 2. second refresh: nothing changed → no sheet writes, no push
@@ -123,42 +124,13 @@ assert.strictEqual(sheets.Availability.writes, w); assert.strictEqual(pushes.len
 ctx.DriveApp.getFoldersByName = savedFolder; H.calendarApiFails = false;
 ctx.refreshSystem(); assert.strictEqual(props.BOOKING_CORE_REFRESH_STATE, 'READY');
 
-// 9. deals family (lazy + cached)
-const deals = get({ action: 'deals' });
-assert.strictEqual(deals.ok, true); assert.strictEqual(deals.source, 'LIVE'); assert.strictEqual(deals.days.length, 7);
-assert.strictEqual(deals.rooms.length, 11); assert.strictEqual(deals.rooms[0].roomId, 267788);
-assert.deepStrictEqual(deals.days[0].results['267788_1'], { available: false, totalPrice: 0 });   // T1 booked
-assert.deepStrictEqual(deals.days[1].results['267788_1'], { available: true, totalPrice: 80 });   // T2 free
-assert.strictEqual(get({ action: 'cachedDeals' }).source, 'CACHE');
-const lm = post({ action: 'get_last_minute_cache', people: 3 });
-assert.strictEqual(lm.rooms.length, 9); assert.strictEqual(lm.rooms[0].name, 'Δωμάτιο 1');
-const d2 = lm.rooms[0].days[1]; assert.strictEqual(d2.originalPrice, 80); assert.strictEqual(d2.dealPrice, 68);
-assert.strictEqual(post({ action: 'refresh_last_minute_cache', people: 3 }).success, true);
-const tk = get({ action: 'turkish_deals', people: '2' });
-assert.strictEqual(tk.ok, true); assert.ok(tk.data.weekends.length > 40); assert.strictEqual(tk.data.holidays['29-ekim'].days.length, 4);
-assert.strictEqual(get({ action: 'turkish_deals', people: '2', holiday: '23-nisan' }).days.length, 4);
-assert.strictEqual(get({ action: 'turkish_deals', people: '2' }).source, 'CACHE');
-const av = post({ action: 'availability', checkin: T(2), checkout: T(4), units: [{ roomId: '267788', unitId: '1' }, { roomId: '345347', unitId: '1' }, { roomId: '1', unitId: '1' }] });
-assert.strictEqual(av.results['267788_1'].totalPrice, 160); assert.strictEqual(av.results['345347_1'].reason, 'BOOKED'); assert.strictEqual(av.results['1_1'].reason, 'UNIT_NOT_FOUND');
-
-// 10. bookings endpoint: no PII without key
-const pub = get({ action: 'bookings' });
-assert(pub.count > 0); assert.strictEqual(pub.data[0].guest, undefined); assert.strictEqual(pub.data[0].email, undefined); assert.strictEqual(pub.guestDetails, false);
-const priv = get({ action: 'bookings', key: 'STAFFKEY' });
-assert.strictEqual(priv.guestDetails, true); assert.ok(priv.data.some(r => r.email === 'a@b.gr'));
-
-// 11. occupancy endpoints
-const os = get({ action: 'occupancy_snapshot' }); assert.strictEqual(os.count, os.rows.length); assert.ok(os.data);
-assert.ok(get({ action: 'occupancy_prices' }).count > 0);
-
-// 12. housekeeping (dates become Date objects in the sheet)
-const stay = post({ action: 'hk_add_stay', room: '5', checkIn: T(1), checkOut: T(3) });
-assert.strictEqual(stay.success, true);
-const task = post({ action: 'hk_add_task', stayId: stay.stayId, room: 5, date: T(2), taskType: 'TOWELS' });
-assert.strictEqual(post({ action: 'hk_add_task', stayId: stay.stayId, room: 5, date: T(2), taskType: 'TOWELS' }).duplicate, true);
-const cal = post({ action: 'hk_calendar', room: 'all' });
-assert.deepStrictEqual(cal.rooms[0].dates.map(d => d.date), [T(1), T(2), T(3)]);
-assert.strictEqual(post({ action: 'hk_delete_task', taskId: task.taskId }).success, true);
+// 9. legacy endpoints are gone
+for (const action of ['deals', 'cachedDeals', 'turkish_deals', 'occupancy_snapshot', 'occupancy_prices', 'bookings', 'hk_calendar']) {
+  assert.strictEqual(get({ action }).error, 'Unknown action', action);
+}
+for (const action of ['availability', 'get_last_minute_cache', 'hk_add_stay']) {
+  assert.strictEqual(post({ action }).error, 'Unknown action', action);
+}
 
 // 13. webhook + health + triggers
 assert.strictEqual(ctx.doPost({ parameter: { key: 'x' }, postData: { contents: '{"action":"SYNC_ROOM"}' } }).json().error, 'Unauthorized');
@@ -168,6 +140,11 @@ ctx.runBeds24WebhookRefresh();
 ctx.setupTriggers();
 assert.deepStrictEqual(H.triggers.map(t => t.h), ['refreshSystem']);
 const h = get({ action: 'booking_core_health' });
-assert.strictEqual(h.ok, true); assert.strictEqual(h.refreshTriggerInstalled, true); assert.strictEqual(h.pushPending, false); assert.strictEqual(h.turkishConfigExpired, false);
-assert.strictEqual(get({ action: 'chargeDebug', bookingId: '1' }).message, 'Web app is alive. Use POST actions or valid GET actions.');
+assert.strictEqual(h.ok, true); assert.strictEqual(h.refreshTriggerInstalled, true); assert.strictEqual(h.pushPending, false);
+assert.strictEqual(props.STAFF_API_KEY, undefined, 'unused property removed');
+
+// 14. one-off cleanup of the old sheets
+ctx.SpreadsheetApp.openById().insertSheet('occupancy_calendar');
+ctx.deleteLegacySheets();
+assert.deepStrictEqual(Object.keys(sheets), ['Availability']);
 console.log('ALL TESTS PASSED; pushes=' + pushes.length + ', rows/push=' + pushes[0].rows.length + ', payload KB=' + Math.round(JSON.stringify(pushes[0]).length / 1024));

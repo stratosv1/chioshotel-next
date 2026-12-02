@@ -7,13 +7,15 @@
  *     → φύλλα Availability / occupancy_calendar (μόνο όταν άλλαξε κάτι)
  *     → push στο https://chioshotel.gr/api/booking-core/sync/ (μόνο όταν άλλαξε κάτι)
  *
- * Τι διαβάζει το site (chioshotel-next):
+ * Το script κάνει ΜΟΝΟ ό,τι χρειάζεται το site (chioshotel-next):
+ *   POST /api/booking-core/sync/         (push από εδώ, μόνο όταν άλλαξε κάτι)
  *   GET  ?action=booking_core_snapshot   (pull fallback του /api/booking-core/sync)
- *   POST /api/booking-core/sync/         (push από εδώ)
- * Όλα τα υπόλοιπα endpoints (deals, last-minute, turkish, housekeeping,
- * occupancy_*) υπάρχουν για παλιές σελίδες (Elementor) και υπολογίζονται
- * μόνο όταν ζητηθούν, με cache — δεν επιβαρύνουν πια το refresh.
+ *   GET  ?action=booking_core_health     (έλεγχος κατάστασης)
+ *   POST action=SYNC_ROOM                (webhook του Beds24)
+ * Στο Google Sheet γράφεται μόνο το φύλλο Availability, χωρίς στοιχεία
+ * επισκεπτών (μόνο bookingId). Τα στοιχεία επισκεπτών μένουν στο Beds24.
  *
+ * Ο κώδικας ζει στο GitHub (apps-script/src) και ανεβαίνει αυτόματα.
  * Μία φορά μετά το deploy: τρέξε setupTriggers().
  ******************************************************************/
 
@@ -25,16 +27,10 @@ const SPREADSHEET_ID = '1Q4FRcDGWGbEeLJ7OBKGjuUFbGibj0989QzpwZs-MKCM';
 const PROPERTY_ID = '117813';
 const PRICE_CSV_FOLDER_NAME = 'Beds24_Prices_Uploads';
 
-const SHEET = {
-  AVAILABILITY: 'Availability',
-  CALENDAR: 'occupancy_calendar',
-  RATE_CACHE: 'rate_cache',
-  MAPPING: 'mapping',
-  DEBUG_PRICES: 'debug_prices',
-  DEBUG_BOOKINGS: 'debug_bookings',
-  HK_STAYS: 'hk_stays',
-  HK_TASKS: 'hk_tasks'
-};
+const AVAILABILITY_SHEET = 'Availability';
+
+// Παλιά φύλλα που δεν γράφονται πια (σβήνονται με deleteLegacySheets).
+const LEGACY_SHEETS = ['occupancy_calendar', 'rate_cache', 'mapping', 'debug_prices', 'debug_bookings', 'hk_stays', 'hk_tasks'];
 
 // Κυλιόμενο παράθυρο ημερολογίου: σήμερα - DAYS_BACK έως σήμερα + DAYS_AHEAD.
 const CALENDAR_DAYS_BACK = 60;
@@ -82,42 +78,18 @@ const ROOM_TYPE_NAMES = {
 
 // Η ΜΟΝΑΔΙΚΗ λίστα μονάδων. number = αριθμός δωματίου (= unitName στα φύλλα).
 const UNITS = [
-  { number: 1,  roomId: '267788', unitId: '1', en: 'Room 1',       el: 'Δωμάτιο 1',     locEn: 'First floor',  locEl: 'Πρώτος όροφος', max: 4 },
-  { number: 2,  roomId: '268803', unitId: '1', en: 'Room 2',       el: 'Δωμάτιο 2',     locEn: 'First floor',  locEl: 'Πρώτος όροφος', max: 2 },
-  { number: 3,  roomId: '267788', unitId: '2', en: 'Room 3',       el: 'Δωμάτιο 3',     locEn: 'First floor',  locEl: 'Πρώτος όροφος', max: 3 },
-  { number: 4,  roomId: '267788', unitId: '3', en: 'Room 4',       el: 'Δωμάτιο 4',     locEn: 'First floor',  locEl: 'Πρώτος όροφος', max: 3 },
-  { number: 5,  roomId: '626129', unitId: '1', en: 'Room 5',       el: 'Δωμάτιο 5',     locEn: 'Ground floor', locEl: 'Ισόγειο',       max: 3 },
-  { number: 6,  roomId: '268803', unitId: '2', en: 'Room 6',       el: 'Δωμάτιο 6',     locEn: 'Ground floor', locEl: 'Ισόγειο',       max: 2 },
-  { number: 7,  roomId: '626129', unitId: '2', en: 'Room 7',       el: 'Δωμάτιο 7',     locEn: 'Ground floor', locEl: 'Ισόγειο',       max: 3 },
-  { number: 8,  roomId: '265595', unitId: '1', en: 'Apartment 8',  el: 'Διαμέρισμα 8',  locEn: 'Independent',  locEl: 'Αυτόνομο',      max: 4 },
-  { number: 9,  roomId: '265595', unitId: '2', en: 'Apartment 9',  el: 'Διαμέρισμα 9',  locEn: 'Independent',  locEl: 'Αυτόνομο',      max: 4 },
-  { number: 10, roomId: '265595', unitId: '3', en: 'Apartment 10', el: 'Διαμέρισμα 10', locEn: 'Independent',  locEl: 'Αυτόνομο',      max: 4 },
-  { number: 11, roomId: '345347', unitId: '1', en: 'Apt 11',       el: 'Διαμέρισμα 11', locEn: 'Independent',  locEl: 'Αυτόνομο',      max: 4 }
+  { number: 1,  roomId: '267788', unitId: '1' },
+  { number: 2,  roomId: '268803', unitId: '1' },
+  { number: 3,  roomId: '267788', unitId: '2' },
+  { number: 4,  roomId: '267788', unitId: '3' },
+  { number: 5,  roomId: '626129', unitId: '1' },
+  { number: 6,  roomId: '268803', unitId: '2' },
+  { number: 7,  roomId: '626129', unitId: '2' },
+  { number: 8,  roomId: '265595', unitId: '1' },
+  { number: 9,  roomId: '265595', unitId: '2' },
+  { number: 10, roomId: '265595', unitId: '3' },
+  { number: 11, roomId: '345347', unitId: '1' }
 ];
-
-// --- Deals (homepage / last-minute / Turkish) ---
-const DEALS_DISCOUNT = 0.15;
-const DEALS_ADULTS = 2;
-const DEALS_DAYS = 7;
-const DEALS_CACHE_SECONDS = 15 * 60;
-const TURKISH_CACHE_SECONDS = 30 * 60;
-
-// Ημερομηνίες 2027. Το Kurban Bayramı αλλάζει κάθε χρόνο (σεληνιακό ημερολόγιο):
-// επιβεβαίωσέ το από το επίσημο Diyanet πριν τη σεζόν. Το 19 Mayıs 2027 πέφτει
-// μέσα στο Kurban Bayramı, γι' αυτό έχουν το ίδιο διάστημα.
-const TURKISH_CONFIG = {
-  periods: {
-    '23-nisan':       { start: '2027-04-22', end: '2027-04-26' },
-    '1-mayis':        { start: '2027-04-30', end: '2027-05-03' },
-    '19-mayis':       { start: '2027-05-14', end: '2027-05-24' },
-    'kurban-bayrami': { start: '2027-05-14', end: '2027-05-24' },
-    '15-temmuz':      { start: '2027-07-15', end: '2027-07-19' },
-    '30-agustos':     { start: '2027-08-27', end: '2027-08-31' },
-    '29-ekim':        { start: '2027-10-28', end: '2027-11-01' }
-  },
-  weekendsEndDate: '2027-10-31',
-  weekendsOffsetDays: 8
-};
 
 // --- Script Properties (ονόματα) ---
 const PROP = {
@@ -126,8 +98,6 @@ const PROP = {
   PUSH_SECRET: 'BOOKING_CORE_PUSH_SECRET',
   // Προαιρετικό: αν οριστεί, το booking_core_snapshot θέλει ?secret=… (ίδιο με OCCUPANCY_SCRIPT_SECRET στο Vercel).
   SNAPSHOT_SECRET: 'BOOKING_CORE_SNAPSHOT_SECRET',
-  // Προαιρετικό: με ?key=… το action=bookings επιστρέφει και στοιχεία επισκεπτών.
-  STAFF_API_KEY: 'STAFF_API_KEY',
   WEBHOOK_KEY: 'BEDS24_WEBHOOK_KEY',
   WEBHOOK_LAST_AT: 'BEDS24_WEBHOOK_LAST_AT',
   STATE: 'BOOKING_CORE_REFRESH_STATE',
@@ -147,16 +117,11 @@ const DEFAULT_PUSH_URL = 'https://chioshotel.gr/api/booking-core/sync/';
 
 const CACHE = {
   WEBHOOK_PENDING: 'BEDS24_WEBHOOK_REFRESH_PENDING',
-  SELF_HEAL: 'BOOKING_CORE_SELF_HEAL_REQUESTED',
-  DEALS: 'DEALS_V2',
-  LAST_MINUTE: 'LAST_MINUTE_V2_',
-  TURKISH: 'TURKISH_V2_'
+  SELF_HEAL: 'BOOKING_CORE_SELF_HEAL_REQUESTED'
 };
 
 const WEBHOOK_DELAY_MS = 60 * 1000;
 const WEBHOOK_RETRY_MS = 2 * 60 * 1000;
-
-const HK_TASK_TYPES = ['CHECK_IN', 'CHECK_OUT', 'TOWELS', 'LINENS', 'TOWELS_LINENS', 'GENERAL'];
 
 /******************************************************************
  * ROUTER
@@ -170,15 +135,7 @@ function doGet(e) {
       case 'ping': return jsonOutput_({ ok: true, pong: true, ts: nowIso_(), source: 'PING' });
       case 'booking_core_snapshot': return getBookingCoreSnapshot_(p);
       case 'booking_core_health': return getBookingCoreHealth_();
-      case 'deals':
-      case 'cachedDeals': return getDealsResponse_();
-      case 'turkish_deals': return getTurkishDeals_(p);
-      case 'occupancy_snapshot': return getOccupancySnapshot_();
-      case 'occupancy_prices': return getOccupancyPrices_();
-      case 'bookings':
-      case 'booking': return getCalendarBookings_(p);
-      case 'hk_calendar': return hkGetCalendar_(p);
-      default: return jsonOutput_({ success: true, message: 'Web app is alive. Use POST actions or valid GET actions.' });
+      default: return jsonOutput_({ ok: false, success: false, error: 'Unknown action' });
     }
   } catch (err) {
     return jsonOutput_({ ok: false, success: false, error: errorText_(err) });
@@ -194,21 +151,10 @@ function doPost(e) {
     switch (action) {
       case 'SYNC_ROOM': return handleBeds24InventoryWebhook_(e, payload);
       case 'ping': return jsonOutput_({ ok: true, pong: true, ts: nowIso_(), source: 'PING' });
-      case 'deals':
-      case 'cachedDeals': return getDealsResponse_();
-      case 'availability': return handleAvailability_(payload);
-      case 'occupancy_snapshot': return getOccupancySnapshot_();
-      case 'get_last_minute_cache': return getLastMinuteCache_(payload);
-      case 'refresh_last_minute_cache': return refreshLastMinuteCache_(payload);
-      case 'turkish_deals': return getTurkishDeals_(payload);
-      case 'hk_add_stay': return hkAddStay_(payload);
-      case 'hk_add_task': return hkAddTask_(payload);
-      case 'hk_delete_task': return hkDeleteTask_(payload);
-      case 'hk_calendar': return hkGetCalendar_(payload);
-      default: return jsonOutput_({ success: false, message: 'Unknown action' });
+      default: return jsonOutput_({ ok: false, success: false, error: 'Unknown action' });
     }
   } catch (err) {
-    return jsonOutput_({ success: false, message: errorText_(err) });
+    return jsonOutput_({ ok: false, success: false, error: errorText_(err) });
   }
 }
 
@@ -234,8 +180,6 @@ function refreshSystem() {
   };
 
   try {
-    resetExecutionCaches_();
-
     const token = props.getProperty(PROP.BEDS24_TOKEN);
     if (!token) throw new Error('Δεν βρέθηκε Script Property "' + PROP.BEDS24_TOKEN + '"');
 
@@ -248,7 +192,7 @@ function refreshSystem() {
     const lastPriceDate = getLastPricedDate_(prices);
     if (!lastPriceDate) {
       throw new Error('Δεν βρέθηκαν τιμές ούτε από Beds24 API ούτε από CSV (' +
-        (csvImport.debug.fileName || csvImport.debug.error || 'χωρίς CSV') + '). Δες το sheet debug_prices.');
+        (csvImport.debug.fileName || csvImport.debug.error || 'χωρίς CSV') + ').');
     }
     props.setProperty(PROP.PRICE_LAST_DATE, lastPriceDate);
     if (lastPriceDate < formatDate_(addDays_(todayNoon_(), PRICE_CSV_WARNING_DAYS))) {
@@ -261,32 +205,23 @@ function refreshSystem() {
     const bookingsResp = getBookings_(token);
     step('bookings (' + bookingsResp.count + ')');
 
-    // 3. Γραμμές φύλλων (στη μνήμη)
+    // 3. Γραμμές φύλλου (στη μνήμη)
     const occupiedMap = buildOccupiedMap_(bookingsResp.data);
     const unitsList = buildUnitsList_(bookingsResp.data);
     const dates = getRollingCalendarDates_(prices);
     const availabilityRows = buildAvailabilityRows_(unitsList, dates, occupiedMap, prices);
     step('build rows');
 
-    // 4. Γράψιμο φύλλων μόνο όταν άλλαξε κάτι (η πιο ακριβή δουλειά του refresh).
+    // 4. Γράψιμο φύλλου μόνο όταν άλλαξε κάτι (η πιο ακριβή δουλειά του refresh).
     const sheetsHash = sha256Hex_(JSON.stringify(availabilityRows));
-    const sheetsChanged = sheetsHash !== String(props.getProperty(PROP.SHEETS_HASH) || '');
-    if (sheetsChanged) {
+    if (sheetsHash !== String(props.getProperty(PROP.SHEETS_HASH) || '')) {
       const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-      writeJsonToSheet_(getOrCreateSheet_(ss, SHEET.DEBUG_PRICES), csvImport.debug, 'CSV DEBUG');
-      writeJsonToSheet_(getOrCreateSheet_(ss, SHEET.DEBUG_BOOKINGS), bookingsResp, 'BOOKINGS DEBUG');
-      writeRateCache_(getOrCreateSheet_(ss, SHEET.RATE_CACHE), prices);
-      writeMappingSheet_(getOrCreateSheet_(ss, SHEET.MAPPING), unitsList);
-      writeRows_(getOrCreateSheet_(ss, SHEET.AVAILABILITY), availabilityRows);
-      const calendarSheet = getOrCreateSheet_(ss, SHEET.CALENDAR);
-      writeRows_(calendarSheet, buildCalendarRows_(unitsList, dates, occupiedMap, prices));
-      formatCalendarSheet_(calendarSheet);
+      writeRows_(getOrCreateSheet_(ss, AVAILABILITY_SHEET), availabilityRows);
       SpreadsheetApp.flush();
       props.setProperty(PROP.SHEETS_HASH, sheetsHash);
-      invalidateDealCaches_();
-      step('write sheets');
+      step('write sheet');
     } else {
-      step('sheets unchanged, write skipped');
+      step('sheet unchanged, write skipped');
     }
 
     // 5. Booking Core: push στο Vercel μόνο όταν αλλάζει το canonical snapshot.
@@ -375,24 +310,30 @@ function setupTriggers() {
     'rebuildOccupancyCalendarNow'
   ]);
   ScriptApp.newTrigger('refreshSystem').timeBased().everyHours(REFRESH_EVERY_HOURS).create();
-  cleanupLegacyProperties_();
+  ['LATEST_DEALS_JSON', 'STAFF_API_KEY'].concat(
+    [1, 2, 3, 4].map(function(n) { return 'LAST_MINUTE_CACHE_' + n; }),
+    [1, 2, 3, 4].map(function(n) { return 'TURKISH_DEALS_CACHE_' + n; })
+  ).forEach(function(key) { PropertiesService.getScriptProperties().deleteProperty(key); });
   console.log('Trigger: refreshSystem κάθε ' + REFRESH_EVERY_HOURS + ' ώρες. Triggers τώρα: ' +
     ScriptApp.getProjectTriggers().map(function(t) { return t.getHandlerFunction(); }).join(', '));
+}
+
+// Χειροκίνητο, μία φορά: σβήνει τα παλιά φύλλα που δεν ενημερώνονται πια.
+function deleteLegacySheets() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  LEGACY_SHEETS.forEach(function(name) {
+    const sh = ss.getSheetByName(name);
+    if (sh) {
+      ss.deleteSheet(sh);
+      console.log('Σβήστηκε το φύλλο ' + name);
+    }
+  });
 }
 
 function deleteTriggers_(handlerNames) {
   ScriptApp.getProjectTriggers().forEach(function(t) {
     if (handlerNames.indexOf(t.getHandlerFunction()) !== -1) ScriptApp.deleteTrigger(t);
   });
-}
-
-// Τα παλιά caches ήταν σε Script Properties (όριο 9KB/τιμή) — πλέον σε CacheService.
-function cleanupLegacyProperties_() {
-  const props = PropertiesService.getScriptProperties();
-  ['LATEST_DEALS_JSON'].concat(
-    [1, 2, 3, 4].map(function(n) { return 'LAST_MINUTE_CACHE_' + n; }),
-    [1, 2, 3, 4].map(function(n) { return 'TURKISH_DEALS_CACHE_' + n; })
-  ).forEach(function(key) { props.deleteProperty(key); });
 }
 
 /******************************************************************
@@ -794,33 +735,8 @@ function buildOccupiedMap_(bookings) {
     const dep = parseIsoDate_(b.departure);
     if (!arr || !dep) return;
 
-    const numAdult = Number(b.numAdult || 0) || 0;
-    const numChild = Number(b.numChild || 0) || 0;
-    const referrer = getBookingReferrer_(b);
-    const email = getBookingEmail_(b);
-    const phone = getBookingPhone_(b);
-    const charges = buildBookingChargeSummary_(b);
-    const guest = (String(b.firstName || '') + ' ' + String(b.lastName || '')).trim() || String(b.guestName || '');
-
-    // Ένα αντικείμενο ανά κράτηση, κοινό για όλες τις νύχτες της.
-    const occ = {
-      bookingId: safeSheetCell_(b.id || b.bookId, 100),
-      status: safeSheetCell_(b.status, 100),
-      guest: safeSheetCell_(guest, 300),
-      numAdult: numAdult,
-      numChild: numChild,
-      totalGuests: numAdult + numChild,
-      email: safeSheetCell_(email, 300),
-      phone: safeSheetCell_(phone, 100),
-      referrer: safeSheetCell_(referrer, 200),
-      bookingTotal: charges.bookingTotal,
-      roomChargeTotal: charges.roomChargeTotal,
-      taxTotal: charges.taxTotal,
-      deposit: charges.deposit,
-      commission: charges.commission,
-      rateDescription: safeSheetCell_(charges.rateDescription, 300),
-      bookingChargeLines: safeSheetCell_(JSON.stringify(charges.bookingChargeLines), 1000)
-    };
+    // Μόνο το bookingId: τα στοιχεία επισκεπτών μένουν στο Beds24.
+    const occ = { bookingId: safeSheetCell_(b.id || b.bookId, 100) };
 
     const nights = [];
     for (let d = new Date(arr); d < dep; d.setDate(d.getDate() + 1)) nights.push(formatDate_(d));
@@ -861,126 +777,6 @@ function placeUnassignedBooking_(map, roomId, nights, occ) {
   });
 }
 
-function buildBookingChargeSummary_(b) {
-  const bookingTotal = parseMoney_(b && b.price);
-  const taxRaw = parseMoney_(b && b.tax);
-  const taxTotal = taxRaw === null ? 0 : taxRaw;
-  const rateDescription = String((b && b.rateDescription) || '');
-  const roomChargeTotal = bookingTotal === null ? null : round2_(bookingTotal - taxTotal);
-
-  const lines = [];
-  if (roomChargeTotal !== null) {
-    lines.push({ type: 'room', description: rateDescription || 'Room / accommodation charge', amount: roomChargeTotal, currency: 'EUR' });
-  }
-  if (taxTotal) lines.push({ type: 'tax', description: 'Municipality Tax', amount: taxTotal, currency: 'EUR' });
-
-  return {
-    bookingTotal: bookingTotal,
-    roomChargeTotal: roomChargeTotal,
-    taxTotal: taxTotal,
-    deposit: parseMoney_(b && b.deposit),
-    commission: parseMoney_(b && b.commission),
-    rateDescription: rateDescription,
-    bookingChargeLines: lines
-  };
-}
-
-function parseMoney_(value) {
-  if (value === null || value === undefined || value === '') return null;
-  if (typeof value === 'number') return Number.isFinite(value) ? value : null;
-  const cleaned = String(value).replace(/[^\d,.-]/g, '').replace(',', '.').trim();
-  if (!cleaned) return null;
-  const n = Number(cleaned);
-  return Number.isFinite(n) ? n : null;
-}
-
-// Πηγή κράτησης από τα πεδία που μπορεί να στέλνει το Beds24.
-function getBookingReferrer_(b) {
-  if (!b || typeof b !== 'object') return '';
-  const direct = [b.originalReferrer, b.referrer, b.referer, b.referredBy, b.channel, b.source, b.sourceName,
-    b.bookingChannel, b.channelName, b.apiSource, b.origin, b.agent, b.ota, b.partner, b.portal, b.site];
-  for (let i = 0; i < direct.length; i++) {
-    if (direct[i] !== null && direct[i] !== undefined && String(direct[i]).trim() !== '') return normalizeBookingReferrer_(direct[i]);
-  }
-
-  const nestedObjects = [b.referrerInfo, b.channelInfo, b.sourceInfo, b.bookingSource, b.invoicee, b.apiReference];
-  const nestedKeys = ['name', 'title', 'type', 'source', 'channel', 'referrer', 'originalReferrer', 'referer'];
-  for (let n = 0; n < nestedObjects.length; n++) {
-    const obj = nestedObjects[n];
-    if (!obj || typeof obj !== 'object') continue;
-    for (let k = 0; k < nestedKeys.length; k++) {
-      const v = obj[nestedKeys[k]];
-      if (v !== null && v !== undefined && String(v).trim() !== '') return normalizeBookingReferrer_(v);
-    }
-  }
-  return '';
-}
-
-function normalizeBookingReferrer_(value) {
-  const raw = String(value == null ? '' : value).trim();
-  const low = raw.toLowerCase();
-  if (!raw) return '';
-  if (low.indexOf('booking') !== -1 || low.indexOf('b.com') !== -1) return 'Booking.com';
-  if (low.indexOf('expedia') !== -1 || low.indexOf('hotels.com') !== -1 || low.indexOf('vrbo') !== -1) return 'Expedia';
-  if (low.indexOf('airbnb') !== -1) return 'Airbnb';
-  if (low.indexOf('direct') !== -1 || low.indexOf('manual') !== -1 || low.indexOf('website') !== -1) return 'Direct';
-  return raw;
-}
-
-// Πρώτη τιμή που ταιριάζει, ψάχνοντας πρώτα με όνομα πεδίου και μετά nested.
-// Μόνο τιμές πεδίων με κατάλληλο όνομα: αλλιώς π.χ. το roomId (6 ψηφία)
-// περνιόταν για τηλέφωνο.
-function findFirstBookingValue_(obj, keyMatchers, valueMatcher, maxDepth) {
-  const seen = [];
-  function walk(value, depth) {
-    if (value === null || value === undefined || depth > maxDepth) return '';
-    if (typeof value !== 'object' || seen.indexOf(value) !== -1) return '';
-    seen.push(value);
-
-    if (Array.isArray(value)) {
-      for (let i = 0; i < value.length; i++) {
-        const found = walk(value[i], depth + 1);
-        if (found) return found;
-      }
-      return '';
-    }
-
-    const keys = Object.keys(value);
-    for (let k = 0; k < keys.length; k++) {
-      const lowKey = keys[k].toLowerCase();
-      if (!keyMatchers.some(function(m) { return m(lowKey); })) continue;
-      const direct = value[keys[k]];
-      if (direct === null || direct === undefined || typeof direct === 'object') continue;
-      const text = String(direct).trim();
-      if (text && valueMatcher(text)) return text;
-    }
-    for (let n = 0; n < keys.length; n++) {
-      const nested = walk(value[keys[n]], depth + 1);
-      if (nested) return nested;
-    }
-    return '';
-  }
-  return walk(obj, 0);
-}
-
-function getBookingEmail_(b) {
-  return findFirstBookingValue_(
-    b,
-    [function(k) { return k.indexOf('email') !== -1 || k === 'mail'; }],
-    function(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); },
-    5
-  );
-}
-
-function getBookingPhone_(b) {
-  return findFirstBookingValue_(
-    b,
-    [function(k) { return k.indexOf('phone') !== -1 || k.indexOf('mobile') !== -1 || k.indexOf('tel') !== -1; }],
-    function(v) { return String(v).replace(/\D/g, '').length >= 6; },
-    5
-  );
-}
-
 /******************************************************************
  * ΓΡΑΜΜΕΣ ΦΥΛΛΩΝ
  ******************************************************************/
@@ -1011,12 +807,7 @@ function nightStatus_(unit, date, occupiedMap, prices) {
   return { occ: null, price: price, reason: 'PRICE_OK' };
 }
 
-const AVAILABILITY_HEADERS = [
-  'date', 'roomId', 'roomName', 'unitId', 'unitName', 'price',
-  'bookingTotal', 'roomChargeTotal', 'taxTotal', 'deposit', 'commission', 'rateDescription', 'bookingChargeLines',
-  'available', 'reason', 'bookingId', 'status', 'guest', 'numAdult', 'numChild', 'totalGuests',
-  'email', 'phone', 'mobile', 'guestEmail', 'guestPhone', 'referrer', 'channel', 'source'
-];
+const AVAILABILITY_HEADERS = ['date', 'roomId', 'roomName', 'unitId', 'unitName', 'price', 'available', 'reason', 'bookingId'];
 
 function buildAvailabilityRows_(unitsList, dates, occupiedMap, prices) {
   const rows = [AVAILABILITY_HEADERS.slice()];
@@ -1028,31 +819,12 @@ function buildAvailabilityRows_(unitsList, dates, occupiedMap, prices) {
 
     dates.forEach(function(d) {
       const s = nightStatus_(u, d, occupiedMap, prices);
-      const o = s.occ;
       rows.push([
         d, roomId, roomName, unitId, unitName, s.price,
-        o ? o.bookingTotal : '', o ? o.roomChargeTotal : '', o ? o.taxTotal : '',
-        o ? o.deposit : '', o ? o.commission : '', o ? o.rateDescription : '', o ? o.bookingChargeLines : '',
         s.reason === 'PRICE_OK' ? 'YES' : 'NO', s.reason,
-        o ? o.bookingId : '', o ? o.status : '', o ? o.guest : '',
-        o ? o.numAdult : '', o ? o.numChild : '', o ? o.totalGuests : '',
-        o ? o.email : '', o ? o.phone : '', o ? o.phone : '', o ? o.email : '', o ? o.phone : '',
-        o ? o.referrer : '', o ? o.referrer : '', o ? o.referrer : ''
+        s.occ ? s.occ.bookingId : ''
       ]);
     });
-  });
-  return rows;
-}
-
-function buildCalendarRows_(unitsList, dates, occupiedMap, prices) {
-  const rows = [['roomId', 'roomName', 'unitId', 'unitName', 'label'].concat(dates)];
-  unitsList.forEach(function(u) {
-    const row = [u.roomId, u.roomName, u.unitId, u.unitName, u.roomName + ' / ' + u.unitName];
-    dates.forEach(function(d) {
-      const s = nightStatus_(u, d, occupiedMap, prices);
-      row.push(s.reason === 'PRICE_OK' ? Number(s.price) : s.reason);
-    });
-    rows.push(row);
   });
   return rows;
 }
@@ -1061,41 +833,6 @@ function writeRows_(sheet, rows) {
   sheet.clearContents();
   if (!rows.length) return;
   sheet.getRange(1, 1, rows.length, rows[0].length).setValues(rows);
-}
-
-function writeMappingSheet_(sheet, unitsList) {
-  writeRows_(sheet, [['roomId', 'roomName', 'unitId', 'unitName']].concat(unitsList.map(function(u) {
-    return [u.roomId, u.roomName, u.unitId, u.unitName];
-  })));
-}
-
-function writeRateCache_(sheet, prices) {
-  const roomIds = Object.keys(prices || {}).sort();
-  if (!roomIds.length) {
-    writeRows_(sheet, [['No rate cache data']]);
-    return;
-  }
-  const dates = getAllPriceDates_(prices);
-  writeRows_(sheet, [['roomId'].concat(dates)].concat(roomIds.map(function(roomId) {
-    return [roomId].concat(dates.map(function(d) {
-      return Object.prototype.hasOwnProperty.call(prices[roomId], d) ? prices[roomId][d] : '';
-    }));
-  })));
-}
-
-function formatCalendarSheet_(sheet) {
-  sheet.setFrozenRows(1);
-  sheet.setFrozenColumns(5);
-  sheet.getRange(1, 1, 1, sheet.getLastColumn()).setFontWeight('bold');
-}
-
-function writeJsonToSheet_(sheet, obj, title) {
-  const rows = [[title, ''], ['success', !!(obj && obj.success === true)], ['type', String((obj && obj.type) || '')], ['count', (obj && obj.count) || 0]];
-  if (obj && obj.fetchWindow) {
-    rows.push(['fromDate', obj.fetchWindow.fromDate], ['toDate', obj.fetchWindow.toDate], ['daysAhead', obj.fetchWindow.daysAhead]);
-  }
-  rows.push(['FULL JSON TRUNCATED', ''], [safeSheetCell_(obj, 49000), '']);
-  writeRows_(sheet, rows);
 }
 
 /******************************************************************
@@ -1112,7 +849,7 @@ function buildBookingCoreRowsFromAvailability_(preloadedValues) {
       return row.map(function(v) { return (typeof v === 'string' && v.charAt(0) === "'") ? v.substring(1) : v; });
     });
   } else {
-    const sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET.AVAILABILITY);
+    const sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(AVAILABILITY_SHEET);
     if (!sh) throw new Error('Sheet Availability not found');
     values = sh.getDataRange().getValues();
   }
@@ -1200,7 +937,7 @@ function buildBookingCoreSnapshotPayload_(rows, dataUpdatedAt, sourceRefreshedAt
     schemaVersion: BOOKING_CORE_SCHEMA_VERSION,
     source: 'google_sheet_availability',
     spreadsheetId: SPREADSHEET_ID,
-    sheetName: SHEET.AVAILABILITY,
+    sheetName: AVAILABILITY_SHEET,
     refreshState: 'READY',
     generatedAt: nowIso_(),
     sourceRefreshedAt: sourceRefreshedAt || null,
@@ -1367,579 +1104,9 @@ function getBookingCoreHealth_() {
     lastBeds24WebhookAt: props[PROP.WEBHOOK_LAST_AT] || null,
     refreshTriggerInstalled: triggers.indexOf('refreshSystem') !== -1,
     triggers: triggers,
-    turkishConfigExpired: TURKISH_CONFIG.weekendsEndDate < formatDate_(todayNoon_()),
     calendarDaysAhead: CALENDAR_DAYS_AHEAD,
     generatedAt: nowIso_()
   });
-}
-
-/******************************************************************
- * OCCUPANCY CALENDAR READER (για deals / availability / occupancy_*)
- ******************************************************************/
-
-let _occupancyDataCache = null;
-let _availabilityMemo = null;
-
-function resetExecutionCaches_() {
-  _occupancyDataCache = null;
-  _availabilityMemo = null;
-}
-
-function getOccupancyData_() {
-  if (_occupancyDataCache) return _occupancyDataCache;
-
-  const sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET.CALENDAR);
-  if (!sh) throw new Error('Sheet "' + SHEET.CALENDAR + '" not found');
-  const values = sh.getDataRange().getValues();
-  if (!values || values.length < 2) throw new Error('Sheet "' + SHEET.CALENDAR + '" is empty');
-
-  const dates = values[0].map(function(h, c) { return c < 5 ? '' : normalizeDate_(h); });
-  const dateToCol = {};
-  dates.forEach(function(d, c) { if (d) dateToCol[d] = c; });
-
-  const unitRowMap = {};
-  for (let r = 1; r < values.length; r++) {
-    const key = unitKey_(values[r][0], values[r][2]);
-    if (key) unitRowMap[key] = values[r];
-  }
-
-  _occupancyDataCache = { values: values, dates: dates, dateToCol: dateToCol, unitRowMap: unitRowMap };
-  return _occupancyDataCache;
-}
-
-function unitKey_(roomId, unitId) {
-  const r = Number(roomId);
-  const u = Number(unitId);
-  return Number.isFinite(r) && Number.isFinite(u) && r && u ? r + '_' + u : '';
-}
-
-// Τιμή ή κατάσταση ενός κελιού του occupancy_calendar.
-function parseCalendarCell_(value) {
-  const text = String(value == null ? '' : value).trim().toUpperCase();
-  if (text === 'BOOKED') return { reason: 'BOOKED', price: null };
-  if (text === 'CLOSED' || text === '') return { reason: 'CLOSED', price: null };
-  const price = Number(String(value).replace(',', '.').replace(/[^\d.\-]/g, ''));
-  return Number.isFinite(price) && price > 0
-    ? { reason: 'PRICE_OK', price: round2_(price) }
-    : { reason: 'INVALID_PRICE', price: null };
-}
-
-// Διαθεσιμότητα/τιμή μίας μονάδας για checkin…checkout (checkout εξαιρείται).
-function evaluateStay_(data, roomId, unitId, nights) {
-  const row = data.unitRowMap[unitKey_(roomId, unitId)];
-  if (!row) return { available: false, price: null, avgPrice: null, totalPrice: null, currency: 'EUR', reason: 'UNIT_NOT_FOUND' };
-
-  let reason = 'OK';
-  let first = null;
-  let total = 0;
-  for (let i = 0; i < nights.length; i++) {
-    const col = data.dateToCol[nights[i]];
-    if (col === undefined) { reason = 'DATE_NOT_FOUND'; break; }
-    const cell = parseCalendarCell_(row[col]);
-    if (cell.reason !== 'PRICE_OK') { reason = cell.reason; break; }
-    if (first === null) first = cell.price;
-    total += cell.price;
-  }
-
-  const ok = reason === 'OK';
-  return {
-    available: ok,
-    price: ok ? first : null,
-    avgPrice: ok && nights.length ? round2_(total / nights.length) : null,
-    totalPrice: ok ? round2_(total) : null,
-    currency: 'EUR',
-    reason: reason
-  };
-}
-
-function computeAvailabilityResults_(checkin, checkout, units) {
-  const data = getOccupancyData_();
-  const nights = getNights_(checkin, checkout);
-  if (!_availabilityMemo) _availabilityMemo = {};
-
-  const results = {};
-  units.forEach(function(unit) {
-    const key = String(unit.roomId || '').trim() + '_' + String(unit.unitId || '').trim();
-    const memoKey = checkin + '|' + checkout + '|' + key;
-    if (!_availabilityMemo[memoKey]) _availabilityMemo[memoKey] = evaluateStay_(data, unit.roomId, unit.unitId, nights);
-    results[key] = _availabilityMemo[memoKey];
-  });
-  return results;
-}
-
-function handleAvailability_(payload) {
-  const checkin = String(payload.checkin || '').trim();
-  const checkout = String(payload.checkout || '').trim();
-  const units = Array.isArray(payload.units) ? payload.units : [];
-  if (!checkin || !checkout || !units.length) return jsonOutput_({ success: false, message: 'Missing required fields' });
-
-  const start = parseIsoDate_(checkin);
-  const end = parseIsoDate_(checkout);
-  if (!start || !end || end <= start) return jsonOutput_({ success: false, message: 'Invalid checkin/checkout dates' });
-
-  return jsonOutput_({ success: true, results: computeAvailabilityResults_(checkin, checkout, units) });
-}
-
-/******************************************************************
- * DEALS (υπολογίζονται μόνο όταν ζητηθούν, με cache)
- ******************************************************************/
-
-function invalidateDealCaches_() {
-  const keys = [CACHE.DEALS];
-  [1, 2, 3, 4].forEach(function(n) { keys.push(CACHE.LAST_MINUTE + n, CACHE.TURKISH + n); });
-  CacheService.getScriptCache().removeAll(keys);
-}
-
-function getDealsResponse_() {
-  const startedMs = Date.now();
-  let data = cacheGetJson_(CACHE.DEALS);
-  let source = 'CACHE';
-  if (!data) {
-    data = buildDeals_();
-    source = 'LIVE';
-    cachePutJson_(CACHE.DEALS, data, DEALS_CACHE_SECONDS);
-  }
-  data.source = source;
-  data.servedAt = nowIso_();
-  data.responseMs = Date.now() - startedMs;
-  data.cacheAgeMs = Date.now() - new Date(data.generatedAt).getTime();
-  return jsonOutput_(data);
-}
-
-function buildDeals_() {
-  const data = getOccupancyData_();
-  const today = todayNoon_();
-  const days = [];
-
-  for (let i = 1; i <= DEALS_DAYS; i++) {
-    const checkin = formatDate_(addDays_(today, i));
-    const checkout = formatDate_(addDays_(today, i + 1));
-    const results = {};
-    UNITS.forEach(function(u) {
-      const stay = evaluateStay_(data, u.roomId, u.unitId, [checkin]);
-      results[u.roomId + '_' + u.unitId] = { available: stay.available, totalPrice: stay.available ? stay.totalPrice : 0 };
-    });
-    days.push({ checkin: checkin, checkout: checkout, results: results });
-  }
-
-  return {
-    ok: true,
-    generatedAt: nowIso_(),
-    adults: DEALS_ADULTS,
-    discount: DEALS_DISCOUNT,
-    rooms: UNITS.filter(function(u) { return u.max >= DEALS_ADULTS; }).map(function(u) {
-      return { roomId: Number(u.roomId), unitId: Number(u.unitId), name: u.en, location: u.locEn, maxGuests: u.max };
-    }),
-    days: days
-  };
-}
-
-function normalizePeople_(value) {
-  const n = Number(value || 2);
-  if (!Number.isFinite(n)) return 2;
-  return Math.min(4, Math.max(1, Math.round(n)));
-}
-
-// Μορφή μονάδων για last-minute / Turkish (ελληνικά ονόματα, όπως πριν).
-function dealUnitsFor_(people) {
-  return UNITS.filter(function(u) { return u.max >= people; }).map(function(u) {
-    return { roomId: u.roomId, unitId: u.unitId, name: u.el, loc: u.locEl, max: u.max };
-  });
-}
-
-function getLastMinuteCache_(payload) {
-  const people = normalizePeople_(payload && payload.people);
-  let data = cacheGetJson_(CACHE.LAST_MINUTE + people);
-  if (!data) {
-    data = buildLastMinuteData_(people);
-    cachePutJson_(CACHE.LAST_MINUTE + people, data, DEALS_CACHE_SECONDS);
-  }
-  return jsonOutput_(data);
-}
-
-function refreshLastMinuteCache_(payload) {
-  const people = normalizePeople_(payload && payload.people);
-  const data = buildLastMinuteData_(people);
-  cachePutJson_(CACHE.LAST_MINUTE + people, data, DEALS_CACHE_SECONDS);
-  return jsonOutput_({ success: true, message: 'Cache refreshed', people: people, updatedAt: data.updatedAt });
-}
-
-function buildLastMinuteData_(people) {
-  const rooms = dealUnitsFor_(people);
-  const today = todayNoon_();
-  const buckets = [];
-  for (let i = 1; i <= DEALS_DAYS; i++) {
-    const checkin = formatDate_(addDays_(today, i));
-    const checkout = formatDate_(addDays_(today, i + 1));
-    buckets.push({ checkin: checkin, checkout: checkout, results: computeAvailabilityResults_(checkin, checkout, rooms) });
-  }
-
-  return {
-    success: true,
-    people: people,
-    updatedAt: nowIso_(),
-    startDate: buckets[0].checkin,
-    endDate: buckets[buckets.length - 1].checkout,
-    rooms: rooms.map(function(room) {
-      const key = room.roomId + '_' + room.unitId;
-      return {
-        roomId: room.roomId,
-        unitId: room.unitId,
-        name: room.name,
-        loc: room.loc,
-        max: room.max,
-        days: buckets.map(function(day) {
-          const item = day.results[key] || null;
-          const available = !!(item && item.available);
-          const original = available ? Number(item.totalPrice || 0) : null;
-          return {
-            checkin: day.checkin,
-            checkout: day.checkout,
-            available: available,
-            originalPrice: original,
-            dealPrice: available ? round2_(original * (1 - DEALS_DISCOUNT)) : null,
-            currency: 'EUR',
-            reason: item ? item.reason : 'NO_RESULT'
-          };
-        })
-      };
-    })
-  };
-}
-
-function getTurkishDeals_(payload) {
-  const people = normalizePeople_(payload && payload.people);
-  const holiday = String((payload && payload.holiday) || '').trim();
-  let data = cacheGetJson_(CACHE.TURKISH + people);
-  let source = 'CACHE';
-  if (!data) {
-    data = buildTurkishData_(people);
-    source = 'LIVE';
-    cachePutJson_(CACHE.TURKISH + people, data, TURKISH_CACHE_SECONDS);
-  }
-
-  if (holiday && data.holidays[holiday]) {
-    return jsonOutput_({ ok: true, success: true, source: source, updatedAt: data.updatedAt, days: data.holidays[holiday].days, rooms: data.holidays[holiday].rooms });
-  }
-  return jsonOutput_({ ok: true, success: true, source: source, data: data });
-}
-
-function buildTurkishData_(people) {
-  const rooms = dealUnitsFor_(people);
-  const oneNight = function(checkin, checkout) { return computeAvailabilityResults_(checkin, checkout, rooms); };
-  const out = { updatedAt: nowIso_(), people: people, holidays: {}, weekends: [] };
-
-  Object.keys(TURKISH_CONFIG.periods).forEach(function(key) {
-    const p = TURKISH_CONFIG.periods[key];
-    const days = [];
-    const start = parseIsoDate_(p.start);
-    const end = parseIsoDate_(p.end);
-    if (start && end) {
-      for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) {
-        const checkin = formatDate_(d);
-        const checkout = formatDate_(addDays_(d, 1));
-        days.push({ checkin: checkin, checkout: checkout, results: oneNight(checkin, checkout) });
-      }
-    }
-    out.holidays[key] = { days: days, rooms: rooms };
-  });
-
-  const endDate = parseIsoDate_(TURKISH_CONFIG.weekendsEndDate);
-  for (let d = addDays_(todayNoon_(), TURKISH_CONFIG.weekendsOffsetDays); endDate && d <= endDate; d = addDays_(d, 1)) {
-    if (d.getDay() !== 5) continue;
-    const fri = formatDate_(d);
-    const sat = formatDate_(addDays_(d, 1));
-    const sun = formatDate_(addDays_(d, 2));
-    out.weekends.push({
-      weekendStart: fri,
-      days: [
-        { checkin: fri, checkout: sat, results: oneNight(fri, sat) },
-        { checkin: sat, checkout: sun, results: oneNight(sat, sun) }
-      ],
-      rooms: rooms
-    });
-  }
-  return out;
-}
-
-// Χειροκίνητο: καθαρίζει τα caches των deals.
-function clearDealCaches() {
-  invalidateDealCaches_();
-  console.log('Deal caches cleared.');
-}
-
-/******************************************************************
- * READ-ONLY ENDPOINTS ΑΠΟ ΤΟ occupancy_calendar
- ******************************************************************/
-
-function getOccupancySnapshot_() {
-  const startedMs = Date.now();
-  const data = getOccupancyData_();
-  const rows = [];
-
-  for (let r = 1; r < data.values.length; r++) {
-    const src = data.values[r];
-    const roomId = String(src[0] == null ? '' : src[0]).trim();
-    const unitId = String(src[2] == null ? '' : src[2]).trim();
-    if (!roomId || !unitId) continue;
-
-    for (let c = 5; c < data.dates.length; c++) {
-      if (!data.dates[c]) continue;
-      const cell = parseCalendarCell_(src[c]);
-      const available = cell.reason === 'PRICE_OK';
-      const status = available ? String(cell.price) : (cell.reason === 'BOOKED' ? 'BOOKED' : 'CLOSED');
-      rows.push({
-        date: data.dates[c],
-        roomId: roomId,
-        roomName: String(src[1] == null ? '' : src[1]).trim(),
-        unitId: unitId,
-        unitName: String(src[3] == null ? '' : src[3]).trim(),
-        label: String(src[4] == null ? '' : src[4]).trim(),
-        value: status,
-        status: status,
-        price: cell.price,
-        available: available,
-        reason: available ? 'PRICE_OK' : (cell.reason === 'BOOKED' ? 'BOOKED' : 'CLOSED')
-      });
-    }
-  }
-
-  return jsonOutput_({
-    success: true,
-    ok: true,
-    type: 'occupancy_snapshot',
-    source: 'google_sheet_occupancy_calendar',
-    sheetName: SHEET.CALENDAR,
-    generatedAt: nowIso_(),
-    count: rows.length,
-    durationMs: Date.now() - startedMs,
-    rows: rows,
-    data: rows
-  });
-}
-
-function getOccupancyPrices_() {
-  const data = getOccupancyData_();
-  const out = [];
-  for (let r = 1; r < data.values.length; r++) {
-    const src = data.values[r];
-    const roomId = String(src[0] || '').trim();
-    const unitId = String(src[2] || '').trim();
-    if (!roomId || !unitId) continue;
-    for (let c = 5; c < data.dates.length; c++) {
-      const price = Number(src[c]);
-      if (!data.dates[c] || !Number.isFinite(price) || price <= 0) continue;
-      out.push({
-        date: data.dates[c], roomId: roomId, roomName: String(src[1] || '').trim(), unitId: unitId,
-        unitName: String(src[3] || '').trim(), label: String(src[4] || '').trim(),
-        price: price, available: 'YES', reason: 'PRICE_OK'
-      });
-    }
-  }
-  return jsonOutput_({ success: true, type: 'occupancy_prices', count: out.length, data: out });
-}
-
-// Νύχτες με κράτηση. Τα στοιχεία επισκεπτών (όνομα, email, τηλέφωνο, ποσά)
-// επιστρέφονται ΜΟΝΟ με ?key=<Script Property STAFF_API_KEY>.
-const BOOKING_PUBLIC_FIELDS = ['date', 'roomId', 'roomName', 'unitId', 'unitName', 'available', 'reason', 'bookingId', 'status'];
-
-function getCalendarBookings_(params) {
-  const staffKey = String(PropertiesService.getScriptProperties().getProperty(PROP.STAFF_API_KEY) || '').trim();
-  const full = !!staffKey && String((params && params.key) || '').trim() === staffKey;
-
-  const sh = SpreadsheetApp.openById(SPREADSHEET_ID).getSheetByName(SHEET.AVAILABILITY);
-  if (!sh) return jsonOutput_({ success: false, type: 'availability', count: 0, error: 'Sheet Availability not found', data: [] });
-
-  const values = sh.getDataRange().getValues();
-  if (values.length < 2) return jsonOutput_({ success: true, type: 'availability', count: 0, data: [] });
-
-  const headers = values[0].map(function(h) { return String(h || '').trim(); });
-  const col = function(name) { return headers.indexOf(name); };
-  const iAvail = col('available');
-  const iReason = col('reason');
-  const tz = Session.getScriptTimeZone();
-
-  const data = [];
-  for (let r = 1; r < values.length; r++) {
-    const row = values[r];
-    if (String(row[iAvail] || '').toUpperCase() !== 'NO' || String(row[iReason] || '').toUpperCase() !== 'BOOKED') continue;
-    const item = {};
-    headers.forEach(function(h, i) {
-      if (!h || (!full && BOOKING_PUBLIC_FIELDS.indexOf(h) === -1)) return;
-      const v = row[i];
-      item[h] = Object.prototype.toString.call(v) === '[object Date]' ? Utilities.formatDate(v, tz, 'yyyy-MM-dd') : v;
-    });
-    if (item.date && item.roomId && item.unitId) data.push(item);
-  }
-
-  return jsonOutput_({ success: true, type: 'availability', guestDetails: full, count: data.length, data: data });
-}
-
-/******************************************************************
- * HOUSEKEEPING (σελίδα Elementor /housekeeping/)
- ******************************************************************/
-
-function hkSheets_() {
-  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
-  const stays = getOrCreateSheet_(ss, SHEET.HK_STAYS);
-  const tasks = getOrCreateSheet_(ss, SHEET.HK_TASKS);
-  if (stays.getLastRow() === 0) stays.getRange(1, 1, 1, 5).setValues([['stayId', 'room', 'checkIn', 'checkOut', 'createdAt']]);
-  if (tasks.getLastRow() === 0) tasks.getRange(1, 1, 1, 6).setValues([['taskId', 'stayId', 'room', 'date', 'taskType', 'createdAt']]);
-  return { stays: stays, tasks: tasks };
-}
-
-function hkNormalizeRoom_(value) {
-  const room = String(value == null ? '' : value).trim();
-  if (!room) return '';
-  const n = Number(room);
-  return Number.isFinite(n) ? String(Math.round(n)) : '';
-}
-
-// Τιμή κελιού ως yyyy-MM-dd (το Sheets μετατρέπει τις ημερομηνίες σε Date).
-function hkDate_(value) {
-  return normalizeDate_(value) || String(value == null ? '' : value).trim();
-}
-
-function hkAddStay_(payload) {
-  const room = hkNormalizeRoom_(payload.room);
-  const checkIn = String(payload.checkIn || '').trim();
-  const checkOut = String(payload.checkOut || '').trim();
-  if (!room || !checkIn || !checkOut) return jsonOutput_({ success: false, message: 'Missing fields' });
-
-  const inDate = parseIsoDate_(checkIn);
-  const outDate = parseIsoDate_(checkOut);
-  if (!inDate || !outDate || outDate <= inDate) return jsonOutput_({ success: false, message: 'Invalid dates' });
-
-  const stayId = String(Date.now());
-  hkSheets_().stays.appendRow([stayId, room, checkIn, checkOut, nowIso_()]);
-  return jsonOutput_({ success: true, stayId: stayId, room: room, checkIn: checkIn, checkOut: checkOut });
-}
-
-function hkAddTask_(payload) {
-  const stayId = String(payload.stayId || '').trim();
-  const room = hkNormalizeRoom_(payload.room);
-  const date = String(payload.date || '').trim();
-  const taskType = String(payload.taskType || '').trim();
-
-  if (!stayId || !room || !date || !taskType) return jsonOutput_({ success: false, message: 'Missing fields' });
-  if (!parseIsoDate_(date)) return jsonOutput_({ success: false, message: 'Invalid date' });
-  if (HK_TASK_TYPES.indexOf(taskType) === -1) return jsonOutput_({ success: false, message: 'Invalid task type' });
-
-  const sh = hkSheets_().tasks;
-  const values = sh.getDataRange().getValues();
-  for (let i = 1; i < values.length; i++) {
-    if (String(values[i][1]) === stayId && hkNormalizeRoom_(values[i][2]) === room &&
-        hkDate_(values[i][3]) === date && String(values[i][4]) === taskType) {
-      return jsonOutput_({ success: true, duplicate: true });
-    }
-  }
-
-  const taskId = String(Date.now()) + '_' + Math.floor(Math.random() * 1000);
-  sh.appendRow([taskId, stayId, room, date, taskType, nowIso_()]);
-  return jsonOutput_({ success: true, taskId: taskId });
-}
-
-function hkDeleteTask_(payload) {
-  const taskId = String(payload.taskId || '').trim();
-  if (!taskId) return jsonOutput_({ success: false, message: 'Missing taskId' });
-
-  const sh = hkSheets_().tasks;
-  const values = sh.getDataRange().getValues();
-  for (let i = 1; i < values.length; i++) {
-    if (String(values[i][0]) === taskId) {
-      sh.deleteRow(i + 1);
-      return jsonOutput_({ success: true });
-    }
-  }
-  return jsonOutput_({ success: false, message: 'Task not found' });
-}
-
-function hkGetCalendar_(params) {
-  const sheets = hkSheets_();
-  const roomFilterRaw = String((params && params.room) || 'all').trim().toLowerCase();
-  const roomFilter = roomFilterRaw === 'all' ? 'all' : hkNormalizeRoom_(roomFilterRaw);
-  const clampDays = function(v) {
-    const n = Number(v || 7);
-    return Number.isFinite(n) ? Math.max(0, Math.min(60, Math.round(n))) : 7;
-  };
-
-  const today = todayNoon_();
-  const startStr = formatDate_(addDays_(today, -clampDays(params && params.daysBack)));
-  const endStr = formatDate_(addDays_(today, clampDays(params && params.daysForward)));
-  const inRange = function(d) { return d && d >= startStr && d <= endStr; };
-  const roomMap = {};
-  const push = function(room, date, item) {
-    if (!roomMap[room]) roomMap[room] = {};
-    if (!roomMap[room][date]) roomMap[room][date] = [];
-    roomMap[room][date].push(item);
-  };
-
-  sheets.stays.getDataRange().getValues().slice(1).forEach(function(row) {
-    const room = hkNormalizeRoom_(row[1]);
-    if (!room || (roomFilter !== 'all' && room !== roomFilter)) return;
-    const stayId = String(row[0] || '');
-    const checkIn = hkDate_(row[2]);
-    const checkOut = hkDate_(row[3]);
-    if (inRange(checkIn)) push(room, checkIn, { type: 'CHECK_IN', stayId: stayId });
-    if (inRange(checkOut)) push(room, checkOut, { type: 'CHECK_OUT', stayId: stayId });
-  });
-
-  sheets.tasks.getDataRange().getValues().slice(1).forEach(function(row) {
-    const room = hkNormalizeRoom_(row[2]);
-    const date = hkDate_(row[3]);
-    const taskType = String(row[4] || '').trim();
-    if (!room || !taskType || !inRange(date)) return;
-    if (roomFilter !== 'all' && room !== roomFilter) return;
-    push(room, date, { taskId: String(row[0] || ''), stayId: String(row[1] || ''), type: taskType });
-  });
-
-  const rooms = Object.keys(roomMap).sort(function(a, b) { return Number(a) - Number(b); }).map(function(room) {
-    return {
-      room: room,
-      dates: Object.keys(roomMap[room]).sort().map(function(date) { return { date: date, items: roomMap[room][date] }; })
-    };
-  });
-
-  return jsonOutput_({ success: true, filter: roomFilter, startDate: startStr, endDate: endStr, rooms: rooms });
-}
-
-/******************************************************************
- * CACHE ΓΙΑ ΜΕΓΑΛΑ JSON (CacheService: 100KB/τιμή → σπάσιμο σε κομμάτια)
- ******************************************************************/
-
-const CACHE_CHUNK_CHARS = 40000; // ελληνικοί χαρακτήρες = 2 bytes στο UTF-8
-
-function cachePutJson_(key, value, seconds) {
-  try {
-    const text = JSON.stringify(value);
-    const entries = {};
-    let n = 0;
-    for (let i = 0; i < text.length; i += CACHE_CHUNK_CHARS) entries[key + '#' + (n++)] = text.substring(i, i + CACHE_CHUNK_CHARS);
-    entries[key] = JSON.stringify({ chunks: n });
-    CacheService.getScriptCache().putAll(entries, Math.min(seconds, 21600));
-  } catch (err) {
-    console.warn('Cache put failed for ' + key + ': ' + errorText_(err));
-  }
-}
-
-function cacheGetJson_(key) {
-  try {
-    const cache = CacheService.getScriptCache();
-    const head = cache.get(key);
-    if (!head) return null;
-    const meta = JSON.parse(head);
-    const keys = [];
-    for (let i = 0; i < meta.chunks; i++) keys.push(key + '#' + i);
-    const parts = cache.getAll(keys);
-    let text = '';
-    for (let i = 0; i < keys.length; i++) {
-      if (parts[keys[i]] == null) return null;
-      text += parts[keys[i]];
-    }
-    return JSON.parse(text);
-  } catch (err) {
-    return null;
-  }
 }
 
 /******************************************************************
@@ -2000,15 +1167,6 @@ function normalizeDate_(value) {
   if (!/\d{4}/.test(raw)) return '';
   const parsed = new Date(raw);
   return isNaN(parsed.getTime()) ? '' : formatDate_(parsed);
-}
-
-function getNights_(checkin, checkout) {
-  const out = [];
-  const start = parseIsoDate_(checkin);
-  const end = parseIsoDate_(checkout);
-  if (!start || !end) return out;
-  for (let d = new Date(start); d < end; d.setDate(d.getDate() + 1)) out.push(formatDate_(d));
-  return out;
 }
 
 function round2_(n) {

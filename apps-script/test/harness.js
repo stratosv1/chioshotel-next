@@ -32,7 +32,7 @@ class Sheet {
   deleteRow(i) { this.data.splice(i - 1, 1); }
 }
 const sheets = {};
-const ss = { getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = new Sheet(n)) };
+const ss = { getSheetByName: n => sheets[n] || null, insertSheet: n => (sheets[n] = new Sheet(n)), deleteSheet: sh => { delete sheets[sh.name]; } };
 
 // ---------- other services ----------
 const props = { beds24: 'TOKEN', BOOKING_CORE_PUSH_SECRET: 'PUSHSECRET', STAFF_API_KEY: 'STAFFKEY' };
@@ -116,5 +116,5 @@ const ctx = { console: { log() {}, warn() {}, error: (...a) => outputs.push(a.jo
   PropertiesService, CacheService, LockService, ScriptApp, Utilities, DriveApp, UrlFetchApp, ContentService,
   Session: { getScriptTimeZone: () => 'Europe/Athens' }, SpreadsheetApp: { openById: () => ss, flush() {} }, JSON, Date, Math, Number, String, Object, Array, Buffer };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(process.argv[2] || require('path').join(__dirname, '../proposed/Code.js'), 'utf8'), ctx);
+vm.runInContext(fs.readFileSync(process.argv[2] || require('path').join(__dirname, '../src/Voulamandis Wizard API.js'), 'utf8'), ctx);
 module.exports = { ctx, props, sheets, pushes, cacheStore, fetchLog, outputs, get triggers() { return triggers; }, set calendarApiFails(v) { calendarApiFails = v; }, T, setLock: v => { lockHeld = v; } };

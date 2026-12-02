@@ -18,27 +18,31 @@ Secrets (Settings → Secrets and variables → Actions):
 - `APPS_SCRIPT_DEPLOYMENT_ID` (προαιρετικό) — το Deployment ID του web app (`AKfycb…`). Αν υπάρχει,
   κάθε push φτιάχνει νέα έκδοση και την περνά στο web app, χωρίς χειροκίνητο Deploy.
 
-## Νέα έκδοση του κώδικα: `proposed/Code.js`
+## Τι κάνει το script (μόνο ό,τι χρειάζεται το site)
 
-Καθαρή, βελτιστοποιημένη έκδοση του script (Beds24 → φύλλα → Neon). Βρίσκεται
-έξω από το `src/` επίτηδες: το `clasp push --force` αντικαθιστά **όλα** τα αρχεία
-του project, οπότε πρώτα τρέχει το `pull` και μετά μπαίνει ο νέος κώδικας στη θέση του παλιού.
+- `refreshSystem`: τιμές + κρατήσεις από το Beds24 → φύλλο `Availability` → push στη Neon
+  (`/api/booking-core/sync/`). Φύλλο και push μόνο όταν άλλαξε κάτι.
+  Τρέχει ~1 λεπτό μετά από κάθε αλλαγή στο Beds24 (webhook) και κάθε 2 ώρες ως δίχτυ ασφαλείας.
+- `GET ?action=booking_core_snapshot`: pull fallback για το site (`since=` → `notModified`).
+- `GET ?action=booking_core_health`: κατάσταση (πρέπει `ok: true`).
+- `POST action=SYNC_ROOM`: webhook του Beds24 (`?key=`).
 
-Έλεγχος τοπικά (ψεύτικες υπηρεσίες Google, χωρίς δίκτυο):
+Το φύλλο `Availability` δεν έχει στοιχεία επισκεπτών, μόνο `bookingId`.
+Τα παλιά endpoints (deals, last-minute, turkish, housekeeping, occupancy_*, bookings)
+και τα φύλλα τους αφαιρέθηκαν· το site διαβάζει πλέον τα πάντα από τη Neon.
+
+## Έλεγχος
 
     node apps-script/test/test.js
 
-Μετά το deploy, μία φορά στον editor:
-1. `setupTriggers()` — σβήνει παλιά/διπλά triggers, φτιάχνει `refreshSystem` κάθε 2 ώρες
-   (δίχτυ ασφαλείας· οι αλλαγές του Beds24 έρχονται με webhook σε ~1 λεπτό).
-2. Deploy → Manage deployments → ✏️ → Version: New version → Deploy
-   (χωρίς νέα έκδοση το web app τρέχει ακόμα τον παλιό κώδικα).
-3. `?action=booking_core_health` → πρέπει να δείχνει `ok: true`, `refreshTriggerInstalled: true`.
+Ψεύτικες υπηρεσίες Google, χωρίς δίκτυο. Το workflow τα τρέχει πριν από κάθε upload:
+αν αποτύχουν, δεν ανεβαίνει τίποτα στο Google.
 
-Το `booking_core_snapshot` δέχεται `since=<dataUpdatedAt>`: αν η Neon έχει ήδη τα τρέχοντα
-δεδομένα, απαντά `notModified: true` χωρίς γραμμές και χωρίς να διαβάσει το φύλλο.
+## Μία φορά, στον editor (μόνο αν χρειαστεί)
 
-Προαιρετικά Script Properties:
-- `BOOKING_CORE_SNAPSHOT_SECRET` — αν οριστεί, το `booking_core_snapshot` θέλει `?secret=`
-  (ίδια τιμή με το `OCCUPANCY_SCRIPT_SECRET` στο Vercel).
-- `STAFF_API_KEY` — με `?key=` το `action=bookings` δίνει και στοιχεία επισκεπτών.
+- `setupTriggers()`: σβήνει παλιά/διπλά triggers και φτιάχνει `refreshSystem` κάθε 2 ώρες.
+- `deleteLegacySheets()`: σβήνει τα παλιά φύλλα που δεν ενημερώνονται πια
+  (occupancy_calendar, rate_cache, mapping, debug_*, hk_*).
+
+Προαιρετικό Script Property: `BOOKING_CORE_SNAPSHOT_SECRET` — αν οριστεί, το
+`booking_core_snapshot` θέλει `?secret=` (ίδια τιμή με το `OCCUPANCY_SCRIPT_SECRET` στο Vercel).
