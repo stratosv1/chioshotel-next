@@ -13,7 +13,10 @@
 
 Secrets (Settings → Secrets and variables → Actions):
 - `APPS_SCRIPT_ID` — Script ID (Apps Script → Project Settings ⚙️).
-- `CLASPRC_JSON` — όλο το περιεχόμενο του `~/.clasprc.json` μετά από `npx @google/clasp@2 login`.
+- `CLASPRC_JSON` — όλο το περιεχόμενο του `~/.clasprc.json` μετά από `npx @google/clasp@2 login`
+  (με τον λογαριασμό Google που έχει το script).
+- `APPS_SCRIPT_DEPLOYMENT_ID` (προαιρετικό) — το Deployment ID του web app (`AKfycb…`). Αν υπάρχει,
+  κάθε push φτιάχνει νέα έκδοση και την περνά στο web app, χωρίς χειροκίνητο Deploy.
 
 ## Νέα έκδοση του κώδικα: `proposed/Code.js`
 

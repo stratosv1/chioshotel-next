@@ -6,10 +6,15 @@ name: Apps Script sync
 #           and commits it to main (run manually from the Actions tab).
 #   push  - uploads apps-script/src to script.google.com. Runs automatically
 #           when a change under apps-script/src lands on main, or manually.
+#           If APPS_SCRIPT_DEPLOYMENT_ID is set, the web app deployment is then
+#           moved to a new version, so the site gets the new code too.
 #
 # Required repository secrets (Settings -> Secrets and variables -> Actions):
 #   APPS_SCRIPT_ID  - Script ID from the Apps Script editor (Project Settings)
 #   CLASPRC_JSON    - full contents of ~/.clasprc.json after `npx @google/clasp@2 login`
+# Optional:
+#   APPS_SCRIPT_DEPLOYMENT_ID - web app Deployment ID (AKfycb...), from
+#                               Deploy -> Manage deployments
 
 on:
   push:
@@ -43,10 +48,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Use Node.js 20
+      - name: Use Node.js 22
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Configure clasp
         env:
@@ -88,6 +93,18 @@ jobs:
             exit 1
           fi
           clasp push --force
+
+      - name: Deploy new web app version
+        if: github.event_name == 'push' || inputs.action == 'push'
+        working-directory: apps-script
+        env:
+          DEPLOYMENT_ID: ${{ secrets.APPS_SCRIPT_DEPLOYMENT_ID }}
+        run: |
+          if [ -z "$DEPLOYMENT_ID" ]; then
+            echo "::warning::APPS_SCRIPT_DEPLOYMENT_ID not set - code pushed, but the web app still runs its old version until you deploy a new version in the editor."
+            exit 0
+          fi
+          clasp deploy --deploymentId "$DEPLOYMENT_ID" --description "GitHub ${GITHUB_SHA::7}"
 
       - name: Remove credentials
         if: always()
