@@ -70,6 +70,9 @@ export type RoomOffer = {
   recoveryType?:"consolidated"|"split";
   recoveryRoomCount?:number;
   recoverySummary?:string;
+  /** Owner's offer applied to this price (weekend / weekday / room deal), already localized. */
+  promoLabel?:string;
+  promoPercent?:number;
 };
 
 const SELECTING_LABEL: Record<RoomFinderLanguage,string> = {
@@ -331,6 +334,7 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
             </ul>}
             {perPerson > 0 && <p className="mt-1.5 text-[13px] font-semibold text-[#27500a]">{perPersonLabel(language,money(perPerson,language))}</p>}
             {cardBadges.onlyOne && <p className="mt-1.5 text-[13px] font-semibold text-[#a32d2d]"><span aria-hidden="true">⚠ </span>{ONLY_ONE_LABEL[language]}</p>}
+            {offer.promoLabel && <p className="mt-1.5 w-fit rounded-lg bg-[#fdecec] px-2 py-1 text-[13px] font-bold text-[#a32d2d]"><span aria-hidden="true">🏷️ </span>{offer.promoLabel}</p>}
             <div className="mt-auto pt-2.5">
               <div className="flex items-center justify-between gap-2 border-t border-[#f0e7da] pt-2.5 [font-variant-numeric:tabular-nums]">
                 {saving > 0 ? <span className="shrink-0 rounded-lg bg-[#3b6d11] px-2.5 py-1.5 text-[12px] font-semibold leading-tight text-white">

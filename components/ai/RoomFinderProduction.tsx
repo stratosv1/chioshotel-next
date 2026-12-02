@@ -663,7 +663,7 @@ export function RoomFinderProduction({
   function whatsappContext(base: string, includeSelectedRooms = false) {
     const selectedRooms = includeSelectedRooms
       ? finder.choices.flatMap(choice => [
-          `${choice.offer.name} · ${money(choice.offer.directTotal, language)}`,
+          `${choice.offer.name} · ${money(choice.offer.directTotal, language)}${choice.offer.promoLabel ? ` · 🏷️ ${choice.offer.promoLabel}` : ""}`,
           ...splitStayLines(choice.offer),
         ])
       : [];
@@ -699,7 +699,7 @@ export function RoomFinderProduction({
       copy.guestLabel(finder.guestTotal),
       ...(finder.childrenNote ? [`${childrenLabel(language)}: ${finder.childrenNote}`] : []),
       ...finder.choices.flatMap(choice => [
-        `${choice.offer.name}: ${money(choice.offer.directTotal, language)}`,
+        `${choice.offer.name}: ${money(choice.offer.directTotal, language)}${choice.offer.promoLabel ? ` · 🏷️ ${choice.offer.promoLabel}` : ""}`,
         ...splitStayLines(choice.offer),
       ]),
       ...(finder.breakfast ? [`${copy.breakfastLabel}: ${money(breakfastTotal, language)}`] : []),

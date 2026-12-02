@@ -40,6 +40,23 @@ export type DealsPageData = {
   }[];
   /** Room offers declared from the staff booking plan (filled at request time). */
   planDeals?: PlanDeal[];
+  /** Weekend / weekday offers by month from /staff/offers (filled at request time). */
+  periodDeals?: PeriodDeal[];
+};
+
+/** A weekend or weekday offer for whole months, ready for the public deals page. */
+export type PeriodDeal = {
+  id: string;
+  kind: "weekend" | "weekdays";
+  title: string;
+  nights: string;
+  months: string[];
+  rooms: string;
+  discount: number;
+  discountLabel: string;
+  image: string;
+  imageAlt: string;
+  roomFinderHref: string;
 };
 
 /** One room offer from the booking plan, ready for the public deals page. */

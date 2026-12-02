@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import PeriodOffersPanel from "./PeriodOffersPanel";
 import OfferCampaignDrawer, { GROUPS, STATE_LABELS } from "./OfferCampaignDrawer";
 
 type Lang = "el" | "en" | "fr" | "de" | "it" | "es" | "tr";
@@ -332,6 +333,8 @@ export default function OffersApp() {
 
         {tab === "offers" ? (
           <>
+            <PeriodOffersPanel />
+
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm">
               <div className="text-sm text-[#334155]">
                 <strong>Last minute:</strong> η ενότητα «Last minute αυτής της εβδομάδας» γεμίζει αυτόματα από τα Live Deals (διαθεσιμότητα των επόμενων 7 ημερών). Δεν χρειάζεται καταχώρηση εδώ.

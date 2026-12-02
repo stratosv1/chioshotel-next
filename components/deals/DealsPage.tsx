@@ -11,6 +11,7 @@ import { LocalizedChiosHotelsLiveSearch } from "@/components/booking/LocalizedCh
 import { CHIOS_HOTELS_GUIDE_PATHS } from "@/lib/chios-hotels-guide-i18n";
 import { NewsletterSignupForm } from "@/components/newsletter/NewsletterSignupForm";
 import { PlanDealsSection } from "@/components/deals/PlanDealsSection";
+import { PeriodDealsSection } from "@/components/deals/PeriodDealsSection";
 
 type DealsPageProps = {
   data: DealsPageData;
@@ -528,7 +529,9 @@ export function DealsPage({ data, lastMinute }: DealsPageProps) {
         </div>
       </section>
 
-      <StatusStrip data={data} labels={labels} offerCount={offerCount + (data.planDeals?.length ?? 0)} />
+      <StatusStrip data={data} labels={labels} offerCount={offerCount + (data.planDeals?.length ?? 0) + (data.periodDeals?.length ?? 0)} />
+
+      <PeriodDealsSection deals={data.periodDeals ?? []} locale={locale} onTrack={emit} />
 
       <PlanDealsSection deals={data.planDeals ?? []} locale={locale} onTrack={emit} />
 

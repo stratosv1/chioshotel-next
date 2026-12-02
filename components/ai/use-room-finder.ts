@@ -68,7 +68,7 @@ import { earlyArrivalMessage } from "./room-finder-early-arrival";
 import { extractArrivalTime } from "@/lib/ai-assistant/arrival-time";
 import { arrivalTimeMessage } from "./room-finder-arrival-time";
 import { detectSupportIntent } from "@/lib/ai-assistant/support-intent";
-import { fetchDirectDiscounts, supportMessage } from "./room-finder-support";
+import { fetchDirectDiscounts, fetchLiveOfferLines, supportMessage } from "./room-finder-support";
 import { extractChildren, type ChildrenInfo } from "@/lib/ai-assistant/children";
 import { detectSmallTalk, stripCorrectionNo } from "@/lib/ai-assistant/small-talk";
 import { childrenMessage, childrenSummary, smallTalkMessage } from "./room-finder-guest-notes";
@@ -1990,10 +1990,12 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     if (supportIntent) {
       if (!await beginUserTurn(value, "normal", "👍")) return;
       try {
-        const discounts = supportIntent === "better_price" ? await fetchDirectDiscounts(language) : null;
+        const [discounts, offerLines] = supportIntent === "better_price"
+          ? await Promise.all([fetchDirectDiscounts(language), fetchLiveOfferLines(language)])
+          : [null, [] as string[]];
         add(
           "assistant",
-          supportMessage(language, supportIntent, discounts, Boolean(checkin && checkout)),
+          supportMessage(language, supportIntent, discounts, Boolean(checkin && checkout), offerLines),
           supportIntent === "better_price" ? "normal" : "contact",
           supportIntent === "existing_booking"
             ? `${supportMessage(language, supportIntent, null, false)}\n\n[staff] Ο επισκέπτης αναφέρει υπάρχουσα κράτηση.`

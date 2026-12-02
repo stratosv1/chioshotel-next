@@ -4,6 +4,7 @@ import { localizeRoomOffer } from "@/lib/ai-assistant/room-card-catalog";
 import { daysBetweenIsoDates, isStrictIsoDate, todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
 import { checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
 import { bookingCoreSyncUrl } from "@/lib/booking-core/sync-url";
+import { loadOfferRules, priceRowWithOffers } from "@/lib/offers/room-finder-offers";
 import type { AssistantLanguage } from "@/lib/ai-assistant/types";
 
 export const runtime = "nodejs";
@@ -230,8 +231,14 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ success: false, code: status, message: "Booking inventory is temporarily unavailable." }, { status: 503, headers: { "Cache-Control": "no-store" } });
     }
 
-    const rows = await sql`select * from booking_core.search_availability(${checkin}::date, ${checkout}::date, ${guests})`;
-    const offers = (rows as any[]).map((row) => localizeRoomOffer({
+    const [rows, offerRules] = await Promise.all([
+      sql`select * from booking_core.search_availability(${checkin}::date, ${checkout}::date, ${guests})`,
+      loadOfferRules(),
+    ]);
+    const offers = (rows as any[]).map((row) => {
+      // Weekend / weekday / room offers (owner, 2026-12-02): the bigger discount per night wins.
+      const promo = priceRowWithOffers(row, offerRules, language);
+      return localizeRoomOffer({
       roomId: String(row.room_id),
       unitId: String(row.unit_id),
       roomNumber: Number(row.room_number),
@@ -241,13 +248,15 @@ export async function GET(request: NextRequest) {
       maxGuests: Number(row.max_guests),
       nights: Number(row.nights),
       originalTotal: rounded(row.original_total),
-      directTotal: rounded(row.direct_total),
-      saving: rounded(row.savings),
+      directTotal: promo ? promo.directTotal : rounded(row.direct_total),
+      saving: promo ? promo.saving : rounded(row.savings),
+      ...(promo ? { promoLabel: promo.promoLabel, promoPercent: promo.promoPercent } : {}),
       breakfastTotalIfAdded: rounded(row.breakfast_total_if_added),
       guestNote: row.guest_note ? String(row.guest_note) : null,
       sourceGeneratedAt: row.source_generated_at,
       syncedAt: row.synced_at,
-    }, language));
+    }, language);
+    }).sort((a, b) => a.directTotal - b.directTotal || a.roomNumber - b.roomNumber);
 
     if (offers.length === 0 && allowSplit) {
       const splitRows = await sql`

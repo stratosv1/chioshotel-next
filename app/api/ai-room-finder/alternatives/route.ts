@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
+import { loadOfferRules, priceRowWithOffers } from "@/lib/offers/room-finder-offers";
 import { localizeRoomOffer } from "@/lib/ai-assistant/room-card-catalog";
 import { daysBetweenIsoDates, isStrictIsoDate, parseStrictIsoDate, todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
 import type { AssistantLanguage } from "@/lib/ai-assistant/types";
@@ -89,6 +90,8 @@ export async function GET(request: NextRequest) {
 
     // Check nearest windows first and stop once enough useful periods are found.
     // This avoids the previous 6-way parallel fan-out against Neon on every fallback request.
+    // Weekend / weekday / room offers price the alternative dates too (owner, 2026-12-02).
+    const offerRules = await loadOfferRules();
     for (const candidate of candidates) {
       if (lastDate && daysBetweenIsoDates(lastDate, candidate.checkout) > 1) continue;
       const statusRows = await sql`select * from booking_core.inventory_status(${candidate.checkin}::date, ${candidate.checkout}::date)`;
@@ -100,7 +103,8 @@ export async function GET(request: NextRequest) {
 
       const rows = await sql`select * from booking_core.search_availability(${candidate.checkin}::date, ${candidate.checkout}::date, ${guests})`;
       const offers = (rows as any[])
-        .map(row => localizeRoomOffer({
+        .map(row => ({ row, promo: priceRowWithOffers(row, offerRules, language) }))
+        .map(({ row, promo }) => localizeRoomOffer({
           roomId: String(row.room_id),
           unitId: String(row.unit_id),
           roomNumber: Number(row.room_number),
@@ -110,8 +114,9 @@ export async function GET(request: NextRequest) {
           maxGuests: Number(row.max_guests),
           nights: Number(row.nights),
           originalTotal: rounded(row.original_total),
-          directTotal: rounded(row.direct_total),
-          saving: rounded(row.savings),
+          directTotal: promo ? promo.directTotal : rounded(row.direct_total),
+          saving: promo ? promo.saving : rounded(row.savings),
+          ...(promo ? { promoLabel: promo.promoLabel, promoPercent: promo.promoPercent } : {}),
           breakfastTotalIfAdded: rounded(row.breakfast_total_if_added),
           guestNote: row.guest_note ? String(row.guest_note) : null,
           sourceGeneratedAt: row.source_generated_at,

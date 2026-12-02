@@ -90,6 +90,11 @@ export function SelectedRoomCard({
                 <div className="mt-1.5 text-[13px] leading-5 text-[#746b60]">
                   {choice.offer.category} · {choice.offer.floor}
                 </div>
+                {choice.offer.promoLabel && (
+                  <div className="mt-1.5 w-fit rounded-lg bg-[#fdecec] px-2 py-0.5 text-[13px] font-bold text-[#a32d2d]">
+                    <span aria-hidden="true">🏷️ </span>{choice.offer.promoLabel}
+                  </div>
+                )}
                 <div className="mt-2 text-[13px] font-semibold leading-5 text-[#625b52]">{stay}</div>
                 <div className="mt-0.5 text-[13px] font-semibold text-[#625b52]">
                   {copy.guestLabel(choice.guests)}

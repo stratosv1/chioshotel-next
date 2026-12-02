@@ -6,6 +6,7 @@ import type { HomePageData } from "@/content/home";
 import { toDealsOffers } from "@/lib/offers/catalog";
 import { hasOffersDatabase, listLiveOffers } from "@/lib/offers/store";
 import { getPlanDeals } from "@/lib/offers/plan-deals";
+import { getPeriodDeals } from "@/lib/offers/period-deals";
 import type { OfferLanguage } from "@/lib/offers/types";
 
 const homeByLanguage: Record<OfferLanguage, HomePageData> = {
@@ -33,16 +34,19 @@ export async function getLiveDealsPage(language: OfferLanguage): Promise<LiveDea
   let offers: DealsPageData["offers"] = base.offers.map((offer) => ({ ...offer, validUntil: null }));
 
   let planDeals: DealsPageData["planDeals"] = [];
+  let periodDeals: DealsPageData["periodDeals"] = [];
   if (hasOffersDatabase()) {
-    const [stored, fromPlan] = await Promise.all([
+    const [stored, fromPlan, fromPeriods] = await Promise.all([
       listLiveOffers().catch((error) => {
         console.error("Offers: falling back to static deals", error);
         return null;
       }),
       getPlanDeals(language),
+      getPeriodDeals(language),
     ]);
     if (stored) offers = toDealsOffers(stored, language);
     planDeals = fromPlan;
+    periodDeals = fromPeriods;
   }
 
   const nextExpiry =
@@ -52,7 +56,7 @@ export async function getLiveDealsPage(language: OfferLanguage): Promise<LiveDea
       .sort()[0] ?? "";
 
   return {
-    data: { ...base, offers, planDeals, countdown: { ...base.countdown, targetIso: nextExpiry } },
+    data: { ...base, offers, planDeals, periodDeals, countdown: { ...base.countdown, targetIso: nextExpiry } },
     lastMinute: homeByLanguage[language].lastMinute,
   };
 }

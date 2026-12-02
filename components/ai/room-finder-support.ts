@@ -85,16 +85,59 @@ const COPY: Record<RoomFinderLanguage, SupportCopy> = {
   },
 };
 
+const OFFERS_INTRO: Record<RoomFinderLanguage, string> = {
+  el: "Τρέχουσες προσφορές μας:",
+  en: "Our current offers:",
+  de: "Unsere aktuellen Angebote:",
+  fr: "Nos offres du moment :",
+  it: "Le nostre offerte attuali:",
+  es: "Nuestras ofertas actuales:",
+  tr: "Güncel fırsatlarımız:",
+};
+
+const OFFERS_RULE: Record<RoomFinderLanguage, string> = {
+  el: "Δεν προστίθενται στην έκπτωση απευθείας κράτησης· ισχύει πάντα η μεγαλύτερη, και τη βλέπετε ήδη μέσα στην τιμή μόλις μου πείτε ημερομηνίες.",
+  en: "They don’t add up with the direct-booking discount; the bigger one always applies, and you see it in the price as soon as you tell me your dates.",
+  de: "Sie werden nicht mit dem Direktbuchungsrabatt kombiniert; es gilt immer der höhere, und Sie sehen ihn im Preis, sobald Sie mir Ihre Daten nennen.",
+  fr: "Elles ne se cumulent pas avec la remise de réservation directe ; la plus forte s’applique toujours, et vous la voyez dans le prix dès que vous me donnez vos dates.",
+  it: "Non si sommano allo sconto per prenotazione diretta; vale sempre il maggiore, e lo vedete nel prezzo appena mi dite le date.",
+  es: "No se suman al descuento por reserva directa; siempre se aplica el mayor, y lo ven en el precio en cuanto me dicen sus fechas.",
+  tr: "Doğrudan rezervasyon indirimiyle toplanmaz; her zaman büyük olan uygulanır ve tarihlerinizi söyler söylemez fiyatta görürsünüz.",
+};
+
 export function supportMessage(
   language: RoomFinderLanguage,
   intent: SupportIntent,
   discounts: DirectDiscounts | null,
   datesKnown: boolean,
+  offerLines: string[] = [],
 ) {
   const copy = COPY[language] || COPY.en;
   if (intent === "existing_booking") return copy.existing;
   if (intent === "human") return copy.human;
-  return copy.price(discounts, datesKnown);
+  const price = copy.price(discounts, datesKnown);
+  if (!offerLines.length) return price;
+  // Every live offer the owner created (owner, 2026-12-02).
+  return [
+    price,
+    "",
+    OFFERS_INTRO[language] || OFFERS_INTRO.en,
+    ...offerLines.map(line => `• ${line}`),
+    "",
+    OFFERS_RULE[language] || OFFERS_RULE.en,
+  ].join("\n");
+}
+
+/** Short lines describing every live offer, in the guest's language (empty on any error). */
+export async function fetchLiveOfferLines(language: RoomFinderLanguage): Promise<string[]> {
+  try {
+    const response = await fetch(`/api/ai-room-finder/offers/?lang=${language}`);
+    const data = await response.json().catch(() => null);
+    if (!response.ok || !Array.isArray(data?.lines)) return [];
+    return data.lines.filter((line: unknown): line is string => typeof line === "string" && line.length > 0);
+  } catch {
+    return [];
+  }
 }
 
 export async function fetchDirectDiscounts(language: RoomFinderLanguage): Promise<DirectDiscounts | null> {
