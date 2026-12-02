@@ -569,7 +569,7 @@ function normalizePriceValue_(value) {
 
 // Από σήμερα και μετά: τιμή = price1 του Beds24 (ή DERIVED_PRICE_RULES).
 // Πριν από σήμερα: μένουν οι τιμές του CSV. Αποτυχία API → CSV όπως είναι.
-// Επιστρέφει { prices, noAvailability } όπου noAvailability['roomId|date'] = true
+// Επιστρέφει τις τιμές και γεμίζει το _beds24NoAvailability['roomId|date'] = true
 // για μέρες με 0 διαθέσιμα στο Beds24 (οι ελεύθερες μονάδες γράφονται CLOSED).
 function applyBeds24ApiPrices_(csvPrices, token) {
   _beds24NoAvailability = {};
@@ -786,9 +786,10 @@ function isIgnoredBooking_(b) {
 
 function buildOccupiedMap_(bookings) {
   const map = {};
+  const unassigned = [];
 
   bookings.forEach(function(b) {
-    if (!b.roomId || !b.unitId || !b.arrival || !b.departure || isIgnoredBooking_(b)) return;
+    if (!b.roomId || !b.arrival || !b.departure || isIgnoredBooking_(b)) return;
     const arr = parseIsoDate_(b.arrival);
     const dep = parseIsoDate_(b.departure);
     if (!arr || !dep) return;
@@ -821,12 +822,43 @@ function buildOccupiedMap_(bookings) {
       bookingChargeLines: safeSheetCell_(JSON.stringify(charges.bookingChargeLines), 1000)
     };
 
-    for (let d = new Date(arr); d < dep; d.setDate(d.getDate() + 1)) {
-      map[formatDate_(d) + '|' + b.roomId + '|' + b.unitId] = occ;
+    const nights = [];
+    for (let d = new Date(arr); d < dep; d.setDate(d.getDate() + 1)) nights.push(formatDate_(d));
+
+    // Κράτηση χωρίς μονάδα (unitId 0/κενό): τοποθετείται μετά, σε ελεύθερη μονάδα του ίδιου τύπου.
+    if (!Number(b.unitId)) {
+      unassigned.push({ roomId: String(b.roomId), nights: nights, occ: occ });
+      return;
     }
+    nights.forEach(function(n) { map[n + '|' + b.roomId + '|' + b.unitId] = occ; });
   });
 
+  unassigned.forEach(function(u) { placeUnassignedBooking_(map, u.roomId, u.nights, u.occ); });
   return map;
+}
+
+// Το Beds24 μπορεί να δεχτεί κράτηση χωρίς να ορίσει μονάδα. Χωρίς αυτό, όλες οι
+// μονάδες του τύπου θα φαίνονταν ελεύθερες. Προτιμά μονάδα ελεύθερη όλες τις νύχτες,
+// αλλιώς πιάνει όποια είναι ελεύθερη κάθε νύχτα.
+function placeUnassignedBooking_(map, roomId, nights, occ) {
+  const unitIds = UNITS.filter(function(u) { return u.roomId === roomId; }).map(function(u) { return u.unitId; });
+  if (!unitIds.length) {
+    console.warn('Κράτηση ' + occ.bookingId + ' χωρίς μονάδα για άγνωστο roomId ' + roomId);
+    return;
+  }
+  const isFree = function(unitId, night) { return !map[night + '|' + roomId + '|' + unitId]; };
+  const whole = unitIds.filter(function(unitId) {
+    return nights.every(function(n) { return isFree(unitId, n); });
+  })[0];
+
+  nights.forEach(function(n) {
+    const unitId = whole || unitIds.filter(function(id) { return isFree(id, n); })[0];
+    if (unitId) {
+      map[n + '|' + roomId + '|' + unitId] = occ;
+    } else {
+      console.warn('Κράτηση ' + occ.bookingId + ' χωρίς μονάδα: καμία ελεύθερη μονάδα ' + roomId + ' στις ' + n);
+    }
+  });
 }
 
 function buildBookingChargeSummary_(b) {
