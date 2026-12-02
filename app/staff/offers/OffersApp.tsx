@@ -195,6 +195,7 @@ export default function OffersApp() {
   const [subscribers, setSubscribers] = useState<Subscriber[] | null>(null);
   const [shareLang, setShareLang] = useState<Lang>("el");
   const [mailing, setMailing] = useState<{ key: string; title: string } | null>(null);
+  const [reloadToken, setReloadToken] = useState(0);
 
   const load = useCallback(async () => {
     setError("");
@@ -333,7 +334,11 @@ export default function OffersApp() {
 
         {tab === "offers" ? (
           <>
-            <PeriodOffersPanel />
+            <PeriodOffersPanel
+              onMail={(key, title) => setMailing({ key, title })}
+              campaignLine={(key) => <CampaignLine summary={data?.campaigns?.[key]} />}
+              reloadToken={reloadToken}
+            />
 
             <div className="mb-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-white p-4 shadow-sm">
               <div className="text-sm text-[#334155]">
@@ -592,7 +597,7 @@ export default function OffersApp() {
         )}
       </div>
       {mailing ? (
-        <OfferCampaignDrawer key={mailing.key} offerKey={mailing.key} title={mailing.title} onClose={() => setMailing(null)} onChanged={() => void load()} />
+        <OfferCampaignDrawer key={mailing.key} offerKey={mailing.key} title={mailing.title} onClose={() => setMailing(null)} onChanged={() => { void load(); setReloadToken((n) => n + 1); }} />
       ) : null}
     </main>
   );

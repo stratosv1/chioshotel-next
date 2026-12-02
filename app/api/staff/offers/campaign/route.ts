@@ -4,7 +4,7 @@ import { kickCampaignQueue } from "@/lib/crm/campaign-runner";
 import { cleanContent, getCampaign, getCampaignStatus, sendCampaignTest } from "@/lib/crm/campaigns";
 import type { EmailLanguage } from "@/lib/crm/email-design";
 import { getEmailSettings } from "@/lib/crm/guest-emails";
-import { getOfferCampaign, parseOfferKey, saveOfferCampaign, setOfferCampaignState, startOfferCampaign } from "@/lib/crm/offer-campaigns";
+import { getOfferCampaign, parseOfferKey, type OfferKind, saveOfferCampaign, setOfferCampaignState, startOfferCampaign } from "@/lib/crm/offer-campaigns";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -18,7 +18,7 @@ const ok = (data: Record<string, unknown> = {}) => NextResponse.json({ ok: true,
 const fail = (error: string, status = 400) => NextResponse.json({ ok: false, error }, { status, headers });
 const isLanguage = (value: unknown): value is EmailLanguage => BULK_LANGUAGES.includes(value as EmailLanguage);
 
-async function view(kind: "plan" | "catalog", id: string) {
+async function view(kind: OfferKind, id: string) {
   const [data, settings] = await Promise.all([getOfferCampaign(kind, id), getEmailSettings()]);
   return data ? { ...data, testEmail: settings.testEmail } : null;
 }

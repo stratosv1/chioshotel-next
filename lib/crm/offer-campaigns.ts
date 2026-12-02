@@ -9,6 +9,10 @@ import { getPlanDeals } from "@/lib/offers/plan-deals";
 import { listAllOffers } from "@/lib/offers/store";
 import { isOfferLive } from "@/lib/offers/types";
 import { listLivePlanOffers } from "@/lib/pyrgos/plan-offers";
+import { listLivePeriodOffers } from "@/lib/offers/period-offers";
+import { categoriesLabel, kindNights, kindTitle, monthLabel } from "@/lib/offers/offer-labels";
+import { DEALS_PAGE_PATHS } from "@/lib/offers/catalog";
+import type { PeriodOffer } from "@/lib/offers/offer-pricing";
 
 // Offer campaigns (owner, 2026-11-28): every offer on /staff/offers — the catalog
 // offers and the room offers from the plan — can be emailed to chosen groups
@@ -23,11 +27,11 @@ function getSql() {
   return neon(url);
 }
 
-export type OfferKind = "plan" | "catalog";
+export type OfferKind = "plan" | "catalog" | "period";
 export const offerKey = (kind: OfferKind, id: string | number) => `${kind}:${id}`;
 
 export function parseOfferKey(value: unknown): { kind: OfferKind; id: string } | null {
-  const match = /^(plan|catalog):([A-Za-z0-9-]{1,40})$/.exec(String(value ?? ""));
+  const match = /^(plan|catalog|period):([A-Za-z0-9-]{1,40})$/.exec(String(value ?? ""));
   return match ? { kind: match[1] as OfferKind, id: match[2] } : null;
 }
 
@@ -95,6 +99,48 @@ function catalogTexts(language: EmailLanguage, title: string, description: strin
   };
 }
 
+// Weekend / weekday offers by month (owner, 2026-12-02). The button opens the deals page
+// (with UTM tags) at the offer, whose button leads to the AI Room Finder with the reduced price.
+const PERIOD_WORDS: Record<EmailLanguage, { when: string; months: string; rooms: string }> = {
+  el: { when: "Πότε", months: "Μήνες", rooms: "Δωμάτια" },
+  en: { when: "When", months: "Months", rooms: "Rooms" },
+  tr: { when: "Ne zaman", months: "Aylar", rooms: "Odalar" },
+};
+
+function periodTexts(language: EmailLanguage, offer: PeriodOffer): Omit<CampaignText, "buttonUrl"> {
+  const months = offer.months.map((month) => monthLabel(month, language)).join(", ");
+  const when = kindTitle(offer.kind, language);
+  const nights = kindNights(offer.kind, language);
+  const rooms = categoriesLabel(offer.categories, language);
+  if (language === "el") {
+    return {
+      subject: `−${offer.discount}% ${offer.kind === "weekend" ? "τα Σαββατοκύριακα" : "τις καθημερινές"} · ${months}`,
+      heading: `${when} στον Κάμπο της Χίου με −${offer.discount}%`,
+      body: `Στο Voulamandis House σάς προσφέρουμε έκπτωση ${offer.discount}% στις ${nights} (${rooms.toLocaleLowerCase("el-GR")}), για: ${months}.\n\nΔιαλέξτε ημερομηνίες στο site μας και θα δείτε αμέσως την τελική, μειωμένη τιμή. Η έκπτωση ισχύει μόνο για απευθείας κρατήσεις.`,
+      buttonLabel: "Δείτε τιμές και διαθεσιμότητα",
+    };
+  }
+  if (language === "tr") {
+    return {
+      subject: `${when}: %${offer.discount} indirim · ${months}`,
+      heading: `Sakız Kambos'ta ${when.toLocaleLowerCase("tr-TR")} %${offer.discount} indirimli`,
+      body: `${months} için Voulamandis House'ta ${nights} %${offer.discount} indirim sunuyoruz (${rooms.toLocaleLowerCase("tr-TR")}).\n\nWeb sitemizde tarihlerinizi seçin, indirimli son fiyatı hemen görün. İndirim yalnızca doğrudan rezervasyonlarda geçerlidir.`,
+      buttonLabel: "Fiyatları ve müsaitliği görün",
+    };
+  }
+  return {
+    subject: `${offer.discount}% off ${when.toLowerCase()} · ${months}`,
+    heading: `${when} in Kambos, Chios at ${offer.discount}% off`,
+    body: `For ${months}, Voulamandis House offers you ${offer.discount}% off ${nights} (${rooms.toLowerCase()}).\n\nPick your dates on our website and you will see the final, discounted price straight away. The discount is for direct bookings only.`,
+    buttonLabel: "See prices and availability",
+  };
+}
+
+function periodLink(id: number, language: EmailLanguage) {
+  const params = new URLSearchParams({ utm_source: "newsletter", utm_medium: "email", utm_campaign: `offer-period-${id}` });
+  return `${SITE_URL}${DEALS_PAGE_PATHS[language]}?${params.toString()}#offer-period-${id}`;
+}
+
 export type OfferDraft = { title: string; image: string; content: CampaignContent; offer: CampaignOffer; live: boolean };
 
 /** Builds the email for an offer in el / en / tr, straight from the offer. Null if the offer is gone. */
@@ -126,6 +172,36 @@ export async function buildOfferDraft(kind: OfferKind, id: string): Promise<Offe
     return {
       title: `Πλάνο · Δωμάτιο ${greek.room} · ${greek.from} → ${greek.to} · −${greek.discount}%`,
       image: absolute(greek.image),
+      content: cleanContent(content),
+      offer: { blocks },
+      live: true,
+    };
+  }
+
+  if (kind === "period") {
+    const offer = (await listLivePeriodOffers()).find((item) => String(item.id) === id);
+    if (!offer) return null;
+    for (const language of BULK_LANGUAGES) {
+      const words = PERIOD_WORDS[language];
+      content[language] = { ...periodTexts(language, offer), buttonUrl: periodLink(offer.id, language) };
+      blocks[language] = {
+        badge: badge(language, offer.discount),
+        rows: [
+          { label: words.when, value: `${kindTitle(offer.kind, language)} · ${kindNights(offer.kind, language)}` },
+          { label: words.months, value: offer.months.map((month) => monthLabel(month, language)).join(", ") },
+          { label: words.rooms, value: categoriesLabel(offer.categories, language) },
+        ],
+        price: null,
+        code: null,
+      };
+    }
+    const single = offer.categories.length === 1 ? offer.categories[0] : null;
+    const image = single
+      ? roomDefaults(({ economy: "economy-double", first_floor: "first-floor-double", ground_floor: "ground-floor-double", apartment: "family-apartment" } as const)[single], "el").image
+      : "/images/rooms/double-triple-room.jpg";
+    return {
+      title: `${kindTitle(offer.kind, "el")} · ${offer.months.map((month) => monthLabel(month, "el")).join(", ")} · −${offer.discount}%`,
+      image: absolute(image),
       content: cleanContent(content),
       offer: { blocks },
       live: true,
@@ -166,6 +242,7 @@ export async function isOfferStillLive(key: string) {
   const parsed = parseOfferKey(key);
   if (!parsed) return true;
   if (parsed.kind === "plan") return (await listLivePlanOffers()).some((offer) => String(offer.id) === parsed.id);
+  if (parsed.kind === "period") return (await listLivePeriodOffers()).some((offer) => String(offer.id) === parsed.id);
   const stored = (await listAllOffers()).find((offer) => String(offer.id) === parsed.id);
   return Boolean(stored && isOfferLive(stored));
 }

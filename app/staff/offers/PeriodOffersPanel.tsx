@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
 
 // Weekend / weekday offers by month (owner, 2026-12-02). Saved offers show at once on the
 // deals pages (7 languages) and the AI Room Finder quotes the reduced price.
@@ -61,7 +61,17 @@ const emptyDraft = (): Draft => ({ kind: "weekend", months: [], categories: [], 
 const chip = (on: boolean) =>
   `min-h-10 rounded-full border px-3.5 text-sm font-bold transition ${on ? "border-[#5443c9] bg-[#5443c9] text-white" : "border-[#cfd9e4] bg-white text-[#334155]"}`;
 
-export default function PeriodOffersPanel() {
+export default function PeriodOffersPanel({
+  onMail,
+  campaignLine,
+  reloadToken = 0,
+}: {
+  /** Opens the email campaign drawer for an offer (key "period:<id>"). */
+  onMail?: (key: string, title: string) => void;
+  /** Shows whether the offer has been emailed, to whom, how far along. */
+  campaignLine?: (key: string) => ReactNode;
+  reloadToken?: number;
+} = {}) {
   const [offers, setOffers] = useState<PeriodOffer[]>([]);
   const [today, setToday] = useState(() => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date()));
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -84,7 +94,7 @@ export default function PeriodOffersPanel() {
       .then((r) => r.json())
       .then(apply)
       .catch(() => setError("Δεν φορτώθηκαν οι προσφορές Σαββατοκύριακου / καθημερινών."));
-  }, [apply]);
+  }, [apply, reloadToken]);
 
   const months = useMemo(() => monthChoices(today), [today]);
 
@@ -254,8 +264,19 @@ export default function PeriodOffersPanel() {
                 <p className="text-sm text-[#5b6b80]">
                   {offer.months.map(shortMonth).join(", ")} · {offer.categories.length ? offer.categories.map((c) => CATEGORY_LABEL[c]).join(", ") : "όλα τα δωμάτια"}
                 </p>
+                {campaignLine ? campaignLine(`period:${offer.id}`) : null}
               </div>
               <div className="flex flex-wrap gap-2">
+                {offer.live && onMail ? (
+                  <button
+                    type="button"
+                    disabled={busy}
+                    onClick={() => onMail(`period:${offer.id}`, `${KIND_LABEL[offer.kind].title} · ${offer.months.map(shortMonth).join(", ")} · −${offer.discount}%`)}
+                    className="rounded-full bg-[#5443c9] px-4 py-1.5 text-sm font-black text-white shadow-sm"
+                  >
+                    ✉️ Αποστολή σε πελάτες
+                  </button>
+                ) : null}
                 <button
                   type="button"
                   disabled={busy}
