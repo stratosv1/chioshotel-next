@@ -46,12 +46,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Use Node.js 22
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22
+
+      - name: Test the script before uploading
+        if: github.event_name == 'push' || inputs.action == 'push'
+        run: node apps-script/test/test.js
 
       - name: Configure clasp
         env:
