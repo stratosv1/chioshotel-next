@@ -75,8 +75,8 @@ const SUBJECTS: Subject[] = [
         links: [],
       },
       {
-        title: "Ανώμαλα ρήματα",
-        subtitle: "100 ρήματα σε ομάδες των 10, με προφορά, ασκήσεις και επανάληψη των λαθών σου.",
+        title: "Verb Quest · Ανώμαλα ρήματα",
+        subtitle: "10 διαστημικές αποστολές με 100 ρήματα, γραπτά boss και αστέρια.",
         href: "/sideris/agglika/anomala-rimata",
         links: [],
       },
