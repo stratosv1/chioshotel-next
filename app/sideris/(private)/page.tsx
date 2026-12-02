@@ -74,6 +74,12 @@ const SUBJECTS: Subject[] = [
         href: "/sideris/agglika/lexeis",
         links: [],
       },
+      {
+        title: "Ανώμαλα ρήματα",
+        subtitle: "100 ρήματα σε ομάδες των 10, με προφορά, ασκήσεις και επανάληψη των λαθών σου.",
+        href: "/sideris/agglika/anomala-rimata",
+        links: [],
+      },
     ],
   },
   {
