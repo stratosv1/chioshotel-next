@@ -61,6 +61,46 @@ const legacyRedirects: Record<string, string> = {
   // ~65k hits in Rank Math — likely an old ad/link destination. Send to rooms.
   "/elementor-landing-page-4251": "/chios-rooms/",
 
+  // GA4 404 report (Jan 1 – Dec 3, 2026): URLs still returning 404 when
+  // re-checked live on 2026-12-03. Each points straight at its final page.
+  "/en/chios/chios-beaches/agia-fotia-beach": "/chios/chios-beaches/agia-fotia-beach/",
+  "/en/chios/chios-beaches/salagona-beach": "/chios/chios-beaches/salagona-beach/",
+  "/en/chios/chios-beaches/lefkathia-beach": "/chios/chios-beaches/lefkathia-beach/",
+  "/en/chios/chios-villages/chios-pyrgi": "/chios/chios-villages/chios-pyrgi/",
+  "/en/chios/chios-villages/armolia-chios": "/chios/chios-villages/armolia-chios/",
+  "/en/chios/chios-villages/olympi-chios": "/chios/chios-villages/olympoi-chios/",
+  "/en/chios/chios-museums/chios-byzantine-museum": "/chios/chios-museums/chios-byzantine-museum/",
+  "/en/chios/chios-activities/greek-language": "/greek-language-courses-chios/",
+  "/en/chios/chios-activities/the-ignitable-chios-hiking": "/chios-hiking/",
+  "/en/chios/rocket-war-of-chios": "/rocket-war-chios/",
+  "/en/chios-rooms/standard-double-room": "/chios-rooms/standard-double-room/",
+  "/en/contact": "/voulamandis-house-contact-us-form-fill-in-the-form/",
+  "/es/habitaciones-en-chios/playa-de-agia-dynami-el-tesoro-escondido-de-la-isla-de-quios":
+    "/es/playas-chios/playa-agia-dynami/",
+  "/tr/sakiz-adasi-plaji": "/tr/sakiz-adasi-plajlari/",
+  "/tr/sakiz-adasi-plaji/agia-dynami-plaji": "/tr/sakiz-adasi-plajlari/agia-dynami-plaji/",
+  "/tr/chios-odalari/lefkathia": "/tr/sakiz-adasi-plajlari/lefkathia-plaji/",
+  "/tr/welcome-tr": "/tr/welcome/",
+  "/el/chios/chios-kampos": "/el/chios/kampos-chios/",
+  "/el/el-2": "/el/",
+  "/kambos-history": "/chios/kampos-chios/",
+  "/about": "/",
+  "/about-us": "/",
+  "/spiti": "/el/",
+  "/epikoinwnia": "/el/epikoinonia-voulamandis-house/",
+  "/kontakt": "/de/kontaktieren-voulamandis-house/",
+  "/contatti": "/it/contattaci-voulamandis-house/",
+  "/contacto": "/es/contacta-con-voulamandis-house/",
+  // Typed-by-hand typos of internal/tool pages
+  "/STAFF": "/staff/",
+  "/ataff": "/staff/",
+  "/sraff": "/staff/",
+  "/TRIP-PLANNER": "/trip-planner/",
+  "/trip-plannet": "/trip-planner/",
+  "/ai assistant": "/ai-assistant/",
+  "/mixaliss": "/mixalis/",
+  "/ormi": "/mixalis/ormi/",
+
   // GA4 404 report (Sep 19 – Oct 16, 2026): old WP-era URLs still receiving visits
   "/en/chios-hotels-voulamandis-house": "/",
   "/chios-hotels-voulamandis-house": "/",
