@@ -42,8 +42,34 @@ export function ConsentAnalytics({ language: _language }: { language: LanguageCo
             window['ga-disable-${GA_ID}'] = true;
           }
           window.dataLayer = window.dataLayer || [];
-          function gtag(){dataLayer.push(arguments);}
+          // Bot filter: automated visits (thousands per day from data-centre
+          // and proxy IPs) load "/" and leave within a second without any
+          // input. Hold every GA hit in a local queue and only hand it to
+          // gtag.js once the visitor shows a human signal (scroll, mouse,
+          // touch, key) or keeps the tab visible for a few seconds.
+          var vhGaHuman = false;
+          var vhGaQueue = [];
+          var vhGaEvents = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'wheel', 'keydown'];
+          function gtag(){
+            if (vhGaHuman) { dataLayer.push(arguments); } else { vhGaQueue.push(arguments); }
+          }
           window.gtag = window.gtag || gtag;
+          function vhGaRelease(){
+            if (vhGaHuman) return;
+            vhGaHuman = true;
+            for (var i = 0; i < vhGaQueue.length; i++) dataLayer.push(vhGaQueue[i]);
+            vhGaQueue = [];
+            vhGaEvents.forEach(function (name) { window.removeEventListener(name, vhGaRelease, true); });
+          }
+          vhGaEvents.forEach(function (name) {
+            window.addEventListener(name, vhGaRelease, { capture: true, passive: true });
+          });
+          var vhGaVisibleMs = 0;
+          var vhGaTimer = window.setInterval(function () {
+            if (vhGaHuman) { window.clearInterval(vhGaTimer); return; }
+            if (document.visibilityState === 'visible') vhGaVisibleMs += 1000;
+            if (vhGaVisibleMs >= 8000) { window.clearInterval(vhGaTimer); vhGaRelease(); }
+          }, 1000);
           gtag('js', new Date());
           gtag('config', '${GA_ID}', { send_page_view: false });
         `}
