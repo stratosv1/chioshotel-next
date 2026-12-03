@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { IRREGULAR_VERBS, matchesVerbForm, type IrregularVerb } from "@/lib/sideris/irregular-verbs";
 import { readStore, shuffle, speak, writeStore } from "./speak";
 
@@ -8,13 +8,13 @@ const SIZE = 10;
 const PROGRESS = "sideris:irregular-verbs:progress:v1";
 const STARS = "sideris:irregular-verbs:stars:v1";
 const MISSIONS = ["Εκτόξευση", "Σεληνιακή βάση", "Κόκκινος πλανήτης", "Ζώνη αστεροειδών", "Δίας", "Δαχτυλίδια του Κρόνου", "Παγωμένος γίγαντας", "Ποσειδώνας", "Πέρα από τον Ήλιο", "Τελικός γαλαξίας"];
+const ICONS = ["🚀", "🌙", "🔴", "☄️", "🪐", "💫", "🧊", "🌊", "☀️", "🌌"];
 const GROUPS = MISSIONS.map((_, i) => IRREGULAR_VERBS.slice(i * SIZE, (i + 1) * SIZE));
-const panel = "rounded-3xl border border-[#354568] bg-[#141f38] p-5 sm:p-7";
-const button = "min-h-11 rounded-xl border border-[#526284] px-4 py-2 font-bold text-white hover:bg-[#263758] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#69ebde] disabled:opacity-40";
-const primary = "min-h-11 rounded-xl bg-[#69ebde] px-5 py-2 font-extrabold text-[#0c2630] hover:bg-[#a1fff1] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
-const field = "mt-1 w-full rounded-xl border border-[#526284] bg-[#0c1528] px-3 py-2.5 text-white focus-visible:outline-2 focus-visible:outline-[#69ebde]";
 const fields = ["past", "participle"] as const;
-const labels = { past: "Past Simple", participle: "Past Participle" };
+const labels = { base: "Base form", past: "Past Simple", participle: "Past Participle" };
+const ring = "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2f5d8a]";
+const primary = `min-h-12 rounded-2xl bg-[#2f5d8a] px-6 py-3 text-base font-bold text-white transition hover:bg-[#24496d] ${ring}`;
+const ghost = `min-h-12 rounded-2xl border border-black/15 bg-white px-5 py-3 text-base font-semibold text-[#2c2825] transition hover:bg-[#f7f4ef] ${ring}`;
 
 type Progress = Record<string, boolean>;
 type Phase = "launch" | "boss" | "review";
@@ -31,6 +31,7 @@ export function IrregularVerbTrainer() {
   const [stars, setStars] = useState<number[]>([]);
   const [round, setRound] = useState<Round | null>(null);
   const nextId = useRef(0);
+  const top = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setProgress(readStore<Progress>(PROGRESS, {}));
@@ -39,9 +40,11 @@ export function IrregularVerbTrainer() {
 
   const missed = IRREGULAR_VERBS.filter((verb) => progress[verb.base] === false);
   const known = IRREGULAR_VERBS.filter((verb) => progress[verb.base] === true).length;
+  const nextMission = MISSIONS.findIndex((_, i) => !stars.includes(i));
 
   function start(mission: number, phase: Phase, verbs = GROUPS[mission]) {
     setRound({ mission, phase, verbs: shuffle(verbs), id: nextId.current++ });
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   function record(verb: IrregularVerb, correct: boolean) {
@@ -51,43 +54,85 @@ export function IrregularVerbTrainer() {
   }
 
   function earnStar(mission: number) {
-    const saved = readStore<number[]>(STARS, stars);
-    const next = [...new Set([...saved, mission])];
+    const next = [...new Set([...readStore<number[]>(STARS, stars), mission])];
     writeStore(STARS, next);
     setStars(next);
   }
 
-  if (round) {
-    return <Flight key={round.id} round={round} start={start} record={record} earnStar={earnStar} exit={() => setRound(null)} />;
-  }
-
   return (
-    <section className={panel} aria-labelledby="mission-heading">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="mission-heading" className="text-2xl font-black">Διάλεξε αποστολή</h2>
-        <p className="font-bold text-[#ffd77a]">★ {stars.length} / {MISSIONS.length} αστέρια</p>
-      </div>
-      <p className="mt-1 text-sm text-[#bbcbe6]">{known} / {IRREGULAR_VERBS.length} ρήματα σωστά στην τελευταία γραπτή προσπάθεια</p>
-      <ol className="mt-5 grid gap-2 sm:grid-cols-2">
-        {MISSIONS.map((name, i) => {
-          const verbs = GROUPS[i];
-          return (
-            <li key={name}>
-              <button type="button" className={button + " flex w-full items-center gap-3 text-left"} onClick={() => start(i, "launch")}>
-                <span aria-hidden="true" className="grid size-8 shrink-0 place-items-center rounded-full bg-[#31466d] text-[#94fff3]">{i + 1}</span>
-                <span className="flex-1">{name} <small lang="en" className="block font-medium text-[#bbcbe6]">{verbs[0].base}–{verbs.at(-1)?.base}</small></span>
-                {stars.includes(i) && <span className="text-[#ffd77a]" aria-label="Αποστολή ολοκληρωμένη">★</span>}
+    <div ref={top} className="scroll-mt-4">
+      {round ? (
+        <Flight key={round.id} round={round} start={start} record={record} earnStar={earnStar} exit={() => setRound(null)} />
+      ) : (
+        <section aria-labelledby="mission-heading">
+          <div className="grid gap-3 sm:grid-cols-3">
+            <Stat value={`${stars.length}/${MISSIONS.length}`} label="αστέρια" tone="text-[#b7791f]" />
+            <Stat value={`${known}/${IRREGULAR_VERBS.length}`} label="ρήματα τα ξέρεις" tone="text-[#2f7a4f]" />
+            <Stat value={String(missed.length)} label="θέλουν επανάληψη" tone="text-[#b5562a]" />
+          </div>
+
+          <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <h2 id="mission-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">Οι 10 αποστολές</h2>
+              <p className="mt-1 text-[#6f665f]">10 ρήματα η καθεμία. Πρώτα ζέσταμα με επιλογές, μετά το boss: γράφεις μόνος σου.</p>
+            </div>
+            {nextMission >= 0 && (
+              <button type="button" className={primary} onClick={() => start(nextMission, "launch")}>
+                Συνέχισε · {MISSIONS[nextMission]} →
               </button>
-            </li>
-          );
-        })}
-      </ol>
-      {missed.length > 0 && (
-        <button type="button" className={primary + " mt-5"} onClick={() => start(0, "review", shuffle(missed).slice(0, SIZE))}>
-          Αποστολή διάσωσης · {missed.length} για επανάληψη
-        </button>
+            )}
+          </div>
+
+          <ol className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {MISSIONS.map((name, i) => {
+              const verbs = GROUPS[i];
+              const done = verbs.filter((v) => progress[v.base] === true).length;
+              const star = stars.includes(i);
+              return (
+                <li key={name}>
+                  <button type="button" onClick={() => start(i, "launch")}
+                    className={`flex h-full w-full flex-col rounded-3xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${ring} ${star ? "border-[#e2b26a]" : "border-black/10"}`}>
+                    <span className="flex items-center justify-between">
+                      <span aria-hidden="true" className="text-3xl">{ICONS[i]}</span>
+                      <span className={`text-2xl ${star ? "text-[#d69e2e]" : "text-black/15"}`} aria-label={star ? "Ολοκληρώθηκε" : undefined}>★</span>
+                    </span>
+                    <span className="mt-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#857261]">Αποστολή {i + 1}</span>
+                    <span className="mt-0.5 text-lg font-semibold leading-snug">{name}</span>
+                    <span lang="en" className="mt-1 text-sm text-[#6f665f]">{verbs[0].base} – {verbs.at(-1)?.base}</span>
+                    <span className="mt-auto pt-4">
+                      <span className="block h-1.5 overflow-hidden rounded-full bg-[#ece4da]">
+                        <span className="block h-full rounded-full bg-[#2f7a4f]" style={{ width: `${done * 10}%` }} />
+                      </span>
+                      <span className="mt-1 block text-xs text-[#857a70]">{done}/10 σωστά</span>
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+
+          <div className="mt-6 flex flex-wrap gap-3">
+            {missed.length > 0 && (
+              <button type="button" className={primary + " bg-[#b5562a] hover:bg-[#86391a]"} onClick={() => start(0, "review", shuffle(missed).slice(0, SIZE))}>
+                🛟 Αποστολή διάσωσης · {missed.length} λάθη
+              </button>
+            )}
+            <button type="button" className={ghost} onClick={() => start(-1, "review", shuffle(IRREGULAR_VERBS).slice(0, SIZE))}>
+              🎲 10 τυχαία ρήματα
+            </button>
+          </div>
+        </section>
       )}
-    </section>
+    </div>
+  );
+}
+
+function Stat({ value, label, tone }: { value: string; label: string; tone: string }) {
+  return (
+    <div className="rounded-3xl border border-black/10 bg-white px-5 py-4 shadow-sm">
+      <p className={`text-3xl font-bold tracking-tight ${tone}`}>{value}</p>
+      <p className="text-sm text-[#6f665f]">{label}</p>
+    </div>
   );
 }
 
@@ -106,7 +151,8 @@ function Flight({ round, start, record, earnStar, exit }: {
   const launch = round.phase === "launch";
   const finished = !verb;
   const count = round.verbs.length;
-  const title = round.phase === "review" ? "Αποστολή διάσωσης" : MISSIONS[round.mission];
+  const title = round.mission < 0 ? "🎲 Τυχαία ρήματα" : round.phase === "review" ? "🛟 Αποστολή διάσωσης" : `${ICONS[round.mission]} ${MISSIONS[round.mission]}`;
+  const wonStar = round.phase === "boss" && !misses.length;
 
   useEffect(() => { heading.current?.focus(); }, [index]);
 
@@ -119,38 +165,52 @@ function Flight({ round, start, record, earnStar, exit }: {
   }
 
   return (
-    <section className={panel}>
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button type="button" className={button} onClick={exit}>← Χάρτης</button>
-        {!finished && <p className="text-sm font-bold text-[#ffd77a]">Σερί · {streak}</p>}
+    <section className="rounded-[2rem] border border-black/10 bg-white px-4 py-5 shadow-sm sm:px-10 sm:py-8">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <button type="button" className={`rounded-xl px-2 py-1 font-semibold text-[#5f5045] hover:underline ${ring}`} onClick={exit}>← Αποστολές</button>
+        {!finished && (
+          <p className="flex items-center gap-4 text-sm font-semibold text-[#6f665f]">
+            <span>{launch ? "Ζέσταμα" : round.phase === "boss" ? "Boss · γράψε τα" : "Επανάληψη"}</span>
+            <span>{index + 1}/{count}</span>
+            <span className={streak >= 3 ? "text-[#b5562a]" : ""}>🔥 {streak}</span>
+          </p>
+        )}
       </div>
-      <h2 ref={heading} tabIndex={-1} className="mt-4 text-2xl font-black focus:outline-none">
-        {finished ? (round.phase === "boss" && !misses.length ? "★ Κέρδισες αστέρι!" : "Ο γύρος τελείωσε!") : title}
+
+      <div className="mt-3 flex gap-1" aria-hidden="true">
+        {round.verbs.map((item, i) => (
+          <span key={item.base} className={"h-2 flex-1 rounded-full transition " + (i < index ? (misses.includes(item) ? "bg-[#e08a63]" : "bg-[#2f7a4f]") : i === index ? "bg-[#2f5d8a]" : "bg-[#ece4da]")} />
+        ))}
+      </div>
+
+      <h2 ref={heading} tabIndex={-1} className="mt-6 text-center text-xl font-semibold tracking-tight focus:outline-none sm:text-2xl">
+        {finished ? (wonStar ? "Κέρδισες αστέρι!" : "Ο γύρος τελείωσε!") : title}
       </h2>
+
       {finished ? (
-        <div className="mt-3 space-y-4">
-          <p>Πέτυχες {count - misses.length} από τα {count} ρήματα.</p>
-          {launch && <p>Ώρα για το boss. Γράψε και τους δύο τύπους κάθε ρήματος από μνήμης.</p>}
-          {!launch && !!misses.length && <p>Κάνε μια αποστολή διάσωσης με όσα σε δυσκόλεψαν.</p>}
-          <div className="flex flex-wrap gap-2">
-            {launch && <button className={primary} type="button" onClick={() => start(round.mission, "boss")}>Παίξε το boss</button>}
+        <div className="sx-pop mx-auto mt-4 max-w-xl text-center">
+          <p className="text-6xl" aria-hidden="true">{wonStar ? "⭐" : misses.length ? "💪" : "🎉"}</p>
+          <p className="mt-3 text-2xl font-bold">{count - misses.length} / {count} σωστά</p>
+          <p className="mt-2 text-[#6f665f]">
+            {launch ? "Ωραίο ζέσταμα. Τώρα το boss: γράψε και τους δύο τύπους κάθε ρήματος από μνήμης."
+              : misses.length ? "Μια ακόμη γρήγορη βόλτα στα λάθη και τα έχεις." : "Τέλειο, καθαρό γύρισμα."}
+          </p>
+          {!!misses.length && (
+            <ul className="mt-4 flex flex-wrap justify-center gap-2">
+              {misses.map((v) => <li key={v.base} lang="en" className="rounded-full bg-[#f8e9e0] px-3 py-1 text-sm font-semibold text-[#86391a]">{v.base} → {v.past} → {v.participle}</li>)}
+            </ul>
+          )}
+          <div className="mt-6 flex flex-wrap justify-center gap-3">
+            {launch && <button className={primary} type="button" onClick={() => start(round.mission, "boss")}>Παίξε το boss →</button>}
             {!launch && !!misses.length && <button className={primary} type="button" onClick={() => start(round.mission, "review", misses)}>Ξανά στα λάθη</button>}
-            {round.phase === "review" && !misses.length && <button className={button} type="button" onClick={exit}>Πίσω στις αποστολές</button>}
             {round.phase === "boss" && round.mission + 1 < MISSIONS.length && !misses.length && (
-              <button className={primary} type="button" onClick={() => start(round.mission + 1, "launch")}>Επόμενη αποστολή</button>
+              <button className={primary} type="button" onClick={() => start(round.mission + 1, "launch")}>Επόμενη αποστολή →</button>
             )}
+            <button className={ghost} type="button" onClick={exit}>Πίσω στις αποστολές</button>
           </div>
         </div>
       ) : (
-        <>
-          <div className="mt-3 flex items-center justify-between gap-2 text-sm font-bold text-[#bbcbe6]">
-            <span>{launch ? "Ζέσταμα · διάλεξε τύπο" : "Γράψε τους τύπους από μνήμης"}</span><span>{index + 1} / {count}</span>
-          </div>
-          <div className="mt-2 flex gap-1" aria-hidden="true">
-            {round.verbs.map((item, i) => <span key={item.base} className={"h-2 flex-1 rounded-full " + (i <= index ? "bg-[#69ebde]" : "bg-[#354568]")} />)}
-          </div>
-          <Challenge key={verb.base} verb={verb} launch={launch} target={fields[index % fields.length]} advance={advance} />
-        </>
+        <Challenge key={verb.base + index} verb={verb} launch={launch} target={fields[index % fields.length]} advance={advance} />
       )}
     </section>
   );
@@ -163,6 +223,10 @@ function Challenge({ verb, launch, target, advance }: {
   advance: (correct: boolean) => void;
 }) {
   const [result, setResult] = useState<boolean | null>(null);
+  const [picked, setPicked] = useState<string | null>(null);
+  const [typed, setTyped] = useState<Record<string, boolean>>({});
+  const first = useRef<HTMLInputElement>(null);
+  const next = useRef<HTMLButtonElement>(null);
   const [options] = useState(() => {
     if (!launch) return [];
     const answer = verb[target];
@@ -171,48 +235,156 @@ function Challenge({ verb, launch, target, advance }: {
     return shuffle([answer, ...[...wrong].filter((value) => !matchesVerbForm(value, answer)).slice(0, 3)]);
   });
 
+  useEffect(() => { if (!launch) first.current?.focus(); }, [launch]);
+  useEffect(() => { if (result !== null) next.current?.focus(); }, [result]);
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (result !== null) {
-      advance(result);
-      return;
-    }
+    if (result !== null) return advance(result);
     const form = new FormData(event.currentTarget);
-    setResult(fields.every((key) => matchesVerbForm(String(form.get(key) ?? ""), verb[key])));
+    const marks = Object.fromEntries(fields.map((key) => [key, matchesVerbForm(String(form.get(key) ?? ""), verb[key])]));
+    setTyped(marks);
+    setResult(fields.every((key) => marks[key]));
+  }
+
+  function choose(option: string) {
+    setPicked(option);
+    setResult(option === verb[target]);
+  }
+
+  function tile(key: "base" | typeof fields[number]) {
+    const isBase = key === "base";
+    const asked = !isBase && (launch ? key === target : true);
+    const ok = launch ? result : typed[key];
+    const tone = !asked || result === null ? "border-black/10 bg-[#faf7f2]"
+      : ok ? "border-[#2f7a4f] bg-[#e8f3ec]" : "border-[#c4572d] bg-[#fbebe3]";
+    return (
+      <div key={key} className={`flex min-w-0 flex-col rounded-2xl border-2 px-2 py-3 text-center transition sm:px-4 sm:py-5 ${tone}`}>
+        <span lang="en" className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#857261] sm:text-xs">{labels[key]}</span>
+        {isBase ? (
+          <span lang="en" className="mt-2 break-words text-2xl font-bold tracking-tight text-[#24496d] sm:text-5xl">{verb.base}</span>
+        ) : !asked || result !== null ? (
+          <span lang="en" className={`mt-2 break-words text-xl font-bold tracking-tight sm:text-4xl ${asked && !ok ? "text-[#2f7a4f]" : ""}`}>
+            {verb[key]}
+          </span>
+        ) : launch ? (
+          <span className="mt-2 text-2xl font-bold text-[#2f5d8a] sm:text-5xl" aria-hidden="true">?</span>
+        ) : (
+          <input ref={key === "past" ? first : undefined} lang="en" name={key} aria-label={labels[key]} placeholder="…"
+            autoComplete="off" autoCapitalize="none" autoCorrect="off" spellCheck={false}
+            className="mt-2 w-full min-w-0 rounded-xl border border-black/15 bg-white px-2 py-2 text-center text-lg font-bold focus-visible:outline-2 focus-visible:outline-[#2f5d8a] sm:text-3xl" />
+        )}
+      </div>
+    );
   }
 
   return (
-    <form onSubmit={submit} className="mt-5 space-y-4">
-      <div className="rounded-2xl bg-[#202f50] px-5 py-5">
-        <h3 lang="en" className="text-4xl font-black tracking-tight text-[#94fff3]">{verb.base}</h3>
-        <p className="mt-1 text-[#d3def1]">{verb.meaning}</p>
+    <form onSubmit={submit} className="sx-pop mx-auto mt-5 max-w-4xl">
+      <p className="text-center text-lg text-[#6f665f]">{verb.meaning}</p>
+
+      <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-4">
+        {tile("base")}
+        {tile("past")}
+        {tile("participle")}
       </div>
-      {launch ? (
+
+      {launch && (
         <>
-          <p className="font-bold">Ποιος είναι ο τύπος <span lang="en">{labels[target]}</span>;</p>
-          <div className="grid grid-cols-2 gap-2">
-            {options.map((option) => (
-              <button key={option} lang="en" type="button" disabled={result !== null} className={button}
-                onClick={() => setResult(option === verb[target])}>{option}</button>
-            ))}
+          <p className="mt-6 text-center font-semibold">Ποιο είναι το <span lang="en">{labels[target]}</span>;</p>
+          <div className="mx-auto mt-3 grid max-w-2xl grid-cols-2 gap-3">
+            {options.map((option) => {
+              const right = result !== null && option === verb[target];
+              const wrongPick = result === false && option === picked;
+              return (
+                <button key={option} lang="en" type="button" disabled={result !== null} onClick={() => choose(option)}
+                  className={`min-h-14 rounded-2xl border-2 px-3 py-3 text-lg font-bold transition sm:text-xl ${ring} ${right ? "border-[#2f7a4f] bg-[#e8f3ec] text-[#1f5a39]" : wrongPick ? "border-[#c4572d] bg-[#fbebe3] text-[#86391a]" : "border-black/10 bg-white hover:border-[#2f5d8a] hover:bg-[#e6eef6] disabled:opacity-50"}`}>
+                  {option}
+                </button>
+              );
+            })}
           </div>
         </>
-      ) : (
-        <div className="grid gap-3 sm:grid-cols-2">
-          {fields.map((key) => <label key={key} className="font-bold">{labels[key]}
-            <input lang="en" name={key} className={field} readOnly={result !== null} autoComplete="off" autoCapitalize="none" spellCheck={false} />
-          </label>)}
-        </div>
       )}
-      {result !== null && (
-        <div role="status" className="rounded-2xl border border-[#526284] p-4">
-          <p className="font-black text-[#ffd77a]">{result ? "Σωστά! ✦" : "Δες τους τύπους και πες τους δυνατά."}</p>
-          <p lang="en" className="mt-1 break-words font-bold">{verb.base} → {verb.past} → {verb.participle}</p>
-          {verb.base === "read" && <p className="mt-1 text-sm">Ίδια γραφή, άλλη προφορά · /riːd/ – /red/ – /red/</p>}
-          <button type="button" className={button + " mt-3"} onClick={() => play(verb)}>Άκου την προφορά</button>
-        </div>
+
+      <div className="mt-6 flex min-h-12 flex-wrap items-center justify-center gap-3" role="status">
+        {result !== null && (
+          <>
+            <p className={`sx-bounce text-lg font-bold ${result ? "text-[#2f7a4f]" : "text-[#b5562a]"}`}>
+              {result ? "Σωστά! ✦" : "Σχεδόν! Πες τους δυνατά 3 φορές."}
+            </p>
+            <button type="button" className={ghost} onClick={() => play(verb)}>🔊 Άκου</button>
+          </>
+        )}
+        {(!launch || result !== null) && (
+          <button ref={next} className={primary} type="submit">{result === null ? "Έλεγχος" : "Συνέχεια →"}</button>
+        )}
+      </div>
+      {result !== null && verb.base === "read" && (
+        <p className="mt-2 text-center text-sm text-[#6f665f]">Ίδια γραφή, άλλη προφορά · /riːd/ – /red/ – /red/</p>
       )}
-      {(!launch || result !== null) && <button className={primary} type="submit">{result === null ? "Έλεγχος" : "Συνέχεια →"}</button>}
     </form>
+  );
+}
+
+export function VerbCheatSheet() {
+  const [query, setQuery] = useState("");
+  const rows = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return IRREGULAR_VERBS;
+    return IRREGULAR_VERBS.filter((v) => [v.base, v.past, v.participle, v.meaning].some((s) => s.toLowerCase().includes(q)));
+  }, [query]);
+
+  return (
+    <section aria-labelledby="cheat-heading" className="mt-14">
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h2 id="cheat-heading" className="text-2xl font-semibold tracking-tight sm:text-3xl">Σκονάκι · όλα τα ρήματα</h2>
+          <p className="mt-1 text-[#6f665f]">Πάτα 🔊 για να ακούσεις και τους τρεις τύπους.</p>
+        </div>
+        <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Ψάξε ρήμα ή σημασία…"
+          aria-label="Αναζήτηση ρήματος"
+          className="w-full rounded-2xl border border-black/15 bg-white px-4 py-3 sm:w-72 focus-visible:outline-2 focus-visible:outline-[#2f5d8a]" />
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-3">
+        {[
+          ["Base form", "I write every day.", "write"],
+          ["Past Simple", "Yesterday I wrote an email.", "wrote"],
+          ["Past Participle", "I have written three emails.", "written"],
+        ].map(([label, sentence, word]) => (
+          <p key={label} className="rounded-2xl bg-[#e6eef6] px-4 py-3 text-[#24496d]">
+            <span lang="en" className="block text-xs font-semibold uppercase tracking-[0.12em]">{label}</span>
+            <span lang="en">{sentence.split(word)[0]}<strong>{word}</strong>{sentence.split(word)[1]}</span>
+          </p>
+        ))}
+      </div>
+
+      <div className="mt-5 overflow-x-auto rounded-3xl border border-black/10 bg-white shadow-sm">
+        <table className="w-full border-collapse text-left">
+          <thead className="sticky top-0 bg-[#f7f4ef] text-xs uppercase tracking-[0.12em] text-[#857261]">
+            <tr>
+              {["Base form", "Σημασία", "Past Simple", "Past Participle", ""].map((label) => (
+                <th key={label} scope="col" className="px-4 py-3 font-semibold">{label}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((verb) => (
+              <tr key={verb.base} className="border-t border-black/5 even:bg-[#fcfaf7]">
+                <th scope="row" lang="en" className="px-4 py-2.5 font-bold text-[#24496d]">{verb.base}</th>
+                <td className="px-4 py-2.5 text-[#6f665f]">{verb.meaning}</td>
+                <td lang="en" className="px-4 py-2.5 font-semibold">{verb.past}</td>
+                <td lang="en" className="px-4 py-2.5 font-semibold">{verb.participle}</td>
+                <td className="px-2 py-1 text-right">
+                  <button type="button" onClick={() => play(verb)} aria-label={`Άκου ${verb.base}`}
+                    className={`rounded-xl px-2 py-1.5 hover:bg-[#e6eef6] ${ring}`}>🔊</button>
+                </td>
+              </tr>
+            ))}
+            {!rows.length && <tr><td colSpan={5} className="px-4 py-6 text-center text-[#6f665f]">Δεν βρέθηκε ρήμα.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }
