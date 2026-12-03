@@ -210,30 +210,33 @@ function Flight({ round, start, record, earnStar, exit }: {
           </div>
         </div>
       ) : (
-        <Challenge key={verb.base + index} verb={verb} launch={launch} target={fields[index % fields.length]} advance={advance} />
+        <Challenge key={verb.base + index} verb={verb} launch={launch} advance={advance} />
       )}
     </section>
   );
 }
 
-function Challenge({ verb, launch, target, advance }: {
+function Challenge({ verb, launch, advance }: {
   verb: IrregularVerb;
   launch: boolean;
-  target: typeof fields[number];
   advance: (correct: boolean) => void;
 }) {
   const [result, setResult] = useState<boolean | null>(null);
-  const [picked, setPicked] = useState<string | null>(null);
+  const [picked, setPicked] = useState<Partial<Record<typeof fields[number], string>>>({});
   const [typed, setTyped] = useState<Record<string, boolean>>({});
   const first = useRef<HTMLInputElement>(null);
   const next = useRef<HTMLButtonElement>(null);
   const [options] = useState(() => {
-    if (!launch) return [];
-    const answer = verb[target];
-    const other = verb[target === "past" ? "participle" : "past"].split(" / ")[0];
-    const wrong = new Set([other, verb.base, ...shuffle(IRREGULAR_VERBS).map((candidate) => candidate[target].split(" / ")[0])]);
-    return shuffle([answer, ...[...wrong].filter((value) => !matchesVerbForm(value, answer)).slice(0, 3)]);
+    if (!launch) return { past: [], participle: [] };
+    const build = (target: typeof fields[number]) => {
+      const answer = verb[target];
+      const other = verb[target === "past" ? "participle" : "past"].split(" / ")[0];
+      const wrong = new Set([other, verb.base, ...shuffle(IRREGULAR_VERBS).map((candidate) => candidate[target].split(" / ")[0])]);
+      return shuffle([answer, ...[...wrong].filter((value) => !matchesVerbForm(value, answer)).slice(0, 3)]);
+    };
+    return { past: build("past"), participle: build("participle") };
   });
+  const step = picked.past === undefined ? "past" : picked.participle === undefined ? "participle" : null;
 
   useEffect(() => { if (!launch) first.current?.focus(); }, [launch]);
   useEffect(() => { if (result !== null) next.current?.focus(); }, [result]);
@@ -247,23 +250,27 @@ function Challenge({ verb, launch, target, advance }: {
     setResult(fields.every((key) => marks[key]));
   }
 
-  function choose(option: string) {
-    setPicked(option);
-    setResult(option === verb[target]);
+  function choose(target: typeof fields[number], option: string) {
+    const next = { ...picked, [target]: option };
+    const marks = { ...typed, [target]: option === verb[target] };
+    setPicked(next);
+    setTyped(marks);
+    if (target === "participle") setResult(fields.every((key) => marks[key]));
   }
 
   function tile(key: "base" | typeof fields[number]) {
     const isBase = key === "base";
-    const asked = !isBase && (launch ? key === target : true);
-    const ok = launch ? result : typed[key];
-    const tone = !asked || result === null ? "border-black/10 bg-[#faf7f2]"
+    const asked = !isBase;
+    const answered = launch ? picked[key] !== undefined : result !== null;
+    const ok = typed[key];
+    const tone = !asked || !answered ? (launch && key === step ? "border-[#2f5d8a] bg-[#e6eef6]" : "border-black/10 bg-[#faf7f2]")
       : ok ? "border-[#2f7a4f] bg-[#e8f3ec]" : "border-[#c4572d] bg-[#fbebe3]";
     return (
       <div key={key} className={`flex min-w-0 flex-col rounded-2xl border-2 px-2 py-3 text-center transition sm:px-4 sm:py-5 ${tone}`}>
         <span lang="en" className="text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-[#857261] sm:text-xs">{labels[key]}</span>
         {isBase ? (
           <span lang="en" className="mt-2 break-words text-2xl font-bold tracking-tight text-[#24496d] sm:text-5xl">{verb.base}</span>
-        ) : !asked || result !== null ? (
+        ) : answered ? (
           <span lang="en" className={`mt-2 break-words text-xl font-bold tracking-tight sm:text-4xl ${asked && !ok ? "text-[#2f7a4f]" : ""}`}>
             {verb[key]}
           </span>
@@ -290,19 +297,27 @@ function Challenge({ verb, launch, target, advance }: {
 
       {launch && (
         <>
-          <p className="mt-6 text-center font-semibold">Ποιο είναι το <span lang="en">{labels[target]}</span>;</p>
-          <div className="mx-auto mt-3 grid max-w-2xl grid-cols-2 gap-3">
-            {options.map((option) => {
-              const right = result !== null && option === verb[target];
-              const wrongPick = result === false && option === picked;
-              return (
-                <button key={option} lang="en" type="button" disabled={result !== null} onClick={() => choose(option)}
-                  className={`min-h-14 rounded-2xl border-2 px-3 py-3 text-lg font-bold transition sm:text-xl ${ring} ${right ? "border-[#2f7a4f] bg-[#e8f3ec] text-[#1f5a39]" : wrongPick ? "border-[#c4572d] bg-[#fbebe3] text-[#86391a]" : "border-black/10 bg-white hover:border-[#2f5d8a] hover:bg-[#e6eef6] disabled:opacity-50"}`}>
+          {step && (
+            <p className="mt-6 text-center font-semibold">
+              {step === "past" ? "1/2 · " : "2/2 · "}Ποιο είναι το <span lang="en">{labels[step]}</span>
+              {step === "past" ? " (αόριστος)" : " (μετοχή παρακειμένου)"};
+            </p>
+          )}
+          {step && (
+            <div key={step} className="sx-pop mx-auto mt-3 grid max-w-2xl grid-cols-2 gap-3">
+              {options[step].map((option) => (
+                <button key={option} lang="en" type="button" onClick={() => choose(step, option)}
+                  className={`min-h-14 rounded-2xl border-2 border-black/10 bg-white px-3 py-3 text-lg font-bold transition hover:border-[#2f5d8a] hover:bg-[#e6eef6] sm:text-xl ${ring}`}>
                   {option}
                 </button>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          )}
+          {!step && fields.some((key) => !typed[key]) && (
+            <p className="mt-4 text-center text-[#6f665f]">
+              Διάλεξες: {fields.filter((key) => !typed[key]).map((key) => <span key={key} lang="en" className="mx-1 font-semibold text-[#b5562a] line-through">{picked[key]}</span>)}
+            </p>
+          )}
         </>
       )}
 
