@@ -231,6 +231,30 @@ export default function PlanBoard() {
     if (q.get("open")) setOpenId(q.get("open"));
   }, []);
   const [newBooking, setNewBooking] = useState<{ room: number; checkin: string; checkout?: string } | null>(null);
+
+  // Crosshair (owner, 2026-12-04): the hovered or chosen cell lights up its room row and its date
+  // column in the same soft tint as the cell hover, to check room and date at a glance. Done with a
+  // <style> tag (no React re-render on every mouse move).
+  const crossRef = useRef<HTMLStyleElement>(null);
+  const showCross = useCallback((room: number | null, day: string | null) => {
+    const el = crossRef.current;
+    if (!el) return;
+    const tint = "box-shadow:inset 0 0 0 999px rgba(84,67,201,.07)";
+    const rules: string[] = [];
+    if (room !== null) rules.push(`[data-pc-room="${room}"]{${tint}}`);
+    if (day) rules.push(`[data-pc-day="${day}"]{${tint}}`);
+    if (room !== null && day) rules.push(`[data-pc-room="${room}"][data-pc-day="${day}"]{box-shadow:inset 0 0 0 999px rgba(84,67,201,.14)}`);
+    el.textContent = rules.join("");
+  }, []);
+  // While choosing dates or filling a new booking, keep its room and check-in day marked.
+  const restCross = useCallback(() => {
+    if (newBooking) showCross(newBooking.room, newBooking.checkin);
+    else if (selRef.current) showCross(selRef.current.room, selRef.current.a);
+    else showCross(null, null);
+  }, [newBooking, showCross]);
+  useEffect(() => {
+    restCross();
+  }, [restCross]);
   // Open faults / jobs per room (Βλάβες & εργασίες) for a 🔧 badge next to the room name.
   const [roomTasks, setRoomTasks] = useState<Map<number, { count: number; urgent: boolean; titles: string[] }>>(new Map());
   useEffect(() => {
@@ -551,7 +575,8 @@ export default function PlanBoard() {
 
           {error && <p className="rounded-xl bg-[#fff4dc] px-4 py-3 text-sm font-semibold text-[#92400e]">{error}</p>}
 
-          <section aria-label="Πλάνο" className="overflow-x-auto rounded-2xl border border-[#e3e9f0] bg-white">
+          <style ref={crossRef} />
+          <section aria-label="Πλάνο" className="overflow-x-auto rounded-2xl border border-[#e3e9f0] bg-white" onPointerLeave={restCross}>
             <div style={{ width: gridWidth }} className={loading ? "opacity-60" : ""}>
               <div className="sticky top-0 z-20 flex border-b border-[#e3e9f0] bg-white">
                 <div style={{ width: ROOM_W }} className={`sticky left-0 z-30 flex items-end justify-between bg-white pb-2 text-xs font-bold text-[#5b6b80] ${narrow ? "px-1" : "px-3"}`}>
@@ -573,7 +598,7 @@ export default function PlanBoard() {
                   const countries = [...new Set(hol.map((h) => h.country))];
                   const holTitle = hol.map((h) => `${h.country === "GR" ? "Ελλάδα" : "Τουρκία"}: ${h.name}${h.note ? ` (${h.note})` : ""}`).join("\n");
                   return (
-                    <div key={d} style={{ width: W }} title={holTitle || undefined} className={`border-l py-1.5 text-center ${firstOfMonth ? "border-[#8b7cf0]" : "border-[#eef2f6]"} ${d === today ? "bg-[#ece9fd]" : outside ? "bg-[#f4f6f9] opacity-60" : ""} ${["Σάβ", "Κυρ"].includes(wd(d)) ? "text-[#5443c9]" : ""} ${hol.length ? "cursor-help" : ""}`}>
+                    <div key={d} data-pc-day={d} style={{ width: W }} title={holTitle || undefined} className={`border-l py-1.5 text-center ${firstOfMonth ? "border-[#8b7cf0]" : "border-[#eef2f6]"} ${d === today ? "bg-[#ece9fd]" : outside ? "bg-[#f4f6f9] opacity-60" : ""} ${["Σάβ", "Κυρ"].includes(wd(d)) ? "text-[#5443c9]" : ""} ${hol.length ? "cursor-help" : ""}`}>
                       <div className="text-[10px] font-bold uppercase text-[#5b6b80]">{firstOfMonth && W < 72 ? MONTHS[Number(d.slice(5, 7)) - 1] : wd(d)}</div>
                       <div className="text-sm font-black">{W < 72 ? Number(d.slice(8, 10)) : dm(d)}</div>
                       <div className="flex h-[12px] items-center justify-center gap-0.5" aria-label={holTitle || undefined}>
@@ -608,7 +633,7 @@ export default function PlanBoard() {
                       if (b) dropOnRoom(b, room.number);
                     }}
                   >
-                    <div style={{ width: ROOM_W }} title={narrow ? `${room.label} · ${room.categoryLabel}` : undefined} className={`sticky left-0 z-10 flex flex-col justify-center border-r border-[#e3e9f0] ${narrow ? "items-center px-1" : "px-3"} ${economy ? "bg-[#dff0fb]" : "bg-white"}`}>
+                    <div data-pc-room={room.number} style={{ width: ROOM_W }} title={narrow ? `${room.label} · ${room.categoryLabel}` : undefined} className={`sticky left-0 z-10 flex flex-col justify-center border-r border-[#e3e9f0] ${narrow ? "items-center px-1" : "px-3"} ${economy ? "bg-[#dff0fb]" : "bg-white"}`}>
                       {narrow ? (
                         <span className="text-base font-black leading-none">
                           {room.number}
@@ -641,15 +666,19 @@ export default function PlanBoard() {
                         <button
                           key={d}
                           type="button"
+                          data-pc-room={room.number}
+                          data-pc-day={d}
                           style={{ width: W }}
                           disabled={busy}
                           // Mouse/touch go through the drag selection; keyboard (detail 0) opens a booking directly.
                           onClick={(e) => e.detail === 0 && setNewBooking({ room: room.number, checkin: d })}
                           onPointerDown={(e) => {
+                            showCross(room.number, d);
                             if (busy || e.button !== 0) return;
                             setSel({ room: room.number, a: d, b: d });
                           }}
                           onPointerEnter={() => {
+                            showCross(room.number, d);
                             const s = selRef.current;
                             if (!s || s.room !== room.number || busy) return;
                             const lo = d < s.a ? d : s.a;
@@ -712,6 +741,7 @@ export default function PlanBoard() {
                             dragged.current = null;
                             setDragOver(null);
                           }}
+                          onPointerEnter={() => showCross(room.number, null)}
                           onClick={() => !resize && b.status !== "black" && setOpenId(b.id)}
                           title={`${b.firstName} ${b.lastName} · ${dm(b.checkin)}–${dm(b.checkout)} · ${b.channel}${b.notes ? ` · 📝 ${b.notes}` : ""}`}
                           style={{ left: ROOM_W + left * W + 2, width, top: 6, height: ROW_H - 12 }}
