@@ -3,6 +3,7 @@ import { getRoomDay, type RoomStay } from "@/lib/crm/room-day";
 import { listAttentionBookings } from "@/lib/crm/bookings-board";
 import { COMMISSION_RATE, ensureBookingsTable, type PyrgosChannel } from "./bookings";
 import { listOpenHolds, type HoldListItem } from "./holds";
+import { listOpenReminders, type ReminderListItem } from "./reminders";
 import {
   bedsText,
   getExtras,
@@ -60,6 +61,8 @@ export type TodayData = {
   // Owner (2026-11-26): upsell sales charged during stays (breakfast, marmalades), to watch them.
   upsells: { breakfast: UpsellSales; marmalade: UpsellSales };
   holds: HoldListItem[];
+  // Owner (2026-12-04): open reminders written on bookings («🔔 Υπενθύμιση» in the plan).
+  reminders: ReminderListItem[];
 };
 
 export type UpsellSales = { season: number; month: number; bookings: number; qty: number };
@@ -133,6 +136,10 @@ export async function getToday(day: string): Promise<TodayData> {
   const seasonFrom = `${seasonYear}-03-01`;
   const seasonTo = `${seasonYear}-11-01`;
 
+  const remindersPromise = listOpenReminders().catch((error) => {
+    console.error("[pyrgos] reminders failed", error);
+    return [] as ReminderListItem[];
+  });
   const holdsPromise = listOpenHolds().catch((error) => {
     console.error("[pyrgos] holds failed", error);
     return [] as HoldListItem[];
@@ -321,6 +328,7 @@ export async function getToday(day: string): Promise<TodayData> {
     missing,
     feed,
     holds: await holdsPromise,
+    reminders: await remindersPromise,
     month: { label: monthLabel, ...revenue(monthRows) },
     season: { label: `03–10/${seasonYear}`, ...revenue(seasonRows) },
     ahead: revenue(aheadRows),

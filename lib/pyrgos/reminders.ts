@@ -82,3 +82,42 @@ export async function deleteReminder(reminderId: number) {
   await logHistory(String(rows[0].booking_id), "Υπενθύμιση διαγράφηκε", String(rows[0].text), "ok");
   return String(rows[0].booking_id);
 }
+
+export type ReminderListItem = {
+  reminderId: number;
+  bookingId: string;
+  text: string;
+  due: string | null;
+  /** Date has come (today or earlier). */
+  overdue: boolean;
+  name: string;
+  room: number | null;
+  checkin: string;
+  checkout: string;
+};
+
+/** Every open reminder on a live booking, for «Σήμερα» (owner, 2026-12-04): due ones first. */
+export async function listOpenReminders(): Promise<ReminderListItem[]> {
+  await ensureRemindersTable();
+  const rows = (await getSql()`
+    select r.id, r.booking_id, r.text, to_char(r.due, 'YYYY-MM-DD') as due, p.first_name, p.last_name, p.room_number,
+      to_char(p.checkin, 'YYYY-MM-DD') as checkin, to_char(p.checkout, 'YYYY-MM-DD') as checkout
+    from public.pyrgos_booking_reminders r
+    join public.pyrgos_bookings p on p.booking_id = r.booking_id
+    where r.done_at is null and p.status in ('confirmed', 'new', 'request')
+    order by r.due nulls last, p.checkin, r.id
+    limit 60
+  `) as any[];
+  const today = athensToday();
+  return rows.map((row) => ({
+    reminderId: Number(row.id),
+    bookingId: String(row.booking_id),
+    text: String(row.text),
+    due: row.due ?? null,
+    overdue: row.due !== null && row.due <= today,
+    name: `${row.first_name ?? ""} ${row.last_name ?? ""}`.trim() || "Χωρίς όνομα",
+    room: row.room_number === null ? null : Number(row.room_number),
+    checkin: row.checkin,
+    checkout: row.checkout,
+  }));
+}

@@ -206,6 +206,44 @@ export default function TodayBoard() {
                   </ul>
                 </section>
               ) : null}
+              {data.reminders?.length ? (
+                <section
+                  aria-labelledby="reminders"
+                  className={`rounded-2xl border p-4 ${data.reminders.some((r) => r.overdue) ? "border-[#e8a0a0] bg-[#fff1f1]" : "border-[#f2c66d] bg-[#fffbeb]"}`}
+                >
+                  <h2 id="reminders" className="text-lg font-black">
+                    🔔 Υπενθυμίσεις κρατήσεων
+                    {data.reminders.some((r) => r.overdue) ? (
+                      <span className="ml-2 text-sm font-bold text-[#b42318]">{data.reminders.filter((r) => r.overdue).length} για σήμερα</span>
+                    ) : null}
+                  </h2>
+                  <ul className="mt-2 divide-y divide-[#f0dfc0] text-sm">
+                    {data.reminders.map((r) => (
+                      <li key={r.reminderId} className="flex flex-wrap items-center justify-between gap-2 py-2">
+                        <span className="min-w-0">
+                          <strong className="text-[#1f2a3c]">{r.text}</strong>
+                          <span className="block text-xs text-[#5b6b80]">
+                            {r.name} · {r.room ? roomName(r.room) : "χωρίς δωμάτιο"} · {shortDate(r.checkin)} → {shortDate(r.checkout)}
+                          </span>
+                        </span>
+                        <span className="flex items-center gap-2">
+                          {r.due ? (
+                            <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${r.overdue ? "bg-[#fde2e2] text-[#b42318]" : "bg-[#fdf0d2] text-[#7c4a03]"}`}>
+                              {r.overdue ? (r.due === data.day ? "Σήμερα" : `Από ${shortDate(r.due)}`) : shortDate(r.due)}
+                            </span>
+                          ) : null}
+                          <a
+                            href={`/staff/pyrgos/plano?open=${encodeURIComponent(r.bookingId)}&from=${r.checkin}`}
+                            className="min-h-9 rounded-full bg-[#e9e4fe] px-3 py-1.5 text-xs font-bold text-[#3b2f8a]"
+                          >
+                            Άνοιγμα
+                          </a>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null}
               <section aria-label="Σύνοψη ημέρας" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 <div className="rounded-2xl bg-[#ffe7bd] p-4 text-[#5a3a00]">
                   <div className="text-sm font-semibold opacity-85">Αφίξεις</div>
