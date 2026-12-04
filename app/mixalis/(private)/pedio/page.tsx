@@ -9,6 +9,7 @@ import { PosterCells, PosterRevisionNote } from "@/components/mixalis/ormi/Poste
 import { PedioGraphs } from "@/components/mixalis/pedio/PedioGraphs";
 import { PedioIntroEmbed } from "@/components/mixalis/pedio/PedioIntroEmbed";
 import { PedioKaratzikosClient } from "@/components/mixalis/pedio/PedioKaratzikosClient";
+import { PedioGavriilClient } from "@/components/mixalis/pedio/PedioGavriilClient";
 
 export const metadata: Metadata = {
   title: { absolute: "Ηλεκτρικό πεδίο · Τυπολόγιο · Physics Workspace" },
@@ -145,6 +146,9 @@ export default function PedioPage() {
             <a href="#diagrammata" className="shrink-0 rounded-full px-3 py-1.5 text-[#4d4138] hover:bg-[#f3efe8]">
               Διαγράμματα
             </a>
+            <a href="#kartes" className="shrink-0 rounded-full px-3 py-1.5 text-[#4d4138] hover:bg-[#f3efe8]">
+              Κίνηση φορτίου (καρτέλες)
+            </a>
             <a href="#karatzikos" className="shrink-0 rounded-full px-3 py-1.5 text-[#4d4138] hover:bg-[#f3efe8]">
               Μεθοδολογίες
             </a>
@@ -219,6 +223,8 @@ export default function PedioPage() {
 
         <PedioGraphs />
 
+        <PedioGavriilClient />
+
         <PedioKaratzikosClient />
 
         <section className="rounded-3xl border border-black/10 bg-white p-5 shadow-sm sm:p-8">
@@ -244,7 +250,7 @@ export default function PedioPage() {
             <Note tone="ok" title="Από πού είναι">
               Θεωρία: σχολικό βιβλίο Φυσικής Γενικής Παιδείας (ενότητες 1.2–1.5) και Σαββάλας (κεφάλαια 3–8). Οι αριθμοί των παραδειγμάτων είναι κυρίως
               από τις βασικές λυμένες ασκήσεις του Σαββάλα. Στο σχολικό βιβλίο η απόσταση των οπλισμών λέγεται ℓ, στον Σαββάλα και στον Καρατζίκο d. Η ενότητα «Μεθοδολογίες με κίνηση» (Κ1–Κ35) είναι από
-              το βοήθημα του Καρατζίκου (Ενότητα 7, σελ. 425–432 και 452–460· Ενότητα 8, σελ. 467–480 και 506–518).
+              το βοήθημα του Καρατζίκου (Ενότητα 7, σελ. 425–432 και 452–460· Ενότητα 8, σελ. 467–480 και 506–518). Οι «Συγκεντρωτικές καρτέλες» για την κίνηση φορτίου είναι του Κωνσταντίνου Γαβριήλ (S.T.E.A.M. Education), με δικές μας σημειώσεις και quiz.
             </Note>
           </div>
         </section>
