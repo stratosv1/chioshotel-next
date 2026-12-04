@@ -6,6 +6,7 @@ import { ensureBookingsTable } from "./bookings";
 import { deleteCharge, findCharge, insertCharge, logHistory, resolvePrice, saveMoney, type PriceMode } from "./ledger";
 import { freeRooms, getBookingDetail } from "./plan";
 import { closeHold, setHold } from "./holds";
+import { addReminder, deleteReminder, setReminderDone } from "./reminders";
 import { isCategoryChange, roomByNumber } from "./rooms";
 import { bedsText, getSql, saveExtras, type BedSetup } from "./store";
 
@@ -649,5 +650,33 @@ export async function holdConfirm(body: any) {
   if (!detail) throw new ActionError("Η κράτηση δεν βρέθηκε.", 404);
   const ids = detail.group.length > 1 ? detail.group.map((g) => g.id) : [id];
   for (const bookingId of ids) await closeHold(bookingId, "confirmed");
+  return { id };
+}
+
+// ---------- reminders on a booking (owner, 2026-12-04) ----------
+
+export async function reminderAdd(body: any) {
+  const id = clean(body.id, 20);
+  const text = clean(body.text, 300);
+  if (!text) throw new ActionError("Γράψε την υπενθύμιση.");
+  const due = /^\d{4}-\d{2}-\d{2}$/.test(String(body.due ?? "")) ? String(body.due) : null;
+  if (!(await getBookingDetail(id))) throw new ActionError("Η κράτηση δεν βρέθηκε.", 404);
+  await addReminder(id, text, due);
+  return { id };
+}
+
+export async function reminderDone(body: any) {
+  const reminderId = Number(body.reminderId);
+  if (!Number.isInteger(reminderId) || reminderId <= 0) throw new ActionError("Μη έγκυρη υπενθύμιση.");
+  const id = await setReminderDone(reminderId, body.done !== false);
+  if (!id) throw new ActionError("Η υπενθύμιση δεν βρέθηκε.", 404);
+  return { id };
+}
+
+export async function reminderRemove(body: any) {
+  const reminderId = Number(body.reminderId);
+  if (!Number.isInteger(reminderId) || reminderId <= 0) throw new ActionError("Μη έγκυρη υπενθύμιση.");
+  const id = await deleteReminder(reminderId);
+  if (!id) throw new ActionError("Η υπενθύμιση δεν βρέθηκε.", 404);
   return { id };
 }

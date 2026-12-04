@@ -3,6 +3,7 @@ import { ensureBookingsTable } from "./bookings";
 import { ensureLedgerTables, getCharges, getHistory, getMoney, type BookingCharge } from "./ledger";
 import { bedsText, getExtras, getSql } from "./store";
 import { getHolds, type Hold } from "./holds";
+import { getReminders, type Reminder } from "./reminders";
 import { listPlanOffers } from "./plan-offers";
 
 export type PlanBooking = {
@@ -39,13 +40,15 @@ export type PlanBooking = {
   charges: BookingCharge[];
   chargesTotal: number;
   hold: Hold | null;
+  /** Reminders on the booking (open first). */
+  reminders: Reminder[];
 };
 
 export type PlanCell = { room: number; day: string; price: number | null; closed: boolean };
 
 const num = (v: unknown) => (v === null || v === undefined || v === "" ? null : Number(v));
 
-function mapRow(row: any, extras: Map<string, any>, money: Map<string, any>, charges: Map<string, BookingCharge[]>, holds: Map<string, Hold>): PlanBooking {
+function mapRow(row: any, extras: Map<string, any>, money: Map<string, any>, charges: Map<string, BookingCharge[]>, holds: Map<string, Hold>, reminders: Map<string, Reminder[]>): PlanBooking {
   const id = String(row.booking_id);
   const ex = extras.get(id);
   const m = money.get(id);
@@ -83,6 +86,7 @@ function mapRow(row: any, extras: Map<string, any>, money: Map<string, any>, cha
     charges: charges.get(id) ?? [],
     chargesTotal: Math.round((charges.get(id) ?? []).reduce((sum, c) => sum + c.amount, 0) * 100) / 100,
     hold: holds.get(id) ?? null,
+    reminders: reminders.get(id) ?? [],
   };
 }
 
@@ -92,8 +96,18 @@ const COLUMNS = `booking_id, master_id, status, channel, room_number, to_char(ch
 
 async function enrich(rows: any[]) {
   const ids = rows.map((row) => String(row.booking_id));
-  const [extras, money, charges, holds] = await Promise.all([getExtras(ids), getMoney(ids), getCharges(ids), getHolds(ids)]);
-  return rows.map((row) => mapRow(row, extras, money, charges, holds));
+  const [extras, money, charges, holds, reminders] = await Promise.all([
+    getExtras(ids),
+    getMoney(ids),
+    getCharges(ids),
+    getHolds(ids),
+    // Reminders are extra: if their table fails, the plan still loads.
+    getReminders(ids).catch((error) => {
+      console.error("[pyrgos] reminders failed", error);
+      return new Map<string, Reminder[]>();
+    }),
+  ]);
+  return rows.map((row) => mapRow(row, extras, money, charges, holds, reminders));
 }
 
 export async function getPlan(from: string, to: string) {

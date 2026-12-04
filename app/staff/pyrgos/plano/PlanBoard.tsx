@@ -748,6 +748,15 @@ export default function PlanBoard() {
                           className={`absolute z-[5] flex flex-col justify-center overflow-hidden rounded-lg border px-2 text-left shadow-sm hover:brightness-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#5443c9] ${style.bar} ${b.hold ? "border-2 border-dashed border-[#b45309]" : ""} ${openId === b.id ? "ring-2 ring-[#1f2a3c]" : ""}`}
                         >
                           <span className="flex items-center gap-1 truncate text-xs font-black leading-tight">
+                            {openReminders(b).length ? (
+                              <span
+                                aria-label="έχει υπενθύμιση"
+                                title={openReminders(b).map((r) => `🔔 ${r.due ? `${dm(r.due)} · ` : ""}${r.text}`).join("\n")}
+                                className={`rounded-full px-1 leading-4 ${openReminders(b).some((r) => r.overdue) ? "bg-[#dc2626]" : "bg-[#fde68a]"}`}
+                              >
+                                🔔
+                              </span>
+                            ) : null}
                             {b.hold ? <span aria-label="σε αναμονή" title={`Σε αναμονή · υπενθύμιση ${dm(b.hold.remindOn)}`}>⏳</span> : null}
                             {b.masterId ? <span aria-label="μέρος group">🔗</span> : null}
                             {b.notes ? <span aria-label="έχει σημείωση">📝</span> : null}
@@ -1041,6 +1050,8 @@ function BookingPanel({
   const [form, setForm] = useState<any>(null);
   // Must stay above the early return below — hooks after it crash the panel (React #310).
   const [sendingConfirmation, setSendingConfirmation] = useState(false);
+  // «🔔 Υπενθύμιση» form, opened from the top-right button (owner, 2026-12-04).
+  const [reminderOpen, setReminderOpen] = useState(false);
   // Arrival time lives in the guest profile but is saved with the one main «Αποθήκευση» (owner, 2026-11-26).
   const [arrival, setArrival] = useState<{ time: string; details: string } | null>(null);
   const [arrivalInitial, setArrivalInitial] = useState<{ time: string; details: string } | null>(null);
@@ -1309,12 +1320,35 @@ function BookingPanel({
               <p className="mt-1.5 inline-block rounded-full bg-[#fff4dc] px-2.5 py-1 text-xs font-bold text-[#92400e]">⚠ Λείπει: {missing.join(", ")}</p>
             )}
           </div>
-          <button type="button" onClick={onClose} aria-label="Κλείσιμο" className="h-10 w-10 shrink-0 rounded-full bg-[#f4f7fa] text-xl">×</button>
+          <div className="flex shrink-0 items-center gap-2">
+            {b.status !== "black" && (
+              <button
+                type="button"
+                onClick={() => setReminderOpen(true)}
+                title="Πρόσθεσε υπενθύμιση σε αυτή την κράτηση"
+                className={`flex h-10 items-center gap-1.5 rounded-full px-3.5 text-sm font-black ${
+                  openReminders(b).length ? "bg-[#fde68a] text-[#7c4a03]" : "bg-[#f4f7fa] text-[#1f2a3c] hover:bg-[#ece9fd]"
+                }`}
+              >
+                🔔 Υπενθύμιση{openReminders(b).length ? ` · ${openReminders(b).length}` : ""}
+              </button>
+            )}
+            <button type="button" onClick={onClose} aria-label="Κλείσιμο" className="h-10 w-10 shrink-0 rounded-full bg-[#f4f7fa] text-xl">×</button>
+          </div>
         </div>
       </div>
 
       <div className="flex-1 space-y-4 overflow-y-auto p-4">
         {error && <p className="rounded-xl bg-[#fff4dc] px-3 py-2 text-sm font-semibold text-[#92400e]">{error}</p>}
+        {b.status !== "black" && (reminderOpen || b.reminders.length > 0) && (
+          <ReminderSection
+            b={b}
+            formOpen={reminderOpen}
+            setFormOpen={setReminderOpen}
+            onDone={async (text) => { await reload(); onChanged(text); }}
+            setError={setError}
+          />
+        )}
         {b.hold && <HoldSection b={b} onDone={async (text) => { await reload(); onChanged(text); }} setError={setError} />}
         {ota && (
           <p className="rounded-xl bg-[#fff8e8] px-3 py-2 text-xs font-semibold text-[#92400e]">
@@ -2474,6 +2508,138 @@ function NewBookingDialog({
         </div>
       </div>
     </div>
+  );
+}
+
+const openReminders = (b: Pick<PlanBooking, "reminders">) => (b.reminders ?? []).filter((r) => !r.done);
+
+/** Reminders on a booking (owner, 2026-12-04): text + optional date; ✓ when done. Internal only. */
+function ReminderSection({
+  b,
+  formOpen,
+  setFormOpen,
+  onDone,
+  setError,
+}: {
+  b: PlanBooking;
+  formOpen: boolean;
+  setFormOpen: (open: boolean) => void;
+  onDone: (text: string) => Promise<void>;
+  setError: (e: string) => void;
+}) {
+  const [text, setText] = useState("");
+  const [due, setDue] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => {
+    setText("");
+    setDue("");
+  }, [b.id]);
+  const run = async (body: Record<string, unknown>, done: string) => {
+    setBusy(true);
+    const json = await post(body);
+    setBusy(false);
+    if (!json.ok) {
+      setError(json.error || "Δεν αποθηκεύτηκε.");
+      return false;
+    }
+    await onDone(done);
+    return true;
+  };
+  const open = b.reminders.filter((r) => !r.done);
+  const done = b.reminders.filter((r) => r.done);
+  return (
+    <section className="rounded-2xl border border-[#f2c66d] bg-[#fffbeb] p-3 text-sm">
+      <div className="flex items-center justify-between gap-2">
+        <p className="font-black">🔔 Υπενθυμίσεις</p>
+        {!formOpen && (
+          <button type="button" onClick={() => setFormOpen(true)} className="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#7c4a03] shadow-sm">
+            + Νέα
+          </button>
+        )}
+      </div>
+
+      {formOpen && (
+        <form
+          className="mt-2 grid gap-2 sm:grid-cols-[1fr_9.5rem]"
+          onSubmit={async (e) => {
+            e.preventDefault();
+            if (!text.trim()) return;
+            if (await run({ action: "reminder_add", id: b.id, text, due: due || null }, "Μπήκε υπενθύμιση")) {
+              setText("");
+              setDue("");
+              setFormOpen(false);
+            }
+          }}
+        >
+          <input
+            autoFocus
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            maxLength={300}
+            placeholder="π.χ. να ζητήσω προκαταβολή, κούνια στο δωμάτιο"
+            className={input}
+            aria-label="Υπενθύμιση"
+          />
+          <input type="date" value={due} onChange={(e) => setDue(e.target.value)} className={input} aria-label="Ημερομηνία (προαιρετικά)" title="Ημερομηνία (προαιρετικά)" />
+          <div className="flex gap-2 sm:col-span-2">
+            <button type="submit" disabled={busy || !text.trim()} className="min-h-10 flex-1 rounded-full bg-[#7c4a03] px-4 text-sm font-bold text-white disabled:opacity-50">
+              {busy ? "Αποθήκευση…" : "Καταχώρηση"}
+            </button>
+            <button type="button" onClick={() => setFormOpen(false)} className="min-h-10 rounded-full bg-white px-4 text-sm font-bold text-[#5b6b80]">
+              Άκυρο
+            </button>
+          </div>
+        </form>
+      )}
+
+      {open.length > 0 && (
+        <ul className="mt-2 space-y-1.5">
+          {open.map((r) => (
+            <li key={r.id} className={`flex items-start gap-2 rounded-xl bg-white px-2.5 py-2 ${r.overdue ? "ring-1 ring-[#e8a0a0]" : ""}`}>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run({ action: "reminder_done", reminderId: r.id, done: true }, "Η υπενθύμιση έγινε ✓")}
+                aria-label="Έγινε"
+                title="Έγινε"
+                className="mt-0.5 h-6 w-6 shrink-0 rounded-full border-2 border-[#c9a24a] bg-white hover:bg-[#fef3c7]"
+              />
+              <div className="min-w-0 flex-1">
+                <p className="font-semibold text-[#1f2a3c]">{r.text}</p>
+                {r.due && <p className={`text-xs font-bold ${r.overdue ? "text-[#b42318]" : "text-[#7c4a03]"}`}>{r.overdue ? "⚠ " : ""}{dm(r.due)}</p>}
+              </div>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => run({ action: "reminder_remove", reminderId: r.id }, "Η υπενθύμιση διαγράφηκε")}
+                aria-label="Διαγραφή υπενθύμισης"
+                title="Διαγραφή"
+                className="shrink-0 px-1 text-[#8a97a8] hover:text-[#b42318]"
+              >
+                ×
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      {open.length === 0 && !formOpen && <p className="mt-1 text-xs text-[#5b6b80]">Καμία ανοιχτή υπενθύμιση.</p>}
+
+      {done.length > 0 && (
+        <details className="mt-2 text-xs text-[#5b6b80]">
+          <summary className="cursor-pointer font-semibold">Έγιναν ({done.length})</summary>
+          <ul className="mt-1 space-y-1">
+            {done.map((r) => (
+              <li key={r.id} className="flex items-center gap-2">
+                <span className="line-through">✓ {r.text}</span>
+                <button type="button" disabled={busy} onClick={() => run({ action: "reminder_done", reminderId: r.id, done: false }, "Η υπενθύμιση άνοιξε ξανά")} className="font-bold text-[#7c4a03] underline">
+                  ξανά
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </section>
   );
 }
 
