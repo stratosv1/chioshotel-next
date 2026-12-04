@@ -55,7 +55,10 @@ jobs:
 
       - name: Test the script before uploading
         if: github.event_name == 'push' || inputs.action == 'push'
-        run: node apps-script/test/test.js
+        run: |
+          node apps-script/test/test.js
+          # The site's own producer must still build the same rows (see lib/booking-core).
+          node --experimental-strip-types apps-script/test/parity.mts
 
       - name: Configure clasp
         env:

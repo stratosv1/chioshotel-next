@@ -4,6 +4,8 @@ import { scryptSync, timingSafeEqual } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import { BOOKING_CORE_DEALS_CACHE_TAG } from "@/lib/booking-core/cache-tags";
 import { runAvailabilityWatchCheck } from "@/lib/ai-assistant/availability-watch";
+import { fingerprintRows } from "@/lib/booking-core/beds24-producer";
+import { runShadowCheck } from "@/lib/booking-core/shadow";
 
 // After every successful sync, check Room Finder availability alerts against
 // the fresh inventory. Runs after the response, so the sync is never slowed.
@@ -396,6 +398,12 @@ async function syncBookingCore(request: NextRequest) {
       }, { headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" } });
     }
     const snapshot = received as CanonicalSnapshot;
+
+    // Side-by-side check before dropping the Apps Script (owner, 2026-12-04): after the response,
+    // build the same snapshot straight from Beds24 and compare. Writes only a summary setting.
+    if (source === PUSH_SOURCE) {
+      after(() => runShadowCheck(snapshot.rows, fingerprintRows(snapshot.rows as any)));
+    }
 
     await retryPendingPricingAlert(databaseUrl);
 
