@@ -137,6 +137,10 @@ assert.strictEqual(ctx.doPost({ parameter: { key: 'x' }, postData: { contents: '
 ctx.setupBeds24Webhook();
 assert.strictEqual(ctx.doPost({ parameter: { key: props.BEDS24_WEBHOOK_KEY }, postData: { contents: '{"action":"SYNC_ROOM","roomId":1}' } }).json().scheduled, true);
 ctx.runBeds24WebhookRefresh();
+// The leftover «runRefreshNow» trigger repairs the triggers itself and refreshes once.
+H.triggers.splice(0, H.triggers.length, { h: 'runRefreshNow' }, { h: 'refreshTurkishCache' });
+ctx.runRefreshNow();
+assert.deepStrictEqual(H.triggers.map(t => t.h), ['refreshSystem'], 'runRefreshNow installs refreshSystem and removes itself');
 ctx.setupTriggers();
 assert.deepStrictEqual(H.triggers.map(t => t.h), ['refreshSystem']);
 const h = get({ action: 'booking_core_health' });

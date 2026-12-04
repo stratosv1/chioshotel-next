@@ -1072,6 +1072,15 @@ function notModifiedSnapshot_(props, since) {
   });
 }
 
+// Το παλιό trigger «runRefreshNow» (κάθε 12 ώρες) έμεινε από την προηγούμενη έκδοση και έστελνε
+// email «Script function not found: runRefreshNow» (owner, 2026-12-04). Την επόμενη φορά που θα
+// τρέξει, στήνει τα σωστά triggers (refreshSystem κάθε 2 ώρες, σβήνει το ίδιο το runRefreshNow)
+// και κάνει ένα refresh. Μετά δεν ξανατρέχει ποτέ.
+function runRefreshNow() {
+  setupTriggers();
+  return refreshSystem();
+}
+
 // Το πολύ ένα αυτόματο refresh ανά 15 λεπτά από αποτυχημένα snapshots.
 function requestSelfHealRefresh_() {
   const cache = CacheService.getScriptCache();
