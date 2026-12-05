@@ -1,7 +1,9 @@
 // Η «Ύλη» ως μαθήματα: κάθε ενότητα του βιβλίου (και των σημειώσεων) με τις δικές της ερωτήσεις για το βήμα «Ελέγξου».
 // Μπαίνουν μόνο ερωτήσεις που απαντιούνται από το κείμενο της ίδιας ενότητας (όσες βασίζονται σε πηγή ή στις ερωτήσεις-απαντήσεις μένουν στην Εξάσκηση).
 // Οι αριθμοί δείχνουν θέσεις στους πίνακες MC_QUESTIONS, TF_STATEMENTS, FILL_ITEMS του history-data.
-import type { Civ } from "./history-types";
+import type { Civ, FillItem } from "./history-types";
+import { FILL_ITEMS } from "./history-data";
+import { SECTION_FILLS } from "./history-fills";
 
 export type LessonQuiz = { mc: number[]; tf: number[]; fill: number[] };
 
@@ -40,3 +42,14 @@ export const LESSON_QUIZ: Record<string, LessonQuiz> = {
   ys2: { mc: [60, 61], tf: [33, 34, 48], fill: [] },
   ys3: { mc: [59, 63, 64], tf: [49, 50], fill: [29] },
 };
+
+// Όλα τα «Συμπλήρωσε τα κενά»: πρώτα τα παλιά FILL_ITEMS (ίδιοι αριθμοί, ίδια κλειδιά «fill:i» στην πρόοδο),
+// μετά οι προτάσεις του βιβλίου ανά ενότητα (history-fills). Κάθε ενότητα παίρνει και τις δικές της στο LESSON_QUIZ.
+export const ALL_FILLS: FillItem[] = [...FILL_ITEMS];
+for (const [sec, list] of Object.entries(SECTION_FILLS)) {
+  const civ = sec[0] as Civ;
+  for (const text of list) {
+    const i = ALL_FILLS.push({ civ, text }) - 1;
+    (LESSON_QUIZ[sec] ??= { mc: [], tf: [], fill: [] }).fill.push(i);
+  }
+}

@@ -215,17 +215,26 @@ function StepRecall({ s, onNext }: { s: Section; onNext: () => void }) {
 
 type Q = { type: "mc" | "tf" | "fill"; i: number };
 
-function pickQuestions(id: string): Q[] {
+type CheckMode = "mix" | "fills";
+
+// «mix»: 5 ερωτήσεις, έως 3 από αυτές «συμπλήρωσε τα κενά» από το κείμενο της ενότητας.
+// «fills»: όλα τα κενά της ενότητας, ένα-ένα.
+function pickQuestions(id: string, mode: CheckMode): Q[] {
   const q = LESSON_QUIZ[id];
   if (!q) return [];
-  const all: Q[] = [...q.mc.map((i) => ({ type: "mc" as const, i })), ...q.tf.map((i) => ({ type: "tf" as const, i })), ...q.fill.map((i) => ({ type: "fill" as const, i }))];
-  return shuffle(all).slice(0, 3);
+  const fills: Q[] = shuffle(q.fill.map((i) => ({ type: "fill" as const, i })));
+  if (mode === "fills") return fills;
+  const others: Q[] = shuffle([...q.mc.map((i) => ({ type: "mc" as const, i })), ...q.tf.map((i) => ({ type: "tf" as const, i }))]);
+  const takeFills = fills.slice(0, Math.max(3, 5 - others.length));
+  return shuffle([...takeFills, ...others.slice(0, 5 - takeFills.length)]);
 }
 
 function StepCheck({ s, onPass, onReread, hasNext, onNextLesson }: { s: Section; onPass: () => void; onReread: () => void; hasNext: boolean; onNextLesson: () => void }) {
   const { miss, fixMiss } = useProgress();
   const [round, setRound] = useState(0);
-  const qs = useMemo(() => pickQuestions(s.id), [s.id, round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const [mode, setMode] = useState<CheckMode>("mix");
+  const qs = useMemo(() => pickQuestions(s.id, mode), [s.id, mode, round]); // eslint-disable-line react-hooks/exhaustive-deps
+  const fillCount = LESSON_QUIZ[s.id]?.fill.length ?? 0;
   const [n, setN] = useState(0);
   const [answered, setAnswered] = useState<boolean | null>(null);
   const [score, setScore] = useState(0);
@@ -243,6 +252,31 @@ function StepCheck({ s, onPass, onReread, hasNext, onNextLesson }: { s: Section;
     setScore(0);
     setAnswered(null);
   };
+  const switchMode = (m: CheckMode) => {
+    setMode(m);
+    again();
+  };
+  const modeTabs =
+    fillCount > 0 ? (
+      <div className="mb-4 flex flex-wrap gap-2" role="group" aria-label="Τρόπος ελέγχου">
+        {(
+          [
+            ["mix", "Γρήγορος έλεγχος (5)"],
+            ["fills", `Μόνο κενά από το κείμενο (${fillCount})`],
+          ] as const
+        ).map(([m, label]) => (
+          <button
+            key={m}
+            type="button"
+            aria-pressed={mode === m}
+            onClick={() => mode !== m && switchMode(m)}
+            className={`rounded-full border px-3.5 py-1.5 text-[13.5px] font-semibold transition ${mode === m ? "border-[#1d2a44] bg-[#1d2a44] text-white" : "border-[#d9d1c5] bg-white text-[#4a423c] hover:border-[#1d2a44]"}`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+    ) : null;
 
   if (qs.length === 0) {
     return (
@@ -257,6 +291,8 @@ function StepCheck({ s, onPass, onReread, hasNext, onNextLesson }: { s: Section;
 
   if (done) {
     return (
+      <div>
+        {modeTabs}
       <div className="sx-pop rounded-2xl bg-[#faf7f2] p-6 text-center">
         <p className="text-5xl" aria-hidden>
           {passed ? "🏛" : "📖"}
@@ -268,7 +304,8 @@ function StepCheck({ s, onPass, onReread, hasNext, onNextLesson }: { s: Section;
         <div className="mt-5 flex flex-wrap justify-center gap-2">
           {passed ? (
             <>
-              <Btn onClick={again}>Άλλες ερωτήσεις</Btn>
+              <Btn onClick={again}>{mode === "fills" ? "Ξανά τα κενά" : "Άλλες ερωτήσεις"}</Btn>
+              {mode === "mix" && fillCount > 0 && <Btn onClick={() => switchMode("fills")}>Όλα τα κενά ({fillCount})</Btn>}
               {hasNext && (
                 <Btn kind="primary" onClick={onNextLesson}>
                   Επόμενη ενότητα →
@@ -285,6 +322,7 @@ function StepCheck({ s, onPass, onReread, hasNext, onNextLesson }: { s: Section;
           )}
         </div>
       </div>
+      </div>
     );
   }
 
@@ -299,6 +337,7 @@ function StepCheck({ s, onPass, onReread, hasNext, onNextLesson }: { s: Section;
   };
   return (
     <div>
+      {modeTabs}
       <div className="mb-4 flex items-center gap-2" aria-label={`Ερώτηση ${n + 1} από ${qs.length}`}>
         {qs.map((_, j) => (
           <span key={j} className={`h-2 flex-1 rounded-full ${j < n ? "bg-[#2f7d4f]" : j === n ? "bg-[#1d2a44]" : "bg-[#e6dfd3]"}`} />
@@ -455,7 +494,7 @@ export function Study({ civ }: { civ: Civ | "all" }) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#857261]">Ύλη · σελ. 21–36</p>
           <h2 className="mt-1 font-serif text-2xl font-semibold tracking-tight sm:text-3xl">Μάθε την ύλη σε 3 βήματα</h2>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-[#6b625b] sm:text-base">
-            Μία ενότητα τη φορά: <b>διάβασε</b>, <b>πες τη από μνήμης</b>, <b>απάντησε σε 3 ερωτήσεις</b>. Με 2 στις 3 σωστές, η ενότητα παίρνει ✓.
+            Μία ενότητα τη φορά: <b>διάβασε</b>, <b>πες τη από μνήμης</b>, <b>απάντησε σε 5 ερωτήσεις</b>. Με 4 στις 5 σωστές, η ενότητα παίρνει ✓.
           </p>
         </div>
         <div className="min-w-[160px] text-right">
