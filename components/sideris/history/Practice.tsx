@@ -114,7 +114,7 @@ type Item =
   | { type: "fill"; key: string; civ: Civ; i: number }
   | { type: "match"; key: string; civ: Civ | "all"; data: ReturnType<typeof buildMatch> };
 
-function McView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
+export function McView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
   const q = MC_QUESTIONS[i];
   const order = useMemo(() => shuffle(q.options.map((_, j) => j)), [q]);
   const [pick, setPick] = useState<number | null>(null);
@@ -146,7 +146,7 @@ function McView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
   );
 }
 
-function TfView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
+export function TfView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
   const q = TF_STATEMENTS[i];
   const [pick, setPick] = useState<boolean | null>(null);
   return (
@@ -182,7 +182,7 @@ function TfView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
   );
 }
 
-function FillView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
+export function FillView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
   const parts = useMemo(() => parseBlanks(FILL_ITEMS[i].text), [i]);
   const blanks = parts.filter((p): p is { answers: string[] } => "answers" in p);
   const [vals, setVals] = useState<string[]>(() => blanks.map(() => ""));
