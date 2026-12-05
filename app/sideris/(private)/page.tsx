@@ -62,6 +62,28 @@ const SUBJECTS: Subject[] = [
     })),
   },
   {
+    key: "istoria",
+    name: "Ιστορία",
+    badge: "🏛",
+    accent: "bg-[#1d2a44] text-white",
+    soft: "bg-[#e6e9f1] text-[#1d2a44]",
+    lessons: [
+      {
+        title: "Κυκλαδικός, Μινωικός, Μυκηναϊκός πολιτισμός",
+        subtitle:
+          "Κεφ. 3–5 (σελ. 21–36): ύλη με κρυμμένες λέξεις, σύγκριση των τριών πολιτισμών, ερωτήσεις καθηγήτριας, πηγές, εξάσκηση, παγίδες και διαγώνισμα /20.",
+        href: "/sideris/istoria",
+        links: [
+          { label: "Ύλη", href: "/sideris/istoria#yli" },
+          { label: "Σύγκριση", href: "/sideris/istoria#sygkrisi" },
+          { label: "Πηγές", href: "/sideris/istoria#piges" },
+          { label: "Εξάσκηση", href: "/sideris/istoria#exaskisi" },
+          { label: "Διαγώνισμα", href: "/sideris/istoria#diagonisma" },
+        ],
+      },
+    ],
+  },
+  {
     key: "agglika",
     name: "Αγγλικά",
     badge: "EN",
