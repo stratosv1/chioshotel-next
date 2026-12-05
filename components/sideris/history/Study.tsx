@@ -30,7 +30,10 @@ function lessonsOf(civ: Civ | "all"): Lesson[] {
 
 /* ---------- Κείμενο: λέξεις-κλειδιά τονισμένες ή κρυμμένες ---------- */
 
-type Tok = { w: string; key: boolean; pre?: string; core?: string; post?: string; first?: boolean };
+type Tok = { w: string; key: boolean; ref?: boolean; pre?: string; core?: string; post?: string; first?: boolean };
+
+/** Παραπομπές του βιβλίου σε εικόνες/πηγές/χάρτες, π.χ. «(Εικόνα 1)»: μένουν στο κείμενο, αλλά διακριτικά. */
+const REF = /(\((?:Εικόνα|Εικόνες|Χάρτης|Πηγή|Ψηφιακό|ψηφιακό)[^)]*\))/;
 
 /** Λέξεις-κλειδιά: χρονολογίες/αριθμοί, ονόματα μέσα στην πρόταση, λέξεις σε «» και οι λέξεις των βασικών σημείων. */
 function tokenize(text: string, keys: string[]): Tok[] {
@@ -44,7 +47,8 @@ function tokenize(text: string, keys: string[]): Tok[] {
   let sentenceStart = true;
   let inQuote = false;
   const seen = new Set<string>();
-  return text.split(/(\s+)/).map((w) => {
+  return text.split(REF).flatMap((chunk): (string | Tok)[] => (REF.test(chunk) ? [{ w: chunk, key: false, ref: true }] : chunk.split(/(\s+)/))).map((w): Tok => {
+    if (typeof w !== "string") return w;
     if (/^\s+$/.test(w) || w === "") return { w, key: false };
     if (w === "•") return { w, key: false };
     const pre = w.match(/^[«(“"–-]*/)![0];
@@ -75,10 +79,11 @@ function Text({ s, mode }: { s: Section; mode: "read" | "cloze" }) {
 function Paragraph({ text, keys, mode }: { text: string; keys: string[]; mode: "read" | "cloze" }) {
   const toks = useMemo(() => tokenize(text, keys), [text, keys]);
   const [shown, setShown] = useState<Record<number, boolean>>({});
-  const isCaption = text.startsWith("(Εικόνες");
+  const isCaption = text.startsWith("(Λεζάντα");
   return (
     <p className={isCaption ? "text-sm italic leading-6 text-[#8a7d70]" : "text-[17px] leading-8 text-[#2c2825]"}>
       {toks.map((t, i) => {
+        if (t.ref) return <span key={i} className="whitespace-nowrap text-[13px] text-[#a0937f]">{t.w}</span>;
         if (!t.key || isCaption) return <span key={i}>{t.w}</span>;
         if (mode === "read") {
           // Στην ανάγνωση τονίζουμε μόνο την πρώτη φορά που εμφανίζεται κάθε λέξη, χωρίς τα σημεία στίξης.
