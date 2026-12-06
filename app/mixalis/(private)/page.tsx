@@ -107,6 +107,17 @@ const SUBJECTS: Subject[] = [
         links: [{ label: "Εισαγωγή", href: "/mixalis/pedio#eisagogi" }],
         pdf: "/mixalis/pedio-typologio-A4.pdf",
       },
+      {
+        title: "Βαρυτικό πεδίο · τυπολόγιο",
+        subtitle: "Νόμος Newton, ένταση g, δυναμικό, ταχύτητα διαφυγής, δορυφόροι, σύγκριση με το ηλεκτρικό και «ποιο εργαλείο πότε».",
+        href: "/mixalis/varytiko",
+        links: [
+          { label: "Ένταση g", href: "/mixalis/varytiko#k2" },
+          { label: "Δυναμικό", href: "/mixalis/varytiko#k3" },
+          { label: "Δορυφόροι", href: "/mixalis/varytiko#k5" },
+          { label: "Ποιο εργαλείο", href: "/mixalis/varytiko#k7" },
+        ],
+      },
     ],
   },
   {
