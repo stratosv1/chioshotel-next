@@ -7,11 +7,12 @@ import { Note } from "@/components/mixalis/omali/shared";
 import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
 import { VarytikoAnimationsClient } from "@/components/mixalis/varytiko/VarytikoAnimationsClient";
+import { DrillsClient, ProblemCasesClient, TestsClient, TheoryCasesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
 
 export const metadata: Metadata = {
   title: { absolute: "Βαρυτικό πεδίο · Τυπολόγιο · Physics Workspace" },
   description:
-    "Βαρυτικό πεδίο: θεωρία με κινούμενες διαφάνειες, τυπολόγιο 18 περιπτώσεων (νόμος Newton, ένταση g, δυναμικό, ταχύτητα διαφυγής, δορυφόροι) με κινούμενο σχέδιο και λυμένο παράδειγμα για καθεμία.",
+    "Βαρυτικό πεδίο σε 5 βήματα: θεωρία με κίνηση και τυπολόγιο, εύκολες ασκήσεις, περιπτώσεις ασκήσεων θεωρίας και προβλημάτων με κινούμενο σχέδιο (βιβλίο και Τράπεζα Θεμάτων) και 6 τεστ με χρονόμετρο.",
   robots: { index: false, follow: false },
 };
 
@@ -102,6 +103,27 @@ function withSubs(node: string): ReactNode {
   return parts.map((p, i) => (i % 2 ? <sub key={i}>{p}</sub> : p));
 }
 
+const STEPS = [
+  { n: 1, id: "theoria", label: "Θεωρία" },
+  { n: 2, id: "askiseis", label: "Εύκολες ασκήσεις" },
+  { n: 3, id: "periptoseis-theorias", label: "Περιπτώσεις θεωρίας" },
+  { n: 4, id: "periptoseis-provlimaton", label: "Περιπτώσεις προβλημάτων" },
+  { n: 5, id: "tests", label: "Τεστ" },
+];
+
+/** Μεγάλος τίτλος για κάθε ένα από τα 5 βήματα του μαθήματος. */
+function PartTitle({ n, id, title, text }: { n: number; id: string; title: string; text: string }) {
+  return (
+    <div id={id} className="scroll-mt-20 flex items-start gap-4 px-1 pt-6">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#2c2825] text-2xl font-bold text-white">{n}</span>
+      <div>
+        <h2 className="text-2xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+        <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">{text}</p>
+      </div>
+    </div>
+  );
+}
+
 const th = "border-b border-black/10 px-3 py-2 text-left font-semibold text-[#1c2433]";
 const td = "border-b border-black/5 px-3 py-2 align-top";
 
@@ -122,13 +144,25 @@ export default function VarytikoPage() {
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Φυσική Β΄ Λυκείου</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Βαρυτικό πεδίο</h1>
           <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#5c534c] sm:text-base">
-            Όλο το κεφάλαιο σε τρία βήματα. <b>1. Θεωρία με κίνηση:</b> 19 διαφάνειες που εξηγούν από την αρχή τι είναι το πεδίο, η ένταση, το δυναμικό, η
-            διαφυγή και οι δορυφόροι. <b>2. Τυπολόγιο:</b> 18 περιπτώσεις σε κουτάκια. <b>3. Κάθε κουτάκι με κίνηση:</b> πάτα ένα κουτάκι και θα σε πάει στο
-            κινούμενο σχέδιό του, με δεδομένα, βήματα, λύση και την παγίδα που πρέπει να προσέξεις. Σε κάθε ενότητα υπάρχει και ένα γρήγορο τεστ.
+            Όλο το κεφάλαιο σε <b>5 βήματα</b>, με τη σειρά: <b>1.</b> Θεωρία με κίνηση και τυπολόγιο. <b>2.</b> Απλές ασκήσεις για να μάθεις τους
+            τύπους. <b>3.</b> Οι περιπτώσεις των ασκήσεων θεωρίας. <b>4.</b> Οι περιπτώσεις των προβλημάτων. <b>5.</b> Τεστ με χρονόμετρο. Κάθε
+            περίπτωση εξηγείται μία φορά με κινούμενο σχέδιο, και από κάτω έχει τις ίδιες ασκήσεις του βιβλίου και της Τράπεζας Θεμάτων για εξάσκηση.
           </p>
         </header>
 
         <StudyBar lesson="varytiko" />
+
+        <nav className="sticky top-2 z-10 rounded-2xl border border-black/10 bg-white/90 p-2 shadow-sm backdrop-blur" aria-label="Τα 5 βήματα">
+          <div className="flex gap-1.5 overflow-x-auto text-sm font-semibold">
+            {STEPS.map((st) => (
+              <a key={st.id} href={`#${st.id}`} className="shrink-0 rounded-full px-3 py-1.5 text-[#4d4138] hover:bg-[#f3efe8]">
+                {st.n}. {st.label}
+              </a>
+            ))}
+          </div>
+        </nav>
+
+        <PartTitle n={1} id="theoria" title="Θεωρία" text="Πρώτα οι διαφάνειες με κίνηση, μετά το τυπολόγιο. Κάθε κουτάκι του τυπολογίου έχει δικό του κινούμενο σχέδιο με λυμένο παράδειγμα." />
 
         <section id="eisagogi" data-study-lesson="varytiko" data-study-id="eisagogi" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-3 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-end justify-between gap-3 px-2 pb-3 pt-1 sm:px-1">
@@ -193,7 +227,7 @@ export default function VarytikoPage() {
           </div>
         </section>
 
-        <nav className="sticky top-2 z-10 rounded-2xl border border-black/10 bg-white/90 p-2 shadow-sm backdrop-blur" aria-label="Ενότητες">
+        <nav className="rounded-2xl border border-black/10 bg-white p-2 shadow-sm" aria-label="Ενότητες του τυπολογίου">
           <div className="flex gap-1.5 overflow-x-auto text-sm font-semibold">
             {["Newton", "Ένταση g", "Δυναμικό & ΑΔΜΕ", "Διαφυγή", "Δορυφόροι"].map((name, i) => (
               <a key={name} href={`#enotita-${i + 1}`} className="shrink-0 rounded-full px-3 py-1.5 text-[#4d4138] hover:bg-[#f3efe8]">
@@ -329,6 +363,50 @@ export default function VarytikoPage() {
             </Note>
           </div>
         </section>
+
+        <PartTitle
+          n={2}
+          id="askiseis"
+          title="Απλές, εύκολες ασκήσεις"
+          text="Μία άσκηση για κάθε τύπο του κεφαλαίου, κάθε φορά με άλλο ζητούμενο. Γράψε το αποτέλεσμα και πάτα «Έλεγχος». Αν κολλήσεις, το κουτάκι του τυπολογίου σου θυμίζει τον τύπο."
+        />
+        <section className="rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
+          <DrillsClient />
+        </section>
+
+        <PartTitle
+          n={3}
+          id="periptoseis-theorias"
+          title="Οι περιπτώσεις των ασκήσεων θεωρίας"
+          text="Όλες οι ερωτήσεις θεωρίας του βιβλίου (10.7–10.67) και τα Θέματα Β της Τράπεζας, χωρισμένα σε 11 περιπτώσεις. Κάθε περίπτωση: τι ζητάει, τα δεδομένα, το πρόβλημα με κίνηση και η λύση εξηγημένη. Δίπλα, οι ίδιες ασκήσεις για εξάσκηση."
+        />
+        <section className="rounded-3xl border border-[#6a4c93]/30 bg-[#f7f3fb] p-4 sm:p-6">
+          <TheoryCasesClient />
+        </section>
+
+        <PartTitle
+          n={4}
+          id="periptoseis-provlimaton"
+          title="Οι περιπτώσεις των προβλημάτων"
+          text="Τα προβλήματα του βιβλίου (10.1–10.6, 10.68–10.98) και τα Θέματα Δ της Τράπεζας, χωρισμένα σε 14 περιπτώσεις. Ίδιος τρόπος: εξήγηση με κίνηση μία φορά, και μετά οι ίδιες ασκήσεις, για να δεις πολλά διαφορετικά προβλήματα."
+        />
+        <section className="rounded-3xl border border-[#1f6fd1]/30 bg-[#f1f6fd] p-4 sm:p-6">
+          <ProblemCasesClient />
+        </section>
+
+        <PartTitle
+          n={5}
+          id="tests"
+          title="Τεστ με χρονόμετρο"
+          text="2 εύκολα (15 λεπτά), 2 μέτρια (25 λεπτά) και 2 δύσκολα (40 λεπτά). Κάθε τεστ έχει Θέμα Β και Θέμα Δ, με ασκήσεις που δεν έχεις δει λυμένες πιο πάνω."
+        />
+        <section className="rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
+          <TestsClient />
+        </section>
+
+        <p className="pb-6 text-center text-xs text-[#857261]">
+          Πηγές: Καρατζίκος (θεωρία, μεθοδολογία, ερωτήσεις και ασκήσεις, σελ. 558–598) και Τράπεζα Θεμάτων Φυσικής Προσανατολισμού Β΄ Λυκείου (64 θέματα).
+        </p>
       </div>
     </main>
   );

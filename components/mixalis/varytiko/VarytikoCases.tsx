@@ -1,0 +1,43 @@
+"use client";
+
+import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
+import type { ECase } from "@/components/mixalis/pedio/kitE";
+import { PracticeList, type Practice } from "./Practice";
+import { THEORY_CASES } from "./cases-theoria";
+import { PROBLEM_CASES } from "./cases-problimata";
+
+const STUDY = { lesson: "varytiko", path: "/mixalis/varytiko" };
+
+function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }[]; accent: string }) {
+  return (
+    <div className="space-y-8">
+      <nav aria-label="Περιπτώσεις" className="flex flex-wrap gap-1.5">
+        {cases.map(({ c }) => (
+          <a
+            key={c.n}
+            href={`#k${c.n}`}
+            className="rounded-full border bg-white px-3 py-1 text-xs font-semibold hover:bg-[#f3efe8]"
+            style={{ borderColor: accent, color: accent }}
+            title={c.title}
+          >
+            {c.badge} · {c.kind}
+          </a>
+        ))}
+      </nav>
+      {cases.map(({ c, practice }) => (
+        <div key={c.n} className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+          <AnimCard data={c} accent={accent} study={STUDY} />
+          <PracticeList items={practice} accent={accent} />
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export function TheoryCases() {
+  return <CaseList cases={THEORY_CASES} accent="#6a4c93" />;
+}
+
+export function ProblemCases() {
+  return <CaseList cases={PROBLEM_CASES} accent="#1f6fd1" />;
+}
