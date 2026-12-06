@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { rich } from "@/components/mixalis/pedio/AnimCard";
 import { PRACTICE_STEPS, type Step } from "./steps-trapeza";
+import { describeSrc } from "./source";
 
 /**
  * «Ίδιες ασκήσεις» κάτω από κάθε περίπτωση: άλλες ασκήσεις του βιβλίου ή της
@@ -33,6 +34,15 @@ export function levelOf(p: Practice): 1 | 2 | 3 {
   return parts >= 3 ? 2 : 1;
 }
 
+/** Η λυμένη άσκηση της περίπτωσης (πάνω, με κίνηση). */
+export type Worked = { badge: string; src: string | null; href: string };
+
+/** Είδος: θεωρίας (πολλαπλή επιλογή), άσκηση ή πρόβλημα (Θέμα Δ). */
+export function kindOf(p: Practice): string {
+  if (p.options) return "Θεωρίας";
+  return levelOf(p) === 3 ? "Πρόβλημα" : "Άσκηση";
+}
+
 const LEVEL = {
   1: { label: "εύκολη", dots: "●", color: "#1f9d55", bg: "#e9f8ef" },
   2: { label: "μέτρια", dots: "●●", color: "#c9822f", bg: "#fdf3e6" },
@@ -41,22 +51,28 @@ const LEVEL = {
 
 const LETTERS = ["α", "β", "γ", "δ", "ε"];
 
-function PracticeItem({ p, n, accent }: { p: Practice; n: number; accent: string }) {
+function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: number; accent: string; siblings: Practice[]; worked?: Worked }) {
   const [picked, setPicked] = useState<number | null>(null);
   const [open, setOpen] = useState(false);
   const mc = p.options && p.correct !== undefined;
   const answered = picked !== null;
   const lv = LEVEL[levelOf(p)];
   const steps = p.steps ?? PRACTICE_STEPS[p.src];
+  const info = describeSrc(p.src);
+  const others = siblings.filter((q) => q !== p);
   return (
     <li className="rounded-2xl border border-black/10 bg-white px-4 py-3">
-      <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
-        <span>
-          Άσκηση {n} · {p.src}
+      <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <span className="uppercase tracking-[0.08em]" style={{ color: accent }}>
+          Άσκηση {n}
         </span>
-        <span className="rounded-full px-2 py-0.5 normal-case tracking-normal" style={{ color: lv.color, background: lv.bg }}>
+        <span className="rounded-full bg-[#eef1f6] px-2 py-0.5 text-[#3d4452]">{kindOf(p)}</span>
+        <span className="rounded-full px-2 py-0.5" style={{ color: lv.color, background: lv.bg }}>
           {lv.dots} {lv.label}
         </span>
+      </div>
+      <p className="mt-1 text-xs text-[#5b6577]">
+        <b>Πηγή:</b> {info.from} · <b>Αριθμός:</b> {info.num}
       </p>
       <p className="mt-1 text-[15px] leading-6 text-[#2c2825]">{rich(p.text)}</p>
       {mc ? (
@@ -121,11 +137,34 @@ function PracticeItem({ p, n, accent }: { p: Practice; n: number; accent: string
           {mc ? "Δείξε τη λύση χωρίς να απαντήσω" : "Δείξε τη λύση"}
         </button>
       )}
+      {worked || others.length ? (
+        <p className="mt-2 text-xs leading-5 text-[#5b6577]">
+          <b>Παρόμοιες:</b>{" "}
+          {worked ? (
+            <a href={worked.href} className="font-semibold underline underline-offset-2" style={{ color: accent }}>
+              λυμένη {worked.badge}
+              {worked.src ? ` (${describeSrc(worked.src).short})` : ""}
+            </a>
+          ) : null}
+          {worked && others.length ? " · " : null}
+          {others.map((q) => describeSrc(q.src).short).join(" · ")}
+        </p>
+      ) : null}
     </li>
   );
 }
 
-export function PracticeList({ items, accent, title = "Ίδιες ασκήσεις για εξάσκηση" }: { items: Practice[]; accent: string; title?: string }) {
+export function PracticeList({
+  items,
+  accent,
+  title = "Ίδιες ασκήσεις για εξάσκηση",
+  worked,
+}: {
+  items: Practice[];
+  accent: string;
+  title?: string;
+  worked?: Worked;
+}) {
   const [open, setOpen] = useState(false);
   if (!items.length) return null;
   // Από τις εύκολες προς τις δύσκολες, με σταθερή σειρά μέσα σε κάθε επίπεδο.
@@ -149,7 +188,7 @@ export function PracticeList({ items, accent, title = "Ίδιες ασκήσει
       {open ? (
         <ol className="mt-3 space-y-2.5">
           {sorted.map((p, i) => (
-            <PracticeItem key={p.src + i} p={p} n={i + 1} accent={accent} />
+            <PracticeItem key={p.src + i} p={p} n={i + 1} accent={accent} siblings={sorted} worked={worked} />
           ))}
         </ol>
       ) : null}
