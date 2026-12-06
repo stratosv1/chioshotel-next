@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { rich } from "@/components/mixalis/pedio/AnimCard";
+import { PRACTICE_STEPS, type Step } from "./steps-trapeza";
 
 /**
  * «Ίδιες ασκήσεις» κάτω από κάθε περίπτωση: άλλες ασκήσεις του βιβλίου ή της
@@ -17,7 +18,26 @@ export type Practice = {
   /** Η απάντηση (σύντομα) και η εξήγηση. */
   answer: string;
   why?: string;
+  /** Δυσκολία 1–3. Αν λείπει, βγαίνει από την άσκηση (βλ. levelOf). */
+  level?: 1 | 2 | 3;
+  /** Λύση βήμα-βήμα (αλλιώς από το PRACTICE_STEPS με κλειδί το src). */
+  steps?: Step[];
 };
+
+/** Θέμα Δ της Τράπεζας: δύσκολη. Πολλαπλή επιλογή: εύκολη. Τρία ή περισσότερα ερωτήματα: μέτρια. */
+export function levelOf(p: Practice): 1 | 2 | 3 {
+  if (p.level) return p.level;
+  if (/Θέμα 4|· 4\./.test(p.src)) return 3;
+  if (p.options) return 1;
+  const parts = p.text.match(/\((?:[αβγδε]|[1-4])\)/g)?.length ?? 0;
+  return parts >= 3 ? 2 : 1;
+}
+
+const LEVEL = {
+  1: { label: "εύκολη", dots: "●", color: "#1f9d55", bg: "#e9f8ef" },
+  2: { label: "μέτρια", dots: "●●", color: "#c9822f", bg: "#fdf3e6" },
+  3: { label: "δύσκολη", dots: "●●●", color: "#d9342b", bg: "#fcecea" },
+} as const;
 
 const LETTERS = ["α", "β", "γ", "δ", "ε"];
 
@@ -26,10 +46,17 @@ function PracticeItem({ p, n, accent }: { p: Practice; n: number; accent: string
   const [open, setOpen] = useState(false);
   const mc = p.options && p.correct !== undefined;
   const answered = picked !== null;
+  const lv = LEVEL[levelOf(p)];
+  const steps = p.steps ?? PRACTICE_STEPS[p.src];
   return (
     <li className="rounded-2xl border border-black/10 bg-white px-4 py-3">
-      <p className="text-xs font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
-        Άσκηση {n} · {p.src}
+      <p className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
+        <span>
+          Άσκηση {n} · {p.src}
+        </span>
+        <span className="rounded-full px-2 py-0.5 normal-case tracking-normal" style={{ color: lv.color, background: lv.bg }}>
+          {lv.dots} {lv.label}
+        </span>
       </p>
       <p className="mt-1 text-[15px] leading-6 text-[#2c2825]">{rich(p.text)}</p>
       {mc ? (
@@ -70,7 +97,20 @@ function PracticeItem({ p, n, accent }: { p: Practice; n: number; accent: string
       {open ? (
         <div className="mt-2 rounded-xl bg-[#ecf7f0] px-3 py-2 text-sm leading-6 text-[#245c3d]">
           <p className="font-semibold">{rich(p.answer)}</p>
-          {p.why ? <p className="mt-1 font-normal text-[#2c2825]">{rich(p.why)}</p> : null}
+          {steps ? (
+            <ol className="mt-2 space-y-1.5 text-[#2c2825]">
+              {steps.map((st, i) => (
+                <li key={i} className="flex gap-2">
+                  <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#1f9d55] text-[11px] font-bold text-white">{i + 1}</span>
+                  <span>
+                    <b>{rich(st.t)}.</b> {rich(st.b)}
+                  </span>
+                </li>
+              ))}
+            </ol>
+          ) : p.why ? (
+            <p className="mt-1 font-normal text-[#2c2825]">{rich(p.why)}</p>
+          ) : null}
         </div>
       ) : (
         <button
@@ -88,6 +128,9 @@ function PracticeItem({ p, n, accent }: { p: Practice; n: number; accent: string
 export function PracticeList({ items, accent, title = "Ίδιες ασκήσεις για εξάσκηση" }: { items: Practice[]; accent: string; title?: string }) {
   const [open, setOpen] = useState(false);
   if (!items.length) return null;
+  // Από τις εύκολες προς τις δύσκολες, με σταθερή σειρά μέσα σε κάθε επίπεδο.
+  const sorted = items.map((p, i) => ({ p, i })).sort((a, b) => levelOf(a.p) - levelOf(b.p) || a.i - b.i).map((x) => x.p);
+  const counts = [1, 2, 3].map((l) => sorted.filter((p) => levelOf(p) === l).length);
   return (
     <div className="rounded-3xl border border-black/10 bg-[#fbf8f3] p-3 sm:p-4">
       <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="flex w-full items-center justify-between gap-3 text-left">
@@ -95,7 +138,9 @@ export function PracticeList({ items, accent, title = "Ίδιες ασκήσει
           <span className="block text-sm font-bold" style={{ color: accent }}>
             {title} ({items.length})
           </span>
-          <span className="block text-xs text-[#5b6577]">Λύνονται με τον ίδιο τρόπο. Δοκίμασε πρώτα μόνος σου, μετά άνοιξε τη λύση.</span>
+          <span className="block text-xs text-[#5b6577]">
+            Από τις εύκολες στις δύσκολες ({counts[0]} ● · {counts[1]} ●● · {counts[2]} ●●●). Δοκίμασε πρώτα μόνος σου, μετά άνοιξε τη λύση.
+          </span>
         </span>
         <span className="text-xl font-semibold text-[#857261]" aria-hidden="true">
           {open ? "−" : "+"}
@@ -103,7 +148,7 @@ export function PracticeList({ items, accent, title = "Ίδιες ασκήσει
       </button>
       {open ? (
         <ol className="mt-3 space-y-2.5">
-          {items.map((p, i) => (
+          {sorted.map((p, i) => (
             <PracticeItem key={p.src + i} p={p} n={i + 1} accent={accent} />
           ))}
         </ol>

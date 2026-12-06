@@ -285,3 +285,36 @@ export const TESTS: Test[] = [
     },
   },
 ];
+
+/** Πού να ξαναδιαβάσει ο μαθητής όταν χάνει ένα ερώτημα (σύνδεσμος στην περίπτωση). */
+export type Review = { label: string; href: string };
+
+const R = {
+  th1: { label: "Θ1 · Αναλογίες στον νόμο του Newton", href: "#k101" },
+  th2: { label: "Θ2 · Η g σε ύψος", href: "#k102" },
+  th3: { label: "Θ3 · Άλλος πλανήτης, ίδια πυκνότητα", href: "#k103" },
+  th5: { label: "Θ5 · Λόγος δυναμικών", href: "#k105" },
+  th7: { label: "Θ7 · Ταχύτητα διαφυγής από ύψος", href: "#k107" },
+  th9: { label: "Θ9 · Δορυφόροι και Kepler", href: "#k109" },
+  th12: { label: "Θ12 · Πότε ξανασυναντιούνται", href: "#k112" },
+  t3: { label: "Κουτάκι 3 · Πού μηδενίζεται η g", href: "#k3" },
+  p1: { label: "Π1 · Δύο μάζες: g και V στο μέσο", href: "#k201" },
+  p3: { label: "Π3 · U συστήματος μαζών", href: "#k203" },
+  p4: { label: "Π4 · g και V σε ύψος", href: "#k204" },
+  p5: { label: "Π5 · Κατακόρυφη εκτόξευση (ΑΔΜΕ)", href: "#k205" },
+  p6: { label: "Π6 · Διαφυγή και ενέργεια στο άπειρο", href: "#k206" },
+  p7: { label: "Π7 · Δύναμη + βαρύτητα", href: "#k207" },
+  p9: { label: "Π9 · Δορυφόρος: υ, T, Δp", href: "#k209" },
+  p10: { label: "Π10 · Αλλαγή τροχιάς", href: "#k210" },
+  p11: { label: "Π11 · Έκρηξη δορυφόρου", href: "#k211" },
+  p12: { label: "Π12 · Κρούση σε τροχιά", href: "#k212" },
+} satisfies Record<string, Review>;
+
+export const REVIEW: Record<string, { theory: [Review, Review]; parts: Review[] }> = {
+  e1: { theory: [R.th1, R.th2], parts: [R.th7, R.p6, R.p6, R.p6] },
+  e2: { theory: [R.th3, R.th7], parts: [R.p9, R.p9, R.p10] },
+  m1: { theory: [R.th1, R.th9], parts: [R.th7, R.p7, R.p7, R.th5] },
+  m2: { theory: [R.th5, R.p1], parts: [R.p9, R.p9, R.th12, R.p12] },
+  h1: { theory: [R.th7, R.p12], parts: [R.p9, R.th7, R.p11, R.p11] },
+  h2: { theory: [R.p3, R.p10], parts: [R.t3, R.p1, R.p5, R.p4] },
+};
