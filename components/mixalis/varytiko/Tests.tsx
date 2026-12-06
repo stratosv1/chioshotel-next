@@ -1,0 +1,331 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { parseAnswer } from "@/components/mixalis/omali/Exercises";
+import { rich } from "@/components/mixalis/pedio/AnimCard";
+import { LEVELS, TESTS, type Test } from "./tests-data";
+
+const STORAGE_KEY = "mixalis-varytiko-tests-v1";
+const LETTERS = ["α", "β", "γ", "δ"];
+const B_POINTS = 12.5; // κάθε ερώτηση του Θέματος Β
+const D_POINTS = 25; // όλο το Θέμα Δ
+
+type Result = { last: number; best: number; when: string };
+type Results = Record<string, Result>;
+
+function loadResults(): Results {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch {
+    return {};
+  }
+}
+
+function saveResult(id: string, score: number): Results {
+  const all = loadResults();
+  const prev = all[id];
+  all[id] = { last: score, best: Math.max(score, prev?.best ?? 0), when: new Date().toLocaleDateString("el-GR") };
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    /* no storage */
+  }
+  return all;
+}
+
+const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
+
+function grade(pct: number) {
+  if (pct >= 90) return { text: "Άριστα! Είσαι έτοιμος για διαγώνισμα.", color: "#2e8b57" };
+  if (pct >= 70) return { text: "Πολύ καλά. Δες τη λύση σε ό,τι έχασες.", color: "#2e8b57" };
+  if (pct >= 50) return { text: "Καλή αρχή. Ξαναδιάβασε τις περιπτώσεις που έχασες και ξαναδοκίμασε.", color: "#c9822f" };
+  return { text: "Θέλει κι άλλο διάβασμα. Γύρνα στις περιπτώσεις (ενότητες 3 και 4) και ξαναδοκίμασε.", color: "#c0392b" };
+}
+
+function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void; onSaved: (r: Results) => void }) {
+  const total = test.minutes * 60;
+  const [left, setLeft] = useState(total);
+  const [choices, setChoices] = useState<(number | null)[]>([null, null]);
+  const [inputs, setInputs] = useState<string[]>(test.problem.parts.map(() => ""));
+  const [done, setDone] = useState(false);
+  const startRef = useRef(Date.now());
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const partOk = (i: number) => {
+    const p = test.problem.parts[i];
+    const got = parseAnswer(inputs[i]);
+    if (got === null) return false;
+    return Math.abs(got - p.value) <= Math.abs(p.value) * (p.tol ?? 0.03);
+  };
+
+  const finish = useCallback(() => {
+    setDone(true);
+    topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, []);
+
+  useEffect(() => {
+    if (done) return;
+    const id = setInterval(() => {
+      const l = total - Math.floor((Date.now() - startRef.current) / 1000);
+      setLeft(l);
+      if (l <= 0) finish();
+    }, 500);
+    return () => clearInterval(id);
+  }, [done, total, finish]);
+
+  const bScore = test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? B_POINTS : 0), 0);
+  const perPart = D_POINTS / test.problem.parts.length;
+  const dScore = test.problem.parts.reduce((s, _, i) => s + (partOk(i) ? perPart : 0), 0);
+  const score = Math.round((bScore + dScore) * 10) / 10;
+  const pct = Math.round((score / 50) * 100);
+
+  // Αποθήκευση μία φορά, όταν τελειώσει.
+  const saved = useRef(false);
+  useEffect(() => {
+    if (done && !saved.current) {
+      saved.current = true;
+      onSaved(saveResult(test.id, pct));
+    }
+  }, [done, pct, test.id, onSaved]);
+
+  const lv = LEVELS[test.level];
+  const warn = left <= 120;
+  const used = total - Math.max(0, left);
+
+  return (
+    <div ref={topRef} className="scroll-mt-24 space-y-4">
+      {/* Μπάρα χρόνου */}
+      <div className="sticky top-2 z-20 rounded-2xl border border-black/10 bg-white/95 p-3 shadow-sm backdrop-blur" data-freshness="ignore">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-sm font-bold" style={{ color: lv.color }}>
+            {test.title} · {test.minutes} λεπτά
+          </span>
+          {done ? (
+            <span className="font-mono text-sm font-semibold text-[#4d4138]">Τελείωσε σε {mmss(Math.min(used, total))}</span>
+          ) : (
+            <span className={`font-mono text-2xl font-bold ${warn ? "animate-pulse text-[#c0392b]" : "text-[#1c2433]"}`} aria-live="off">
+              ⏱ {mmss(Math.max(0, left))}
+            </span>
+          )}
+        </div>
+        {!done ? (
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e9e0d5]">
+            <div className="h-full rounded-full transition-all" style={{ width: `${(Math.max(0, left) / total) * 100}%`, backgroundColor: warn ? "#c0392b" : lv.color }} />
+          </div>
+        ) : null}
+      </div>
+
+      {done ? (
+        <div className="rounded-3xl border-2 p-5" style={{ borderColor: grade(pct).color, backgroundColor: "#fff" }}>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#857261]">Αποτέλεσμα</p>
+          <p className="mt-1 text-4xl font-bold" style={{ color: grade(pct).color }}>
+            {score} / 50 <span className="text-2xl">({pct}%)</span>
+          </p>
+          <p className="mt-1 text-sm text-[#4d4138]">
+            Θέμα Β: {bScore} / 25 · Θέμα Δ: {Math.round(dScore * 10) / 10} / 25
+          </p>
+          <p className="mt-2 font-semibold" style={{ color: grade(pct).color }}>
+            {grade(pct).text}
+          </p>
+          <p className="mt-1 text-xs text-[#857261]">Στο Θέμα Β βαθμολογείται μόνο η επιλογή. Στο γραπτό σου θα έπρεπε να γράψεις και την αιτιολόγηση: τη βρίσκεις πιο κάτω.</p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" onClick={onExit} className="rounded-full bg-[#2c2825] px-4 py-1.5 text-sm font-semibold text-white">
+              ← Πίσω στα τεστ
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Θέμα Β */}
+      <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
+        <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Β · ερωτήσεις θεωρίας ({B_POINTS} μονάδες η καθεμία)</h3>
+        <ol className="mt-3 space-y-4">
+          {test.theory.map((q, qi) => {
+            const picked = choices[qi];
+            return (
+              <li key={qi}>
+                <p className="text-[15px] leading-6 text-[#2c2825]">
+                  <b className="mr-1 text-[#c9822f]">Β{qi + 1}.</b>
+                  {rich(q.text)}
+                </p>
+                <div className="mt-2 grid gap-1.5 sm:grid-cols-3">
+                  {q.options.map((o, i) => {
+                    const sel = picked === i;
+                    const cls = !done
+                      ? sel
+                        ? "border-[#2c2825] bg-[#2c2825] text-white"
+                        : "border-black/10 bg-[#fbf8f3] text-[#3d4452] hover:bg-[#f3efe8]"
+                      : i === q.correct
+                        ? "border-[#2e8b57] bg-[#ecf7f0] font-semibold text-[#245c3d]"
+                        : sel
+                          ? "border-[#c0392b] bg-[#fdeeec] text-[#7a2c22]"
+                          : "border-black/10 bg-white text-[#9aa3b2]";
+                    return (
+                      <button
+                        key={i}
+                        type="button"
+                        disabled={done}
+                        onClick={() => setChoices((c) => c.map((v, k) => (k === qi ? i : v)))}
+                        aria-pressed={sel}
+                        className={`rounded-xl border px-3 py-2 text-left text-sm leading-5 transition ${cls}`}
+                      >
+                        <b className="mr-1">({LETTERS[i]})</b>
+                        {rich(o)}
+                      </button>
+                    );
+                  })}
+                </div>
+                {done ? (
+                  <div className="mt-2 rounded-xl bg-[#ecf7f0] px-3 py-2 text-sm leading-6 text-[#2c2825]">
+                    <b className={picked === q.correct ? "text-[#2e8b57]" : "text-[#c0392b]"}>
+                      {picked === q.correct ? "Σωστά ✓ " : picked === null ? "Δεν απάντησες. " : "Λάθος. "}
+                    </b>
+                    <b>Σωστή η ({LETTERS[q.correct]}). Αιτιολόγηση: </b>
+                    {rich(q.why)}
+                    <span className="mt-1 block text-xs text-[#857261]">{q.src}</span>
+                  </div>
+                ) : null}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+
+      {/* Θέμα Δ */}
+      <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
+        <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Δ · πρόβλημα ({D_POINTS} μονάδες)</h3>
+        <p className="mt-2 text-[15px] leading-6 text-[#2c2825]">{rich(test.problem.stem)}</p>
+        <p className="mt-1 text-sm text-[#5b6577]">
+          <b>Δίνονται:</b> {rich(test.problem.given)}
+        </p>
+        <p className="mt-2 text-xs text-[#857261]">Λύσε στο χαρτί και γράψε εδώ μόνο το τελικό αποτέλεσμα (μονάδες S.I.). Δέχεται κόμμα, π, √ και δυνάμεις, π.χ. 6,4e7.</p>
+        <ol className="mt-3 space-y-2.5">
+          {test.problem.parts.map((p, i) => {
+            const ok = done && partOk(i);
+            return (
+              <li key={i} className={`rounded-xl border px-3 py-2.5 ${done ? (ok ? "border-[#2e8b57] bg-[#ecf7f0]" : "border-[#c0392b]/50 bg-[#fdeeec]") : "border-black/10 bg-[#fbf8f3]"}`}>
+                <p className="text-sm text-[#2c2825]">
+                  <b className="mr-1 text-[#c9822f]">Δ{i + 1}.</b>
+                  {rich(p.ask)}
+                </p>
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <input
+                    value={inputs[i]}
+                    disabled={done}
+                    onChange={(e) => setInputs((arr) => arr.map((v, k) => (k === i ? e.target.value : v)))}
+                    inputMode="decimal"
+                    placeholder="αποτέλεσμα"
+                    aria-label={`Απάντηση Δ${i + 1}`}
+                    className="w-44 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 font-mono text-sm outline-none focus:ring-2 focus:ring-[#c9822f]/40"
+                  />
+                  {p.unit ? <span className="text-sm text-[#857261]">{p.unit}</span> : null}
+                  {done ? (
+                    <span className={`text-sm font-semibold ${ok ? "text-[#2e8b57]" : "text-[#c0392b]"}`}>
+                      {ok ? "Σωστά ✓" : `Σωστό: ${p.answer}`}
+                    </span>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+        {done ? (
+          <div className="mt-4 rounded-2xl border border-[#1f9d55]/30 bg-[#f6fbf8] p-4">
+            <p className="font-semibold text-[#1f9d55]">Η λύση βήμα-βήμα</p>
+            <ol className="mt-2 space-y-2">
+              {test.problem.steps.map((s, i) => (
+                <li key={i} className="flex gap-2.5 text-sm leading-6 text-[#2c2825]">
+                  <span className="mt-0.5 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-[#1f9d55] text-[11px] font-bold text-white">{i + 1}</span>
+                  <span>{rich(s)}</span>
+                </li>
+              ))}
+            </ol>
+            <p className="mt-2 text-xs text-[#857261]">{test.problem.src}</p>
+          </div>
+        ) : null}
+      </section>
+
+      {!done ? (
+        <div className="flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm("Να παραδώσεις το τεστ; Δεν θα μπορείς να αλλάξεις απαντήσεις.")) finish();
+            }}
+            className="rounded-full px-5 py-2 text-sm font-semibold text-white shadow-sm"
+            style={{ backgroundColor: lv.color }}
+          >
+            ✓ Παράδοση
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              if (window.confirm("Να εγκαταλείψεις το τεστ; Δεν θα βαθμολογηθεί.")) onExit();
+            }}
+            className="text-sm font-semibold text-[#857261] underline underline-offset-2"
+          >
+            Εγκατάλειψη
+          </button>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function Tests() {
+  const [active, setActive] = useState<string | null>(null);
+  const [results, setResults] = useState<Results>({});
+  useEffect(() => setResults(loadResults()), []);
+  const test = TESTS.find((t) => t.id === active);
+
+  if (test) return <TestRunner key={test.id} test={test} onExit={() => setActive(null)} onSaved={setResults} />;
+
+  return (
+    <div className="space-y-4">
+      <div className="rounded-2xl border border-black/10 bg-[#fbf8f3] p-4 text-sm leading-6 text-[#3d4452]">
+        <p>
+          <b>Πώς δουλεύει:</b> κάθε τεστ είναι σαν μικρό διαγώνισμα: ένα <b>Θέμα Β</b> (2 ερωτήσεις θεωρίας) και ένα <b>Θέμα Δ</b> (πρόβλημα). Μόλις πατήσεις
+          «Ξεκίνα», αρχίζει η αντίστροφη μέτρηση. Όταν τελειώσει ο χρόνος, το τεστ παραδίδεται μόνο του. Η βαθμολογία και η λύση βήμα-βήμα εμφανίζονται
+          στο τέλος.
+        </p>
+        <p className="mt-1">
+          Οι ασκήσεις των τεστ <b>δεν υπάρχουν πουθενά πιο πάνω</b>. Τις λύνεις με όσα έμαθες στις περιπτώσεις.
+        </p>
+      </div>
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {TESTS.map((t) => {
+          const lv = LEVELS[t.level];
+          const r = results[t.id];
+          return (
+            <article key={t.id} className="flex flex-col rounded-2xl border-2 bg-white p-4" style={{ borderColor: lv.color }}>
+              <span className="w-fit rounded-full px-2.5 py-0.5 text-xs font-bold" style={{ backgroundColor: lv.bg, color: lv.color }}>
+                {lv.label}
+              </span>
+              <h3 className="mt-2 text-lg font-semibold text-[#1c2433]">{t.title}</h3>
+              <p className="text-sm text-[#5b6577]">
+                ⏱ {t.minutes} λεπτά · Θέμα Β + Θέμα Δ
+              </p>
+              <p className="mt-1 text-xs text-[#857261]">Πρόβλημα: {t.problem.src.replace(" · Θέμα 4", "")}</p>
+              {r ? (
+                <p className="mt-2 text-sm text-[#4d4138]">
+                  Τελευταία φορά: <b>{r.last}%</b> · καλύτερο: <b>{r.best}%</b> <span className="text-xs text-[#857261]">({r.when})</span>
+                </p>
+              ) : (
+                <p className="mt-2 text-sm text-[#857261]">Δεν το έχεις γράψει ακόμα.</p>
+              )}
+              <button
+                type="button"
+                onClick={() => setActive(t.id)}
+                className="mt-auto w-fit rounded-full px-4 py-1.5 pt-1.5 text-sm font-semibold text-white"
+                style={{ backgroundColor: lv.color, marginTop: "0.75rem" }}
+              >
+                {r ? "↺ Ξανά" : "▶ Ξεκίνα"}
+              </button>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
