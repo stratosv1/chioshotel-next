@@ -1,0 +1,840 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Πρώτη γνωριμία με το βαρυτικό πεδίο</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+Mono:wght@500&display=swap">
+<style>
+/* Layout: one slide at a time — text column beside a live canvas "bench"; stacks on phones. */
+:root {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #1d2433;
+  --muted: #5d6475;
+  --line: #ddd6c8;
+  --accent: #2257a6;
+  --pos: #d6453b;
+  --neg: #2f6fcf;
+  --field: #148a52;
+  --energy: #d9821c;
+  --bench: #f7f4ec;
+  --grid: #e7e1d4;
+  --display: "Commissioner", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "Noto Sans Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151d; --paper: #1a1f2a; --ink: #e9ecf3; --muted: #a2a9b8; --line: #2c3343;
+    --accent: #7fa8ee; --pos: #ff7a6e; --neg: #6aa6ff; --field: #45cf8c; --energy: #f3a64a;
+    --bench: #151a24; --grid: #222a38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151d; --paper: #1a1f2a; --ink: #e9ecf3; --muted: #a2a9b8; --line: #2c3343;
+  --accent: #7fa8ee; --pos: #ff7a6e; --neg: #6aa6ff; --field: #45cf8c; --energy: #f3a64a;
+  --bench: #151a24; --grid: #222a38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.top { width: 100%; max-width: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 800; letter-spacing: 0.02em; font-size: 15px; color: var(--accent); }
+.brand span { color: var(--muted); font-weight: 500; }
+.counter { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage {
+  width: 100%; max-width: none;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-height: 620px; overflow: hidden;
+}
+.text { padding: 8px 40px 8px 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kicker { font-family: var(--display); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 4.2vw, 46px); }
+h2 { font-size: clamp(24px, 3vw, 34px); }
+.text p { margin: 0; max-width: 34em; }
+.text p.lead { font-size: 19px; }
+.formula {
+  align-self: flex-start; font-family: var(--mono); font-size: 18px; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px solid var(--accent); color: var(--accent); background: transparent;
+}
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--energy); padding-left: 12px; }
+.q { font-family: var(--display); font-weight: 700; color: var(--energy); }
+.bench { border-left: 1px solid var(--line); position: relative; min-width: 0; display: flex; flex-direction: column; }
+.cwrap { position: relative; flex: 1; min-height: 480px; }
+.cwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.caption {
+  font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--muted); padding: 2px 0 8px 24px;
+}
+.controls { width: 100%; max-width: none; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.controls button {
+  font-family: var(--display); font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 20px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+}
+.controls button.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+.controls button:focus-visible, .dots button:focus-visible { outline: 3px solid var(--energy); outline-offset: 2px; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; }
+.controls .dots button { width: 11px; min-width: 0; font-size: 0; height: 11px; padding: 0; border-radius: 50%; border: none; background: var(--line); cursor: pointer; }
+.controls .dots button[aria-current="true"] { background: var(--accent); width: 26px; border-radius: 6px; }
+ul.recap { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
+a { color: var(--accent); }
+.vec { position: relative; display: inline-block; }
+.vec::after { content: "→"; position: absolute; left: 0; right: 0; top: -0.62em; font-size: 0.62em; text-align: center; line-height: 1; }
+.mbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0 0 24px; font-family: var(--display); }
+.mbar span { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+.mbar button { font-family: var(--display); font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 6px 13px; cursor: pointer; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+.mbar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mbar button.pause { border-color: var(--accent); color: var(--accent); min-width: 108px; }
+.mbar button.pause[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.slide[hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .dots { order: 3; flex-basis: 100%; }
+  .controls { justify-content: space-between; }
+  .stage { grid-template-columns: 1fr; min-height: 0; }
+  .text { padding: 12px 0; }
+  .bench { border-left: none; }
+  .cwrap { flex: none; height: 62vw; min-height: 260px; max-height: 420px; }
+  body { font-size: 16px; }
+  .text p.lead { font-size: 17px; }
+  .controls button { padding: 9px 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">Βαρυτικό πεδίο <span>· πρώτη γνωριμία</span></div>
+  <div class="counter" id="counter" aria-live="polite">1 / 19</div>
+</div>
+
+<main class="stage" id="stage">
+  <section class="text" id="text"></section>
+  <div class="bench"><div class="caption" id="caption"></div><div class="cwrap"><canvas id="cv" aria-label="Κινούμενο σχέδιο της διαφάνειας"></canvas></div><div class="mbar" id="mbar"><button type="button" class="pause" id="mpause" aria-pressed="false">❚❚ Παύση</button><span>Ταχύτητα:</span><button type="button" data-sp="1" aria-pressed="true">1×</button><button type="button" data-sp="0.5" aria-pressed="false">½×</button><button type="button" data-sp="0.25" aria-pressed="false">¼×</button></div></div>
+</main>
+
+<nav class="controls" aria-label="Πλοήγηση διαφανειών">
+  <button id="prev" type="button">← Πίσω</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" type="button" class="primary">Επόμενο →</button>
+</nav>
+
+<script>
+const SLIDES = [
+  { kicker: "Ξεκινάμε", title: "Βαρυτικό πεδίο", h1: true, html: `
+      <p class="lead">Η Γη δεν τραβά μόνο ό,τι ακουμπά πάνω της. Τραβά τα πάντα γύρω της: ένα μήλο, ένα αεροπλάνο, έναν δορυφόρο, τη Σελήνη.</p>
+      <p>Σε αυτή την παρουσίαση θα δούμε γιατί συμβαίνει αυτό, πώς το περιγράφουμε με αριθμούς (ένταση, δυναμικό, ενέργεια) και πώς από αυτά βγαίνουν η ταχύτητα διαφυγής και οι δορυφόροι.</p>
+      <p class="note">Για να προχωρήσεις, πάτα «Επόμενο» ή τα βέλη του πληκτρολογίου. Με το «Παύση» σταματάς την κίνηση για να τη μελετήσεις.</p>`, caption: "Η Γη και ο χώρος γύρω της", scene: "intro" },
+  { kicker: "Η ιδέα του Newton", title: "Το μήλο και η Σελήνη πέφτουν για τον ίδιο λόγο", html: `
+      <p class="lead">Ο Newton σκέφτηκε ότι η δύναμη που ρίχνει το μήλο στο έδαφος είναι <b>η ίδια</b> δύναμη που κρατά τη Σελήνη σε τροχιά.</p>
+      <p>Το μήλο πέφτει ευθεία προς τα κάτω. Η Σελήνη κινείται πολύ γρήγορα στο πλάι, οπότε «πέφτει» συνέχεια προς τη Γη χωρίς να τη φτάνει ποτέ: γυρίζει γύρω της.</p>
+      <p class="note"><span class="q">Σκέψου:</span> και τα δύο βέλη δείχνουν προς το κέντρο της Γης. Γιατί η Σελήνη δεν πέφτει πάνω μας;</p>`, caption: "Κόκκινο βέλος: η δύναμη της Γης. Δείχνει πάντα προς το κέντρο της", scene: "newton" },
+  { kicker: "Ο νόμος", title: "Νόμος της παγκόσμιας έλξης", html: `
+      <p class="lead">Κάθε δύο σώματα έλκονται. Η δύναμη είναι ανάλογη με το γινόμενο των μαζών τους και αντιστρόφως ανάλογη με το <b>τετράγωνο</b> της απόστασης των κέντρων τους.</p>
+      <div class="formula">F = G·m₁·m₂ / r²</div>
+      <p>G = 6,67·10⁻¹¹ N·m²/kg². Είναι πολύ μικρός αριθμός, γι' αυτό δεν νιώθουμε την έλξη ανάμεσα σε δύο ανθρώπους. Τη νιώθουμε μόνο όταν το ένα σώμα είναι τεράστιο, όπως η Γη.</p>
+      <p class="note">Δράση–αντίδραση: η m₁ τραβά την m₂ με την <b>ίδια</b> δύναμη που η m₂ τραβά την m₁, ακόμη κι αν οι μάζες είναι πολύ διαφορετικές.</p>`, caption: "Τα δύο κόκκινα βέλη έχουν πάντα ίδιο μήκος", scene: "law" },
+  { kicker: "Το τετράγωνο", title: "Διπλάσια απόσταση, τέσσερις φορές μικρότερη δύναμη", html: `
+      <p class="lead">Επειδή το r μπαίνει στο τετράγωνο, η δύναμη μικραίνει πολύ γρήγορα όσο απομακρυνόμαστε.</p>
+      <ul class="recap">
+        <li>r → 2r ⇒ F → F/4</li>
+        <li>r → 3r ⇒ F → F/9</li>
+        <li>r → r/2 ⇒ F → 4F</li>
+      </ul>
+      <p class="note"><span class="q">Προσοχή:</span> το r μετράει από <b>κέντρο σε κέντρο</b>. Για ένα σώμα σε ύψος h πάνω από τη Γη, r = R + h.</p>`, caption: "Η ίδια μάζα σε απόσταση r, 2r και 3r", scene: "inverse" },
+  { kicker: "Το πεδίο", title: "Η Γη αλλάζει τον χώρο γύρω της", html: `
+      <p class="lead">Λέμε ότι η Γη δημιουργεί γύρω της <b>βαρυτικό πεδίο</b>: τον χώρο όπου κάθε μάζα που θα βάλουμε δέχεται δύναμη.</p>
+      <p>Σε κάθε σημείο του πεδίου μπορούμε να πούμε πόσο τραβιέται κάθε κιλό εκεί και προς τα πού. Τα βελάκια δείχνουν αυτή την πληροφορία: όλα δείχνουν <b>προς το κέντρο</b> και μικραίνουν όσο απομακρύνεσαι.</p>
+      <p class="note">Το πεδίο υπάρχει ακόμη κι όταν δεν υπάρχει κανένα σώμα εκεί για να το «νιώσει».</p>`, caption: "Πράσινα βέλη: η ένταση του πεδίου σε κάθε σημείο", scene: "field" },
+  { kicker: "Ο ορισμός", title: "Ένταση: δύναμη ανά κιλό", html: `
+      <p class="lead">Στο ίδιο σημείο βάζουμε 1 kg, μετά 2 kg, μετά 5 kg. Η δύναμη μεγαλώνει, αλλά το πηλίκο F/m μένει ίδιο.</p>
+      <p>Αυτό το πηλίκο το λέμε <b>ένταση</b> του βαρυτικού πεδίου στο σημείο. Είναι διάνυσμα, με φορά προς το κέντρο του πλανήτη.</p>
+      <div class="formula">g = F / m   (N/kg = m/s²)</div>
+      <p class="note">Η ένταση χαρακτηρίζει το <b>σημείο</b>, όχι το σώμα. Και είναι ίση με την επιτάχυνση που θα έχει ένα σώμα που πέφτει ελεύθερα εκεί.</p>`, caption: "Η F αλλάζει με τη μάζα, η g μένει 10 N/kg", scene: "ratio" },
+  { kicker: "Ο τύπος", title: "Η ένταση γύρω από πλανήτη", html: `
+      <p class="lead">Αν βάλουμε το F = GMm/r² στο g = F/m, η μάζα m φεύγει:</p>
+      <div class="formula">g = G·M / r²</div>
+      <p>Στην επιφάνεια (r = R) παίρνουμε το γνωστό g₀ ≈ 10 m/s². Από εδώ βγαίνει και το πιο χρήσιμο κόλπο του κεφαλαίου:</p>
+      <div class="formula">g₀ = GM/R²  ⇒  G·M = g₀·R²</div>
+      <p class="note">Όταν η άσκηση δεν δίνει G και M αλλά δίνει g₀ και R, βάζεις g₀R² όπου δεις GM.</p>`, caption: "Ένα σημείο απομακρύνεται: το g πέφτει σαν 1/r²", scene: "gr" },
+  { kicker: "Πάνω από την επιφάνεια", title: "Το g σε ύψος h", html: `
+      <p class="lead">Όσο ανεβαίνουμε, το r = R + h μεγαλώνει και το g μικραίνει.</p>
+      <div class="formula">g<sub>h</sub> = g₀ · (R / (R + h))²</div>
+      <ul class="recap">
+        <li>h = R ⇒ g = g₀/4 = 2,5 m/s²</li>
+        <li>h = 2R ⇒ g = g₀/9 ≈ 1,1 m/s²</li>
+      </ul>
+      <p class="note">Σε ένα αεροπλάνο (h ≈ 10 km) η διαφορά είναι μόλις 0,3%: γι' αυτό στις συνηθισμένες ασκήσεις παίρνουμε g = 10 σταθερό.</p>`, caption: "Η ράβδος δείχνει το g καθώς το σώμα ανεβαίνει", scene: "height" },
+  { kicker: "Μέσα στη Γη", title: "Το g σε βάθος d", html: `
+      <p class="lead">Αν σκάψουμε προς τα μέσα, το g <b>μικραίνει</b> και αυτό. Μας έλκει μόνο το κομμάτι της Γης που είναι πιο κοντά στο κέντρο από εμάς.</p>
+      <div class="formula">g<sub>d</sub> = g₀ · (1 − d/R)</div>
+      <p>Για ομογενή Γη το g πέφτει <b>γραμμικά</b> και γίνεται <b>0 στο κέντρο</b>. Άρα το g είναι <b>μέγιστο στην επιφάνεια</b>.</p>
+      <p class="note">Στο διάγραμμα: μέσα στη Γη ευθεία γραμμή, έξω από τη Γη καμπύλη 1/r².</p>`, caption: "Πάνω: το σώμα κατεβαίνει. Κάτω: το διάγραμμα g–r", scene: "depth" },
+  { kicker: "Πολλά σώματα", title: "Οι εντάσεις προστίθενται σαν διανύσματα", html: `
+      <p class="lead">Ανάμεσα στη Γη και στη Σελήνη κάθε σημείο δέχεται δύο εντάσεις, αντίθετης φοράς. Η ολική είναι το διανυσματικό τους άθροισμα.</p>
+      <p>Κάπου ανάμεσα οι δύο εντάσεις γίνονται ίσες και η ολική είναι <b>μηδέν</b>. Επειδή η Γη έχει 81 φορές μεγαλύτερη μάζα, το σημείο αυτό είναι <b>πολύ πιο κοντά στη Σελήνη</b> (στο 90% της απόστασης).</p>
+      <div class="formula">g₁ = g₂ ⇒ GM<sub>Γ</sub>/x² = GM<sub>Σ</sub>/(d − x)²</div>`, caption: "Πράσινο: της Γης · Μωβ: της Σελήνης · Μαύρο: η ολική", scene: "superpos" },
+  { kicker: "Ενέργεια ανά κιλό", title: "Βαρυτικό δυναμικό", html: `
+      <p class="lead">Το δυναμικό σε ένα σημείο λέει πόση ενέργεια έχει κάθε κιλό εκεί. Είναι αριθμός (όχι διάνυσμα) και μετριέται σε J/kg.</p>
+      <div class="formula">V = − G·M / r</div>
+      <p>Είναι <b>πάντα αρνητικό</b> και γίνεται 0 στο άπειρο. Η Γη είναι σαν ένα «πηγάδι»: όσο πιο κοντά της, τόσο πιο βαθιά. Για να βγεις από το πηγάδι πρέπει να δώσεις ενέργεια.</p>
+      <p class="note">Στην επιφάνεια: V = −GM/R = −g₀R ≈ −6,4·10⁷ J/kg.</p>`, caption: "Το πηγάδι του δυναμικού: μια μπάλα βγαίνει προς το άπειρο", scene: "potential" },
+  { kicker: "Ενέργεια του συστήματος", title: "Δυναμική ενέργεια και έργο", html: `
+      <p class="lead">Μια μάζα m μέσα στο πεδίο της M έχει δυναμική ενέργεια:</p>
+      <div class="formula">U = m·V = − G·M·m / r</div>
+      <p>Γιατί αρνητική; Επειδή ορίσαμε U = 0 στο άπειρο, και για να πας εκεί πρέπει να <b>δώσεις</b> ενέργεια. Άρα πιο κοντά έχεις λιγότερη από 0.</p>
+      <div class="formula">W(A→B) = U(A) − U(B) = −ΔU</div>
+      <p class="note">Το έργο του βάρους δεν εξαρτάται από τη διαδρομή, μόνο από την αρχική και την τελική θέση.</p>`, caption: "Η μάζα ανεβαίνει από R σε 2R: το βάρος δίνει αρνητικό έργο, η U αυξάνεται", scene: "energy" },
+  { kicker: "Το γνωστό mgh", title: "Πότε ισχύει το U = mgh;", html: `
+      <p class="lead">Το U = mgh που ξέρεις είναι <b>προσέγγιση</b>: ισχύει μόνο κοντά στην επιφάνεια, όπου το g είναι σχεδόν σταθερό.</p>
+      <p>Για μικρό ύψος (λίγα km) το ακριβές ΔU και το mgh είναι σχεδόν ίσα. Για μεγάλο ύψος, το mgh βγάζει <b>πολύ λάθος</b> αποτέλεσμα: για h = R δίνει το <b>διπλάσιο</b> από το σωστό.</p>
+      <p class="note"><span class="q">Κανόνας:</span> αν το ύψος είναι συγκρίσιμο με την ακτίνα (δορυφόροι, εκτοξεύσεις), χρησιμοποιείς U = −GMm/r.</p>`, caption: "Πορτοκαλί: σωστό ΔU · Γκρι: mgh", scene: "mgh" },
+  { kicker: "Φεύγω για πάντα", title: "Ταχύτητα διαφυγής", html: `
+      <p class="lead">Πετάμε ένα σώμα κατακόρυφα προς τα πάνω. Με μικρή ταχύτητα ξαναπέφτει. Με μεγαλύτερη ανεβαίνει πιο ψηλά. Από μια ταχύτητα και πάνω <b>δεν γυρίζει ποτέ</b>.</p>
+      <p>Αυτή είναι η ταχύτητα διαφυγής. Βγαίνει με ΑΔΜΕ, με τελική ενέργεια 0 στο άπειρο:</p>
+      <div class="formula">½mυ² − GMm/R = 0 ⇒ υ<sub>δ</sub> = √(2GM/R) = √(2g₀R)</div>
+      <p class="note">Για τη Γη υ<sub>δ</sub> ≈ 11,2 km/s. Δεν εξαρτάται από τη μάζα του σώματος ούτε από την κατεύθυνση.</p>`, caption: "Τρεις εκτοξεύσεις: η τρίτη έχει την ταχύτητα διαφυγής", scene: "escape" },
+  { kicker: "Το κανόνι του Newton", title: "Από την πτώση στην τροχιά", html: `
+      <p class="lead">Ένα κανόνι στην κορυφή ενός βουνού ρίχνει οριζόντια βλήματα, κάθε φορά πιο γρήγορα. Πέφτουν όλο και πιο μακριά.</p>
+      <p>Με μια συγκεκριμένη ταχύτητα το βλήμα πέφτει όσο «καμπυλώνει» η Γη από κάτω του: <b>δεν φτάνει ποτέ στο έδαφος</b>. Έγινε δορυφόρος.</p>
+      <div class="formula">G·M·m / r² = m·υ² / r</div>
+      <p class="note">Το βάρος του δορυφόρου παίζει τον ρόλο της <b>κεντρομόλου</b>. Από αυτή την εξίσωση βγαίνουν όλοι οι τύποι των δορυφόρων.</p>`, caption: "Τρία βλήματα με όλο και μεγαλύτερη ταχύτητα", scene: "cannon" },
+  { kicker: "Δορυφόροι", title: "Ταχύτητα, περίοδος, Kepler", html: `
+      <div class="formula">υ = √(GM/r)     T = 2π·√(r³/GM)</div>
+      <p class="lead">Ο δορυφόρος που είναι πιο ψηλά κινείται <b>πιο αργά</b> και κάνει <b>πιο πολύ</b> χρόνο για έναν γύρο.</p>
+      <p>Ο 3ος νόμος του Kepler λέει ότι για όλους τους δορυφόρους του ίδιου πλανήτη το T²/r³ είναι το ίδιο:</p>
+      <div class="formula">T₁²/r₁³ = T₂²/r₂³</div>
+      <p class="note">Η μάζα του δορυφόρου δεν εμφανίζεται πουθενά: ένα κουτάλι και ένας διαστημικός σταθμός στην ίδια τροχιά κινούνται μαζί.</p>`, caption: "Εσωτερικός δορυφόρος: πιο γρήγορος, μικρότερη περίοδος", scene: "orbits" },
+  { kicker: "Ενέργεια δορυφόρου", title: "E = −K και U = −2K", html: `
+      <p class="lead">Από βάρος = κεντρομόλος βγαίνει ½mυ² = GMm/2r. Οπότε:</p>
+      <div class="formula">K = GMm/2r   U = −GMm/r   E = −GMm/2r</div>
+      <p>Η ολική ενέργεια είναι <b>αρνητική</b>: ο δορυφόρος είναι «δεμένος» στη Γη. Για να τον ανεβάσεις σε ψηλότερη τροχιά πρέπει να δώσεις ενέργεια W = E₂ − E₁.</p>
+      <p class="note">Παράξενο αλλά σωστό: στην ψηλότερη τροχιά η K είναι μικρότερη, αλλά η E μεγαλύτερη (λιγότερο αρνητική).</p>`, caption: "Ο δορυφόρος αλλάζει τροχιά: δες τις τρεις ράβδους", scene: "satE" },
+  { kicker: "Ένας ειδικός δορυφόρος", title: "Ο γεωστατικός δορυφόρος", html: `
+      <p class="lead">Βρίσκεται πάνω από τον ισημερινό και κάνει έναν γύρο σε <b>24 ώρες</b>, όσο και η Γη. Έτσι φαίνεται ακίνητος από το έδαφος.</p>
+      <div class="formula">r = (G·M·T² / 4π²)^(1/3) ≈ 42.000 km</div>
+      <p>Δηλαδή περίπου 36.000 km πάνω από την επιφάνεια. Εκεί είναι οι δορυφόροι τηλεόρασης: η κεραία σου κοιτάζει πάντα το ίδιο σημείο του ουρανού.</p>`, caption: "Η κόκκινη κουκκίδα στη Γη και ο δορυφόρος γυρίζουν μαζί", scene: "geo" },
+  { kicker: "Ανακεφαλαίωση", title: "Όλο το κεφάλαιο σε μία σελίδα", html: `
+      <ul class="recap">
+        <li><b>Νόμος:</b> F = GMm/r², πάντα ελκτική, r από κέντρο σε κέντρο.</li>
+        <li><b>Ένταση:</b> g = GM/r², διάνυσμα προς το κέντρο. Μέγιστη στην επιφάνεια.</li>
+        <li><b>Δυναμικό:</b> V = −GM/r, αριθμός, πάντα αρνητικός. U = −GMm/r.</li>
+        <li><b>Διαφυγή:</b> υ<sub>δ</sub> = √(2GM/R), με ΑΔΜΕ και E = 0.</li>
+        <li><b>Δορυφόρος:</b> βάρος = κεντρομόλος ⇒ υ = √(GM/r), T = 2π√(r³/GM), E = −GMm/2r.</li>
+        <li><b>Κόλπο:</b> GM = g₀R².</li>
+      </ul>
+      <p class="note">Τώρα πήγαινε στο τυπολόγιο από κάτω και δες κάθε περίπτωση με κίνηση και λυμένο παράδειγμα.</p>`, caption: "Η Γη, το πεδίο της και οι δορυφόροι", scene: "recap" },
+];
+
+
+/* ---------- theme colours from CSS tokens ---------- */
+let COL = {};
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ["ink", "muted", "line", "accent", "pos", "neg", "field", "energy", "bench", "grid", "paper"]) COL[k] = cs.getPropertyValue("--" + k).trim();
+}
+readColors();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", readColors);
+new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* ---------- canvas ---------- */
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+let W = 0, H = 0;
+function resize() {
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+new ResizeObserver(resize).observe(cv);
+
+const FONT = (s, w = 700) => `${w} ${s}px Commissioner, "Segoe UI", system-ui, sans-serif`;
+function arrow(x1, y1, x2, y2, color, width = 3, label, head = 10) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 2) return;
+  const ux = dx / L, uy = dy / L, h = Math.min(head, L * 0.6);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h, y2 - uy * h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * 0.55, y2 - uy * h + ux * h * 0.55); ctx.lineTo(x2 - ux * h + uy * h * 0.55, y2 - uy * h - ux * h * 0.55); ctx.closePath(); ctx.fill();
+  if (label) { ctx.font = FONT(15); ctx.textAlign = "center"; ctx.fillText(label, (x1 + x2) / 2 - uy * 16, (y1 + y2) / 2 + ux * 16 + 5); }
+}
+function charge(x, y, sign, r = 18, glow = 0) {
+  const c = sign > 0 ? COL.pos : COL.neg;
+  if (glow > 0) {
+    const g = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * (2.4 + glow));
+    g.addColorStop(0, c + "55"); g.addColorStop(1, c + "00");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * (2.4 + glow), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffffff"; ctx.font = FONT(r * 1.35, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(sign > 0 ? "+" : "−", x, y + 1); ctx.textBaseline = "alphabetic";
+}
+function text(s, x, y, color = COL.muted, size = 14, align = "center", w = 700) { ctx.fillStyle = color; ctx.font = FONT(size, w); ctx.textAlign = align; ctx.fillText(s, x, y); }
+function fieldAt(px, py, qs) {
+  let ex = 0, ey = 0;
+  for (const q of qs) { const dx = px - q.x, dy = py - q.y, r2 = dx * dx + dy * dy + 30, r = Math.sqrt(r2); ex += q.s * dx / (r2 * r); ey += q.s * dy / (r2 * r); }
+  return [ex, ey];
+}
+function traceLines(qs, perCharge = 12, r0 = 20, alpha = 1) {
+  ctx.strokeStyle = COL.field; ctx.lineWidth = 1.6; ctx.globalAlpha = alpha;
+  for (const q of qs) {
+    if (q.s < 0 && qs.some((o) => o.s > 0)) continue;
+    for (let i = 0; i < perCharge; i++) {
+      const a = (i + 0.5) * 2 * Math.PI / perCharge;
+      let x = q.x + Math.cos(a) * r0, y = q.y + Math.sin(a) * r0;
+      const dir = q.s > 0 ? 1 : -1;
+      ctx.beginPath(); ctx.moveTo(x, y);
+      let mid = null;
+      for (let s = 0; s < 900; s++) {
+        const [ex, ey] = fieldAt(x, y, qs); const L = Math.hypot(ex, ey) || 1;
+        x += dir * ex / L * 3; y += dir * ey / L * 3;
+        ctx.lineTo(x, y);
+        if (s === 40) mid = [x, y, dir * ex / L, dir * ey / L];
+        if (x < -20 || y < -20 || x > W + 20 || y > H + 20) break;
+        if (qs.some((o) => o !== q && Math.hypot(x - o.x, y - o.y) < r0 - 2)) break;
+      }
+      ctx.stroke();
+      if (mid) { const [mx, my, ux, uy] = mid; ctx.fillStyle = COL.field; ctx.beginPath(); ctx.moveTo(mx + ux * 6, my + uy * 6); ctx.lineTo(mx - ux * 4 - uy * 4, my - uy * 4 + ux * 4); ctx.lineTo(mx - ux * 4 + uy * 4, my - uy * 4 - ux * 4); ctx.fill(); }
+    }
+  }
+  ctx.globalAlpha = 1;
+}
+function plates(x1, x2, y1, y2) {
+  ctx.fillStyle = COL.pos; ctx.fillRect(x1 - 5, y1, 10, y2 - y1);
+  ctx.fillStyle = COL.neg; ctx.fillRect(x2 - 5, y1, 10, y2 - y1);
+  text("+", x1, y1 - 10, COL.pos, 20, "center", 800); text("−", x2, y1 - 10, COL.neg, 20, "center", 800);
+}
+const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+/* ---------- helpers for the theory slides ---------- */
+let RT = null; // r(t) table for release in a Coulomb field
+function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function pill(s, x, y, color = COL.accent, size = 15) {
+  if (W < 480) size = Math.max(11, size - 3);
+  ctx.font = FONT(size, 800);
+  let w = ctx.measureText(s).width + 24;
+  if (w > W - 16) { size = Math.max(9, Math.floor((size * (W - 40)) / (w - 24))); ctx.font = FONT(size, 800); w = ctx.measureText(s).width + 24; }
+  const h = size + 14;
+  x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, x));
+  ctx.fillStyle = COL.paper; ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else ctx.rect(x - w / 2, y - h / 2, w, h);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y + 1); ctx.textBaseline = "alphabetic";
+}
+function dash(x1, y1, x2, y2, color = COL.muted, w = 1.2) {
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = color; ctx.lineWidth = w;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+}
+function hplates(x1, x2, yTop, yBot, topPositive) {
+  const a = topPositive ? COL.pos : COL.neg, b = topPositive ? COL.neg : COL.pos;
+  ctx.fillStyle = a; ctx.fillRect(x1, yTop - 5, x2 - x1, 10);
+  ctx.fillStyle = b; ctx.fillRect(x1, yBot - 5, x2 - x1, 10);
+  text(topPositive ? "+" : "−", x1 - 14, yTop + 7, a, 20, "center", 800);
+  text(topPositive ? "−" : "+", x1 - 14, yBot + 7, b, 20, "center", 800);
+}
+/* Signed bar: v in [−1, 1], zero line at x0. */
+function sbar(x0, y, half, v, color, label) {
+  ctx.fillStyle = COL.grid; ctx.fillRect(x0 - half, y, 2 * half, 10);
+  const w = half * clamp(Math.abs(v));
+  ctx.fillStyle = color; ctx.fillRect(v >= 0 ? x0 : x0 - w, y, w, 10);
+  ctx.fillStyle = COL.ink; ctx.fillRect(x0 - 1, y - 3, 2, 16);
+  if (label) text(label, x0 - half - 6, y + 10, color, 13, "right");
+}
+
+/* ---------- scenes ---------- */
+/* ---------- gravity helpers ---------- */
+const MOON = "#7a5cc2";
+function planet(x, y, r, label = "Γη") {
+  const g = ctx.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r);
+  g.addColorStop(0, "#7fb6e8"); g.addColorStop(0.7, "#2f6fb0"); g.addColorStop(1, "#1f4f86");
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  if (r > 26) {
+    ctx.fillStyle = "#4f9a5c"; ctx.globalAlpha = 0.85;
+    ctx.beginPath(); ctx.ellipse(x - r * 0.25, y - r * 0.15, r * 0.28, r * 0.18, 0.6, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(x + r * 0.3, y + r * 0.25, r * 0.22, r * 0.14, -0.4, 0, Math.PI * 2); ctx.fill();
+    ctx.globalAlpha = 1;
+  }
+  if (label) text(label, x, y + 5, "#ffffff", Math.max(11, Math.min(18, r * 0.35)), "center", 800);
+}
+function moon(x, y, r, label = "Σελήνη") {
+  ctx.fillStyle = "#c9c3d6"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = MOON; ctx.lineWidth = 1.5; ctx.stroke();
+  if (label) text(label, x, y - r - 8, MOON, 13);
+}
+function ball(x, y, r, color = COL.ink, label) {
+  ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  if (label) text(label, x, y - r - 7, color, 13);
+}
+function hbar(label, frac, x, y, w, color, val) {
+  text(label, x, y + 5, color, 14, "left");
+  const bx = x + 46, bw = w - 46 - 90;
+  ctx.fillStyle = COL.grid; ctx.fillRect(bx, y - 7, bw, 14);
+  ctx.fillStyle = color; ctx.fillRect(bx, y - 7, bw * clamp(frac), 14);
+  text(val, x + w, y + 5, color, 13, "right");
+}
+/* signed bar around a zero line (for energies) */
+function sbar(label, value, max, x, y, w, color, val) {
+  text(label, x, y + 5, color, 14, "left");
+  const bx = x + 40, bw = w - 40 - 96, zero = bx + bw / 2;
+  ctx.strokeStyle = COL.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(zero, y - 11); ctx.lineTo(zero, y + 11); ctx.stroke();
+  const L = (bw / 2) * clamp(Math.abs(value) / max);
+  ctx.fillStyle = color; ctx.fillRect(value >= 0 ? zero : zero - L, y - 7, L, 14);
+  text(val, x + w, y + 5, color, 13, "right");
+}
+function axes(x0, y0, x1, y1, xl, yl) {
+  ctx.strokeStyle = COL.muted; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(x0, y1); ctx.lineTo(x0, y0); ctx.lineTo(x1, y0); ctx.stroke();
+  arrow(x1 - 8, y0, x1 + 4, y0, COL.muted, 1.2, null, 7);
+  text(xl, x1 + 4, y0 + 18, COL.muted, 13); text(yl, x0 - 4, y1 - 6, COL.muted, 13, "right");
+}
+const S = () => Math.min(W, H);
+
+/* ---------- scenes ---------- */
+const SCENES = {
+  intro(t) {
+    const cx = W / 2, cy = H / 2 - 10, R = S() * 0.17;
+    const grow = clamp(t / 3);
+    for (let i = 0; i < 16; i++) {
+      const a = (i * 2 * Math.PI) / 16 + t * 0.04;
+      const Ro = R + 16 + grow * S() * 0.28;
+      arrow(cx + Math.cos(a) * Ro, cy + Math.sin(a) * Ro, cx + Math.cos(a) * (R + 8), cy + Math.sin(a) * (R + 8), COL.field, 1.8, null, 9);
+    }
+    for (let k = 0; k < 3; k++) {
+      const p = 1 - ((t * 0.3 + k / 3) % 1);
+      ctx.strokeStyle = COL.field; ctx.globalAlpha = 0.35 * (1 - p); ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(cx, cy, R + 10 + p * S() * 0.3, 0, Math.PI * 2); ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+    planet(cx, cy, R);
+    pill("ό,τι βρεθεί εδώ τραβιέται προς το κέντρο", W / 2, H - 24, COL.field, 15);
+  },
+  newton(t) {
+    const R = S() * 0.16, cx = W * 0.3, cy = H * 0.56;
+    planet(cx, cy, R);
+    // tree + apple
+    const tx = cx, ty = cy - R;
+    ctx.strokeStyle = "#7a5a3a"; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(tx, ty - 46); ctx.stroke();
+    ctx.fillStyle = "#3f8a4a"; ctx.beginPath(); ctx.arc(tx, ty - 56, 22, 0, Math.PI * 2); ctx.fill();
+    const tc = t % 3;
+    const fall = clamp((tc - 0.6) / 1.1);
+    const ay = ty - 46 + 38 * fall * fall;
+    ball(tx + 12, ay, 6, "#d6453b");
+    arrow(tx + 24, ay, tx + 24, ay + 26, COL.pos, 2.5, null, 8);
+    // moon orbit
+    const D = Math.min(W * 0.5, H * 0.38);
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = COL.line; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(cx, cy, D, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    const a = -0.3 + t * 0.25;
+    const mx = cx + Math.cos(a) * D, my = cy + Math.sin(a) * D;
+    const ux = (cx - mx) / D, uy = (cy - my) / D;
+    arrow(mx + ux * 14, my + uy * 14, mx + ux * 48, my + uy * 48, COL.pos, 2.8, "F", 9);
+    arrow(mx, my, mx - uy * 46, my + ux * 46, COL.neg, 2.6, "υ", 9);
+    moon(mx, my, 12, ""); text("Σελήνη", mx, my + 30, MOON, 13);
+    pill("ίδια δύναμη, διαφορετική κίνηση", W / 2, H - 22, COL.pos, 14);
+  },
+  law(t) {
+    const r = 0.55 + 0.35 * (0.5 + 0.5 * Math.sin(t * 0.8));
+    const cy = H * 0.42, mid = W / 2, half = (r * W * 0.7) / 2;
+    const x1 = mid - half, x2 = mid + half;
+    const F = Math.min(110, 26 / (r * r));
+    dash(x1, cy + 50, x2, cy + 50, COL.muted); text("r", mid, cy + 70, COL.muted, 16);
+    arrow(x1 + 30, cy, x1 + 30 + F, cy, COL.pos, 3.4, "F", 11);
+    arrow(x2 - 16, cy, x2 - 16 - F, cy, COL.pos, 3.4, "F", 11);
+    ball(x1, cy, 28, "#2f6fb0", null); text("m₁", x1, cy + 5, "#fff", 15);
+    ball(x2, cy, 14, "#8a6d3b", null); text("m₂", x2, cy - 22, COL.ink, 14);
+    pill(`F = G·m₁·m₂ / r²  ·  r ${r < 0.62 ? "μικρό ⇒ F μεγάλη" : r > 0.8 ? "μεγάλο ⇒ F μικρή" : ""}`, W / 2, H - 24, COL.pos, 14);
+  },
+  inverse(t) {
+    const step = Math.floor((t % 9) / 3);
+    const x0 = W * 0.13, cy = H * 0.42, u = W * 0.22;
+    ball(x0, cy, 26, "#2f6fb0"); text("M", x0, cy + 5, "#fff", 16);
+    [1, 2, 3].forEach((m) => {
+      ctx.strokeStyle = COL.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x0 + m * u, cy + 40); ctx.lineTo(x0 + m * u, cy + 48); ctx.stroke();
+      text(m === 1 ? "r" : `${m}r`, x0 + m * u, cy + 66, COL.muted, 14);
+    });
+    dash(x0, cy + 44, x0 + 3.3 * u, cy + 44, COL.line);
+    const m = step + 1, px = x0 + m * u, L = 120 / (m * m);
+    ball(px, cy, 10, COL.ink);
+    arrow(px - 14, cy, px - 14 - L, cy, COL.pos, 3.4, null, 11);
+    text(["F", "F/4", "F/9"][step], px - 14 - L / 2, cy - 16, COL.pos, 17);
+    const labels = ["r ⇒ F", "2r ⇒ F/4 (2² = 4)", "3r ⇒ F/9 (3² = 9)"];
+    pill(labels[step], W / 2, H - 24, COL.pos, 15);
+  },
+  field(t) {
+    const cx = W / 2, cy = H / 2 - 8, R = S() * 0.13;
+    const sp = Math.max(46, S() / 8);
+    for (let gx = sp / 2; gx < W; gx += sp) for (let gy = sp / 2; gy < H - 40; gy += sp) {
+      const dx = cx - gx, dy = cy - gy, r = Math.hypot(dx, dy);
+      if (r < R + 18) continue;
+      const L = Math.min(sp * 0.8, (sp * 0.8 * (R + 40) * (R + 40)) / (r * r));
+      arrow(gx, gy, gx + (dx / r) * L, gy + (dy / r) * L, COL.field, 1.6, null, 7);
+    }
+    planet(cx, cy, R);
+    const a = t * 0.5, rr = R + 40 + (0.5 + 0.5 * Math.sin(t * 0.7)) * S() * 0.25;
+    const px = cx + Math.cos(a) * rr, py = cy + Math.sin(a) * rr;
+    ball(px, py, 7, COL.ink, "m");
+    pill("κοντά: μεγάλα βέλη · μακριά: μικρά", W / 2, H - 22, COL.field, 15);
+  },
+  ratio(t) {
+    const step = Math.floor((t % 9) / 3);
+    const m = [1, 2, 5][step];
+    const cx = W * 0.32, cy = H * 0.38;
+    ctx.fillStyle = COL.grid; ctx.fillRect(0, H * 0.78, W, H * 0.22);
+    text("έδαφος (g = 10 N/kg)", 14, H * 0.78 + 20, COL.muted, 13, "left");
+    const r = 9 + 5 * Math.sqrt(m);
+    ball(cx, cy, r, "#8a6d3b"); text(`${m} kg`, cx, cy + 5, "#fff", 12);
+    const L = 18 * m;
+    arrow(cx, cy + r + 4, cx, cy + r + 4 + L, COL.pos, 3.4, null, 11);
+    text(`F = ${10 * m} N`, cx + 18, cy + r + 4 + L / 2, COL.pos, 16, "left");
+    const bx = W * 0.58;
+    text(`m = ${m} kg`, bx, H * 0.26, COL.ink, 18, "left");
+    text(`F = ${10 * m} N`, bx, H * 0.36, COL.pos, 18, "left");
+    text(`g = F/m = ${10 * m}/${m} = 10 N/kg`, bx, H * 0.46, COL.field, 18, "left");
+    pill("η F αλλάζει · η g μένει ίδια", W / 2, H - 22, COL.field, 15);
+  },
+  gr(t) {
+    const R = S() * 0.12, cx = W * 0.14, cy = H * 0.32;
+    planet(cx, cy, R, "");
+    const k = 0.5 + 0.5 * Math.sin(t * 0.6 - 1.5);
+    const rr = 1 + 3 * k; // in R
+    const u = (W * 0.78) / 4.2;
+    const px = cx + rr * u * (R / u < 1 ? 1 : 1);
+    const pxx = cx + R + (rr - 1) * u;
+    const g = 10 / (rr * rr);
+    ball(pxx, cy, 6, COL.ink);
+    arrow(pxx - 8, cy, pxx - 8 - g * 7, cy, COL.field, 3, null, 9);
+    text(`r = ${rr.toFixed(1).replace(".", ",")}R   g = ${g.toFixed(2).replace(".", ",")} m/s²`, pxx, cy - 20, COL.ink, 14);
+    // graph
+    const gx0 = W * 0.1, gy0 = H * 0.86, gx1 = W * 0.92, gy1 = H * 0.5;
+    axes(gx0, gy0, gx1, gy1, "r", "g");
+    const X = (r) => gx0 + ((r - 0) / 4.2) * (gx1 - gx0), Y = (gv) => gy0 - (gv / 10) * (gy0 - gy1 - 10);
+    ctx.strokeStyle = COL.field; ctx.lineWidth = 2.6; ctx.beginPath();
+    for (let r = 1; r <= 4.05; r += 0.02) { const yy = Y(10 / (r * r)); r === 1 ? ctx.moveTo(X(r), yy) : ctx.lineTo(X(r), yy); }
+    ctx.stroke();
+    text("R", X(1), gy0 + 18, COL.muted, 13); text("2R", X(2), gy0 + 18, COL.muted, 13); text("3R", X(3), gy0 + 18, COL.muted, 13);
+    text("g₀", gx0 - 8, Y(10) + 5, COL.field, 13, "right");
+    dot(X(rr), Y(g), 5, COL.ink);
+    pill("g = GM/r²  ·  GM = g₀R²", W * 0.62, H * 0.08 + 6, COL.field, 14);
+  },
+  height(t) {
+    const R = S() * 0.3, cx = W * 0.3, cy = H + R * 0.35;
+    planet(cx, cy, R, "");
+    const tc = t % 10;
+    const h = tc < 1 ? 0 : tc < 4.5 ? ease(clamp((tc - 1) / 3)) * 1 : tc < 5.5 ? 1 : tc < 8.5 ? 1 + ease(clamp((tc - 5.5) / 3)) : 2;
+    const top = cy - R;
+    const scale = (top - 40) / 2.2;
+    const y = top - h * scale;
+    dash(cx, top, cx, top - 2 * scale, COL.line);
+    [[1, "h = R"], [2, "h = 2R"]].forEach(([v, s]) => { text(s, cx - 16, top - v * scale + 5, COL.muted, 13, "right"); ctx.fillStyle = COL.muted; ctx.fillRect(cx - 6, top - v * scale, 12, 1.4); });
+    ball(cx, y, 9, "#8a6d3b");
+    const g = 10 / ((1 + h) * (1 + h));
+    arrow(cx + 14, y, cx + 14, y + g * 6 + 4, COL.field, 3, null, 9);
+    const bx = W * 0.55;
+    hbar("g", g / 10, bx, H * 0.3, W * 0.42, COL.field, `${g.toFixed(2).replace(".", ",")} m/s²`);
+    text(`r = R + h = ${(1 + h).toFixed(2).replace(".", ",")}R`, bx, H * 0.42, COL.ink, 15, "left");
+    text(`g = g₀·(R/(R+h))²`, bx, H * 0.52, COL.muted, 15, "left");
+    pill(h < 0.05 ? "στην επιφάνεια: g₀ = 10" : h < 1.05 ? "h = R ⇒ g₀/4" : "h = 2R ⇒ g₀/9", W * 0.7, H * 0.66, COL.field, 15);
+  },
+  depth(t) {
+    const R = Math.min(W * 0.22, H * 0.25), cx = W * 0.25, cy = H * 0.3;
+    planet(cx, cy, R, "");
+    ctx.fillStyle = "#e8d6b0"; ctx.fillRect(cx - 5, cy - R, 10, R);
+    const tc = t % 11;
+    // r/R goes 1 → 0 → 1 → 2.5
+    let rr;
+    if (tc < 4) rr = 1 - ease(clamp(tc / 4));
+    else if (tc < 6) rr = ease(clamp((tc - 4) / 2));
+    else rr = 1 + 1.5 * ease(clamp((tc - 6) / 4));
+    const g = rr <= 1 ? 10 * rr : 10 / (rr * rr);
+    const by = cy - rr * R;
+    ball(cx, by, 6, "#d6453b");
+    if (g > 0.3) arrow(cx + 11, by, cx + 11, by + g * 4 + 3, COL.field, 2.6, null, 8);
+    text(`g = ${g.toFixed(1).replace(".", ",")} m/s²`, cx + R + 18, cy - R * 0.4, COL.field, 16, "left");
+    text(rr < 1 ? "μέσα: g = g₀·r/R" : "έξω: g = g₀·(R/r)²", cx + R + 18, cy - R * 0.4 + 24, COL.muted, 14, "left");
+    const gx0 = W * 0.1, gy0 = H * 0.92, gx1 = W * 0.92, gy1 = H * 0.6;
+    axes(gx0, gy0, gx1, gy1, "r", "g");
+    const X = (r) => gx0 + (r / 2.6) * (gx1 - gx0), Y = (v) => gy0 - (v / 10) * (gy0 - gy1 - 8);
+    ctx.strokeStyle = COL.field; ctx.lineWidth = 2.6; ctx.beginPath(); ctx.moveTo(X(0), Y(0)); ctx.lineTo(X(1), Y(10));
+    for (let r = 1; r <= 2.55; r += 0.02) ctx.lineTo(X(r), Y(10 / (r * r)));
+    ctx.stroke();
+    dash(X(1), Y(10), X(1), gy0, COL.line);
+    text("R", X(1), gy0 + 18, COL.muted, 13); text("0", X(0), gy0 + 18, COL.muted, 13);
+    dot(X(rr), Y(g), 5.5, COL.ink);
+    pill("μέγιστο στην επιφάνεια", X(1) + 70, Y(10) - 4, COL.field, 13);
+  },
+  superpos(t) {
+    const cy = H * 0.4, xE = W * 0.12, xM = W * 0.88, d = xM - xE;
+    planet(xE, cy, S() * 0.09, "Γη");
+    moon(xM, cy, S() * 0.035, "Σελήνη");
+    const k = 0.5 + 0.5 * Math.sin(t * 0.5 - 1.2);
+    const f = 0.25 + 0.72 * k; // fraction of d
+    const px = xE + f * d;
+    const gE = 1 / (f * f), gM = (1 / 81) / ((1 - f) * (1 - f));
+    const sc = 7;
+    const LE = Math.min(130, gE * 48), LM = Math.min(130, gM * 48);
+    ball(px, cy, 5, COL.ink);
+    arrow(px, cy - 10, px - LE, cy - 10, COL.field, 3, null, 9);
+    arrow(px, cy + 10, px + LM, cy + 10, MOON, 3, null, 9);
+    const net = LM - LE;
+    if (Math.abs(net) > 4) arrow(px, cy + 34, px + net, cy + 34, COL.ink, 3.2, null, 10);
+    const zx = xE + 0.9 * d;
+    dash(zx, cy - 60, zx, cy + 60, COL.energy); text("g = 0", zx, cy - 66, COL.energy, 14);
+    text("0,9d", zx, cy + 78, COL.energy, 13);
+    const close = Math.abs(f - 0.9) < 0.025;
+    pill(close ? "εδώ g_Γ = g_Σ ⇒ ολική ένταση 0" : f < 0.9 ? "κερδίζει η Γη ⇒ ολική προς τη Γη" : "κερδίζει η Σελήνη", W / 2, H - 24, close ? COL.energy : COL.ink, 15);
+  },
+  potential(t) {
+    const gx0 = W * 0.1, gx1 = W * 0.94, y0 = H * 0.2, ybot = H * 0.86;
+    axes(gx0, y0, gx1, ybot, "r", "");
+    text("V", gx0 - 6, ybot + 4, COL.muted, 13, "right");
+    text("0", gx0 - 6, y0 + 5, COL.muted, 13, "right");
+    const X = (r) => gx0 + (r / 6.2) * (gx1 - gx0), Y = (v) => y0 + v * (ybot - y0 - 10); // v in [0,1] depth
+    ctx.strokeStyle = COL.energy; ctx.lineWidth = 2.8; ctx.beginPath();
+    for (let r = 1; r <= 6.1; r += 0.02) { const yy = Y(1 / r); r === 1 ? ctx.moveTo(X(r), yy) : ctx.lineTo(X(r), yy); }
+    ctx.stroke();
+    // planet stub at r<1
+    ctx.fillStyle = "#2f6fb0"; ctx.globalAlpha = 0.18; ctx.fillRect(gx0, y0, X(1) - gx0, ybot - y0); ctx.globalAlpha = 1;
+    text("Γη", (gx0 + X(1)) / 2, ybot - 10, "#2f6fb0", 13);
+    text("−g₀R", X(1) + 8, Y(1) + 5, COL.energy, 13, "left");
+    const rr = 1 + 5 * ((t * 0.12) % 1);
+    dot(X(rr), Y(1 / rr), 7, COL.pos);
+    text(`V = −g₀R·(R/r) = −${(6.4 / rr).toFixed(1).replace(".", ",")}·10⁷ J/kg`, W * 0.55, H * 0.6, COL.ink, 15);
+    pill("όσο απομακρύνεσαι, το V ανεβαίνει προς το 0", W / 2, H - 22, COL.energy, 14);
+  },
+  energy(t) {
+    const R = S() * 0.13, cx = W * 0.2, cy = H * 0.72;
+    planet(cx, cy, R, "");
+    const tc = t % 8;
+    const k = ease(clamp((tc - 1) / 4));
+    const rr = 1 + k; // R → 2R
+    const up = (H * 0.4) / 1;
+    const by = cy - R - (rr - 1) * up - 6;
+    dash(cx, cy - R, cx, cy - R - up, COL.line);
+    text("A (r = R)", cx + 16, cy - R + 2, COL.muted, 13, "left");
+    text("B (r = 2R)", cx + 16, cy - R - up + 4, COL.muted, 13, "left");
+    ball(cx, by, 8, "#8a6d3b");
+    arrow(cx - 14, by, cx - 14, by + 30 / (rr * rr), COL.pos, 2.6, null, 8);
+    const bx = W * 0.46, bw = W * 0.5;
+    const U = -1 / rr; // units of mg0R
+    sbar("U", U, 1, bx, H * 0.22, bw, COL.energy, `${U.toFixed(2).replace(".", ",")}·mg₀R`);
+    sbar("W", -(1 - 1 / rr), 1, bx, H * 0.34, bw, COL.pos, `${(-(1 - 1 / rr)).toFixed(2).replace(".", ",")}·mg₀R`);
+    text("U(A) = −mg₀R,  U(B) = −mg₀R/2", bx, H * 0.48, COL.ink, 14, "left");
+    text("W(A→B) = U(A) − U(B) = −mg₀R/2", bx, H * 0.56, COL.pos, 14, "left");
+    pill("ανεβαίνει ⇒ W βάρους < 0, U αυξάνεται", W * 0.66, H * 0.7, COL.energy, 13);
+  },
+  mgh(t) {
+    const step = Math.floor((t % 8) / 4);
+    const bx = W * 0.08, bw = W * 0.84;
+    const exact = step === 0 ? 0.998 : 0.5, approx = 1;
+    text(step === 0 ? "h = 10 km (αεροπλάνο)" : "h = R = 6.400 km (δορυφόρος)", W / 2, H * 0.18, COL.ink, 18);
+    hbar("ΔU", exact, bx, H * 0.36, bw, COL.energy, step === 0 ? "σωστό" : "σωστό: mg₀R/2");
+    hbar("mgh", approx, bx, H * 0.48, bw, COL.muted, step === 0 ? "≈ ίδιο" : "mg₀R (διπλάσιο!)");
+    text(step === 0 ? "διαφορά ≈ 0,2%: το mgh είναι μια χαρά" : "το g δεν είναι σταθερό σε τέτοιο ύψος", W / 2, H * 0.64, step === 0 ? COL.field : COL.pos, 16);
+    pill(step === 0 ? "μικρό h ⇒ mgh" : "μεγάλο h ⇒ U = −GMm/r", W / 2, H - 24, step === 0 ? COL.field : COL.pos, 15);
+  },
+  escape(t) {
+    const R = S() * 0.36, cx = W / 2, cy = H + R * 0.45, top = cy - R;
+    planet(cx, cy, R, "");
+    const tc = t % 12;
+    const shots = [[0.55, "#8a6d3b"], [0.85, "#c07a2a"], [1.0, COL.pos]];
+    const idx = Math.min(2, Math.floor(tc / 4));
+    const local = tc - idx * 4;
+    const scale = top - 30;
+    shots.forEach(([f, col], j) => {
+      if (j > idx) return;
+      // energy: v²/2 − 1/r = f²·(1) − 1 with v0² = 2f² (units GM=R=1); max height r_max = 1/(1 − f²)
+      const rmax = f < 1 ? 1 / (1 - f * f) : Infinity;
+      const hmax = rmax === Infinity ? 99 : rmax - 1;
+      const xx = cx + (j - 1) * 46;
+      const disp = (h) => h / (1 + h);
+      const tt = j === idx ? local : 4;
+      let y;
+      if (f < 1) { const ph = clamp(tt / 3.4); y = top - disp(hmax * Math.sin(Math.PI * ph)) * scale; }
+      else y = top - ease(clamp(tt / 3.6)) * (scale + 80);
+      if (j === idx) ball(xx, y, 8, col);
+      if (f < 1 && j < idx) { dash(xx, top, xx, top - disp(hmax) * scale, col); text("h_max", xx, top - disp(hmax) * scale - 8, col, 12); }
+      text(["1: υ μικρή", "2: υ μεγαλύτερη", "3: υ = υ διαφυγής"][j], 16, 60 + j * 22, col, 14, "left");
+      text(String(j + 1), xx, top - 8, col, 13);
+    });
+    pill(idx < 2 ? "σταματά και ξαναπέφτει" : "φτάνει στο άπειρο: δεν γυρίζει", W / 2, 26, idx < 2 ? COL.ink : COL.pos, 15);
+  },
+  cannon(t) {
+    const R = S() * 0.19, cx = W / 2, cy = H * 0.5;
+    if (!SCENES._traj || SCENES._trajR !== R) {
+      SCENES._trajR = R;
+      SCENES._traj = [0.72, 0.9, 1].map((f) => {
+        const r0 = 1.18, v = f * Math.sqrt(1 / r0);
+        let x = 0, y = -r0, vx = v, vy = 0; const pts = [[x, y]]; const dt = 0.01;
+        for (let i = 0; i < 4000; i++) {
+          const r = Math.hypot(x, y), a = -1 / (r * r * r);
+          vx += a * x * dt; vy += a * y * dt; x += vx * dt; y += vy * dt;
+          if (i % 3 === 0) pts.push([x, y]);
+          if (r < 1) break;
+          if (f === 1 && i * dt > 2 * Math.PI * Math.pow(r0, 1.5)) break;
+        }
+        return pts;
+      });
+    }
+    planet(cx, cy, R);
+    // mountain
+    ctx.fillStyle = "#8b7d6b"; ctx.beginPath(); ctx.moveTo(cx - 22, cy - R + 6); ctx.lineTo(cx, cy - R * 1.18); ctx.lineTo(cx + 22, cy - R + 6); ctx.fill();
+    const tc = t % 15;
+    const idx = Math.min(2, Math.floor(tc / 5));
+    const cols = ["#8a6d3b", "#c07a2a", COL.pos];
+    SCENES._traj.forEach((pts, j) => {
+      if (j > idx) return;
+      const n = j < idx ? pts.length : Math.floor(clamp((tc - idx * 5) / 4.4) * pts.length);
+      ctx.strokeStyle = cols[j]; ctx.lineWidth = 2; ctx.setLineDash(j === 2 ? [] : [4, 4]);
+      ctx.beginPath();
+      for (let i = 0; i < Math.max(1, n); i++) { const [x, y] = pts[i]; const X = cx + x * R, Y = cy + y * R; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }
+      ctx.stroke(); ctx.setLineDash([]);
+      if (j === idx && n > 0) { const [x, y] = pts[Math.min(n, pts.length) - 1]; ball(cx + x * R, cy + y * R, 6, cols[j]); }
+    });
+    pill(idx < 2 ? "πέφτει όλο και πιο μακριά" : "βάρος = κεντρομόλος ⇒ τροχιά", W / 2, H - 22, idx < 2 ? COL.ink : COL.pos, 15);
+  },
+  orbits(t) {
+    const cx = W * 0.34, cy = H * 0.48, R = S() * 0.08;
+    const r1 = S() * 0.2, r2 = S() * 0.36;
+    [r1, r2].forEach((r) => { ctx.setLineDash([4, 6]); ctx.strokeStyle = COL.line; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]); });
+    planet(cx, cy, R, "");
+    const w1 = 0.9, w2 = w1 * Math.pow(r1 / r2, 1.5);
+    [[r1, w1, "1"], [r2, w2, "2"]].forEach(([r, w, n]) => {
+      const a = t * w - 1.2;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      const v = 44 * Math.sqrt(r1 / r);
+      arrow(x, y, x - Math.sin(a) * v, y + Math.cos(a) * v, COL.neg, 2.6, null, 8);
+      ball(x, y, 6, COL.ink); text(n, x + 10, y - 8, COL.ink, 13, "left");
+    });
+    const bx = W * 0.66;
+    text("r₂ = 1,8·r₁", bx, H * 0.24, COL.ink, 15, "left");
+    text("υ₂ = υ₁/√1,8 ≈ 0,75·υ₁", bx, H * 0.34, COL.neg, 15, "left");
+    text("T₂ = T₁·1,8^(3/2) ≈ 2,4·T₁", bx, H * 0.44, COL.ink, 15, "left");
+    pill("ψηλότερα ⇒ πιο αργά, μεγαλύτερη T", W / 2, H - 22, COL.neg, 15);
+  },
+  satE(t) {
+    const cx = W * 0.25, cy = H * 0.45, R = S() * 0.07;
+    const k = 0.5 + 0.5 * Math.sin(t * 0.45 - 1.5);
+    const rr = 1.5 + 1.5 * k; // in R
+    const rp = R * 1.0 + (rr - 1) * S() * 0.13;
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = COL.line; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, rp, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    planet(cx, cy, R, "");
+    const a = t * 1.2 * Math.pow(1.5 / rr, 1.5);
+    ball(cx + Math.cos(a) * rp, cy + Math.sin(a) * rp, 6, COL.ink);
+    const K = 1 / (2 * rr), U = -1 / rr, E = -1 / (2 * rr);
+    const bx = W * 0.5, bw = W * 0.47;
+    text(`r = ${rr.toFixed(2).replace(".", ",")}R   (μονάδες mg₀R)`, bx, H * 0.18, COL.ink, 14, "left");
+    sbar("K", K, 0.7, bx, H * 0.3, bw, COL.energy, K.toFixed(2).replace(".", ","));
+    sbar("U", U, 0.7, bx, H * 0.42, bw, COL.field, U.toFixed(2).replace(".", ","));
+    sbar("E", E, 0.7, bx, H * 0.54, bw, COL.pos, E.toFixed(2).replace(".", ","));
+    text("U = −2K   ·   E = −K", bx, H * 0.68, COL.ink, 16, "left");
+    pill("ψηλότερα: K ↓, E ↑ (λιγότερο αρνητική)", W / 2, H - 22, COL.pos, 14);
+  },
+  geo(t) {
+    const cx = W * 0.4, cy = H * 0.47, R = S() * 0.1, rg = S() * 0.4;
+    ctx.setLineDash([4, 6]); ctx.strokeStyle = COL.line; ctx.lineWidth = 1.3; ctx.beginPath(); ctx.arc(cx, cy, rg, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+    planet(cx, cy, R, "");
+    const a = t * 0.5;
+    const ex = cx + Math.cos(a) * R, ey = cy + Math.sin(a) * R;
+    const sx = cx + Math.cos(a) * rg, sy = cy + Math.sin(a) * rg;
+    dash(ex, ey, sx, sy, COL.energy);
+    dot(ex, ey, 5, COL.pos);
+    ball(sx, sy, 7, COL.ink);
+    text("T = 24 h", W * 0.8, H * 0.3, COL.ink, 17);
+    text("r ≈ 6,6·R ≈ 42.000 km", W * 0.8, H * 0.4, COL.ink, 15);
+    pill("γυρίζουν μαζί ⇒ φαίνεται ακίνητος", W / 2, H - 22, COL.energy, 15);
+  },
+  recap(t) {
+    const cx = W / 2, cy = H / 2 - 6, R = S() * 0.12;
+    for (let i = 0; i < 12; i++) {
+      const a = (i * 2 * Math.PI) / 12;
+      arrow(cx + Math.cos(a) * (R + 60), cy + Math.sin(a) * (R + 60), cx + Math.cos(a) * (R + 14), cy + Math.sin(a) * (R + 14), COL.field, 1.6, null, 8);
+    }
+    [1.9, 2.8].forEach((m, j) => {
+      const r = R * m + 30;
+      ctx.setLineDash([4, 6]); ctx.strokeStyle = COL.line; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); ctx.setLineDash([]);
+      const a = t * (j ? 0.35 : 0.65) + j * 2;
+      ball(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 6, COL.ink);
+    });
+    planet(cx, cy, R);
+  },
+};
+
+/* ---------- slide engine ---------- */
+const textEl = document.getElementById("text"), capEl = document.getElementById("caption"), counter = document.getElementById("counter");
+const prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
+/* Virtual clock: stands still while paused, runs slower at ½× / ¼×. */
+let vnow = 0, lastReal = performance.now();
+const MOTION = { paused: false, speed: 1 };
+let idx = 0, t0 = 0;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+SLIDES.forEach((s, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Διαφάνεια ${i + 1}: ${s.title}`);
+  b.addEventListener("click", () => go(i)); dots.appendChild(b);
+});
+function render() {
+  const s = SLIDES[idx];
+  textEl.innerHTML = `<div class="kicker">${s.kicker}</div>${s.h1 ? `<h1>${s.title}</h1>` : `<h2>${s.title}</h2>`}${s.html}`;
+  capEl.textContent = s.caption;
+  counter.textContent = `${idx + 1} / ${SLIDES.length}`;
+  prev.disabled = idx === 0; next.disabled = idx === SLIDES.length - 1;
+  next.textContent = idx === SLIDES.length - 1 ? "Τέλος" : "Επόμενο →";
+  [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === idx ? "true" : "false"));
+  t0 = vnow; MOTION.paused = false; syncMotion();
+  try { localStorage.setItem("varytiko-intro-slide", String(idx)); } catch (e) {}
+}
+function go(i) { idx = Math.max(0, Math.min(SLIDES.length - 1, i)); render(); }
+function slideIndex(key) { return /^\d+$/.test(key) ? Number(key) - 1 : SLIDES.findIndex((s) => s.scene === key); }
+prev.addEventListener("click", () => go(idx - 1));
+next.addEventListener("click", () => go(idx + 1));
+addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(idx + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(idx - 1);
+  if (e.key === " " && !(e.target && e.target.tagName === "BUTTON")) { e.preventDefault(); MOTION.paused = !MOTION.paused; syncMotion(); }
+});
+const mbar = document.getElementById("mbar"), mpause = document.getElementById("mpause");
+function syncMotion() {
+  mpause.textContent = MOTION.paused ? "▶ Συνέχεια" : "❚❚ Παύση";
+  mpause.setAttribute("aria-pressed", MOTION.paused ? "true" : "false");
+  mbar.querySelectorAll("[data-sp]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.sp) === MOTION.speed ? "true" : "false"));
+}
+mpause.addEventListener("click", () => { MOTION.paused = !MOTION.paused; syncMotion(); });
+mbar.querySelectorAll("[data-sp]").forEach((b) => b.addEventListener("click", () => { MOTION.speed = Number(b.dataset.sp); syncMotion(); }));
+let sx = null;
+document.getElementById("stage").addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+document.getElementById("stage").addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
+try { const saved = Number(localStorage.getItem("varytiko-intro-slide")); if (saved > 0 && saved < SLIDES.length) idx = saved; } catch (e) {}
+if (location.hash.length > 1) { const i = slideIndex(decodeURIComponent(location.hash.slice(1))); if (i >= 0 && i < SLIDES.length) idx = i; }
+render(); resize();
+function frame(now) {
+  const dtReal = Math.max(0, Math.min(100, now - lastReal)); lastReal = Math.max(lastReal, now);
+  if (!MOTION.paused) vnow += dtReal * MOTION.speed;
+  const t = reduce ? 3.2 : (vnow - t0) / 1000;
+  ctx.clearRect(0, 0, W, H);
+  if (W > 0 && H > 0) SCENES[SLIDES[idx].scene](t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+/* Report height to the embedding page so the iframe never scrolls internally. */
+let lastH = 0;
+function reportHeight() {
+  const h = Math.ceil(document.querySelector(".controls").getBoundingClientRect().bottom + window.scrollY + 18);
+  if (h !== lastH && window.parent !== window) { lastH = h; window.parent.postMessage({ type: "varytiko-intro-height", height: h }, "*"); }
+}
+new ResizeObserver(reportHeight).observe(document.body);
+addEventListener("load", reportHeight);
+document.fonts && document.fonts.ready.then(reportHeight);
+addEventListener("message", (e) => {
+  if (e.data === "varytiko-intro-ping") { lastH = 0; reportHeight(); }
+  if (e.data && e.data.type === "varytiko-intro-go") { const i = slideIndex(String(e.data.id)); if (i >= 0) go(i); }
+});
+</script>
+</body>
+</html>
