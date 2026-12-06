@@ -148,6 +148,14 @@ export default function VarytikoPage() {
             τύπους. <b>3.</b> Οι περιπτώσεις των ασκήσεων θεωρίας. <b>4.</b> Οι περιπτώσεις των προβλημάτων. <b>5.</b> Τεστ με χρονόμετρο. Κάθε
             περίπτωση εξηγείται μία φορά με κινούμενο σχέδιο, και από κάτω έχει τις ίδιες ασκήσεις του βιβλίου και της Τράπεζας Θεμάτων για εξάσκηση.
           </p>
+          <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
+            <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="rounded-full bg-[#2c2825] px-4 py-1.5 text-white hover:bg-black">
+              Τυπολόγιο σε A4 (PDF, 1 σελίδα)
+            </a>
+            <a href="/mixalis/varytiko-typologio-A4.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+              Σε πλήρες μέγεθος
+            </a>
+          </div>
         </header>
 
         <StudyBar lesson="varytiko" />
@@ -185,7 +193,13 @@ export default function VarytikoPage() {
         <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Τυπολόγιο</p>
           <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">18 περιπτώσεις βαρυτικού πεδίου</h2>
-          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">Πάτα ένα κουτάκι για να δεις την περίπτωση με κίνηση και λυμένο παράδειγμα.</p>
+          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
+            Πάτα ένα κουτάκι για να δεις την περίπτωση με κίνηση και λυμένο παράδειγμα. Για εκτύπωση και πλαστικοποίηση υπάρχει το{" "}
+            <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
+              τυπολόγιο σε μία σελίδα A4
+            </a>
+            , με όλες τις 30 περιπτώσεις του κεφαλαίου (μαζί με αυτές των βημάτων 3 και 4).
+          </p>
           <div className="mt-5 space-y-5">
             {POSTER.map((g) => (
               <div key={g.title}>
@@ -378,7 +392,7 @@ export default function VarytikoPage() {
           n={3}
           id="periptoseis-theorias"
           title="Οι περιπτώσεις των ασκήσεων θεωρίας"
-          text="Όλες οι ερωτήσεις θεωρίας του βιβλίου (10.7–10.67) και τα Θέματα Β της Τράπεζας, χωρισμένα σε 11 περιπτώσεις. Κάθε περίπτωση: τι ζητάει, τα δεδομένα, το πρόβλημα με κίνηση και η λύση εξηγημένη. Δίπλα, οι ίδιες ασκήσεις για εξάσκηση."
+          text="Όλες οι ερωτήσεις θεωρίας του βιβλίου (10.7–10.67) και τα Θέματα Β της Τράπεζας, χωρισμένα σε 12 περιπτώσεις. Κάθε περίπτωση: τι ζητάει, τα δεδομένα, το πρόβλημα με κίνηση και η λύση εξηγημένη. Δίπλα, οι ίδιες ασκήσεις για εξάσκηση."
         />
         <section className="rounded-3xl border border-[#6a4c93]/30 bg-[#f7f3fb] p-4 sm:p-6">
           <TheoryCasesClient />
@@ -388,7 +402,7 @@ export default function VarytikoPage() {
           n={4}
           id="periptoseis-provlimaton"
           title="Οι περιπτώσεις των προβλημάτων"
-          text="Τα προβλήματα του βιβλίου (10.1–10.6, 10.68–10.98) και τα Θέματα Δ της Τράπεζας, χωρισμένα σε 14 περιπτώσεις. Ίδιος τρόπος: εξήγηση με κίνηση μία φορά, και μετά οι ίδιες ασκήσεις, για να δεις πολλά διαφορετικά προβλήματα."
+          text="Τα προβλήματα του βιβλίου (10.1–10.6, 10.68–10.98) και τα Θέματα Δ της Τράπεζας, χωρισμένα σε 15 περιπτώσεις. Ίδιος τρόπος: εξήγηση με κίνηση μία φορά, και μετά οι ίδιες ασκήσεις, για να δεις πολλά διαφορετικά προβλήματα."
         />
         <section className="rounded-3xl border border-[#1f6fd1]/30 bg-[#f1f6fd] p-4 sm:p-6">
           <ProblemCasesClient />

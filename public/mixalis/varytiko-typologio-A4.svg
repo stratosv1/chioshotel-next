@@ -1,0 +1,543 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1194 1708" width="1194" height="1708" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+<rect width="1194" height="1708" fill="#fbfaf7"/>
+<text x="597.0" y="48.0" font-size="36" fill="#14306b" text-anchor="middle" font-weight="bold">ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ</text>
+<text x="597.0" y="76.0" font-size="16" fill="#1e5fb4" text-anchor="middle" font-weight="bold">30 περιπτώσεις • Φυσική Προσανατολισμού Β΄ Λυκείου • g₀ = 10 m/s<tspan dy="-6.4" font-size="11.2">2</tspan><tspan dy="6.4">​</tspan> • R = 6400 km</text>
+<text x="597.0" y="96.0" font-size="12.5" fill="#5b6577" text-anchor="middle" font-weight="normal">σχήμα → ποιος νόμος (Newton, ΑΔΜΕ, ΑΔΟ, κεντρομόλος) → πρώτα το r από το κέντρο → μετά οι αριθμοί</text>
+<rect x="14.0" y="108.0" width="1166.0" height="252.0" fill="#e9f6f1" stroke="#1f8a70" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="108.0" width="1166.0" height="28.0" fill="#1f8a70" rx="10"/>
+<rect x="14.0" y="126.0" width="1166.0" height="10.0" fill="#1f8a70"/>
+<text x="26.0" y="128.0" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">1. ΝΟΜΟΣ ΤΟΥ NEWTON – ΣΥΝΘΕΣΗ</text>
+<rect x="20.0" y="140.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="35.0" cy="155.0" r="10" fill="#1f8a70"/>
+<text x="35.0" y="159.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">1</text>
+<text x="50.0" y="160.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δύναμη έλξης</text>
+<circle cx="70.0" cy="222.0" r="14" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="70.0" y="203.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m₁</text>
+<circle cx="196.0" cy="222.0" r="10" fill="#f0b36a" stroke="#2b3545" stroke-width="1"/>
+<text x="196.0" y="207.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m₂</text>
+<line x1="84.0" y1="222.0" x2="109.0" y2="222.0" stroke="#d9342b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="118.0,222.0 109.0,226.5 109.0,217.5" fill="#d9342b"/>
+<text x="101.0" y="214.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">F</text>
+<line x1="186.0" y1="222.0" x2="161.0" y2="222.0" stroke="#d9342b" stroke-width="3" stroke-linecap="round"/>
+<polygon points="152.0,222.0 161.0,217.5 161.0,226.5" fill="#d9342b"/>
+<text x="169.0" y="214.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">F</text>
+<line x1="70.0" y1="252.0" x2="70.0" y2="260.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="196.0" y1="252.0" x2="196.0" y2="260.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="70.0" y1="256.0" x2="187.0" y2="256.0" stroke="#5b6577" stroke-width="1" stroke-linecap="round"/>
+<polygon points="196.0,256.0 187.0,260.5 187.0,251.5" fill="#5b6577"/>
+<text x="133.0" y="269.0" font-size="10.5" fill="#5b6577" text-anchor="middle" font-weight="bold" font-style="italic">r</text>
+<text x="133.0" y="298.0" font-size="14" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">F = G·m₁·m₂/r<tspan dy="-5.6" font-size="9.8">2</tspan><tspan dy="5.6">​</tspan></text>
+<text x="133.0" y="317.0" font-size="11" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">G = 6,67·10<tspan dy="-4.4" font-size="7.7">−11</tspan><tspan dy="4.4">​</tspan> N·m<tspan dy="-4.4" font-size="7.7">2</tspan><tspan dy="4.4">​</tspan>/kg<tspan dy="-4.4" font-size="7.7">2</tspan><tspan dy="4.4">​</tspan></text>
+<text x="133.0" y="343.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Πάντα έλξη · ίσες και αντίθετες.</text>
+<rect x="252.0" y="140.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="267.0" cy="155.0" r="10" fill="#1f8a70"/>
+<text x="267.0" y="159.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">2</text>
+<text x="282.0" y="160.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Αναλογίες</text>
+<circle cx="282.0" cy="192.0" r="7" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="322.0" cy="192.0" r="7" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="302.0" y="186.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="bold" font-style="italic">r</text>
+<text x="452.0" y="196.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold">F</text>
+<circle cx="282.0" cy="222.0" r="7" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="362.0" cy="222.0" r="7" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="322.0" y="216.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="bold" font-style="italic">2r</text>
+<text x="452.0" y="226.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold">F/4</text>
+<circle cx="282.0" cy="252.0" r="7" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="402.0" cy="252.0" r="7" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="342.0" y="246.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="bold" font-style="italic">3r</text>
+<text x="452.0" y="256.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold">F/9</text>
+<text x="365.0" y="298.0" font-size="13" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">F'/F = (m'/m)·(r/r')<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan></text>
+<text x="365.0" y="317.0" font-size="12" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">r × 2 ⇒ F : 4</text>
+<text x="365.0" y="343.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Αλλάζει απόσταση: τετράγωνο ανάποδα.</text>
+<rect x="484.0" y="140.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="499.0" cy="155.0" r="10" fill="#1f8a70"/>
+<text x="499.0" y="159.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">3</text>
+<text x="514.0" y="160.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πού μηδενίζεται η g</text>
+<circle cx="520.0" cy="224.0" r="20" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="520.0" y="199.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">M₁</text>
+<circle cx="680.0" cy="224.0" r="9" fill="#d4cfe0" stroke="#2b3545" stroke-width="1"/>
+<text x="680.0" y="210.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">M₂</text>
+<circle cx="635.2" cy="224.0" r="3.5" fill="#1c2433"/>
+<line x1="632.2" y1="224.0" x2="611.2" y2="224.0" stroke="#1f9d55" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="602.2,224.0 611.2,219.5 611.2,228.5" fill="#1f9d55"/>
+<text x="613.2" y="215.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="bold" font-style="italic">g₁</text>
+<line x1="638.2" y1="224.0" x2="659.2" y2="224.0" stroke="#1f9d55" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="668.2,224.0 659.2,228.5 659.2,219.5" fill="#1f9d55"/>
+<text x="657.2" y="215.0" font-size="10" fill="#1f9d55" text-anchor="middle" font-weight="bold" font-style="italic">g₂</text>
+<text x="635.2" y="248.0" font-size="11" fill="#1f9d55" text-anchor="middle" font-weight="bold">g = 0</text>
+<line x1="520.0" y1="260.0" x2="520.0" y2="268.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="635.2" y1="260.0" x2="635.2" y2="268.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="520.0" y1="264.0" x2="626.2" y2="264.0" stroke="#5b6577" stroke-width="1" stroke-linecap="round"/>
+<polygon points="635.2,264.0 626.2,268.5 626.2,259.5" fill="#5b6577"/>
+<text x="577.6" y="277.0" font-size="10.5" fill="#5b6577" text-anchor="middle" font-weight="bold" font-style="italic">x</text>
+<text x="597.0" y="298.0" font-size="13" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">GM₁/x<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan> = GM₂/(d − x)<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan></text>
+<text x="597.0" y="317.0" font-size="11.5" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">Γη–Σελήνη (81:1): x = 0,9·d</text>
+<text x="597.0" y="343.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ανάμεσα, πιο κοντά στο ελαφρύ.</text>
+<rect x="716.0" y="140.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="731.0" cy="155.0" r="10" fill="#1f8a70"/>
+<text x="731.0" y="159.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">4</text>
+<text x="746.0" y="160.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σύνθεση σε σχήμα</text>
+<polygon points="829.0,184.0 776.0,270.0 882.0,270.0" fill="none" stroke="#5b6577" stroke-width="1"/>
+<circle cx="829.0" cy="184.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="776.0" cy="270.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="882.0" cy="270.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<line x1="829.0" y1="184.0" x2="813.8" y2="208.7" stroke="#d9342b" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="809.1,216.4 810.0,206.3 817.6,211.0" fill="#d9342b"/>
+<line x1="829.0" y1="184.0" x2="844.2" y2="208.7" stroke="#d9342b" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="848.9,216.4 840.4,211.0 848.0,206.3" fill="#d9342b"/>
+<line x1="829.0" y1="184.0" x2="829.0" y2="237.0" stroke="#d9342b" stroke-width="3.2" stroke-linecap="round"/>
+<polygon points="829.0,246.0 824.5,237.0 833.5,237.0" fill="#d9342b"/>
+<text x="843.0" y="225.0" font-size="11" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">ΣF</text>
+<text x="829.0" y="298.0" font-size="13" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">ΣF = 2F·συν(φ/2)</text>
+<text x="829.0" y="317.0" font-size="11.5" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">τρίγωνο: F√3 · τετράγωνο: F√2</text>
+<text x="829.0" y="343.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Δυνάμεις και εντάσεις: διανύσματα.</text>
+<rect x="948.0" y="140.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="963.0" cy="155.0" r="10" fill="#1f8a70"/>
+<text x="963.0" y="159.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">5</text>
+<text x="978.0" y="160.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δύο σώματα ελεύθερα</text>
+<circle cx="1018.0" cy="216.0" r="9" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="1018.0" y="202.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m₁</text>
+<circle cx="1104.0" cy="216.0" r="14" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="1104.0" y="197.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m₂</text>
+<line x1="1018.0" y1="242.0" x2="1049.0" y2="242.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1058.0,242.0 1049.0,246.5 1049.0,237.5" fill="#1f6fd1"/>
+<text x="1038.0" y="256.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ₁</text>
+<line x1="1104.0" y1="242.0" x2="1093.0" y2="242.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1084.0,242.0 1093.0,237.5 1093.0,246.5" fill="#1f6fd1"/>
+<text x="1094.0" y="256.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ₂</text>
+<circle cx="1061.0" cy="268.0" r="2.5" fill="#9aa3b2"/>
+<text x="1061.0" y="298.0" font-size="13" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">0 = m₁υ₁ − m₂υ₂ (ΑΔΟ)</text>
+<text x="1061.0" y="317.0" font-size="12" fill="#1f8a70" text-anchor="middle" font-weight="bold" font-style="italic">U<tspan dy="3.6" font-size="8.4">αρχ</tspan><tspan dy="-3.6">​</tspan> = K₁ + K₂ + U<tspan dy="3.6" font-size="8.4">τελ</tspan><tspan dy="-3.6">​</tspan></text>
+<text x="1061.0" y="343.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Κινούνται και τα δύο: ΑΔΟ + ΑΔΜΕ.</text>
+<rect x="14.0" y="366.0" width="1166.0" height="252.0" fill="#eaf2fd" stroke="#1f6fd1" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="366.0" width="1166.0" height="28.0" fill="#1f6fd1" rx="10"/>
+<rect x="14.0" y="384.0" width="1166.0" height="10.0" fill="#1f6fd1"/>
+<text x="26.0" y="386.0" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">2. ΕΝΤΑΣΗ ΤΟΥ ΠΕΔΙΟΥ g</text>
+<rect x="20.0" y="398.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="35.0" cy="413.0" r="10" fill="#1f6fd1"/>
+<text x="35.0" y="417.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">6</text>
+<text x="50.0" y="418.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ένταση της Γης</text>
+<circle cx="90.0" cy="478.0" r="30" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="81.0" cy="472.0" rx="8.4" ry="4.8" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="99.0" cy="486.4" rx="6.0" ry="3.6" fill="#4f9a5c" opacity="0.85"/>
+<text x="90.0" y="482.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Γη</text>
+<circle cx="196.0" cy="478.0" r="3.5" fill="#1c2433"/>
+<line x1="196.0" y1="478.0" x2="171.0" y2="478.0" stroke="#1f9d55" stroke-width="2.8" stroke-linecap="round"/>
+<polygon points="162.0,478.0 171.0,473.5 171.0,482.5" fill="#1f9d55"/>
+<text x="179.0" y="470.0" font-size="12" fill="#1f9d55" text-anchor="middle" font-weight="bold" font-style="italic">g</text>
+<line x1="90.0" y1="518.0" x2="90.0" y2="526.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="196.0" y1="518.0" x2="196.0" y2="526.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round"/>
+<line x1="90.0" y1="522.0" x2="187.0" y2="522.0" stroke="#5b6577" stroke-width="1" stroke-linecap="round"/>
+<polygon points="196.0,522.0 187.0,526.5 187.0,517.5" fill="#5b6577"/>
+<text x="143.0" y="535.0" font-size="10.5" fill="#5b6577" text-anchor="middle" font-weight="bold" font-style="italic">r</text>
+<text x="133.0" y="556.0" font-size="14" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">g = G·M/r<tspan dy="-5.6" font-size="9.8">2</tspan><tspan dy="5.6">​</tspan></text>
+<text x="133.0" y="575.0" font-size="12.5" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">GM = g₀·R<tspan dy="-5.0" font-size="8.8">2</tspan><tspan dy="5.0">​</tspan></text>
+<text x="133.0" y="601.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ένταση = επιτάχυνση: g₀ = 10 m/s².</text>
+<rect x="252.0" y="398.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="267.0" cy="413.0" r="10" fill="#1f6fd1"/>
+<text x="267.0" y="417.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">7</text>
+<text x="282.0" y="418.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σε ύψος h</text>
+<circle cx="322.0" cy="510.0" r="26" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="314.2" cy="504.8" rx="7.3" ry="4.2" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="329.8" cy="517.3" rx="5.2" ry="3.1" fill="#4f9a5c" opacity="0.85"/>
+<text x="322.0" y="514.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Γη</text>
+<line x1="322.0" y1="484.0" x2="322.0" y2="444.0" stroke="#5b6577" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="3 3"/>
+<circle cx="322.0" cy="444.0" r="3.5" fill="#1c2433"/>
+<line x1="322.0" y1="448.0" x2="322.0" y2="453.0" stroke="#1f9d55" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="322.0,462.0 317.5,453.0 326.5,453.0" fill="#1f9d55"/>
+<text x="332.0" y="468.0" font-size="11" fill="#5b6577" text-anchor="start" font-weight="bold" font-style="italic">h</text>
+<text x="412.0" y="460.0" font-size="11.5" fill="#1f9d55" text-anchor="middle" font-weight="bold">h = R ⇒ g₀/4</text>
+<text x="412.0" y="482.0" font-size="11.5" fill="#1f9d55" text-anchor="middle" font-weight="bold">h = 3R ⇒ g₀/16</text>
+<text x="365.0" y="556.0" font-size="13" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">g = g₀·(R/(R + h))<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan></text>
+<text x="365.0" y="575.0" font-size="12" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">r = R + h</text>
+<text x="365.0" y="601.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Πρώτα βρες το r, μετά το h.</text>
+<rect x="484.0" y="398.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="499.0" cy="413.0" r="10" fill="#1f6fd1"/>
+<text x="499.0" y="417.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">8</text>
+<text x="514.0" y="418.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σε βάθος d</text>
+<circle cx="564.0" cy="486.0" r="46" fill="#f6d48a" stroke="#c9822f" stroke-width="1.4"/>
+<circle cx="564.0" cy="486.0" r="26" fill="none" stroke="#c9822f" stroke-width="1"/>
+<line x1="564.0" y1="440.0" x2="564.0" y2="460.0" stroke="#1c2433" stroke-width="1" stroke-linecap="round"/>
+<text x="572.0" y="454.0" font-size="10.5" fill="#1c2433" text-anchor="start" font-weight="bold" font-style="italic">d</text>
+<circle cx="564.0" cy="460.0" r="3" fill="#1c2433"/>
+<text x="654.0" y="468.0" font-size="11" fill="#1f9d55" text-anchor="middle" font-weight="bold">κέντρο: g = 0</text>
+<text x="654.0" y="490.0" font-size="11" fill="#1f9d55" text-anchor="middle" font-weight="bold">επιφάνεια: g₀</text>
+<text x="597.0" y="556.0" font-size="14" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">g = g₀·(1 − d/R)</text>
+<text x="597.0" y="575.0" font-size="12" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">μέσα: g ∝ r</text>
+<text x="597.0" y="601.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ομογενής Γη · μειώνεται γραμμικά.</text>
+<rect x="716.0" y="398.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="731.0" cy="413.0" r="10" fill="#1f6fd1"/>
+<text x="731.0" y="417.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">9</text>
+<text x="746.0" y="418.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Άλλος πλανήτης</text>
+<circle cx="776.0" cy="482.0" r="22" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="769.4" cy="477.6" rx="6.2" ry="3.5" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="782.6" cy="488.2" rx="4.4" ry="2.6" fill="#4f9a5c" opacity="0.85"/>
+<circle cx="876.0" cy="482.0" r="36" fill="#e9b36b" stroke="#a0662a" stroke-width="1.2"/>
+<text x="776.0" y="522.0" font-size="10.5" fill="#1c2433" text-anchor="middle" font-weight="bold">Γη</text>
+<text x="876.0" y="534.0" font-size="10.5" fill="#1c2433" text-anchor="middle" font-weight="bold">Πλανήτης</text>
+<text x="829.0" y="556.0" font-size="12" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">g<tspan dy="3.6" font-size="8.4">Π</tspan><tspan dy="-3.6">​</tspan>/g₀ = (M<tspan dy="3.6" font-size="8.4">Π</tspan><tspan dy="-3.6">​</tspan>/M<tspan dy="3.6" font-size="8.4">Γ</tspan><tspan dy="-3.6">​</tspan>)·(R<tspan dy="3.6" font-size="8.4">Γ</tspan><tspan dy="-3.6">​</tspan>/R<tspan dy="3.6" font-size="8.4">Π</tspan><tspan dy="-3.6">​</tspan>)<tspan dy="-4.8" font-size="8.4">2</tspan><tspan dy="4.8">​</tspan></text>
+<text x="829.0" y="575.0" font-size="12" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">ίδια πυκνότητα: g ∝ R</text>
+<text x="829.0" y="601.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Βάρος w = m·g · η m μένει ίδια.</text>
+<rect x="948.0" y="398.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="963.0" cy="413.0" r="10" fill="#1f6fd1"/>
+<text x="963.0" y="417.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">10</text>
+<text x="978.0" y="418.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Μάζα και πυκνότητα</text>
+<circle cx="1028.0" cy="484.0" r="38" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="1016.6" cy="476.4" rx="10.6" ry="6.1" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="1039.4" cy="494.6" rx="7.6" ry="4.6" fill="#4f9a5c" opacity="0.85"/>
+<text x="1028.0" y="488.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Γη</text>
+<line x1="1028.0" y1="484.0" x2="1066.0" y2="484.0" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round"/>
+<text x="1047.0" y="478.0" font-size="10" fill="#ffffff" text-anchor="middle" font-weight="bold" font-style="italic">R</text>
+<text x="1124.0" y="468.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="normal">V = (4/3)πR<tspan dy="-4.4" font-size="7.7">3</tspan><tspan dy="4.4">​</tspan></text>
+<text x="1124.0" y="490.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="normal">ρ = M/V</text>
+<text x="1061.0" y="556.0" font-size="13.5" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">M = g₀R<tspan dy="-5.4" font-size="9.4">2</tspan><tspan dy="5.4">​</tspan>/G</text>
+<text x="1061.0" y="575.0" font-size="12.5" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">ρ = 3g₀/(4πGR)</text>
+<text x="1061.0" y="601.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Από το g βρίσκω μάζα και πυκνότητα.</text>
+<rect x="14.0" y="624.0" width="1166.0" height="252.0" fill="#f3edfa" stroke="#6a4c93" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="624.0" width="1166.0" height="28.0" fill="#6a4c93" rx="10"/>
+<rect x="14.0" y="642.0" width="1166.0" height="10.0" fill="#6a4c93"/>
+<text x="26.0" y="644.0" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">3. ΔΥΝΑΜΙΚΟ – ΔΥΝΑΜΙΚΗ ΕΝΕΡΓΕΙΑ – ΕΡΓΟ</text>
+<rect x="20.0" y="656.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="35.0" cy="671.0" r="10" fill="#6a4c93"/>
+<text x="35.0" y="675.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">11</text>
+<text x="50.0" y="676.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δυναμικό V, ενέργεια U</text>
+<polyline points="44.0,780.0 48.4,771.1 52.8,764.0 57.2,758.2 61.6,753.3 66.0,749.2 70.4,745.7 74.8,742.7 79.2,740.0 83.6,737.6 88.0,735.6 92.4,733.7 96.8,732.0 101.2,730.5 105.6,729.1 110.0,727.8 114.4,726.7 118.8,725.6 123.2,724.6 127.6,723.7 132.0,722.9 136.4,722.1 140.8,721.3 145.2,720.6 149.6,720.0 154.0,719.4 158.4,718.8 162.8,718.3 167.2,717.8 171.6,717.3 176.0,716.8 180.4,716.4 184.8,716.0 189.2,715.6 193.6,715.2 198.0,714.9 202.4,714.5 206.8,714.2 211.2,713.9 215.6,713.6 220.0,713.3" fill="none" stroke="#e08a1e" stroke-width="2"/>
+<line x1="44.0" y1="700.0" x2="226.0" y2="700.0" stroke="#1c2433" stroke-width="1" stroke-linecap="round"/>
+<text x="224.0" y="696.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="bold">0</text>
+<text x="50.0" y="792.0" font-size="10.5" fill="#e08a1e" text-anchor="middle" font-weight="bold">V = −g₀R</text>
+<text x="170.0" y="720.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">r → ∞: V → 0</text>
+<text x="133.0" y="814.0" font-size="13" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">V = −GM/r · U = −GMm/r</text>
+<text x="133.0" y="833.0" font-size="12" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">στην επιφάνεια: V = −g₀R</text>
+<text x="133.0" y="859.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Πάντα αρνητικά · 0 στο άπειρο.</text>
+<rect x="252.0" y="656.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="267.0" cy="671.0" r="10" fill="#6a4c93"/>
+<text x="267.0" y="675.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">12</text>
+<text x="282.0" y="676.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Επαλληλία</text>
+<circle cx="282.0" cy="746.0" r="12" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="282.0" y="729.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">M₁</text>
+<circle cx="448.0" cy="746.0" r="12" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="448.0" y="729.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">M₂</text>
+<circle cx="365.0" cy="746.0" r="3.5" fill="#1c2433"/>
+<line x1="363.0" y1="746.0" x2="346.0" y2="746.0" stroke="#1f9d55" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="337.0,746.0 346.0,741.5 346.0,750.5" fill="#1f9d55"/>
+<line x1="367.0" y1="746.0" x2="384.0" y2="746.0" stroke="#1f9d55" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="393.0,746.0 384.0,750.5 384.0,741.5" fill="#1f9d55"/>
+<rect x="344.0" y="764.0" width="14.0" height="22.0" fill="#e08a1e" opacity="0.75"/>
+<rect x="372.0" y="764.0" width="14.0" height="22.0" fill="#e08a1e" opacity="0.75"/>
+<text x="365.0" y="716.0" font-size="12" fill="#1c2433" text-anchor="middle" font-weight="bold">Σ</text>
+<text x="365.0" y="814.0" font-size="13" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">V = V₁ + V₂ (αριθμοί)</text>
+<text x="365.0" y="833.0" font-size="12.5" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">g = g₁ + g₂ (διανύσματα)</text>
+<text x="365.0" y="859.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Δυναμικά προστίθενται με πρόσημο.</text>
+<rect x="484.0" y="656.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="499.0" cy="671.0" r="10" fill="#6a4c93"/>
+<text x="499.0" y="675.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">13</text>
+<text x="514.0" y="676.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">U συστήματος</text>
+<line x1="544.0" y1="700.0" x2="650.0" y2="700.0" stroke="#e08a1e" stroke-width="2" stroke-linecap="round"/>
+<line x1="650.0" y1="700.0" x2="650.0" y2="784.0" stroke="#e08a1e" stroke-width="2" stroke-linecap="round"/>
+<line x1="650.0" y1="784.0" x2="544.0" y2="784.0" stroke="#e08a1e" stroke-width="2" stroke-linecap="round"/>
+<line x1="544.0" y1="784.0" x2="544.0" y2="700.0" stroke="#e08a1e" stroke-width="2" stroke-linecap="round"/>
+<line x1="544.0" y1="700.0" x2="650.0" y2="784.0" stroke="#e08a1e" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<line x1="650.0" y1="700.0" x2="544.0" y2="784.0" stroke="#e08a1e" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="4 3"/>
+<circle cx="544.0" cy="700.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="650.0" cy="700.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="650.0" cy="784.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<circle cx="544.0" cy="784.0" r="6" fill="#8fb4e3" stroke="#2b3545" stroke-width="1"/>
+<text x="597.0" y="814.0" font-size="13" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">U = Σ (−G·mᵢmⱼ/rᵢⱼ)</text>
+<text x="597.0" y="833.0" font-size="11.5" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">n μάζες: n(n − 1)/2 ζευγάρια</text>
+<text x="597.0" y="859.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Τετράγωνο: 4 πλευρές + 2 διαγώνιοι.</text>
+<rect x="716.0" y="656.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="731.0" cy="671.0" r="10" fill="#6a4c93"/>
+<text x="731.0" y="675.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">14</text>
+<text x="746.0" y="676.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Έργο βάρους</text>
+<circle cx="766.0" cy="748.0" r="30" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="757.0" cy="742.0" rx="8.4" ry="4.8" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="775.0" cy="756.4" rx="6.0" ry="3.6" fill="#4f9a5c" opacity="0.85"/>
+<text x="766.0" y="752.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Γη</text>
+<circle cx="826.0" cy="730.0" r="3.5" fill="#1c2433"/>
+<circle cx="912.0" cy="710.0" r="3.5" fill="#1c2433"/>
+<text x="826.0" y="722.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold">A</text>
+<text x="912.0" y="702.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold">B</text>
+<path d="M 828.0 730.0 Q 866.0 756.0 910.0 712.0" fill="none" stroke="#1f6fd1" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="876.0" y="774.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">όποια διαδρομή</text>
+<text x="829.0" y="814.0" font-size="13" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">W<tspan dy="3.9" font-size="9.1">A→B</tspan><tspan dy="-3.9">​</tspan> = m·(V<tspan dy="3.9" font-size="9.1">A</tspan><tspan dy="-3.9">​</tspan> − V<tspan dy="3.9" font-size="9.1">B</tspan><tspan dy="-3.9">​</tspan>)</text>
+<text x="829.0" y="833.0" font-size="12.5" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">= U<tspan dy="3.8" font-size="8.8">A</tspan><tspan dy="-3.8">​</tspan> − U<tspan dy="3.8" font-size="8.8">B</tspan><tspan dy="-3.8">​</tspan> = −ΔU</text>
+<text x="829.0" y="859.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Μεγάλα ύψη: ΟΧΙ m·g·h.</text>
+<rect x="948.0" y="656.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="963.0" cy="671.0" r="10" fill="#6a4c93"/>
+<text x="963.0" y="675.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">15</text>
+<text x="978.0" y="676.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δύναμη + βαρύτητα</text>
+<circle cx="1012.0" cy="774.0" r="24" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="1004.8" cy="769.2" rx="6.7" ry="3.8" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="1019.2" cy="780.7" rx="4.8" ry="2.9" fill="#4f9a5c" opacity="0.85"/>
+<line x1="968.0" y1="714.0" x2="1088.0" y2="714.0" stroke="#9aa3b2" stroke-width="0.9" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="1092.0" y="718.0" font-size="10" fill="#5b6577" text-anchor="start" font-weight="bold" font-style="italic">h = R</text>
+<path d="M 1063.0 756.0 L 1063.0 738.0 L 1068.0 730.0 L 1073.0 738.0 L 1073.0 756.0 Z" fill="#c7ced9" stroke="#2b3545" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="1064.0,756.0 1072.0,756.0 1068.0,765.0" fill="#f28c28"/>
+<line x1="1082.0" y1="750.0" x2="1082.0" y2="733.0" stroke="#d9342b" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1082.0,724.0 1086.5,733.0 1077.5,733.0" fill="#d9342b"/>
+<text x="1091.0" y="737.0" font-size="11" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">F</text>
+<text x="1061.0" y="814.0" font-size="13" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">ΔK = W<tspan dy="3.9" font-size="9.1">F</tspan><tspan dy="-3.9">​</tspan> + (U<tspan dy="3.9" font-size="9.1">A</tspan><tspan dy="-3.9">​</tspan> − U<tspan dy="3.9" font-size="9.1">B</tspan><tspan dy="-3.9">​</tspan>)</text>
+<text x="1061.0" y="833.0" font-size="12" fill="#6a4c93" text-anchor="middle" font-weight="bold" font-style="italic">σταθερή F: W<tspan dy="3.6" font-size="8.4">F</tspan><tspan dy="-3.6">​</tspan> = F·h</text>
+<text x="1061.0" y="859.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ως h = R: W<tspan dy="3.0" font-size="7.0">w</tspan><tspan dy="-3.0">​</tspan> = −m·g₀R/2.</text>
+<rect x="14.0" y="882.0" width="1166.0" height="252.0" fill="#fdf3e6" stroke="#c9822f" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="882.0" width="1166.0" height="28.0" fill="#c9822f" rx="10"/>
+<rect x="14.0" y="900.0" width="1166.0" height="10.0" fill="#c9822f"/>
+<text x="26.0" y="902.0" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">4. ΕΚΤΟΞΕΥΣΗ – ΔΙΑΦΥΓΗ – ΕΚΡΗΞΗ</text>
+<rect x="20.0" y="914.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="35.0" cy="929.0" r="10" fill="#c9822f"/>
+<text x="35.0" y="933.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">16</text>
+<text x="50.0" y="934.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Μέγιστο ύψος</text>
+<circle cx="84.0" cy="1032.0" r="24" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="76.8" cy="1027.2" rx="6.7" ry="3.8" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="91.2" cy="1038.7" rx="4.8" ry="2.9" fill="#4f9a5c" opacity="0.85"/>
+<line x1="44.0" y1="964.0" x2="170.0" y2="964.0" stroke="#1f6fd1" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="174.0" y="968.0" font-size="10.5" fill="#1f6fd1" text-anchor="start" font-weight="bold">υ = 0</text>
+<circle cx="120.0" cy="1010.0" r="4" fill="#1c2433"/>
+<line x1="120.0" y1="1006.0" x2="120.0" y2="983.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="120.0,974.0 124.5,983.0 115.5,983.0" fill="#1f6fd1"/>
+<text x="130.0" y="996.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ₀</text>
+<text x="133.0" y="1072.0" font-size="13" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">½υ₀<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan> − GM/R = −GM/r</text>
+<text x="133.0" y="1091.0" font-size="12.5" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">h<tspan dy="3.8" font-size="8.8">max</tspan><tspan dy="-3.8">​</tspan> = r − R</text>
+<text x="133.0" y="1117.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">ΑΔΜΕ ως το ψηλότερο σημείο.</text>
+<rect x="252.0" y="914.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="267.0" cy="929.0" r="10" fill="#c9822f"/>
+<text x="267.0" y="933.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">17</text>
+<text x="282.0" y="934.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πτώση από ύψος</text>
+<circle cx="316.0" cy="1032.0" r="24" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="308.8" cy="1027.2" rx="6.7" ry="3.8" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="323.2" cy="1038.7" rx="4.8" ry="2.9" fill="#4f9a5c" opacity="0.85"/>
+<circle cx="372.0" cy="960.0" r="4" fill="#1c2433"/>
+<line x1="372.0" y1="966.0" x2="372.0" y2="1014.0" stroke="#9aa3b2" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<line x1="372.0" y1="1014.0" x2="372.0" y2="1023.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="372.0,1032.0 367.5,1023.0 376.5,1023.0" fill="#1f6fd1"/>
+<text x="382.0" y="1023.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ</text>
+<text x="382.0" y="960.0" font-size="10.5" fill="#1c2433" text-anchor="start" font-weight="bold" font-style="italic">r₀</text>
+<text x="365.0" y="1072.0" font-size="13" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">½υ<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan> = GM·(1/R − 1/r₀)</text>
+<text x="365.0" y="1091.0" font-size="12" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">από το άπειρο: 1/r₀ = 0</text>
+<text x="365.0" y="1117.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ύψος 3R ⇒ r₀ = 4R.</text>
+<rect x="484.0" y="914.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="499.0" cy="929.0" r="10" fill="#c9822f"/>
+<text x="499.0" y="933.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">18</text>
+<text x="514.0" y="934.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ταχύτητα διαφυγής</text>
+<circle cx="544.0" cy="1014.0" r="40" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="532.0" cy="1006.0" rx="11.2" ry="6.4" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="556.0" cy="1025.2" rx="8.0" ry="4.8" fill="#4f9a5c" opacity="0.85"/>
+<text x="544.0" y="1018.0" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="bold">Γη</text>
+<path d="M 580.0 998.0 Q 634.0 974.0 690.0 954.0" fill="none" stroke="#d9342b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 3"/>
+<path d="M 659.0 976.0 L 659.0 958.0 L 664.0 950.0 L 669.0 958.0 L 669.0 976.0 Z" fill="#c7ced9" stroke="#2b3545" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="660.0,976.0 668.0,976.0 664.0,985.0" fill="#f28c28"/>
+<text x="597.0" y="1072.0" font-size="13" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">υ<tspan dy="3.9" font-size="9.1">δ</tspan><tspan dy="-3.9">​</tspan> = √(2GM/R) = √(2g₀R)</text>
+<text x="597.0" y="1091.0" font-size="12" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">από ύψος: υ<tspan dy="3.6" font-size="8.4">δ</tspan><tspan dy="-3.6">​</tspan> = √(2GM/r)</text>
+<text x="597.0" y="1117.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Γη ≈ 11,2 km/s · δεν εξαρτάται από m.</text>
+<rect x="716.0" y="914.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="731.0" cy="929.0" r="10" fill="#c9822f"/>
+<text x="731.0" y="933.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">19</text>
+<text x="746.0" y="934.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Θα ξεφύγει;</text>
+<text x="738.0" y="972.0" font-size="12.5" fill="#d9342b" text-anchor="start" font-weight="bold">E &lt; 0</text>
+<text x="812.0" y="972.0" font-size="11.5" fill="#1c2433" text-anchor="start" font-weight="normal">ξαναπέφτει</text>
+<text x="738.0" y="1000.0" font-size="12.5" fill="#e08a1e" text-anchor="start" font-weight="bold">E = 0</text>
+<text x="812.0" y="1000.0" font-size="11.5" fill="#1c2433" text-anchor="start" font-weight="normal">φεύγει οριακά</text>
+<text x="738.0" y="1028.0" font-size="12.5" fill="#1f9d55" text-anchor="start" font-weight="bold">E &gt; 0</text>
+<text x="812.0" y="1028.0" font-size="11.5" fill="#1c2433" text-anchor="start" font-weight="normal">φεύγει με υ<tspan dy="3.4" font-size="8.0">∞</tspan><tspan dy="-3.4">​</tspan></text>
+<text x="829.0" y="1072.0" font-size="13" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">E = ½mυ<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan> − GMm/r</text>
+<text x="829.0" y="1091.0" font-size="12.5" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">υ<tspan dy="3.8" font-size="8.8">∞</tspan><tspan dy="-3.8">​</tspan><tspan dy="-5.0" font-size="8.8">2</tspan><tspan dy="5.0">​</tspan> = υ₀<tspan dy="-5.0" font-size="8.8">2</tspan><tspan dy="5.0">​</tspan> − υ<tspan dy="3.8" font-size="8.8">δ</tspan><tspan dy="-3.8">​</tspan><tspan dy="-5.0" font-size="8.8">2</tspan><tspan dy="5.0">​</tspan></text>
+<text x="829.0" y="1117.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Πρώτα το πρόσημο της E.</text>
+<rect x="948.0" y="914.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="963.0" cy="929.0" r="10" fill="#c9822f"/>
+<text x="963.0" y="933.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">20</text>
+<text x="978.0" y="934.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Έκρηξη · κρούση</text>
+<circle cx="1061.0" cy="998.0" r="14" fill="#f6c453" opacity="0.6"/>
+<circle cx="1061.0" cy="998.0" r="7" fill="#c7ced9" stroke="#2b3545" stroke-width="1"/>
+<line x1="1052.0" y1="998.0" x2="1001.0" y2="998.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="992.0,998.0 1001.0,993.5 1001.0,1002.5" fill="#1f6fd1"/>
+<text x="1022.0" y="990.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ₁</text>
+<line x1="1070.0" y1="998.0" x2="1133.0" y2="998.0" stroke="#1f6fd1" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="1142.0,998.0 1133.0,1002.5 1133.0,993.5" fill="#1f6fd1"/>
+<text x="1106.0" y="990.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ₂</text>
+<text x="1061.0" y="1036.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="normal">πριν: m·υ</text>
+<text x="1061.0" y="1072.0" font-size="13" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">m·υ = −m₁υ₁ + m₂υ₂</text>
+<text x="1061.0" y="1091.0" font-size="12" fill="#c9822f" text-anchor="middle" font-weight="bold" font-style="italic">E<tspan dy="3.6" font-size="8.4">έκρ</tspan><tspan dy="-3.6">​</tspan> = K<tspan dy="3.6" font-size="8.4">μετά</tspan><tspan dy="-3.6">​</tspan> − K<tspan dy="3.6" font-size="8.4">πριν</tspan><tspan dy="-3.6">​</tspan></text>
+<text x="1061.0" y="1117.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Η θέση δεν αλλάζει: ΔU = 0.</text>
+<rect x="14.0" y="1140.0" width="1166.0" height="252.0" fill="#fcecea" stroke="#d9342b" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="1140.0" width="1166.0" height="28.0" fill="#d9342b" rx="10"/>
+<rect x="14.0" y="1158.0" width="1166.0" height="10.0" fill="#d9342b"/>
+<text x="26.0" y="1160.0" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">5. ΔΟΡΥΦΟΡΟΙ</text>
+<rect x="20.0" y="1172.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="35.0" cy="1187.0" r="10" fill="#d9342b"/>
+<text x="35.0" y="1191.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">21</text>
+<text x="50.0" y="1192.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">υ και T</text>
+<ellipse cx="102.0" cy="1260.0" rx="52.0" ry="52.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="102.0" cy="1260.0" r="20" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="96.0" cy="1256.0" rx="5.6" ry="3.2" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="108.0" cy="1265.6" rx="4.0" ry="2.4" fill="#4f9a5c" opacity="0.85"/>
+<rect x="130.4" y="1216.2" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="121.4" y="1218.2" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="141.4" y="1218.2" width="8.0" height="4.0" fill="#5b8fd1"/>
+<line x1="135.4" y1="1220.2" x2="150.0" y2="1232.4" stroke="#1f6fd1" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="156.9,1238.2 147.1,1235.8 152.9,1228.9" fill="#1f6fd1"/>
+<text x="154.1" y="1229.2" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ</text>
+<line x1="135.4" y1="1220.2" x2="127.8" y2="1229.2" stroke="#d9342b" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="122.1,1236.1 124.4,1226.3 131.3,1232.1" fill="#d9342b"/>
+<text x="133.0" y="1330.0" font-size="14" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">υ = √(GM/r)</text>
+<text x="133.0" y="1349.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">T = 2πr/υ = 2π·√(r<tspan dy="-4.8" font-size="8.4">3</tspan><tspan dy="4.8">​</tspan>/GM)</text>
+<text x="133.0" y="1375.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Βάρος = κεντρομόλος · ίδια r ⇒ ίδια υ.</text>
+<rect x="252.0" y="1172.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="267.0" cy="1187.0" r="10" fill="#d9342b"/>
+<text x="267.0" y="1191.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">22</text>
+<text x="282.0" y="1192.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">3ος νόμος Kepler</text>
+<ellipse cx="334.0" cy="1260.0" rx="24.0" ry="24.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<ellipse cx="334.0" cy="1260.0" rx="58.0" ry="58.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="334.0" cy="1260.0" r="12" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<rect x="353.0" y="1256.0" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="344.0" y="1258.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="364.0" y="1258.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="329.0" y="1198.0" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="320.0" y="1200.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="340.0" y="1200.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<text x="438.0" y="1244.0" font-size="12" fill="#1c2433" text-anchor="middle" font-weight="bold">r × 4</text>
+<text x="438.0" y="1266.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold">T × 8</text>
+<text x="365.0" y="1330.0" font-size="14" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">T₁<tspan dy="-5.6" font-size="9.8">2</tspan><tspan dy="5.6">​</tspan>/r₁<tspan dy="-5.6" font-size="9.8">3</tspan><tspan dy="5.6">​</tspan> = T₂<tspan dy="-5.6" font-size="9.8">2</tspan><tspan dy="5.6">​</tspan>/r₂<tspan dy="-5.6" font-size="9.8">3</tspan><tspan dy="5.6">​</tspan></text>
+<text x="365.0" y="1349.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">(3ος Kepler)</text>
+<text x="365.0" y="1375.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ίδιο κεντρικό σώμα.</text>
+<rect x="484.0" y="1172.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="499.0" cy="1187.0" r="10" fill="#d9342b"/>
+<text x="499.0" y="1191.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">23</text>
+<text x="514.0" y="1192.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ενέργειες δορυφόρου</text>
+<rect x="524.0" y="1232.0" width="30.0" height="26.0" fill="#1f9d55" opacity="0.85"/>
+<text x="539.0" y="1272.0" font-size="11" fill="#1f9d55" text-anchor="middle" font-weight="bold">K</text>
+<rect x="578.0" y="1258.0" width="30.0" height="52.0" fill="#e08a1e" opacity="0.85"/>
+<text x="593.0" y="1252.0" font-size="11" fill="#e08a1e" text-anchor="middle" font-weight="bold">U</text>
+<rect x="632.0" y="1258.0" width="30.0" height="26.0" fill="#d9342b" opacity="0.85"/>
+<text x="647.0" y="1252.0" font-size="11" fill="#d9342b" text-anchor="middle" font-weight="bold">E</text>
+<line x1="514.0" y1="1258.0" x2="684.0" y2="1258.0" stroke="#1c2433" stroke-width="1" stroke-linecap="round"/>
+<text x="597.0" y="1330.0" font-size="13" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">K = GMm/2r · U = −2K</text>
+<text x="597.0" y="1349.0" font-size="13" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">E = −K = −GMm/2r</text>
+<text x="597.0" y="1375.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">E &lt; 0: ο δορυφόρος είναι «δεμένος».</text>
+<rect x="716.0" y="1172.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="731.0" cy="1187.0" r="10" fill="#d9342b"/>
+<text x="731.0" y="1191.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">24</text>
+<text x="746.0" y="1192.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Αλλαγή τροχιάς</text>
+<ellipse cx="798.0" cy="1260.0" rx="56.0" ry="56.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<ellipse cx="798.0" cy="1260.0" rx="34.0" ry="34.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="798.0" cy="1260.0" r="16" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="793.2" cy="1256.8" rx="4.5" ry="2.6" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="802.8" cy="1264.5" rx="3.2" ry="1.9" fill="#4f9a5c" opacity="0.85"/>
+<polyline points="798.0,1204.0 803.2,1204.6 808.2,1205.7 813.1,1207.3 817.9,1209.2 822.3,1211.6 826.5,1214.4 830.4,1217.6 834.0,1221.1 837.2,1224.8 840.0,1228.8 842.4,1233.1 844.3,1237.5 845.9,1242.0 847.0,1246.7 847.7,1251.3 847.9,1256.0 847.7,1260.7 847.0,1265.3 845.9,1269.7 844.5,1274.0 842.6,1278.2 840.4,1282.1 837.8,1285.7 835.0,1289.1 831.8,1292.1 828.5,1294.9 824.9,1297.3 821.1,1299.3 817.2,1300.9 813.2,1302.2 809.1,1303.0 805.0,1303.5 800.9,1303.6 796.8,1303.3 792.8,1302.6 788.9,1301.6 785.2,1300.2 781.7,1298.5 778.3,1296.5 775.2,1294.2 772.4,1291.6 769.8,1288.9 767.5,1285.9 765.6,1282.7 763.9,1279.4 762.6,1276.0 761.6,1272.5 761.0,1269.0 760.7,1265.4 760.7,1261.9 761.0,1258.5 761.7,1255.1 762.7,1251.8 764.0,1248.7 765.5,1245.7 767.3,1242.9 769.3,1240.3 771.6,1238.0 774.0,1235.9" fill="none" stroke="#1f6fd1" stroke-width="1.2" opacity="0.7"/>
+<text x="896.0" y="1242.0" font-size="12" fill="#1f6fd1" text-anchor="middle" font-weight="bold">υ ↑</text>
+<text x="896.0" y="1264.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold">E ↓</text>
+<text x="829.0" y="1330.0" font-size="14" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">W = E₂ − E₁</text>
+<text x="829.0" y="1349.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">χαμηλότερα: υ ↑ αλλά E ↓</text>
+<text x="829.0" y="1375.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Τριβή: η K ΑΥΞΑΝΕΤΑΙ.</text>
+<rect x="948.0" y="1172.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="963.0" cy="1187.0" r="10" fill="#d9342b"/>
+<text x="963.0" y="1191.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">25</text>
+<text x="978.0" y="1192.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ορμή σε μισό γύρο</text>
+<ellipse cx="1030.0" cy="1260.0" rx="46.0" ry="46.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="1030.0" cy="1260.0" r="18" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="1024.6" cy="1256.4" rx="5.0" ry="2.9" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="1035.4" cy="1265.0" rx="3.6" ry="2.2" fill="#4f9a5c" opacity="0.85"/>
+<rect x="1025.0" y="1210.0" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="1016.0" y="1212.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="1036.0" y="1212.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<line x1="1030.0" y1="1214.0" x2="1051.0" y2="1214.0" stroke="#1f6fd1" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1060.0,1214.0 1051.0,1218.5 1051.0,1209.5" fill="#1f6fd1"/>
+<text x="1045.0" y="1206.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ</text>
+<rect x="1025.0" y="1302.0" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="1016.0" y="1304.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="1036.0" y="1304.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<line x1="1030.0" y1="1306.0" x2="1009.0" y2="1306.0" stroke="#1f6fd1" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1000.0,1306.0 1009.0,1301.5 1009.0,1310.5" fill="#1f6fd1"/>
+<text x="1015.0" y="1298.0" font-size="11" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">−υ</text>
+<text x="1134.0" y="1256.0" font-size="12" fill="#1c2433" text-anchor="middle" font-weight="bold">T/2</text>
+<text x="1061.0" y="1330.0" font-size="13" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">|Δp| = 2mυ (μισός γύρος)</text>
+<text x="1061.0" y="1349.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold" font-style="italic">ολόκληρος γύρος: Δp = 0</text>
+<text x="1061.0" y="1375.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Η ορμή είναι διάνυσμα.</text>
+<rect x="14.0" y="1398.0" width="1166.0" height="252.0" fill="#e6f6f8" stroke="#0f7d8c" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="1398.0" width="1166.0" height="28.0" fill="#0f7d8c" rx="10"/>
+<rect x="14.0" y="1416.0" width="1166.0" height="10.0" fill="#0f7d8c"/>
+<text x="26.0" y="1418.0" font-size="14" fill="#ffffff" text-anchor="start" font-weight="bold">6. ΔΟΡΥΦΟΡΟΙ – ΕΙΔΙΚΕΣ ΠΕΡΙΠΤΩΣΕΙΣ</text>
+<rect x="20.0" y="1430.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="35.0" cy="1445.0" r="10" fill="#0f7d8c"/>
+<text x="35.0" y="1449.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">26</text>
+<text x="50.0" y="1450.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Γεωστατικός</text>
+<ellipse cx="102.0" cy="1518.0" rx="56.0" ry="56.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="102.0" cy="1518.0" r="20" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<ellipse cx="96.0" cy="1514.0" rx="5.6" ry="3.2" fill="#4f9a5c" opacity="0.85"/>
+<ellipse cx="108.0" cy="1523.6" rx="4.0" ry="2.4" fill="#4f9a5c" opacity="0.85"/>
+<circle cx="102.0" cy="1498.0" r="3" fill="#f6c453" stroke="#8a5a00" stroke-width="1"/>
+<line x1="102.0" y1="1498.0" x2="102.0" y2="1462.0" stroke="#9aa3b2" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 3"/>
+<rect x="97.0" y="1458.0" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="88.0" y="1460.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="108.0" y="1460.0" width="8.0" height="4.0" fill="#5b8fd1"/>
+<text x="200.0" y="1502.0" font-size="11.5" fill="#1c2433" text-anchor="middle" font-weight="bold">T = 24 h</text>
+<text x="198.0" y="1524.0" font-size="10" fill="#d9342b" text-anchor="middle" font-weight="bold">h ≈ 36.000 km</text>
+<text x="133.0" y="1588.0" font-size="13" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">r<tspan dy="-5.2" font-size="9.1">3</tspan><tspan dy="5.2">​</tspan> = GM·T<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan>/4π<tspan dy="-5.2" font-size="9.1">2</tspan><tspan dy="5.2">​</tspan></text>
+<text x="133.0" y="1607.0" font-size="10.5" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">μένει πάντα πάνω από το ίδιο σημείο</text>
+<text x="133.0" y="1633.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Ισημερινός · ίδια φορά με τη Γη.</text>
+<rect x="252.0" y="1430.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="267.0" cy="1445.0" r="10" fill="#0f7d8c"/>
+<text x="267.0" y="1449.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">27</text>
+<text x="282.0" y="1450.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πότε ξανασυναντιούνται</text>
+<ellipse cx="334.0" cy="1518.0" rx="26.0" ry="26.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<ellipse cx="334.0" cy="1518.0" rx="56.0" ry="56.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="334.0" cy="1518.0" r="12" fill="#2f6fb0" stroke="#1f4f86" stroke-width="1.2"/>
+<rect x="338.4" y="1489.8" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="329.4" y="1491.8" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="349.4" y="1491.8" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="375.2" y="1482.4" width="10.0" height="8.0" fill="#c7ced9" stroke="#2b3545" stroke-width="0.9" rx="2"/>
+<rect x="366.2" y="1484.4" width="8.0" height="4.0" fill="#5b8fd1"/>
+<rect x="386.2" y="1484.4" width="8.0" height="4.0" fill="#5b8fd1"/>
+<text x="438.0" y="1502.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="normal">κερδίζει</text>
+<text x="438.0" y="1522.0" font-size="12" fill="#d9342b" text-anchor="middle" font-weight="bold">1 γύρο</text>
+<text x="365.0" y="1588.0" font-size="13" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">1/t = 1/T₁ − 1/T₂</text>
+<text x="365.0" y="1607.0" font-size="11.5" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">αντίθετες φορές: 1/T₁ + 1/T₂</text>
+<text x="365.0" y="1633.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Δορυφόρος–παρατηρητής: T₂ = 24 h.</text>
+<rect x="484.0" y="1430.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="499.0" cy="1445.0" r="10" fill="#0f7d8c"/>
+<text x="499.0" y="1449.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">28</text>
+<text x="514.0" y="1450.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Αβαρία</text>
+<rect x="506.0" y="1470.0" width="182.0" height="100.0" fill="#eef1f6" stroke="#b9c1cf" stroke-width="1" rx="12"/>
+<rect x="524.0" y="1538.0" width="146.0" height="6.0" fill="#c8a27a"/>
+<rect x="564.0" y="1516.0" width="26.0" height="22.0" fill="#f2c46d" stroke="#4a5568" stroke-width="1" rx="3"/>
+<text x="577.0" y="1531.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m</text>
+<line x1="590.0" y1="1527.0" x2="611.0" y2="1527.0" stroke="#1f6fd1" stroke-width="2" stroke-linecap="round"/>
+<polygon points="620.0,1527.0 611.0,1531.5 611.0,1522.5" fill="#1f6fd1"/>
+<text x="605.0" y="1519.0" font-size="10.5" fill="#1f6fd1" text-anchor="middle" font-weight="bold" font-style="italic">υ₀</text>
+<text x="597.0" y="1560.0" font-size="11" fill="#d9342b" text-anchor="middle" font-weight="bold">N = 0 · T = 0</text>
+<text x="597.0" y="1588.0" font-size="12.5" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">w = m·g ≠ 0, αλλά N = 0</text>
+<text x="597.0" y="1607.0" font-size="12" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">ζυγαριά 0 · τριβή 0</text>
+<text x="597.0" y="1633.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Όλα «πέφτουν» μαζί με την ίδια g.</text>
+<rect x="716.0" y="1430.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="731.0" cy="1445.0" r="10" fill="#0f7d8c"/>
+<text x="731.0" y="1449.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">29</text>
+<text x="746.0" y="1450.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Έλλειψη</text>
+<ellipse cx="816.0" cy="1518.0" rx="76.0" ry="36.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="770.0" cy="1518.0" r="9" fill="#f2b632" stroke="#c98a12" stroke-width="1"/>
+<circle cx="740.0" cy="1518.0" r="4" fill="#2f6fb0"/>
+<circle cx="892.0" cy="1518.0" r="4" fill="#2f6fb0"/>
+<text x="740.0" y="1536.0" font-size="10.5" fill="#1c2433" text-anchor="middle" font-weight="bold">Π</text>
+<text x="892.0" y="1536.0" font-size="10.5" fill="#1c2433" text-anchor="middle" font-weight="bold">Α</text>
+<line x1="740.0" y1="1518.0" x2="740.0" y2="1501.0" stroke="#1f6fd1" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="740.0,1492.0 744.5,1501.0 735.5,1501.0" fill="#1f6fd1"/>
+<line x1="892.0" y1="1518.0" x2="892.0" y2="1521.0" stroke="#1f6fd1" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="892.0,1530.0 887.5,1521.0 896.5,1521.0" fill="#1f6fd1"/>
+<text x="829.0" y="1588.0" font-size="11.5" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">½υ<tspan dy="3.4" font-size="8.0">Π</tspan><tspan dy="-3.4">​</tspan><tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> − GM/r<tspan dy="3.4" font-size="8.0">Π</tspan><tspan dy="-3.4">​</tspan> = ½υ<tspan dy="3.4" font-size="8.0">Α</tspan><tspan dy="-3.4">​</tspan><tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> − GM/r<tspan dy="3.4" font-size="8.0">Α</tspan><tspan dy="-3.4">​</tspan></text>
+<text x="829.0" y="1607.0" font-size="12" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">κοντά: πιο γρήγορα</text>
+<text x="829.0" y="1633.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Π: περιήλιο (κοντά) · Α: αφήλιο.</text>
+<rect x="948.0" y="1430.0" width="226.0" height="212.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<circle cx="963.0" cy="1445.0" r="10" fill="#0f7d8c"/>
+<text x="963.0" y="1449.5" font-size="11.5" fill="#ffffff" text-anchor="middle" font-weight="bold">30</text>
+<text x="978.0" y="1450.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Διπλός αστέρας</text>
+<ellipse cx="1040.0" cy="1518.0" rx="52.0" ry="52.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<ellipse cx="1040.0" cy="1518.0" rx="18.0" ry="18.0" fill="none" stroke="#b9bfca" stroke-width="1" stroke-dasharray="3 4"/>
+<circle cx="988.0" cy="1518.0" r="7" fill="#f2b632" stroke="#c98a12" stroke-width="1"/>
+<circle cx="1058.0" cy="1518.0" r="12" fill="#f08c3a" stroke="#b25e17" stroke-width="1"/>
+<circle cx="1040.0" cy="1518.0" r="2.5" fill="#5b6577"/>
+<line x1="988.0" y1="1518.0" x2="1058.0" y2="1518.0" stroke="#9aa3b2" stroke-width="1" stroke-linecap="round" stroke-dasharray="2 2"/>
+<text x="1138.0" y="1502.0" font-size="11.5" fill="#1c2433" text-anchor="middle" font-weight="bold">ίδια T</text>
+<text x="1138.0" y="1524.0" font-size="11" fill="#1c2433" text-anchor="middle" font-weight="normal">d = r₁ + r₂</text>
+<text x="1061.0" y="1588.0" font-size="14" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">m₁·r₁ = m₂·r₂</text>
+<text x="1061.0" y="1607.0" font-size="12" fill="#0f7d8c" text-anchor="middle" font-weight="bold" font-style="italic">G·m₁m₂/d<tspan dy="-4.8" font-size="8.4">2</tspan><tspan dy="4.8">​</tspan> = m₁·ω<tspan dy="-4.8" font-size="8.4">2</tspan><tspan dy="4.8">​</tspan>·r₁</text>
+<text x="1061.0" y="1633.0" font-size="10" fill="#5b6577" text-anchor="middle" font-weight="normal">Στη δύναμη d, στον κύκλο r₁.</text>
+<text x="597.0" y="1674.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">G = 6,67·10<tspan dy="-4.6" font-size="8.0">−11</tspan><tspan dy="4.6">​</tspan> N·m<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan>/kg<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • GM = g₀R<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • r = R + h • g: N/kg = m/s<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • V: J/kg • U, K, E: J • υ<tspan dy="3.4" font-size="8.0">δ</tspan><tspan dy="-3.4">​</tspan>(Γη) ≈ 11,2 km/s</text>
+<text x="597.0" y="1694.0" font-size="11.5" fill="#1c2433" text-anchor="middle" font-weight="bold">Δεν ισχύει m·g·h σε μεγάλα ύψη: πάντα U = −GMm/r. Δυναμικά: αριθμοί που προστίθενται. Εντάσεις και δυνάμεις: διανύσματα.</text>
+</svg>
