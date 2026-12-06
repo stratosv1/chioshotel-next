@@ -57,7 +57,7 @@ const POSTER: Group[] = [
     bg: "#eaf2fd",
     cells: [
       { n: 4, title: "Σε ύψος h", f: <>g = g₀·(<Frac n="R" d="R + h" />)²</>, hint: "g = GM/r², r = R + h" },
-      { n: 5, title: "Σε βάθος d", f: <>g = g₀·(1 − <Frac n="d" d="R" />)</>, hint: "γραμμικά · 0 στο κέντρο" },
+      { n: 5, title: "Σε βάθος d", f: <>g = g₀·(1 − <Frac n="d" d="R" />)</>, hint: "γραμμικά · 0 στο κέντρο · Καρατζίκος, όχι σχολικό" },
       { n: 6, title: "Άλλος πλανήτης", f: <><Frac n={<>g<sub>Π</sub></>} d="g₀" /> = <Frac n={<>M<sub>Π</sub></>} d={<>M<sub>Γ</sub></>} />·(<Frac n={<>R<sub>Γ</sub></>} d={<>R<sub>Π</sub></>} />)²</>, hint: "w = m·g · η m ίδια" },
       { n: 7, title: "Μάζα, πυκνότητα", f: <>M = <Frac n="g₀R²" d="G" /> · ρ = <Frac n="3g₀" d="4πGR" /></>, hint: "GM = g₀R²" },
     ],
@@ -102,6 +102,16 @@ function withSubs(node: string): ReactNode {
   const parts = node.split(/_(\S)/);
   return parts.map((p, i) => (i % 2 ? <sub key={i}>{p}</sub> : p));
 }
+
+const PLAN = [
+  { day: 1, what: "Διαφάνειες θεωρίας και τυπολόγιο, κουτάκια 1–9", href: "#eisagogi", time: "≈ 60΄" },
+  { day: 2, what: "Τυπολόγιο, κουτάκια 10–18, και οι 18 εύκολες ασκήσεις", href: "#askiseis", time: "≈ 60΄" },
+  { day: 3, what: "Περιπτώσεις θεωρίας Θ1–Θ8 (πρώτα τις ● ασκήσεις)", href: "#k101", time: "≈ 50΄" },
+  { day: 4, what: "Θ9–Θ15 και προβλήματα Π1–Π5", href: "#k109", time: "≈ 60΄" },
+  { day: 5, what: "Προβλήματα Π6–Π16 (τις ●●● στο τέλος)", href: "#k206", time: "≈ 70΄" },
+  { day: 6, what: "Οι 13 παγίδες και τα 2 εύκολα τεστ", href: "#pagides", time: "≈ 50΄" },
+  { day: 7, what: "Μέτρια και δύσκολα τεστ, επανάληψη ό,τι σου προτείνουν", href: "#tests", time: "≈ 70΄" },
+];
 
 const STEPS = [
   { n: 1, id: "theoria", label: "Θεωρία" },
@@ -160,6 +170,29 @@ export default function VarytikoPage() {
         </header>
 
         <StudyBar lesson="varytiko" />
+
+        <section className="rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-5" aria-label="Πλάνο διαβάσματος">
+          <div className="flex flex-wrap items-end justify-between gap-2">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Από πού να ξεκινήσω;</p>
+              <h2 className="mt-1 text-xl font-semibold tracking-tight sm:text-2xl">Πλάνο σε 7 μέρες</h2>
+            </div>
+            <p className="max-w-md text-sm text-[#5c534c]">Η σελίδα είναι μεγάλη επίτηδες. Μην τη διαβάσεις μονορούφι: μία «μέρα» τη φορά, και πάτα «Τελείωσα» σε κάθε κομμάτι για να βλέπεις την πρόοδο.</p>
+          </div>
+          <ol className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+            {PLAN.map((p) => (
+              <li key={p.day}>
+                <a href={p.href} className="flex h-full gap-3 rounded-2xl border border-black/10 bg-[#fbf8f3] p-3 hover:bg-[#f3efe8]">
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-[#2c2825] text-sm font-bold text-white">{p.day}</span>
+                  <span>
+                    <span className="block text-sm font-semibold leading-5 text-[#2c2825]">{p.what}</span>
+                    <span className="mt-0.5 block text-xs text-[#857261]">Μέρα {p.day} · {p.time}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
 
         <nav className="sticky top-2 z-10 rounded-2xl border border-black/10 bg-white/90 p-2 shadow-sm backdrop-blur" aria-label="Τα 5 βήματα">
           <div className="flex gap-1.5 overflow-x-auto text-sm font-semibold">
@@ -393,7 +426,7 @@ export default function VarytikoPage() {
           n={3}
           id="periptoseis-theorias"
           title="Οι περιπτώσεις των ασκήσεων θεωρίας"
-          text="Όλες οι ερωτήσεις θεωρίας του βιβλίου (10.7–10.67) και τα Θέματα Β της Τράπεζας, χωρισμένα σε 14 περιπτώσεις. Κάθε περίπτωση: τι ζητάει, τα δεδομένα, το πρόβλημα με κίνηση και η λύση εξηγημένη. Δίπλα, οι ίδιες ασκήσεις για εξάσκηση."
+          text="Όλες οι ερωτήσεις θεωρίας του βιβλίου (10.7–10.67) και τα Θέματα Β της Τράπεζας, χωρισμένα σε 15 περιπτώσεις. Κάθε περίπτωση: τι ζητάει, τα δεδομένα, το πρόβλημα με κίνηση και η λύση εξηγημένη. Δίπλα, οι ίδιες ασκήσεις για εξάσκηση."
         />
         <section className="rounded-3xl border border-[#6a4c93]/30 bg-[#f7f3fb] p-4 sm:p-6">
           <TheoryCasesClient />

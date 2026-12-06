@@ -3,7 +3,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
 import { rich } from "@/components/mixalis/pedio/AnimCard";
-import { LEVELS, TESTS, type Test } from "./tests-data";
+import { LEVELS, REVIEW, TESTS, type Review, type Test } from "./tests-data";
+
+function ReviewLink({ r }: { r?: Review }) {
+  if (!r) return null;
+  return (
+    <a href={r.href} className="mt-1 inline-flex items-center gap-1 rounded-full bg-[#fff4cc] px-3 py-0.5 text-xs font-semibold text-[#6b4e00] hover:bg-[#ffe999]">
+      📖 Ξαναδιάβασε: {r.label}
+    </a>
+  );
+}
 
 const STORAGE_KEY = "mixalis-varytiko-tests-v1";
 const LETTERS = ["α", "β", "γ", "δ"];
@@ -128,6 +137,26 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
           <p className="mt-2 font-semibold" style={{ color: grade(pct).color }}>
             {grade(pct).text}
           </p>
+          {(() => {
+            const rv = REVIEW[test.id];
+            if (!rv) return null;
+            const wrong = [
+              ...test.theory.map((q, k) => (choices[k] === q.correct ? null : rv.theory[k])),
+              ...test.problem.parts.map((_, k) => (partOk(k) ? null : rv.parts[k])),
+            ].filter((r): r is Review => !!r);
+            const uniq = wrong.filter((r, k) => wrong.findIndex((x) => x.href === r.href) === k);
+            if (!uniq.length) return <p className="mt-2 text-sm text-[#2e8b57]">Δεν χρειάζεται επανάληψη. Πέρνα στο επόμενο τεστ! 🏆</p>;
+            return (
+              <div className="mt-3 rounded-2xl bg-[#fff9e6] p-3">
+                <p className="text-sm font-semibold text-[#6b4e00]">Τι να ξαναδιαβάσεις πριν από το επόμενο τεστ:</p>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {uniq.map((r) => (
+                    <ReviewLink key={r.href} r={r} />
+                  ))}
+                </div>
+              </div>
+            );
+          })()}
           <p className="mt-1 text-xs text-[#857261]">Στο Θέμα Β βαθμολογείται μόνο η επιλογή. Στο γραπτό σου θα έπρεπε να γράψεις και την αιτιολόγηση: τη βρίσκεις πιο κάτω.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={onExit} className="rounded-full bg-[#2c2825] px-4 py-1.5 text-sm font-semibold text-white">
@@ -184,6 +213,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
                     <b>Σωστή η ({LETTERS[q.correct]}). Αιτιολόγηση: </b>
                     {rich(q.why)}
                     <span className="mt-1 block text-xs text-[#857261]">{q.src}</span>
+                    {picked !== q.correct ? <ReviewLink r={REVIEW[test.id]?.theory[qi]} /> : null}
                   </div>
                 ) : null}
               </li>
@@ -226,6 +256,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
                     </span>
                   ) : null}
                 </div>
+                {done && !ok ? <ReviewLink r={REVIEW[test.id]?.parts[i]} /> : null}
               </li>
             );
           })}
