@@ -211,11 +211,21 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
           {done ? "✓" : n}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-xs font-bold uppercase tracking-[0.08em] text-[#c9822f]">
-            Τύπος: {d.tag} ·{" "}
-            <a href={`#t${d.box}`} className="normal-case underline underline-offset-2">
-              κουτάκι {d.box}
+          <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+            <span className="rounded-full bg-[#eef1f6] px-2 py-0.5 text-[#3d4452]">Απλή άσκηση</span>
+            <span className="rounded-full bg-[#e9f8ef] px-2 py-0.5 text-[#1f9d55]">● εύκολη</span>
+            <span className="uppercase tracking-[0.08em] text-[#c9822f]">Τύπος: {d.tag}</span>
+          </div>
+          <p className="mt-1 text-xs text-[#5b6577]">
+            <b>Πηγή:</b> δική μας άσκηση εξάσκησης · <b>Αριθμός:</b> {d.id.replace("d", "Α")} ·{" "}
+            <b>Παρόμοιες:</b>{" "}
+            <a href={`#t${d.box}`} className="underline underline-offset-2">
+              κουτάκι {d.box} του τυπολογίου
             </a>
+            {(() => {
+              const same = DRILLS.filter((x) => x.box === d.box && x.id !== d.id).map((x) => x.id.replace("d", "Α"));
+              return same.length ? ` · ασκήσεις ${same.join(", ")} αυτής της ενότητας` : "";
+            })()}
           </p>
           <p className="mt-1 text-[15px] leading-6 text-[#2c2825]">{rich(d.text)}</p>
           <div className="mt-2 flex flex-wrap items-center gap-2">

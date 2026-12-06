@@ -4,6 +4,42 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
 import { rich } from "@/components/mixalis/pedio/AnimCard";
 import { LEVELS, REVIEW, TESTS, type Review, type Test } from "./tests-data";
+import { describeSrc } from "./source";
+import { similarFor } from "./similar";
+
+function SrcLine({ src, kind, level }: { src: string; kind: string; level: { label: string; color: string; bg: string } }) {
+  const info = describeSrc(src);
+  return (
+    <p className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-[#5b6577]">
+      <span className="rounded-full bg-[#eef1f6] px-2 py-0.5 font-bold text-[#3d4452]">{kind}</span>
+      <span className="rounded-full px-2 py-0.5 font-bold" style={{ color: level.color, background: level.bg }}>
+        {level.label}
+      </span>
+      <span>
+        <b>Πηγή:</b> {info.from} · <b>Αριθμός:</b> {info.num}
+      </span>
+    </p>
+  );
+}
+
+function SimilarLine({ hrefs }: { hrefs: string[] }) {
+  const uniq = hrefs.filter((h, i) => hrefs.indexOf(h) === i);
+  const list = uniq.map(similarFor).filter((x): x is NonNullable<ReturnType<typeof similarFor>> => !!x);
+  if (!list.length) return null;
+  return (
+    <div className="mt-2 space-y-1 text-xs leading-5 text-[#5b6577]">
+      {list.map((s) => (
+        <p key={s.href}>
+          <b>Παρόμοιες:</b>{" "}
+          <a href={s.href} className="font-semibold text-[#6b4e00] underline underline-offset-2">
+            {s.title}
+          </a>
+          {s.items.length ? ` · ${s.items.join(" · ")}` : ""}
+        </p>
+      ))}
+    </div>
+  );
+}
 
 function ReviewLink({ r }: { r?: Review }) {
   if (!r) return null;
@@ -178,6 +214,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
                   <b className="mr-1 text-[#c9822f]">Β{qi + 1}.</b>
                   {rich(q.text)}
                 </p>
+                <SrcLine src={q.src} kind="Θεωρίας · Θέμα Β" level={lv} />
                 <div className="mt-2 grid gap-1.5 sm:grid-cols-3">
                   {q.options.map((o, i) => {
                     const sel = picked === i;
@@ -212,7 +249,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
                     </b>
                     <b>Σωστή η ({LETTERS[q.correct]}). Αιτιολόγηση: </b>
                     {rich(q.why)}
-                    <span className="mt-1 block text-xs text-[#857261]">{q.src}</span>
+                    <SimilarLine hrefs={[REVIEW[test.id]?.theory[qi]?.href].filter((h): h is string => !!h)} />
                     {picked !== q.correct ? <ReviewLink r={REVIEW[test.id]?.theory[qi]} /> : null}
                   </div>
                 ) : null}
@@ -225,6 +262,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
       {/* Θέμα Δ */}
       <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
         <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Δ · πρόβλημα ({D_POINTS} μονάδες)</h3>
+        <SrcLine src={test.problem.src} kind="Πρόβλημα · Θέμα Δ" level={lv} />
         <p className="mt-2 text-[15px] leading-6 text-[#2c2825]">{rich(test.problem.stem)}</p>
         <p className="mt-1 text-sm text-[#5b6577]">
           <b>Δίνονται:</b> {rich(test.problem.given)}
@@ -272,7 +310,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
                 </li>
               ))}
             </ol>
-            <p className="mt-2 text-xs text-[#857261]">{test.problem.src}</p>
+            <SimilarLine hrefs={(REVIEW[test.id]?.parts ?? []).map((r) => r.href)} />
           </div>
         ) : null}
       </section>
