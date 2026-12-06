@@ -7,7 +7,7 @@ import { Note } from "@/components/mixalis/omali/shared";
 import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
 import { VarytikoAnimationsClient } from "@/components/mixalis/varytiko/VarytikoAnimationsClient";
-import { DrillsClient, ProblemCasesClient, TestsClient, TheoryCasesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
+import { DrillsClient, PagidesClient, ProblemCasesClient, TestsClient, TheoryCasesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
 
 export const metadata: Metadata = {
   title: { absolute: "Βαρυτικό πεδίο · Τυπολόγιο · Physics Workspace" },
@@ -108,11 +108,12 @@ const STEPS = [
   { n: 2, id: "askiseis", label: "Εύκολες ασκήσεις" },
   { n: 3, id: "periptoseis-theorias", label: "Περιπτώσεις θεωρίας" },
   { n: 4, id: "periptoseis-provlimaton", label: "Περιπτώσεις προβλημάτων" },
+  { n: "★", id: "pagides", label: "Οι παγίδες" },
   { n: 5, id: "tests", label: "Τεστ" },
 ];
 
 /** Μεγάλος τίτλος για κάθε ένα από τα 5 βήματα του μαθήματος. */
-function PartTitle({ n, id, title, text }: { n: number; id: string; title: string; text: string }) {
+function PartTitle({ n, id, title, text }: { n: number | string; id: string; title: string; text: string }) {
   return (
     <div id={id} className="scroll-mt-20 flex items-start gap-4 px-1 pt-6">
       <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[#2c2825] text-2xl font-bold text-white">{n}</span>
@@ -164,7 +165,7 @@ export default function VarytikoPage() {
           <div className="flex gap-1.5 overflow-x-auto text-sm font-semibold">
             {STEPS.map((st) => (
               <a key={st.id} href={`#${st.id}`} className="shrink-0 rounded-full px-3 py-1.5 text-[#4d4138] hover:bg-[#f3efe8]">
-                {st.n}. {st.label}
+                {typeof st.n === "number" ? `${st.n}.` : st.n} {st.label}
               </a>
             ))}
           </div>
@@ -406,6 +407,16 @@ export default function VarytikoPage() {
         />
         <section className="rounded-3xl border border-[#1f6fd1]/30 bg-[#f1f6fd] p-4 sm:p-6">
           <ProblemCasesClient />
+        </section>
+
+        <PartTitle
+          n="★"
+          id="pagides"
+          title="Οι παγίδες: πριν από τα τεστ"
+          text="13 λάθη που φαίνονται απόλυτα λογικά, και γι' αυτό κοστίζουν μονάδες. Απάντησε πρώτα με το ένστικτο, μετά διάβασε τι σου έρχεται στο μυαλό, τι συμβαίνει στ' αλήθεια, τον τύπο και ένα κόλπο για να το θυμάσαι."
+        />
+        <section className="rounded-3xl border border-[#d9342b]/25 bg-[#fff8f6] p-4 sm:p-6">
+          <PagidesClient />
         </section>
 
         <PartTitle

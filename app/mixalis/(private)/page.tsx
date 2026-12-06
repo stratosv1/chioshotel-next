@@ -118,6 +118,7 @@ const SUBJECTS: Subject[] = [
           { label: "2. Ασκήσεις", href: "/mixalis/varytiko#askiseis" },
           { label: "3. Θεωρία-περιπτώσεις", href: "/mixalis/varytiko#periptoseis-theorias" },
           { label: "4. Προβλήματα", href: "/mixalis/varytiko#periptoseis-provlimaton" },
+          { label: "★ Παγίδες", href: "/mixalis/varytiko#pagides" },
           { label: "5. Τεστ", href: "/mixalis/varytiko#tests" },
         ],
       },
