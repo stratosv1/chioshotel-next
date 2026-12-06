@@ -9,3 +9,4 @@ export const TheoryCasesClient = dynamic(() => import("./VarytikoCases").then((m
 export const ProblemCasesClient = dynamic(() => import("./VarytikoCases").then((m) => m.ProblemCases), { ssr: false, loading });
 export const DrillsClient = dynamic(() => import("./Drills").then((m) => m.Drills), { ssr: false, loading });
 export const TestsClient = dynamic(() => import("./Tests").then((m) => m.Tests), { ssr: false, loading });
+export const PagidesClient = dynamic(() => import("./Pagides").then((m) => m.Pagides), { ssr: false, loading });
