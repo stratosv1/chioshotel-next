@@ -218,6 +218,7 @@ const SUBJECTS: Subject[] = [
           { label: "Πρωτοταγές…", href: "/mixalis/organiki#s2-7" },
           { label: "3 · Ονοματολογία", href: "/mixalis/organiki#s3-1" },
           { label: "4 · Ισομέρεια", href: "/mixalis/organiki#s4-1" },
+          { label: "Ισομέρεια · μάθημα βήμα-βήμα", href: "/mixalis/isomereia" },
           { label: "Τελικό τεστ", href: "/mixalis/organiki#test" },
           { label: "Λάθη στις σημειώσεις", href: "/mixalis/organiki#lathi" },
         ],
