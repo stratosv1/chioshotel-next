@@ -72,6 +72,16 @@ export function describeSrc(src: string): SrcInfo {
     };
   }
 
+  const cam = src.match(/^Cambridge (.+?)(?: · (.+))?$/);
+  if (cam) {
+    const [, id, note] = cam;
+    return {
+      from: "Cambridge International AS & A Level Physics",
+      num: `κεφ. 18, ${id}${note ? ` (${note})` : ""}`,
+      short: `Cambridge ${id}`,
+    };
+  }
+
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
     const rest = book[1];
@@ -114,6 +124,6 @@ export function describeSrc(src: string): SrcInfo {
 
 /** Το src της λυμένης άσκησης μιας περίπτωσης, από το πεδίο «given» (π.χ. «… (Βιβλίο 10.42).»). */
 export function workedSrc(given: string): string | null {
-  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac|Giancoli) [^()]*?)\)\.?\s*$/);
+  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac|Giancoli|Cambridge) [^()]*?)\)\.?\s*$/);
   return m ? m[1] : null;
 }
