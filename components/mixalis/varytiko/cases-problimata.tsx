@@ -4,6 +4,7 @@ import { C, Tag, lerp, seg } from "@/components/mixalis/ormi/kit";
 import { Arr, Dot, PanelE, TE, type ECase } from "@/components/mixalis/pedio/kitE";
 import { Body, GC, Orbit, Planet } from "./kitG";
 import type { Practice } from "./Practice";
+import { ISAAC_CASES } from "./cases-isaac";
 
 /**
  * Ενότητα 4 · Περιπτώσεις προβλημάτων.
@@ -1719,4 +1720,5 @@ export const PROBLEM_CASES: ProblemCase[] = [
   { c: p15, practice: p15Practice },
   { c: p16, practice: p16Practice },
   { c: p17, practice: p17Practice },
+  ...ISAAC_CASES,
 ];

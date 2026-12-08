@@ -72,6 +72,9 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
         </span>
       </div>
       <p className="mt-1 text-xs text-[#5b6577]">
+        {info.from.startsWith("Isaac") ? (
+          <span className="mr-1.5 inline-block rounded-full bg-[#f1e8fa] px-2 py-0.5 font-bold text-[#7a3fb0]">Isaac</span>
+        ) : null}
         <b>Πηγή:</b> {info.from} · <b>Αριθμός:</b> {info.num}
       </p>
       <p className="mt-1 text-[15px] leading-6 text-[#2c2825]">{rich(p.text)}</p>

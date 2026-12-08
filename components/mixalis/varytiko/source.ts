@@ -51,6 +51,17 @@ export function describeSrc(src: string): SrcInfo {
   const own = OWN[src];
   if (own) return { ...own, short: `${own.from}: ${src}` };
 
+  const isaac = src.match(/^Isaac (F[\d.]+(?:, F[\d.]+)*(?: και F[\d.]+)?)(?: · (.+))?$/);
+  if (isaac) {
+    const [, ids, note] = isaac;
+    const many = /,| και /.test(ids);
+    return {
+      from: "Isaac Science (Cambridge)",
+      num: `${many ? "ερωτήσεις" : "ερώτηση"} ${ids} του βιβλίου Essential Pre-University Physics${note ? ` (${note})` : ""}`,
+      short: `Isaac ${ids}`,
+    };
+  }
+
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
     const rest = book[1];
@@ -93,6 +104,6 @@ export function describeSrc(src: string): SrcInfo {
 
 /** Το src της λυμένης άσκησης μιας περίπτωσης, από το πεδίο «given» (π.χ. «… (Βιβλίο 10.42).»). */
 export function workedSrc(given: string): string | null {
-  const m = given.match(/\(((?:Βιβλίο|Τράπεζα) [^()]*?)\)\.?\s*$/);
+  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac) [^()]*?)\)\.?\s*$/);
   return m ? m[1] : null;
 }
