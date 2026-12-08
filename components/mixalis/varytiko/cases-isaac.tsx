@@ -62,8 +62,8 @@ const p18: ECase = {
             <TE x={(xM + xD) / 2} y={y + 47} s="d/2" size={9.5} color={C.muted} />
             <line x1={xP} y1={y + 60} x2={xS} y2={y + 60} stroke={ISAAC} />
             <TE x={(xP + xS) / 2} y={y + 73} s="3,0·10⁸ m από τον πλανήτη" size={9} color={ISAAC} />
-            <line x1={xD} y1={y - 30} x2={xS} y2={y - 30} stroke={ISAAC} strokeWidth={2} />
-            <TE x={(xD + xS) / 2} y={y - 36} s="0,5·10⁸" size={9} color={ISAAC} />
+            <line x1={xD} y1={y + 34} x2={xS} y2={y + 34} stroke={ISAAC} strokeWidth={2} />
+            <TE x={(xD + xS) / 2} y={y + 47} s="0,5·10⁸" size={9} color={ISAAC} />
           </g>
         ) : null}
         {t >= 4 && t < 8 ? (
