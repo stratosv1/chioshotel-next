@@ -62,6 +62,16 @@ export function describeSrc(src: string): SrcInfo {
     };
   }
 
+  const gia = src.match(/^Giancoli §([\d-]+)(?: · (.+))?$/);
+  if (gia) {
+    const [, sec, note] = gia;
+    return {
+      from: "Giancoli, Physics: Principles with Applications",
+      num: `κεφ. 5, §${sec}${note ? ` (${note})` : ""}`,
+      short: `Giancoli §${sec}`,
+    };
+  }
+
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
     const rest = book[1];
@@ -104,6 +114,6 @@ export function describeSrc(src: string): SrcInfo {
 
 /** Το src της λυμένης άσκησης μιας περίπτωσης, από το πεδίο «given» (π.χ. «… (Βιβλίο 10.42).»). */
 export function workedSrc(given: string): string | null {
-  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac) [^()]*?)\)\.?\s*$/);
+  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac|Giancoli) [^()]*?)\)\.?\s*$/);
   return m ? m[1] : null;
 }
