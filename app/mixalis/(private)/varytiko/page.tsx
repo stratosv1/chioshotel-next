@@ -96,6 +96,21 @@ const POSTER: Group[] = [
   },
 ];
 
+/* Οι βασικοί τύποι όπως είναι γραμμένοι στη σελίδα του τετραδίου (με τη σειρά της σελίδας). */
+type QuickFormula = { label: string; f: ReactNode; note: string; box: number };
+const QUICK: QuickFormula[] = [
+  { label: "Βαρυτική δύναμη", f: <>F = G·<Frac n="m₁·m₂" d="r²" /></>, note: "νόμος της παγκόσμιας έλξης", box: 1 },
+  { label: "Ένταση", f: <>g = <Frac n="F" d="m" /> ⇔ g = G·<Frac n="M" d="r²" /></>, note: "δύναμη ανά μονάδα μάζας", box: 4 },
+  { label: "Δυναμικό (ορισμός)", f: <>V<sub>Α</sub> = <Frac n={<>W<sub>Α→∞</sub></>} d="m" /></>, note: "έργο του βάρους από το Α ως το άπειρο, ανά kg", box: 8 },
+  { label: "Διαφορά δυναμικού", f: <>V<sub>Α</sub> − V<sub>Β</sub> = <Frac n={<>W<sub>Α→Β</sub></>} d="m" /></>, note: "έργο από το Α στο Β, ανά kg", box: 9 },
+  { label: "Δυναμικό", f: <>V<sub>Α</sub> = −G·<Frac n="M" d="r" /></>, note: "πάντα αρνητικό · 0 στο άπειρο", box: 8 },
+  { label: "Δυναμική ενέργεια", f: <>U<sub>Α</sub> = −G·<Frac n="m₁·m₂" d="r" /></>, note: "U = m·V", box: 8 },
+  { label: "Ένταση στην επιφάνεια της Γης", f: <>g₀ = G·<Frac n={<>M<sub>Γ</sub></>} d={<>R<sub>Γ</sub>²</>} /></>, note: "άρα G·M_Γ = g₀·R_Γ²", box: 4 },
+  { label: "Κυκλική (τροχιακή) ταχύτητα", f: <>υ = <Sqrt><Frac n={<>G·M<sub>Γ</sub></>} d={<>R<sub>Γ</sub> + h</>} /></Sqrt></>, note: "δορυφόρος σε ύψος h", box: 14 },
+  { label: "Περίοδος", f: <>T = 2π<Sqrt><Frac n={<>(R<sub>Γ</sub> + h)³</>} d={<>G·M<sub>Γ</sub></>} /></Sqrt></>, note: "T = 2πr/υ με r = R_Γ + h", box: 14 },
+  { label: "Ταχύτητα διαφυγής", f: <>υ<sub>δ</sub> = <Sqrt><Frac n={<>2G·M<sub>Γ</sub></>} d={<>R<sub>Γ</sub> + h</>} /></Sqrt></>, note: "από ύψος h · από την επιφάνεια h = 0", box: 12 },
+];
+
 /** «g_Π» → g με δείκτη Π (ένα γράμμα δείκτη). */
 function withSubs(node: string): ReactNode {
   if (!node.includes("_")) return node;
@@ -222,6 +237,34 @@ export default function VarytikoPage() {
           </div>
           <VarytikoIntroEmbed />
           <StudyMark lesson="varytiko" id="eisagogi" title="Εισαγωγή στο βαρυτικό πεδίο" path="/mixalis/varytiko" className="mt-4 px-2 sm:px-1" />
+        </section>
+
+        <section id="typoi" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Οι τύποι με μια ματιά</p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Οι 10 βασικοί τύποι του βαρυτικού πεδίου</h2>
+          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
+            Η σελίδα του τετραδίου, καθαρογραμμένη. Μάθε αυτούς πρώτα. Το «κουτάκι» σε κάθε τύπο σε πάει στην περίπτωση του τυπολογίου που τον δείχνει με κίνηση.
+          </p>
+          <ol className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+            {QUICK.map((q, i) => (
+              <li key={q.label} className="flex min-h-[150px] flex-col rounded-2xl border border-black/10 bg-[#fbf8f3] p-3">
+                <span className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#2c2825] text-sm font-bold text-white">{i + 1}</span>
+                  <span className="text-sm font-semibold text-[#1c2433]">{q.label}</span>
+                </span>
+                <span className="my-3 flex flex-1 items-center justify-center text-center font-serif text-lg text-[#1c2433]">{q.f}</span>
+                <span className="text-xs leading-5 text-[#5c534c]">{withSubs(q.note)}</span>
+                <a href={`#t${q.box}`} className="mt-1 text-xs font-semibold text-[#1f6fd1] hover:underline">
+                  → κουτάκι {q.box} του τυπολογίου
+                </a>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-5">
+            <Note tone="info" title="Σε ύψος h από την επιφάνεια">
+              Η απόσταση από το κέντρο της Γης είναι <b>r = R<sub>Γ</sub> + h</b>. Γι' αυτό στους τύπους των δορυφόρων και της διαφυγής βλέπεις R<sub>Γ</sub> + h στη θέση του r.
+            </Note>
+          </div>
         </section>
 
         <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
