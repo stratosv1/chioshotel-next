@@ -7,6 +7,7 @@ import type { Practice } from "./Practice";
 import { ISAAC_CASES } from "./cases-isaac";
 import { GIANCOLI_CASES } from "./cases-giancoli";
 import { CAMBRIDGE_CASES } from "./cases-cambridge";
+import { PVL_CASES } from "./cases-pvl";
 
 /**
  * Ενότητα 4 · Περιπτώσεις προβλημάτων.
@@ -1725,4 +1726,5 @@ export const PROBLEM_CASES: ProblemCase[] = [
   ...ISAAC_CASES,
   ...GIANCOLI_CASES,
   ...CAMBRIDGE_CASES,
+  ...PVL_CASES,
 ];

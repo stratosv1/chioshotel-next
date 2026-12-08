@@ -82,6 +82,16 @@ export function describeSrc(src: string): SrcInfo {
     };
   }
 
+  const pvl = src.match(/^(?:Αφίσα )?PVL(?: ([^·]+?))?(?: · (.+))?$/);
+  if (pvl) {
+    const [, topic, note] = pvl;
+    return {
+      from: "Αφίσες φυσικής PVL",
+      num: `${topic ? `αφίσα «${topic}»` : "αφίσα"}${note ? ` (${note})` : ""}`,
+      short: `PVL${topic ? ` ${topic}` : ""}`,
+    };
+  }
+
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
     const rest = book[1];
@@ -124,6 +134,6 @@ export function describeSrc(src: string): SrcInfo {
 
 /** Το src της λυμένης άσκησης μιας περίπτωσης, από το πεδίο «given» (π.χ. «… (Βιβλίο 10.42).»). */
 export function workedSrc(given: string): string | null {
-  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac|Giancoli|Cambridge) [^()]*?)\)\.?\s*$/);
+  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac|Giancoli|Cambridge|Αφίσα PVL) [^()]*?)\)\.?\s*$/);
   return m ? m[1] : null;
 }
