@@ -224,7 +224,7 @@ const SUBJECTS: Subject[] = [
       },
       {
         title: "Ισομέρεια · η μεθοδολογία του καθηγητή",
-        subtitle: "Τα 4 βήματα με αναλυτική εξήγηση, 9 ανθρακικούς σκελετούς 7 C, διαδραστικό εργαστήριο δεσμών και –OH με έλεγχο συμμετρίας και σθένους, λυμένα παραδείγματα και τεστ 10 ερωτήσεων.",
+        subtitle: "Η συνταγή ΣΣΘΟ (Σειρά → Σκελετοί → Θέσεις → Ονόματα) με τον καθηγητή να εξηγεί: ανιχνευτής οικογένειας, οι 9 σκελετοί ένας-ένας, παιχνίδι παγίδων, εργαστήριο με αποστολές, παιχνίδι «πόσα H;», λυμένα βήμα-βήμα, τεστ και κάρτες μνήμης.",
         href: "/mixalis/isomereia-methodos",
         links: [
           { label: "1 · Ομόλογες σειρές", href: "/mixalis/isomereia-methodos#step1" },
@@ -233,6 +233,7 @@ const SUBJECTS: Subject[] = [
           { label: "4 · Ονοματολογία", href: "/mixalis/isomereia-methodos#step4" },
           { label: "Λυμένα", href: "/mixalis/isomereia-methodos#examples" },
           { label: "Τεστ", href: "/mixalis/isomereia-methodos#quiz" },
+          { label: "Κάρτες μνήμης", href: "/mixalis/isomereia-methodos#kartes" },
         ],
       },
       {
