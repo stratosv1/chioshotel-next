@@ -382,6 +382,111 @@ export default function VarytikoPage() {
           </div>
         </section>
 
+        <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Τυπολόγιο · σύνοψη του κεφαλαίου</p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Όλο το κεφάλαιο σε ένα: 18 τύποι και 45 περιπτώσεις ασκήσεων</h2>
+          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
+            Πρώτα οι <b>18 τύποι</b> της θεωρίας, μετά οι <b>45 περιπτώσεις ασκήσεων</b> (Θ1–Θ15 και Π1–Π30), ομαδοποιημένες ανά είδος. Κάθε περίπτωση λέει
+            τι συμβαίνει στην άσκηση και πώς λύνεται, ώστε να ξέρεις ποια να διαβάσεις. Πάτα ένα κουτάκι για το κινούμενο σχέδιο με τη λύση. Για εκτύπωση:{" "}
+            <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
+              τυπολόγιο σε A4
+            </a>{" "}
+            (4 σελίδες: οι τύποι και οι περιπτώσεις).
+          </p>
+          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
+          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
+            Κάθε κουτάκι είναι ένας τύπος της θεωρίας. Ο τίτλος σου λέει <b>τι βρίσκεις</b> με αυτόν, στο κέντρο είναι ο τύπος και από κάτω μια συμβουλή.
+            Πάτα το κουτάκι για να τον δεις με κίνηση σε λυμένο παράδειγμα.
+          </p>
+          <div className="mt-5 space-y-5">
+            {POSTER.map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
+                  {g.title}
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                  {g.cells.map((c) => (
+                    <a
+                      key={c.n}
+                      id={`t${c.n}`}
+                      href={`#k${c.n}`}
+                      className="group flex min-h-[150px] flex-col rounded-2xl border-2 p-3 transition hover:-translate-y-0.5 hover:shadow-md"
+                      style={{ borderColor: g.color, backgroundColor: g.bg }}
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: g.color }}>
+                          {c.n}
+                        </span>
+                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{withSubs(c.title)}</span>
+                      </span>
+                      <span className="my-3 flex flex-1 items-center justify-center text-center font-serif text-lg text-[#1c2433]">
+                        {c.f}
+                      </span>
+                      <span className="text-xs leading-5 text-[#5c534c]">{c.hint}</span>
+                      <span className="mt-1 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
+                        ▶ δες το με κίνηση
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <h3 id="typologio-periptoseis" className="mt-8 scroll-mt-20 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">
+            Μέρος 2 · Οι 45 περιπτώσεις ασκήσεων: ποια διαβάζω;
+          </h3>
+          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
+            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος, ποιες ακόμη ασκήσεις λύνονται με τον ίδιο τρόπο, και ο βασικός τύπος.
+          </p>
+          <div className="mt-4 space-y-5">
+            {CASE_GROUPS.map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
+                  {g.title} <span className="font-normal text-[#857261]">· {g.cases.length}</span>
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {g.cases.map((c) => (
+                    <a
+                      key={c.n}
+                      href={`#k${c.n}`}
+                      className="group flex flex-col rounded-2xl border-2 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-md"
+                      style={{ borderColor: g.color }}
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="mt-0.5 flex h-7 min-w-9 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold text-white" style={{ background: g.color }}>
+                          {c.id}
+                        </span>
+                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{c.title}</span>
+                      </span>
+                      <span className="mt-2 text-xs leading-5 text-[#5c534c]">
+                        <b style={{ color: g.color }}>Πώς: </b>
+                        {subs(c.how)}
+                      </span>
+                      {c.also ? (
+                        <span className="mt-1 text-xs leading-5 text-[#5c534c]">
+                          <b style={{ color: g.color }}>Ίδιος τρόπος και για: </b>
+                          {subs(c.also)}
+                        </span>
+                      ) : null}
+                      <span className="mt-2 rounded-xl px-2 py-1.5 text-center font-serif text-[15px] text-[#1c2433]" style={{ backgroundColor: g.bg }}>
+                        {subs(c.f)}
+                      </span>
+                      <span className="mt-2 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
+                        ▶ δες τη λύση με κίνηση
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5">
+            <Note tone="info" title="Το κόλπο που σώζει τις ασκήσεις: G·M = g₀·R²">
+              Πολλές ασκήσεις δεν δίνουν ούτε G ούτε M, δίνουν όμως g₀ = 10 m/s² και R = 6.400 km. Όπου δεις <b>GM</b>, βάλε <b>g₀R²</b>.
+            </Note>
+          </div>
+        </section>
+
         <nav className="rounded-2xl border border-black/10 bg-white p-2 shadow-sm" aria-label="Ενότητες του τυπολογίου">
           <div className="flex gap-1.5 overflow-x-auto text-sm font-semibold">
             {["Newton", "Ένταση g", "Δυναμικό & ΑΔΜΕ", "Διαφυγή", "Δορυφόροι"].map((name, i) => (
@@ -520,111 +625,6 @@ export default function VarytikoPage() {
                 <li>• Διπλάσιο r: F και g πάνε στο 1/4, ενώ V, U και E στο 1/2.</li>
                 <li>• Στην επιφάνεια το σώμα είναι ακίνητο: εκεί E = U, όχι −GMm/2R.</li>
               </ul>
-            </Note>
-          </div>
-        </section>
-
-        <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Τυπολόγιο · σύνοψη του κεφαλαίου</p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Όλο το κεφάλαιο σε ένα: 18 τύποι και 45 περιπτώσεις ασκήσεων</h2>
-          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
-            Πρώτα οι <b>18 τύποι</b> της θεωρίας, μετά οι <b>45 περιπτώσεις ασκήσεων</b> (Θ1–Θ15 και Π1–Π30), ομαδοποιημένες ανά είδος. Κάθε περίπτωση λέει
-            τι συμβαίνει στην άσκηση και πώς λύνεται, ώστε να ξέρεις ποια να διαβάσεις. Πάτα ένα κουτάκι για το κινούμενο σχέδιο με τη λύση. Για εκτύπωση:{" "}
-            <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
-              τυπολόγιο σε A4
-            </a>{" "}
-            (4 σελίδες: οι τύποι και οι περιπτώσεις).
-          </p>
-          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
-          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
-            Κάθε κουτάκι είναι ένας τύπος της θεωρίας. Ο τίτλος σου λέει <b>τι βρίσκεις</b> με αυτόν, στο κέντρο είναι ο τύπος και από κάτω μια συμβουλή.
-            Πάτα το κουτάκι για να τον δεις με κίνηση σε λυμένο παράδειγμα.
-          </p>
-          <div className="mt-5 space-y-5">
-            {POSTER.map((g) => (
-              <div key={g.title}>
-                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
-                  {g.title}
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                  {g.cells.map((c) => (
-                    <a
-                      key={c.n}
-                      id={`t${c.n}`}
-                      href={`#k${c.n}`}
-                      className="group flex min-h-[150px] flex-col rounded-2xl border-2 p-3 transition hover:-translate-y-0.5 hover:shadow-md"
-                      style={{ borderColor: g.color, backgroundColor: g.bg }}
-                    >
-                      <span className="flex items-start gap-2">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: g.color }}>
-                          {c.n}
-                        </span>
-                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{withSubs(c.title)}</span>
-                      </span>
-                      <span className="my-3 flex flex-1 items-center justify-center text-center font-serif text-lg text-[#1c2433]">
-                        {c.f}
-                      </span>
-                      <span className="text-xs leading-5 text-[#5c534c]">{c.hint}</span>
-                      <span className="mt-1 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
-                        ▶ δες το με κίνηση
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <h3 id="typologio-periptoseis" className="mt-8 scroll-mt-20 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">
-            Μέρος 2 · Οι 45 περιπτώσεις ασκήσεων: ποια διαβάζω;
-          </h3>
-          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
-            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος, ποιες ακόμη ασκήσεις λύνονται με τον ίδιο τρόπο, και ο βασικός τύπος.
-          </p>
-          <div className="mt-4 space-y-5">
-            {CASE_GROUPS.map((g) => (
-              <div key={g.title}>
-                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
-                  {g.title} <span className="font-normal text-[#857261]">· {g.cases.length}</span>
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {g.cases.map((c) => (
-                    <a
-                      key={c.n}
-                      href={`#k${c.n}`}
-                      className="group flex flex-col rounded-2xl border-2 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-md"
-                      style={{ borderColor: g.color }}
-                    >
-                      <span className="flex items-start gap-2">
-                        <span className="mt-0.5 flex h-7 min-w-9 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold text-white" style={{ background: g.color }}>
-                          {c.id}
-                        </span>
-                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{c.title}</span>
-                      </span>
-                      <span className="mt-2 text-xs leading-5 text-[#5c534c]">
-                        <b style={{ color: g.color }}>Πώς: </b>
-                        {subs(c.how)}
-                      </span>
-                      {c.also ? (
-                        <span className="mt-1 text-xs leading-5 text-[#5c534c]">
-                          <b style={{ color: g.color }}>Ίδιος τρόπος και για: </b>
-                          {subs(c.also)}
-                        </span>
-                      ) : null}
-                      <span className="mt-2 rounded-xl px-2 py-1.5 text-center font-serif text-[15px] text-[#1c2433]" style={{ backgroundColor: g.bg }}>
-                        {subs(c.f)}
-                      </span>
-                      <span className="mt-2 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
-                        ▶ δες τη λύση με κίνηση
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5">
-            <Note tone="info" title="Το κόλπο που σώζει τις ασκήσεις: G·M = g₀·R²">
-              Πολλές ασκήσεις δεν δίνουν ούτε G ούτε M, δίνουν όμως g₀ = 10 m/s² και R = 6.400 km. Όπου δεις <b>GM</b>, βάλε <b>g₀R²</b>.
             </Note>
           </div>
         </section>
