@@ -108,6 +108,13 @@ const SUBJECTS: Subject[] = [
         pdf: "/mixalis/pedio-typologio-A4.pdf",
       },
       {
+        title: "Φυλλάδιο Καρδάμυλα",
+        subtitle: "Ηλεκτρικό πεδίο · 1.3 Δυναμικό: οι 22 ασκήσεις του φυλλαδίου για να τις ξαναλύσεις.",
+        href: "/mixalis/pedio/kardamyla",
+        study: "kardamyla",
+        links: [],
+      },
+      {
         title: "Βαρυτικό πεδίο",
         subtitle: "5 βήματα: θεωρία με κίνηση, εύκολες ασκήσεις, 15 περιπτώσεις θεωρίας, 16 περιπτώσεις προβλημάτων (βιβλίο + Τράπεζα) και 6 τεστ με χρονόμετρο.",
         href: "/mixalis/varytiko",
