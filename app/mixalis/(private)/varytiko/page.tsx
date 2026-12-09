@@ -47,9 +47,9 @@ const POSTER: Group[] = [
     color: "#1f8a70",
     bg: "#e9f6f1",
     cells: [
-      { n: 1, title: "Δύναμη έλξης", f: <>F = G·<Frac n="m₁·m₂" d="r²" /></>, hint: "r από κέντρο σε κέντρο · πάντα έλξη" },
-      { n: 2, title: "Αναλογίες", f: <><Frac n="F'" d="F" /> = <Frac n="m'" d="m" />·(<Frac n="r" d="r'" />)²</>, hint: "2r ⇒ F/4 · 3r ⇒ F/9" },
-      { n: 3, title: "Ολική ένταση 0", f: <><Frac n="GM₁" d="x²" /> = <Frac n="GM₂" d="(d − x)²" /></>, hint: "ανάμεσα, πιο κοντά στο ελαφρύ" },
+      { n: 1, title: "Πόσο έλκονται δύο μάζες;", f: <>F = G·<Frac n="m₁·m₂" d="r²" /></>, hint: "r από κέντρο σε κέντρο · πάντα έλξη" },
+      { n: 2, title: "Αλλάζω μάζα ή απόσταση: πόσο αλλάζει η δύναμη;", f: <><Frac n="F'" d="F" /> = <Frac n="m'" d="m" />·(<Frac n="r" d="r'" />)²</>, hint: "2r ⇒ F/4 · 3r ⇒ F/9" },
+      { n: 3, title: "Πού μηδενίζεται η ένταση ανάμεσα σε δύο μάζες;", f: <><Frac n="GM₁" d="x²" /> = <Frac n="GM₂" d="(d − x)²" /></>, hint: "ανάμεσα, πιο κοντά στο ελαφρύ" },
     ],
   },
   {
@@ -57,10 +57,10 @@ const POSTER: Group[] = [
     color: "#1f6fd1",
     bg: "#eaf2fd",
     cells: [
-      { n: 4, title: "Σε ύψος h", f: <>g = g₀·(<Frac n="R" d="R + h" />)²</>, hint: "g = GM/r², r = R + h" },
-      { n: 5, title: "Σε βάθος d", f: <>g = g₀·(1 − <Frac n="d" d="R" />)</>, hint: "γραμμικά · 0 στο κέντρο · Καρατζίκος, όχι σχολικό" },
-      { n: 6, title: "Άλλος πλανήτης", f: <><Frac n={<>g<sub>Π</sub></>} d="g₀" /> = <Frac n={<>M<sub>Π</sub></>} d={<>M<sub>Γ</sub></>} />·(<Frac n={<>R<sub>Γ</sub></>} d={<>R<sub>Π</sub></>} />)²</>, hint: "w = m·g · η m ίδια" },
-      { n: 7, title: "Μάζα, πυκνότητα", f: <>M = <Frac n="g₀R²" d="G" /> · ρ = <Frac n="3g₀" d="4πGR" /></>, hint: "GM = g₀R²" },
+      { n: 4, title: "Πόση είναι η ένταση σε ύψος h από την επιφάνεια;", f: <>g = g₀·(<Frac n="R" d="R + h" />)²</>, hint: "g = GM/r², r = R + h" },
+      { n: 5, title: "Πόση είναι η ένταση μέσα στη Γη, σε βάθος d;", f: <>g = g₀·(1 − <Frac n="d" d="R" />)</>, hint: "γραμμικά · 0 στο κέντρο · Καρατζίκος, όχι σχολικό" },
+      { n: 6, title: "Πόση είναι η ένταση σε άλλον πλανήτη;", f: <><Frac n={<>g<sub>Π</sub></>} d="g₀" /> = <Frac n={<>M<sub>Π</sub></>} d={<>M<sub>Γ</sub></>} />·(<Frac n={<>R<sub>Γ</sub></>} d={<>R<sub>Π</sub></>} />)²</>, hint: "w = m·g · η m ίδια" },
+      { n: 7, title: "Βρίσκω τη μάζα και την πυκνότητα της Γης από το g₀", f: <>M = <Frac n="g₀R²" d="G" /> · ρ = <Frac n="3g₀" d="4πGR" /></>, hint: "GM = g₀R²" },
     ],
   },
   {
@@ -68,10 +68,10 @@ const POSTER: Group[] = [
     color: "#6a4c93",
     bg: "#f3edfa",
     cells: [
-      { n: 8, title: "V και U", f: <span className="flex flex-col items-center gap-1"><span>V = −<Frac n="GM" d="r" /></span><span>U = −<Frac n="GMm" d="r" /></span></span>, hint: "αρνητικά · 0 στο άπειρο" },
-      { n: 9, title: "Έργο βάρους", f: <>W<sub>Α→Β</sub> = U<sub>Α</sub> − U<sub>Β</sub></>, hint: "όχι mgh σε μεγάλα ύψη" },
-      { n: 10, title: "Μέγιστο ύψος", f: <>½υ₀² − <Frac n="GM" d="R" /> = −<Frac n="GM" d="r" /></>, hint: "ΑΔΜΕ · h = r − R" },
-      { n: 11, title: "Πτώση από ύψος", f: <>½υ² = GM(<Frac n="1" d="R" /> − <Frac n="1" d="r₀" />)</>, hint: "ύψος 3R ⇒ r₀ = 4R" },
+      { n: 8, title: "Δυναμικό και δυναμική ενέργεια σε απόσταση r", f: <span className="flex flex-col items-center gap-1"><span>V = −<Frac n="GM" d="r" /></span><span>U = −<Frac n="GMm" d="r" /></span></span>, hint: "αρνητικά · 0 στο άπειρο" },
+      { n: 9, title: "Πόσο έργο κάνει το βάρος από το Α στο Β;", f: <>W<sub>Α→Β</sub> = U<sub>Α</sub> − U<sub>Β</sub></>, hint: "όχι mgh σε μεγάλα ύψη" },
+      { n: 10, title: "Πετάω σώμα προς τα πάνω: ως πού θα φτάσει;", f: <>½υ₀² − <Frac n="GM" d="R" /> = −<Frac n="GM" d="r" /></>, hint: "ΑΔΜΕ · h = r − R" },
+      { n: 11, title: "Σώμα πέφτει από μεγάλο ύψος: με τι ταχύτητα φτάνει στη Γη;", f: <>½υ² = GM(<Frac n="1" d="R" /> − <Frac n="1" d="r₀" />)</>, hint: "ύψος 3R ⇒ r₀ = 4R" },
     ],
   },
   {
@@ -79,8 +79,8 @@ const POSTER: Group[] = [
     color: "#c9822f",
     bg: "#fdf3e6",
     cells: [
-      { n: 12, title: "Διαφυγή", f: <>υ<sub>δ</sub> = <Sqrt><Frac n="2GM" d="R" /></Sqrt> = <Sqrt>2g₀R</Sqrt></>, hint: "≈ 11,2 km/s · ανεξάρτητη από m" },
-      { n: 13, title: "υ₀ > υ_δ", f: <>υ<sub>∞</sub>² = υ₀² − υ<sub>δ</sub>²</>, hint: "αφαιρείς τετράγωνα" },
+      { n: 12, title: "Πόση ταχύτητα θέλει ένα σώμα για να ξεφύγει από τη Γη;", f: <>υ<sub>δ</sub> = <Sqrt><Frac n="2GM" d="R" /></Sqrt> = <Sqrt>2g₀R</Sqrt></>, hint: "≈ 11,2 km/s · ανεξάρτητη από m" },
+      { n: 13, title: "Φεύγει πιο γρήγορα από την υ_δ: με τι ταχύτητα φτάνει πολύ μακριά;", f: <>υ<sub>∞</sub>² = υ₀² − υ<sub>δ</sub>²</>, hint: "αφαιρείς τετράγωνα" },
     ],
   },
   {
@@ -88,11 +88,11 @@ const POSTER: Group[] = [
     color: "#d9342b",
     bg: "#fcecea",
     cells: [
-      { n: 14, title: "υ και T", f: <span className="flex flex-col items-center gap-1"><span>υ = <Sqrt><Frac n="GM" d="r" /></Sqrt></span><span>T = <Frac n="2πr" d="υ" /></span></span>, hint: "βάρος = κεντρομόλος" },
-      { n: 15, title: "Kepler", f: <><Frac n="T₁²" d="r₁³" /> = <Frac n="T₂²" d="r₂³" /></>, hint: "ίδιος κεντρικός πλανήτης" },
-      { n: 16, title: "Ενέργειες", f: <span className="flex flex-col items-center gap-1"><span>K = <Frac n="GMm" d="2r" /></span><span className="whitespace-nowrap">U = −2K · E = −K</span></span>, hint: "E < 0: δεμένος" },
-      { n: 17, title: "Αλλαγή τροχιάς", f: <span className="flex flex-col items-center gap-1"><span className="whitespace-nowrap">W = E₂ − E₁</span><span>E = −<Frac n="GMm" d="2r" /></span></span>, hint: "στην επιφάνεια E = U" },
-      { n: 18, title: "Γεωστατικός", f: <>r = (<Frac n="GM·T²" d="4π²" />)<sup>1/3</sup></>, hint: "T = 86.400 s · h ≈ 36.000 km" },
+      { n: 14, title: "Δορυφόρος σε κύκλο: πόση ταχύτητα και περίοδο έχει;", f: <span className="flex flex-col items-center gap-1"><span>υ = <Sqrt><Frac n="GM" d="r" /></Sqrt></span><span>T = <Frac n="2πr" d="υ" /></span></span>, hint: "βάρος = κεντρομόλος" },
+      { n: 15, title: "Δύο δορυφόροι σε άλλα ύψη: σύγκριση περιόδων (Kepler)", f: <><Frac n="T₁²" d="r₁³" /> = <Frac n="T₂²" d="r₂³" /></>, hint: "ίδιος κεντρικός πλανήτης" },
+      { n: 16, title: "Κινητική, δυναμική και ολική ενέργεια δορυφόρου", f: <span className="flex flex-col items-center gap-1"><span>K = <Frac n="GMm" d="2r" /></span><span className="whitespace-nowrap">U = −2K · E = −K</span></span>, hint: "E < 0: δεμένος" },
+      { n: 17, title: "Ανεβάζω δορυφόρο σε ψηλότερη τροχιά: πόση ενέργεια θέλει;", f: <span className="flex flex-col items-center gap-1"><span className="whitespace-nowrap">W = E₂ − E₁</span><span>E = −<Frac n="GMm" d="2r" /></span></span>, hint: "στην επιφάνεια E = U" },
+      { n: 18, title: "Δορυφόρος που μένει πάντα πάνω από το ίδιο σημείο (γεωστατικός)", f: <>r = (<Frac n="GM·T²" d="4π²" />)<sup>1/3</sup></>, hint: "T = 86.400 s · h ≈ 36.000 km" },
     ],
   },
 ];
@@ -304,7 +304,11 @@ export default function VarytikoPage() {
             </a>{" "}
             (3 σελίδες: οι τύποι και οι περιπτώσεις).
           </p>
-          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 τύποι</h3>
+          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
+          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
+            Κάθε κουτάκι είναι ένας τύπος της θεωρίας. Ο τίτλος σου λέει <b>τι βρίσκεις</b> με αυτόν, στο κέντρο είναι ο τύπος και από κάτω μια συμβουλή.
+            Πάτα το κουτάκι για να τον δεις με κίνηση σε λυμένο παράδειγμα.
+          </p>
           <div className="mt-5 space-y-5">
             {POSTER.map((g) => (
               <div key={g.title}>
@@ -320,11 +324,11 @@ export default function VarytikoPage() {
                       className="group flex min-h-[150px] flex-col rounded-2xl border-2 p-3 transition hover:-translate-y-0.5 hover:shadow-md"
                       style={{ borderColor: g.color, backgroundColor: g.bg }}
                     >
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-start gap-2">
                         <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: g.color }}>
                           {c.n}
                         </span>
-                        <span className="text-sm font-semibold text-[#1c2433]">{withSubs(c.title)}</span>
+                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{withSubs(c.title)}</span>
                       </span>
                       <span className="my-3 flex flex-1 items-center justify-center text-center font-serif text-lg text-[#1c2433]">
                         {c.f}
