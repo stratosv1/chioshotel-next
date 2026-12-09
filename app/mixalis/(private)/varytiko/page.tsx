@@ -124,7 +124,7 @@ function subs(node: string): ReactNode {
   return out;
 }
 
-type TypCase = { id: string; n: number; title: string; how: string; f: string };
+type TypCase = { id: string; n: number; title: string; how: string; f: string; also?: string };
 type TypGroup = { title: string; color: string; bg: string; cases: TypCase[] };
 const CASE_GROUPS = TYPOLOGIO_CASES.groups as TypGroup[];
 
@@ -193,16 +193,19 @@ export default function VarytikoPage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
             <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="rounded-full bg-[#2c2825] px-4 py-1.5 text-white hover:bg-black">
-              Τυπολόγιο σε A4 (PDF, 3 σελίδες)
+              Τυπολόγιο σε A4 (PDF, 4 σελίδες)
             </a>
             <a href="/mixalis/varytiko-typologio-A4.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
               Οι τύποι σε πλήρες μέγεθος
             </a>
             <a href="/mixalis/varytiko-typologio-A4-periptoseis.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
-              Περιπτώσεις Α–Γ
+              Περιπτώσεις Α–Β
             </a>
             <a href="/mixalis/varytiko-typologio-A4-periptoseis-2.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
-              Περιπτώσεις Δ–Η
+              Περιπτώσεις Γ–Δ
+            </a>
+            <a href="/mixalis/varytiko-typologio-A4-periptoseis-3.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+              Περιπτώσεις Ε–Η
             </a>
             <a href="#typologio-periptoseis" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
               Ποια περίπτωση διαβάζω; ↓
@@ -302,7 +305,7 @@ export default function VarytikoPage() {
             <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
               τυπολόγιο σε A4
             </a>{" "}
-            (3 σελίδες: οι τύποι και οι περιπτώσεις).
+            (4 σελίδες: οι τύποι και οι περιπτώσεις).
           </p>
           <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
           <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
@@ -347,7 +350,7 @@ export default function VarytikoPage() {
             Μέρος 2 · Οι 44 περιπτώσεις ασκήσεων: ποια διαβάζω;
           </h3>
           <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
-            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος και ο βασικός τύπος.
+            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος, ποιες ακόμη ασκήσεις λύνονται με τον ίδιο τρόπο, και ο βασικός τύπος.
           </p>
           <div className="mt-4 space-y-5">
             {CASE_GROUPS.map((g) => (
@@ -373,6 +376,12 @@ export default function VarytikoPage() {
                         <b style={{ color: g.color }}>Πώς: </b>
                         {subs(c.how)}
                       </span>
+                      {c.also ? (
+                        <span className="mt-1 text-xs leading-5 text-[#5c534c]">
+                          <b style={{ color: g.color }}>Ίδιος τρόπος και για: </b>
+                          {subs(c.also)}
+                        </span>
+                      ) : null}
                       <span className="mt-2 rounded-xl px-2 py-1.5 text-center font-serif text-[15px] text-[#1c2433]" style={{ backgroundColor: g.bg }}>
                         {subs(c.f)}
                       </span>

@@ -5,11 +5,12 @@
 
 Writes into public/mixalis/:
   varytiko-typologio-A4.svg               page 1: 30 formula cells, 6 bands × 5
-  varytiko-typologio-A4-periptoseis.svg   page 2: exercise cases, groups Α–Γ
-  varytiko-typologio-A4-periptoseis-2.svg page 3: exercise cases, groups Δ–Η
+  varytiko-typologio-A4-periptoseis.svg   page 2: exercise cases, groups Α–Β
+  varytiko-typologio-A4-periptoseis-2.svg page 3: exercise cases, groups Γ–Δ
+  varytiko-typologio-A4-periptoseis-3.svg page 4: exercise cases, groups Ε–Η
                                           (the 44 cases Θ1–Θ15, Π1–Π29 come from
                                           components/mixalis/varytiko/typologio-cases.json)
-  varytiko-typologio-A4.pdf               all three as A4 pages (needs rsvg-convert, pypdf)
+  varytiko-typologio-A4.pdf               all as A4 pages (needs rsvg-convert, pypdf)
 
 Drawing primitives come from ergo_poster.py, so the sheets of the lessons look alike.
 """
@@ -517,7 +518,7 @@ def cases_poster(groups: list[dict], page: str) -> tuple[str, int, int]:
     cw = (W - 28 - 12 - gap * (cols - 1)) / cols
     s = Svg()
     s.text(W / 2, 46, f"ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 44 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ ({page})", 26, "#14306b", bold=True)
-    s.text(W / 2, 72, "Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · στο χρωματιστό ο βασικός τύπος", 13, "#1e5fb4")
+    s.text(W / 2, 72, "Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · «Και για» = ασκήσεις που λύνονται ίδια · στο χρωματιστό ο βασικός τύπος", 13, "#1e5fb4")
     s.text(W / 2, 91, "Θ = άσκηση θεωρίας (βήμα 3) • Π = πρόβλημα (βήμα 4) • κάθε περίπτωση έχει λύση με κίνηση στη σελίδα /mixalis/varytiko", 11.5, MUTED, bold=False)
     y = 104
     for g in groups:
@@ -526,6 +527,8 @@ def cases_poster(groups: list[dict], page: str) -> tuple[str, int, int]:
         for c in g["cases"]:
             t_lines = wrap_text(c["title"], int((cw - 24) / 8.4))
             h_lines = wrap_text("Πώς: " + c["how"], int((cw - 22) / 6.5))
+            if c.get("also"):
+                h_lines += wrap_text("Και για: " + c["also"], int((cw - 22) / 6.5))
             f_lines = wrap_text(c["f"], int((cw - 24) / 8.0))
             h = 30 + 18 * len(t_lines) + 4 + 15 * len(h_lines) + 6 + 19 * len(f_lines) + 12
             cards.append((c, t_lines, h_lines, f_lines, h))
@@ -594,7 +597,11 @@ if __name__ == "__main__":
     svg_path.write_text(svg, encoding="utf-8")
     print("a4 page 1", w, h, round(h / w, 3))
     groups = json.loads(CASES_JSON.read_text(encoding="utf-8"))["groups"]
-    halves = [(groups[:3], "Α–Γ", "varytiko-typologio-A4-periptoseis.svg"), (groups[3:], "Δ–Η", "varytiko-typologio-A4-periptoseis-2.svg")]
+    halves = [
+        (groups[:2], "Α–Β", "varytiko-typologio-A4-periptoseis.svg"),
+        (groups[2:4], "Γ–Δ", "varytiko-typologio-A4-periptoseis-2.svg"),
+        (groups[4:], "Ε–Η", "varytiko-typologio-A4-periptoseis-3.svg"),
+    ]
     pages = [(svg_path, w, h)]
     for part, label, name in halves:
         svg2, w2, h2 = cases_poster(part, label)
@@ -612,4 +619,4 @@ if __name__ == "__main__":
             writer.append(str(out))
         with open(OUT / "varytiko-typologio-A4.pdf", "wb") as fh:
             writer.write(fh)
-    print("pdf written (3 pages)")
+    print(f"pdf written ({len(pages)} pages)")

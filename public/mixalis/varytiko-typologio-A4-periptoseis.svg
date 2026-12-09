@@ -1,258 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1194 1742" width="1194" height="1742" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
-<rect width="1194" height="1742" fill="#fbfaf7"/>
-<text x="597.0" y="46.0" font-size="26" fill="#14306b" text-anchor="middle" font-weight="bold">ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 44 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ (Α–Γ)</text>
-<text x="597.0" y="72.0" font-size="13" fill="#1e5fb4" text-anchor="middle" font-weight="bold">Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · στο χρωματιστό ο βασικός τύπος</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1194 1444" width="1194" height="1444" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+<rect width="1194" height="1444" fill="#fbfaf7"/>
+<text x="597.0" y="46.0" font-size="26" fill="#14306b" text-anchor="middle" font-weight="bold">ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 44 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ (Α–Β)</text>
+<text x="597.0" y="72.0" font-size="13" fill="#1e5fb4" text-anchor="middle" font-weight="bold">Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · «Και για» = ασκήσεις που λύνονται ίδια · στο χρωματιστό ο βασικός τύπος</text>
 <text x="597.0" y="91.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">Θ = άσκηση θεωρίας (βήμα 3) • Π = πρόβλημα (βήμα 4) • κάθε περίπτωση έχει λύση με κίνηση στη σελίδα /mixalis/varytiko</text>
-<rect x="14.0" y="104.0" width="1166.0" height="634.0" fill="#e9f6f1" stroke="#1f8a70" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="104.0" width="1166.0" height="739.0" fill="#e9f6f1" stroke="#1f8a70" stroke-width="1.5" rx="10"/>
 <rect x="14.0" y="104.0" width="1166.0" height="26.0" fill="#1f8a70" rx="10"/>
 <rect x="14.0" y="120.0" width="1166.0" height="10.0" fill="#1f8a70"/>
 <text x="26.0" y="122.5" font-size="13.5" fill="#ffffff" text-anchor="start" font-weight="bold">Α · Πόσο τραβάει: δύναμη και ένταση  (12)</text>
-<rect x="20.0" y="134.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="20.0" y="134.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="28.0" y="142.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
 <text x="42.0" y="156.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ1</text>
 <text x="32.0" y="175.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Αλλάζω τη μάζα ή την απόσταση: πόσο</text>
 <text x="32.0" y="193.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">αλλάζει η δύναμη;</text>
 <text x="32.0" y="213.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Λόγος F′/F. Η απόσταση μπαίνει στο τετράγωνο και</text>
 <text x="32.0" y="228.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ανάποδα.</text>
-<rect x="28.0" y="243.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="209.0" y="259.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">F′/F = (m′/m)·(r/r′)²</text>
-<rect x="408.0" y="134.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<text x="32.0" y="243.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Γη και Σελήνη τραβιούνται με ίσες δυνάμεις ·</text>
+<text x="32.0" y="258.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">από τη δύναμη βρίσκω τις μάζες.</text>
+<rect x="28.0" y="273.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="209.0" y="289.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">F′/F = (m′/m)·(r/r′)²</text>
+<rect x="408.0" y="134.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="416.0" y="142.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
 <text x="430.0" y="156.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ2</text>
 <text x="420.0" y="175.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σώμα σε ύψος πάνω από τη Γη: πόσο</text>
 <text x="420.0" y="193.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">μικραίνει η ένταση;</text>
 <text x="420.0" y="213.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Πρώτα r = R + h από το κέντρο, μετά λόγος με το</text>
 <text x="420.0" y="228.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">g₀.</text>
-<rect x="416.0" y="243.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="597.0" y="259.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g = g₀·(R/r)²</text>
-<rect x="796.0" y="134.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<text x="420.0" y="243.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Πόσο ζυγίζει ένα σώμα σε ύψος · σε ποιο ύψος</text>
+<text x="420.0" y="258.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">το βάρος γίνεται το 1/4.</text>
+<rect x="416.0" y="273.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="597.0" y="289.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g = g₀·(R/r)²</text>
+<rect x="796.0" y="134.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="804.0" y="142.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
 <text x="818.0" y="156.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ3</text>
 <text x="808.0" y="175.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Άλλος πλανήτης με την ίδια πυκνότητα: πόση</text>
 <text x="808.0" y="193.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">είναι η ένταση στην επιφάνειά του;</text>
 <text x="808.0" y="213.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Γράψε τη μάζα με την πυκνότητα: M = ρ·(4/3)πR³.</text>
 <text x="808.0" y="228.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Τότε g ∝ ρ·R.</text>
-<rect x="804.0" y="243.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="985.0" y="259.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>/g<tspan dy="4.0" font-size="9.4">Γ</tspan><tspan dy="-4.0">​</tspan> = R<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>/R<tspan dy="4.0" font-size="9.4">Γ</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="20.0" y="281.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="289.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="42.0" y="303.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ4</text>
-<text x="32.0" y="322.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σώμα ανάμεσα σε δύο μάζες: προς τα πού θα</text>
-<text x="32.0" y="340.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">κινηθεί;</text>
-<text x="32.0" y="360.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Βρες τις δύο έλξεις χωριστά. Κινείται προς τη</text>
-<text x="32.0" y="375.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">μεγαλύτερη.</text>
-<rect x="28.0" y="390.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="209.0" y="406.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">F = G·M·m/r² (για καθεμία)</text>
-<rect x="408.0" y="281.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="289.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="430.0" y="303.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π1</text>
-<text x="420.0" y="322.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δύο μάζες: δύναμη, ένταση και δυναμικό στο</text>
-<text x="420.0" y="340.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">μέσο, έργο για να φέρω σώμα από το άπειρο</text>
-<text x="420.0" y="360.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Εντάσεις: διανύσματα, αφαιρούνται. Δυναμικά:</text>
-<text x="420.0" y="375.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">αριθμοί, προστίθενται.</text>
-<rect x="416.0" y="390.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="597.0" y="406.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V<tspan dy="4.0" font-size="9.4">Μ</tspan><tspan dy="-4.0">​</tspan> = V₁ + V₂ · W<tspan dy="4.0" font-size="9.4">∞→Μ</tspan><tspan dy="-4.0">​</tspan> = −m·V<tspan dy="4.0" font-size="9.4">Μ</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="796.0" y="281.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="289.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="818.0" y="303.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π2</text>
-<text x="808.0" y="322.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Τρεις μάζες σε τρίγωνο: πόση είναι η</text>
-<text x="808.0" y="340.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">συνολική δύναμη στη μία;</text>
-<text x="808.0" y="360.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Βρες τις δύο δυνάμεις, μετά σύνθεση με γωνία 60°.</text>
-<rect x="804.0" y="375.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="985.0" y="391.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">ΣF² = F₁² + F₂² + 2F₁F₂·συν60°</text>
-<rect x="20.0" y="428.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="436.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="42.0" y="450.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π4</text>
-<text x="32.0" y="469.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ξέρω την ένταση σε ένα σημείο: βρίσκω το</text>
-<text x="32.0" y="487.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ύψος του και μετά το δυναμικό</text>
-<text x="32.0" y="507.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Από το g βγάζεις το r, μετά το δυναμικό με το</text>
-<text x="32.0" y="522.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ίδιο r.</text>
-<rect x="28.0" y="537.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="209.0" y="553.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g = g₀R²/r² ⇒ r · V = −g₀R²/r</text>
-<rect x="408.0" y="428.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="436.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="433.0" y="450.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π14</text>
-<text x="420.0" y="469.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Αστροναύτης κάνει βολή στη Σελήνη: από</text>
-<text x="420.0" y="487.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">αυτήν βρίσκει το g και το δυναμικό</text>
-<text x="420.0" y="507.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Οριζόντια βολή δίνει το g<tspan dy="3.4" font-size="8.0">Σ</tspan><tspan dy="-3.4">​</tspan>. Μετά V = −g<tspan dy="3.4" font-size="8.0">Σ</tspan><tspan dy="-3.4">​</tspan>·R<tspan dy="3.4" font-size="8.0">Σ</tspan><tspan dy="-3.4">​</tspan>.</text>
-<rect x="416.0" y="522.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="597.0" y="538.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">y = ½g<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan>t² · V = −g<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan>·R<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="796.0" y="428.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="436.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="821.0" y="450.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π24</text>
-<text x="808.0" y="469.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ήλιος ή Σελήνη: ποιος τραβάει πιο δυνατά</text>
-<text x="808.0" y="487.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">κάθε κιλό της Γης;</text>
-<text x="808.0" y="507.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ένταση του καθενός στη θέση της Γης, μετά λόγος.</text>
-<rect x="804.0" y="522.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="985.0" y="538.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g = G·M/r² · λόγος g<tspan dy="4.0" font-size="9.4">Ή</tspan><tspan dy="-4.0">​</tspan>/g<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="20.0" y="575.0" width="378.0" height="155.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="583.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="45.0" y="597.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π25</text>
-<text x="32.0" y="616.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ένα βουνό τραβάει το νήμα της στάθμης:</text>
-<text x="32.0" y="634.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">πόσο το γέρνει;</text>
-<text x="32.0" y="654.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Έλξη του βουνού οριζόντια, βάρος κατακόρυφα. Η</text>
-<text x="32.0" y="669.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">γωνία από τον λόγο τους.</text>
-<rect x="28.0" y="684.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="209.0" y="700.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">εφθ = F/w</text>
-<rect x="408.0" y="575.0" width="378.0" height="155.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="583.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="433.0" y="597.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π22</text>
-<text x="420.0" y="616.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δυναμικές γραμμές: γιατί η ένταση πέφτει</text>
-<text x="420.0" y="634.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">με το 1/r² και πότε το πεδίο είναι</text>
-<text x="420.0" y="652.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ομογενές</text>
-<text x="420.0" y="672.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ίδιες γραμμές απλώνονται σε σφαίρα 4πr². Κοντά</text>
-<text x="420.0" y="687.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">στο έδαφος: ομογενές.</text>
-<rect x="416.0" y="702.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="597.0" y="718.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g ∝ 1/r² · 2r ⇒ g/4</text>
-<rect x="796.0" y="575.0" width="378.0" height="155.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="583.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
-<text x="821.0" y="597.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π20</text>
-<text x="808.0" y="616.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Το μήλο και η Σελήνη: πώς βρήκε ο Newton</text>
-<text x="808.0" y="634.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ότι η βαρύτητα πέφτει με το 1/r²</text>
-<text x="808.0" y="654.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Κεντρομόλος επιτάχυνση της Σελήνης, σύγκριση με</text>
-<text x="808.0" y="669.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">το g₀.</text>
-<rect x="804.0" y="684.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
-<text x="985.0" y="700.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">a = 4π²r/T² · g₀/a = 60² = 3600</text>
-<rect x="14.0" y="744.0" width="1166.0" height="469.0" fill="#f3edfa" stroke="#6a4c93" stroke-width="1.5" rx="10"/>
-<rect x="14.0" y="744.0" width="1166.0" height="26.0" fill="#6a4c93" rx="10"/>
-<rect x="14.0" y="760.0" width="1166.0" height="10.0" fill="#6a4c93"/>
-<text x="26.0" y="762.5" font-size="13.5" fill="#ffffff" text-anchor="start" font-weight="bold">Β · Δυναμικό, δυναμική ενέργεια και έργο  (7)</text>
-<rect x="20.0" y="774.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="782.0" width="28.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="42.0" y="796.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ5</text>
-<text x="32.0" y="815.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δυναμικό σε δύο διαφορετικά ύψη: πόσες</text>
-<text x="32.0" y="833.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">φορές διαφέρει;</text>
-<text x="32.0" y="853.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: V ∝ 1/r, με r από το κέντρο (R + h), όχι το h.</text>
-<rect x="28.0" y="868.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="209.0" y="884.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V₁/V₂ = r₂/r₁</text>
-<rect x="408.0" y="774.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="782.0" width="28.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="430.0" y="796.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ6</text>
-<text x="420.0" y="815.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Θετική διαφορά δυναμικού: ποιος κάνει το</text>
-<text x="420.0" y="833.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">έργο, το πεδίο ή εγώ;</text>
-<text x="420.0" y="853.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Το έργο του πεδίου έχει το πρόσημο του V<tspan dy="3.4" font-size="8.0">Α</tspan><tspan dy="-3.4">​</tspan> − V<tspan dy="3.4" font-size="8.0">Β</tspan><tspan dy="-3.4">​</tspan>.</text>
-<rect x="416.0" y="868.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="597.0" y="884.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">W<tspan dy="4.0" font-size="9.4">Α→Β</tspan><tspan dy="-4.0">​</tspan> = m·(V<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan> − V<tspan dy="4.0" font-size="9.4">Β</tspan><tspan dy="-4.0">​</tspan>)</text>
-<rect x="796.0" y="774.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="782.0" width="28.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="818.0" y="796.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π3</text>
-<text x="808.0" y="815.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Τέσσερις μάζες σε τετράγωνο: ενέργεια του</text>
-<text x="808.0" y="833.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">συστήματος, δυναμικό στο κέντρο, έργο</text>
-<text x="808.0" y="853.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: U συστήματος: άθροισμα για ΚΑΘΕ ζευγάρι (6</text>
-<text x="808.0" y="868.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ζευγάρια).</text>
-<rect x="804.0" y="883.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="985.0" y="899.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">U = −G·Σ(m<tspan dy="4.0" font-size="9.4">i</tspan><tspan dy="-4.0">​</tspan>·m<tspan dy="4.0" font-size="9.4">j</tspan><tspan dy="-4.0">​</tspan>/r<tspan dy="4.0" font-size="9.4">ij</tspan><tspan dy="-4.0">​</tspan>)</text>
-<rect x="20.0" y="921.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="929.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="45.0" y="943.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π18</text>
-<text x="32.0" y="962.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πλανήτης και δορυφόρος: δυναμικό στο μέσο</text>
-<text x="32.0" y="980.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">και σε ποια απόσταση το V έχει μια τιμή</text>
-<text x="32.0" y="1000.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Πρόσθεσε τα δυναμικά. Για την απόσταση λύσε V =</text>
-<text x="32.0" y="1015.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">−GM/r ως προς r.</text>
-<rect x="28.0" y="1030.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="209.0" y="1046.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V = V₁ + V₂ · r = −GM/V</text>
-<rect x="408.0" y="921.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="929.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="433.0" y="943.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π23</text>
-<text x="420.0" y="962.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ποιος πλανήτης «κρατάει» πιο δυνατά; Το</text>
-<text x="420.0" y="980.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">βάθος του πηγαδιού δυναμικού</text>
-<text x="420.0" y="1000.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Δυναμικό στην επιφάνεια: −GM/R. Μεγάλη M:</text>
-<text x="420.0" y="1015.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">βαθύτερο. Μεγάλη R: ρηχότερο.</text>
-<rect x="416.0" y="1030.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="597.0" y="1046.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V<tspan dy="4.0" font-size="9.4">επιφ</tspan><tspan dy="-4.0">​</tspan> = −G·M/R</text>
-<rect x="796.0" y="921.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="929.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="821.0" y="943.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ13</text>
-<text x="808.0" y="962.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πότε επιτρέπεται το m·g·h; Πόσο λάθος κάνω</text>
-<text x="808.0" y="980.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">για τον Διαστημικό Σταθμό</text>
-<text x="808.0" y="1000.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ακριβώς: με το U = −GMm/r. Το m·g·h μόνο για</text>
-<text x="808.0" y="1015.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">μικρό ύψος.</text>
-<rect x="804.0" y="1030.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="985.0" y="1046.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">ΔU = GMm·(1/R − 1/r)</text>
-<rect x="20.0" y="1068.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="1076.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
-<text x="45.0" y="1090.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ15</text>
-<text x="32.0" y="1109.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ποιο διάγραμμα είναι το σωστό; g–r, V–r</text>
-<text x="32.0" y="1127.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">και ενέργειες δορυφόρου</text>
-<text x="32.0" y="1147.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: g: πέφτει με 1/r². V: αρνητικό, ανεβαίνει προς το</text>
-<text x="32.0" y="1162.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">0. Δορυφόρος: U = −2K, E = −K.</text>
-<rect x="28.0" y="1177.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
-<text x="209.0" y="1193.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g ∝ 1/r² · V ∝ −1/r</text>
-<rect x="14.0" y="1219.0" width="1166.0" height="487.0" fill="#fdf3e6" stroke="#c9822f" stroke-width="1.5" rx="10"/>
-<rect x="14.0" y="1219.0" width="1166.0" height="26.0" fill="#c9822f" rx="10"/>
-<rect x="14.0" y="1235.0" width="1166.0" height="10.0" fill="#c9822f"/>
-<text x="26.0" y="1237.5" font-size="13.5" fill="#ffffff" text-anchor="start" font-weight="bold">Γ · Εκτόξευση από τη Γη: ως πού φτάνει, θα ξεφύγει;  (8)</text>
-<rect x="20.0" y="1249.0" width="378.0" height="155.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="1257.0" width="28.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="42.0" y="1271.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π5</text>
-<text x="32.0" y="1290.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πύραυλος φεύγει από τη Γη με γνωστή</text>
-<text x="32.0" y="1308.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ταχύτητα: ταχύτητα σε ένα ύψος και μέγιστο</text>
-<text x="32.0" y="1326.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ύψος</text>
-<text x="32.0" y="1346.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: ΑΔΜΕ από την επιφάνεια ως το σημείο. Στο μέγιστο</text>
-<text x="32.0" y="1361.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ύψος υ = 0, βρίσκεις το r.</text>
-<rect x="28.0" y="1376.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="209.0" y="1392.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">½υ₀² − GM/R = ½υ² − GM/r</text>
-<rect x="408.0" y="1249.0" width="378.0" height="155.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="1257.0" width="28.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="430.0" y="1271.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ8</text>
-<text x="420.0" y="1290.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σώμα ανεβαίνει και σταματά σε κάποιο ύψος:</text>
-<text x="420.0" y="1308.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">πόση είναι η ολική του ενέργεια;</text>
-<text x="420.0" y="1328.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Στο ψηλότερο σημείο K = 0, άρα E = U εκεί (σε όλη</text>
-<text x="420.0" y="1343.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">τη διαδρομή).</text>
-<rect x="416.0" y="1358.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="597.0" y="1374.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">E = −G·M·m/r<tspan dy="4.0" font-size="9.4">max</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="796.0" y="1249.0" width="378.0" height="155.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="1257.0" width="28.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="818.0" y="1271.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ7</text>
-<text x="808.0" y="1290.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σώμα ξεκινά από κάποιο ύψος: πόση ταχύτητα</text>
-<text x="808.0" y="1308.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">θέλει για να ξεφύγει;</text>
-<text x="808.0" y="1328.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ξεφεύγει όταν E = 0. Με r από το κέντρο, όχι R.</text>
-<rect x="804.0" y="1343.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="985.0" y="1359.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">½υ<tspan dy="4.0" font-size="9.4">δ</tspan><tspan dy="-4.0">​</tspan>² − GM/r = 0 ⇒ υ<tspan dy="4.0" font-size="9.4">δ</tspan><tspan dy="-4.0">​</tspan> = √(2GM/r)</text>
-<rect x="20.0" y="1414.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="1422.0" width="28.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="42.0" y="1436.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π6</text>
-<text x="32.0" y="1455.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σώμα φεύγει με ακριβώς την ταχύτητα</text>
-<text x="32.0" y="1473.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">διαφυγής: K, U, E και έργο του βάρους</text>
-<text x="32.0" y="1493.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Με την υ<tspan dy="3.4" font-size="8.0">δ</tspan><tspan dy="-3.4">​</tspan>: E = 0 παντού. Έργο βάρους = −K της</text>
-<text x="32.0" y="1508.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">αρχής.</text>
-<rect x="28.0" y="1523.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="209.0" y="1539.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">K = −U · W<tspan dy="4.0" font-size="9.4">w</tspan><tspan dy="-4.0">​</tspan> = U<tspan dy="4.0" font-size="9.4">αρχ</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="408.0" y="1414.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="1422.0" width="28.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="430.0" y="1436.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π7</text>
-<text x="420.0" y="1455.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Μηχανές σπρώχνουν ως ένα ύψος και σβήνουν:</text>
-<text x="420.0" y="1473.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">θα ξεφύγει το όχημα;</text>
-<text x="420.0" y="1493.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: ΘΜΚΕ με το έργο της δύναμης και του βάρους. Μετά</text>
-<text x="420.0" y="1508.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">σύγκρινε την υ με την υ<tspan dy="3.4" font-size="8.0">δ</tspan><tspan dy="-3.4">​</tspan> εκεί.</text>
-<rect x="416.0" y="1523.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="597.0" y="1539.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">W<tspan dy="4.0" font-size="9.4">F</tspan><tspan dy="-4.0">​</tspan> + W<tspan dy="4.0" font-size="9.4">w</tspan><tspan dy="-4.0">​</tspan> = ΔK · αν υ ≥ υ<tspan dy="4.0" font-size="9.4">δ</tspan><tspan dy="-4.0">​</tspan>(r): ξεφεύγει</text>
-<rect x="796.0" y="1414.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="804.0" y="1422.0" width="34.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="821.0" y="1436.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π28</text>
-<text x="808.0" y="1455.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Βότσαλο και διαστημόπλοιο: ίδια ταχύτητα</text>
-<text x="808.0" y="1473.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">διαφυγής, άλλη ενέργεια</text>
-<text x="808.0" y="1493.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Η m φεύγει από την ταχύτητα, όχι από την</text>
-<text x="808.0" y="1508.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ενέργεια.</text>
-<rect x="804.0" y="1523.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="985.0" y="1539.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">υ<tspan dy="4.0" font-size="9.4">δ</tspan><tspan dy="-4.0">​</tspan> = √(2g₀R) · K = m·g₀·R</text>
-<rect x="20.0" y="1561.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="28.0" y="1569.0" width="34.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="45.0" y="1583.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π29</text>
-<text x="32.0" y="1602.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Θα σηκωθεί ο πύραυλος; Ώθηση απέναντι στο</text>
-<text x="32.0" y="1620.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">βάρος</text>
-<text x="32.0" y="1640.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Σηκώνεται αν F &gt; w. Η επιτάχυνση μεγαλώνει όσο</text>
-<text x="32.0" y="1655.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">καίει καύσιμα.</text>
-<rect x="28.0" y="1670.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="209.0" y="1686.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">F = ṁ·υ<tspan dy="4.0" font-size="9.4">e</tspan><tspan dy="-4.0">​</tspan> · a = F/m − g</text>
-<rect x="408.0" y="1561.0" width="378.0" height="137.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
-<rect x="416.0" y="1569.0" width="34.0" height="20.0" fill="#c9822f" rx="10"/>
-<text x="433.0" y="1583.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ11</text>
-<text x="420.0" y="1602.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πόσο πρέπει να συμπιεστεί η Γη για να</text>
-<text x="420.0" y="1620.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">γίνει μαύρη τρύπα; (εκτός ύλης)</text>
-<text x="420.0" y="1640.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Η ταχύτητα διαφυγής γίνεται ίση με την ταχύτητα</text>
-<text x="420.0" y="1655.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">του φωτός.</text>
-<rect x="416.0" y="1670.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
-<text x="597.0" y="1686.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">R<tspan dy="4.0" font-size="9.4">s</tspan><tspan dy="-4.0">​</tspan> = 2GM/c²</text>
-<text x="597.0" y="1728.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">GM = g₀R<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • r = R + h (από το κέντρο) • δυναμικά: αριθμοί που προστίθενται • εντάσεις και δυνάμεις: διανύσματα • m·g·h μόνο κοντά στο έδαφος</text>
+<text x="808.0" y="243.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Πλανήτης με άλλη μάζα, ακτίνα ή πυκνότητα.</text>
+<rect x="804.0" y="258.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="985.0" y="274.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>/g<tspan dy="4.0" font-size="9.4">Γ</tspan><tspan dy="-4.0">​</tspan> = R<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>/R<tspan dy="4.0" font-size="9.4">Γ</tspan><tspan dy="-4.0">​</tspan></text>
+<rect x="20.0" y="311.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="319.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="42.0" y="333.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ4</text>
+<text x="32.0" y="352.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Σώμα ανάμεσα σε δύο μάζες: προς τα πού θα</text>
+<text x="32.0" y="370.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">κινηθεί;</text>
+<text x="32.0" y="390.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Βρες τις δύο έλξεις χωριστά. Κινείται προς τη</text>
+<text x="32.0" y="405.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">μεγαλύτερη.</text>
+<text x="32.0" y="420.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Πού ισορροπεί μια μάζα ανάμεσα σε δύο ·</text>
+<text x="32.0" y="435.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">δυναμικό εκεί όπου g = 0.</text>
+<rect x="28.0" y="450.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="209.0" y="466.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">F = G·M·m/r² (για καθεμία)</text>
+<rect x="408.0" y="311.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="416.0" y="319.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="430.0" y="333.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π1</text>
+<text x="420.0" y="352.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δύο μάζες: δύναμη, ένταση και δυναμικό στο</text>
+<text x="420.0" y="370.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">μέσο, έργο για να φέρω σώμα από το άπειρο</text>
+<text x="420.0" y="390.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Εντάσεις: διανύσματα, αφαιρούνται. Δυναμικά:</text>
+<text x="420.0" y="405.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">αριθμοί, προστίθενται.</text>
+<text x="420.0" y="420.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Τρεις μάζες σε ευθεία · σημείο όπου g = 0 ·</text>
+<text x="420.0" y="435.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">αφήνονται ελεύθερες: λόγος ταχυτήτων.</text>
+<rect x="416.0" y="450.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="597.0" y="466.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V<tspan dy="4.0" font-size="9.4">Μ</tspan><tspan dy="-4.0">​</tspan> = V₁ + V₂ · W<tspan dy="4.0" font-size="9.4">∞→Μ</tspan><tspan dy="-4.0">​</tspan> = −m·V<tspan dy="4.0" font-size="9.4">Μ</tspan><tspan dy="-4.0">​</tspan></text>
+<rect x="796.0" y="311.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="804.0" y="319.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="818.0" y="333.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π2</text>
+<text x="808.0" y="352.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Τρεις μάζες σε τρίγωνο: πόση είναι η</text>
+<text x="808.0" y="370.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">συνολική δύναμη στη μία;</text>
+<text x="808.0" y="390.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Βρες τις δύο δυνάμεις, μετά σύνθεση με γωνία 60°.</text>
+<text x="808.0" y="405.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Ορθογώνιο τρίγωνο: κάθετες δυνάμεις ή</text>
+<text x="808.0" y="420.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">εντάσεις (Πυθαγόρειο).</text>
+<rect x="804.0" y="435.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="985.0" y="451.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">ΣF² = F₁² + F₂² + 2F₁F₂·συν60°</text>
+<rect x="20.0" y="488.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="496.0" width="28.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="42.0" y="510.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π4</text>
+<text x="32.0" y="529.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ξέρω την ένταση σε ένα σημείο: βρίσκω το</text>
+<text x="32.0" y="547.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ύψος του και μετά το δυναμικό</text>
+<text x="32.0" y="567.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Από το g βγάζεις το r, μετά το δυναμικό με το</text>
+<text x="32.0" y="582.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ίδιο r.</text>
+<text x="32.0" y="597.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Μάζα σφαίρας από το δυναμικό · βάρος στη</text>
+<text x="32.0" y="612.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Σελήνη · μάζα του Δία από την Ιώ · αστέρας νετρονίων.</text>
+<rect x="28.0" y="627.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="209.0" y="643.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g = g₀R²/r² ⇒ r · V = −g₀R²/r</text>
+<rect x="408.0" y="488.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="416.0" y="496.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="433.0" y="510.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π14</text>
+<text x="420.0" y="529.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Αστροναύτης κάνει βολή στη Σελήνη: από</text>
+<text x="420.0" y="547.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">αυτήν βρίσκει το g και το δυναμικό</text>
+<text x="420.0" y="567.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Οριζόντια βολή δίνει το g<tspan dy="3.4" font-size="8.0">Σ</tspan><tspan dy="-3.4">​</tspan>. Μετά V = −g<tspan dy="3.4" font-size="8.0">Σ</tspan><tspan dy="-3.4">​</tspan>·R<tspan dy="3.4" font-size="8.0">Σ</tspan><tspan dy="-3.4">​</tspan>.</text>
+<text x="420.0" y="582.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Σεληνάκατος και εξάρτημα: ποιο φτάνει πρώτο</text>
+<text x="420.0" y="597.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">στο έδαφος.</text>
+<rect x="416.0" y="612.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="597.0" y="628.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">y = ½g<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan>t² · V = −g<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan>·R<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan></text>
+<rect x="796.0" y="488.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="804.0" y="496.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="821.0" y="510.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π24</text>
+<text x="808.0" y="529.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ήλιος ή Σελήνη: ποιος τραβάει πιο δυνατά</text>
+<text x="808.0" y="547.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">κάθε κιλό της Γης;</text>
+<text x="808.0" y="567.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ένταση του καθενός στη θέση της Γης, μετά λόγος.</text>
+<text x="808.0" y="582.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Επηρεάζουν οι πλανήτες τη γέννησή μας; · πόσο</text>
+<text x="808.0" y="597.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">λιγότερο ζυγίζεις στο Έβερεστ.</text>
+<rect x="804.0" y="612.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="985.0" y="628.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g = G·M/r² · λόγος g<tspan dy="4.0" font-size="9.4">Ή</tspan><tspan dy="-4.0">​</tspan>/g<tspan dy="4.0" font-size="9.4">Σ</tspan><tspan dy="-4.0">​</tspan></text>
+<rect x="20.0" y="665.0" width="378.0" height="170.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="673.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="45.0" y="687.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π25</text>
+<text x="32.0" y="706.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ένα βουνό τραβάει το νήμα της στάθμης:</text>
+<text x="32.0" y="724.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">πόσο το γέρνει;</text>
+<text x="32.0" y="744.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Έλξη του βουνού οριζόντια, βάρος κατακόρυφα. Η</text>
+<text x="32.0" y="759.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">γωνία από τον λόγο τους.</text>
+<text x="32.0" y="774.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Δύο σφαίρες που κρέμονται δίπλα-δίπλα · δύο</text>
+<text x="32.0" y="789.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">άνθρωποι σε παγκάκι.</text>
+<rect x="28.0" y="804.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="209.0" y="820.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">εφθ = F/w</text>
+<rect x="408.0" y="665.0" width="378.0" height="170.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="416.0" y="673.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="433.0" y="687.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π22</text>
+<text x="420.0" y="706.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δυναμικές γραμμές: γιατί η ένταση πέφτει</text>
+<text x="420.0" y="724.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">με το 1/r² και πότε το πεδίο είναι</text>
+<text x="420.0" y="742.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ομογενές</text>
+<text x="420.0" y="762.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ίδιες γραμμές απλώνονται σε σφαίρα 4πr². Κοντά</text>
+<text x="420.0" y="777.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">στο έδαφος: ομογενές.</text>
+<text x="420.0" y="792.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Πότε ισχύει το m·g·Δh.</text>
+<rect x="416.0" y="807.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="597.0" y="823.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g ∝ 1/r² · 2r ⇒ g/4</text>
+<rect x="796.0" y="665.0" width="378.0" height="170.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="804.0" y="673.0" width="34.0" height="20.0" fill="#1f8a70" rx="10"/>
+<text x="821.0" y="687.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π20</text>
+<text x="808.0" y="706.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Το μήλο και η Σελήνη: πώς βρήκε ο Newton</text>
+<text x="808.0" y="724.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">ότι η βαρύτητα πέφτει με το 1/r²</text>
+<text x="808.0" y="744.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Κεντρομόλος επιτάχυνση της Σελήνης, σύγκριση με</text>
+<text x="808.0" y="759.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">το g₀.</text>
+<text x="808.0" y="774.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Η ένταση της Γης στην τροχιά δορυφόρου.</text>
+<rect x="804.0" y="789.0" width="362.0" height="26.0" fill="#e9f6f1" rx="6"/>
+<text x="985.0" y="805.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">a = 4π²r/T² · g₀/a = 60² = 3600</text>
+<rect x="14.0" y="849.0" width="1166.0" height="559.0" fill="#f3edfa" stroke="#6a4c93" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="849.0" width="1166.0" height="26.0" fill="#6a4c93" rx="10"/>
+<rect x="14.0" y="865.0" width="1166.0" height="10.0" fill="#6a4c93"/>
+<text x="26.0" y="867.5" font-size="13.5" fill="#ffffff" text-anchor="start" font-weight="bold">Β · Δυναμικό, δυναμική ενέργεια και έργο  (7)</text>
+<rect x="20.0" y="879.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="887.0" width="28.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="42.0" y="901.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ5</text>
+<text x="32.0" y="920.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Δυναμικό σε δύο διαφορετικά ύψη: πόσες</text>
+<text x="32.0" y="938.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">φορές διαφέρει;</text>
+<text x="32.0" y="958.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: V ∝ 1/r, με r από το κέντρο (R + h), όχι το h.</text>
+<text x="32.0" y="973.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Δυναμική ενέργεια ζεύγους όταν αλλάζει η</text>
+<text x="32.0" y="988.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">απόσταση · πώς φαίνεται το V–r.</text>
+<rect x="28.0" y="1003.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="209.0" y="1019.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V₁/V₂ = r₂/r₁</text>
+<rect x="408.0" y="879.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="416.0" y="887.0" width="28.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="430.0" y="901.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ6</text>
+<text x="420.0" y="920.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Θετική διαφορά δυναμικού: ποιος κάνει το</text>
+<text x="420.0" y="938.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">έργο, το πεδίο ή εγώ;</text>
+<text x="420.0" y="958.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Το έργο του πεδίου έχει το πρόσημο του V<tspan dy="3.4" font-size="8.0">Α</tspan><tspan dy="-3.4">​</tspan> − V<tspan dy="3.4" font-size="8.0">Β</tspan><tspan dy="-3.4">​</tspan>.</text>
+<text x="420.0" y="973.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Έργο από τα δυναμικά ή από τις εντάσεις δύο</text>
+<text x="420.0" y="988.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">σημείων · ορισμός του δυναμικού.</text>
+<rect x="416.0" y="1003.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="597.0" y="1019.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">W<tspan dy="4.0" font-size="9.4">Α→Β</tspan><tspan dy="-4.0">​</tspan> = m·(V<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan> − V<tspan dy="4.0" font-size="9.4">Β</tspan><tspan dy="-4.0">​</tspan>)</text>
+<rect x="796.0" y="879.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="804.0" y="887.0" width="28.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="818.0" y="901.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π3</text>
+<text x="808.0" y="920.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Τέσσερις μάζες σε τετράγωνο: ενέργεια του</text>
+<text x="808.0" y="938.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">συστήματος, δυναμικό στο κέντρο, έργο</text>
+<text x="808.0" y="958.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: U συστήματος: άθροισμα για ΚΑΘΕ ζευγάρι (6</text>
+<text x="808.0" y="973.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ζευγάρια).</text>
+<text x="808.0" y="988.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Τρίγωνο: βρίσκω τη μάζα από την U ενός</text>
+<text x="808.0" y="1003.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ζεύγους.</text>
+<rect x="804.0" y="1018.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="985.0" y="1034.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">U = −G·Σ(m<tspan dy="4.0" font-size="9.4">i</tspan><tspan dy="-4.0">​</tspan>·m<tspan dy="4.0" font-size="9.4">j</tspan><tspan dy="-4.0">​</tspan>/r<tspan dy="4.0" font-size="9.4">ij</tspan><tspan dy="-4.0">​</tspan>)</text>
+<rect x="20.0" y="1056.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="1064.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="45.0" y="1078.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π18</text>
+<text x="32.0" y="1097.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πλανήτης και δορυφόρος: δυναμικό στο μέσο</text>
+<text x="32.0" y="1115.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">και σε ποια απόσταση το V έχει μια τιμή</text>
+<text x="32.0" y="1135.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Πρόσθεσε τα δυναμικά. Για την απόσταση λύσε V =</text>
+<text x="32.0" y="1150.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">−GM/r ως προς r.</text>
+<text x="32.0" y="1165.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Μάζα άστρου από το δυναμικό · δυναμικό στην</text>
+<text x="32.0" y="1180.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">επιφάνεια δορυφόρου.</text>
+<rect x="28.0" y="1195.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="209.0" y="1211.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V = V₁ + V₂ · r = −GM/V</text>
+<rect x="408.0" y="1056.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="416.0" y="1064.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="433.0" y="1078.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π23</text>
+<text x="420.0" y="1097.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ποιος πλανήτης «κρατάει» πιο δυνατά; Το</text>
+<text x="420.0" y="1115.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">βάθος του πηγαδιού δυναμικού</text>
+<text x="420.0" y="1135.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Δυναμικό στην επιφάνεια: −GM/R. Μεγάλη M:</text>
+<text x="420.0" y="1150.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">βαθύτερο. Μεγάλη R: ρηχότερο.</text>
+<text x="420.0" y="1165.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Δυναμικό στην επιφάνεια της Αφροδίτης.</text>
+<rect x="416.0" y="1180.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="597.0" y="1196.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">V<tspan dy="4.0" font-size="9.4">επιφ</tspan><tspan dy="-4.0">​</tspan> = −G·M/R</text>
+<rect x="796.0" y="1056.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="804.0" y="1064.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="821.0" y="1078.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ13</text>
+<text x="808.0" y="1097.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Πότε επιτρέπεται το m·g·h; Πόσο λάθος κάνω</text>
+<text x="808.0" y="1115.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">για τον Διαστημικό Σταθμό</text>
+<text x="808.0" y="1135.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ακριβώς: με το U = −GMm/r. Το m·g·h μόνο για</text>
+<text x="808.0" y="1150.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">μικρό ύψος.</text>
+<text x="808.0" y="1165.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Μέχρι ποιο ύψος «αρκεί» το m·g·h.</text>
+<rect x="804.0" y="1180.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="985.0" y="1196.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">ΔU = GMm·(1/R − 1/r)</text>
+<rect x="20.0" y="1233.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="1241.0" width="34.0" height="20.0" fill="#6a4c93" rx="10"/>
+<text x="45.0" y="1255.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ15</text>
+<text x="32.0" y="1274.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ποιο διάγραμμα είναι το σωστό; g–r, V–r</text>
+<text x="32.0" y="1292.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">και ενέργειες δορυφόρου</text>
+<text x="32.0" y="1312.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: g: πέφτει με 1/r². V: αρνητικό, ανεβαίνει προς το</text>
+<text x="32.0" y="1327.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">0. Δορυφόρος: U = −2K, E = −K.</text>
+<text x="32.0" y="1342.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Το V σε σχέση με το 1/r είναι ευθεία ·</text>
+<text x="32.0" y="1357.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">διαβάζω τιμή από διάγραμμα.</text>
+<rect x="28.0" y="1372.0" width="362.0" height="26.0" fill="#f3edfa" rx="6"/>
+<text x="209.0" y="1388.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">g ∝ 1/r² · V ∝ −1/r</text>
+<text x="597.0" y="1430.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">GM = g₀R<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • r = R + h (από το κέντρο) • δυναμικά: αριθμοί που προστίθενται • εντάσεις και δυνάμεις: διανύσματα • m·g·h μόνο κοντά στο έδαφος</text>
 </svg>

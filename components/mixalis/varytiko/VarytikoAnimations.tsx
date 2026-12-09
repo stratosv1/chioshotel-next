@@ -56,7 +56,7 @@ export const SECTIONS: { title: string; color: string; bg: string; intro: string
     title: "Ταχύτητα διαφυγής",
     color: "#c9822f",
     bg: "#fdf3e6",
-    intro: "Η μικρότερη ταχύτητα για να φτάσει ένα σώμα στο άπειρο: ΑΔΜΕ με τελική ενέργεια 0: υ = √(2GM/R) = √(2g₀R) ≈ 11,2 km/s για τη Γη.",
+    intro: "Η μικρότερη ταχύτητα για να φτάσει ένα σώμα στο άπειρο: ΑΔΜΕ με τελική ενέργεια 0: υ = √(2GM/R) = √(2g₀R). Για τη Γη βγαίνει ≈ 11,2 km/s (με τις στρογγυλές τιμές g₀ = 10 m/s² και R = 6.400 km των ασκήσεων βγαίνει ≈ 11,3 km/s).",
     theory: { id: "escape", slides: "14" },
     cases: section4,
     quiz: [
