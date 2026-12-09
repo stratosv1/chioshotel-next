@@ -235,6 +235,7 @@ const STEPS = [
   { n: 2, id: "askiseis", label: "Εύκολες ασκήσεις" },
   { n: 3, id: "periptoseis-theorias", label: "Περιπτώσεις θεωρίας" },
   { n: 4, id: "periptoseis-provlimaton", label: "Περιπτώσεις προβλημάτων" },
+  { n: "↻", id: "typologio", label: "Τυπολόγιο (επανάληψη)" },
   { n: "★", id: "pagides", label: "Οι παγίδες" },
   { n: 5, id: "tests", label: "Τεστ" },
 ];
@@ -272,8 +273,8 @@ export default function VarytikoPage() {
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Φυσική Β΄ Λυκείου</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Βαρυτικό πεδίο</h1>
           <p className="mt-4 max-w-3xl text-[15px] leading-7 text-[#5c534c] sm:text-base">
-            Όλο το κεφάλαιο σε <b>5 βήματα</b>, με τη σειρά: <b>1.</b> Θεωρία με κίνηση και τυπολόγιο. <b>2.</b> Απλές ασκήσεις για να μάθεις τους
-            τύπους. <b>3.</b> Οι περιπτώσεις των ασκήσεων θεωρίας. <b>4.</b> Οι περιπτώσεις των προβλημάτων. <b>5.</b> Τεστ με χρονόμετρο. Κάθε
+            Όλο το κεφάλαιο σε <b>5 βήματα</b>, με τη σειρά: <b>1.</b> Θεωρία με κίνηση. <b>2.</b> Απλές ασκήσεις για να μάθεις τους
+            τύπους. <b>3.</b> Οι περιπτώσεις των ασκήσεων θεωρίας. <b>4.</b> Οι περιπτώσεις των προβλημάτων. Μετά το <b>τυπολόγιο</b> για επανάληψη, οι παγίδες και <b>5.</b> τεστ με χρονόμετρο. Κάθε
             περίπτωση εξηγείται μία φορά με κινούμενο σχέδιο, και από κάτω έχει τις ίδιες ασκήσεις του βιβλίου και της Τράπεζας Θεμάτων για εξάσκηση.
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
@@ -292,8 +293,8 @@ export default function VarytikoPage() {
             <a href="/mixalis/varytiko-typologio-A4-periptoseis-3.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
               Περιπτώσεις Ε–Η
             </a>
-            <a href="#typologio-periptoseis" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
-              Ποια περίπτωση διαβάζω; ↓
+            <a href="#typologio" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+              Τυπολόγιο στη σελίδα ↓
             </a>
           </div>
         </header>
@@ -377,111 +378,6 @@ export default function VarytikoPage() {
           <div className="mt-5">
             <Note tone="info" title="Σε ύψος h από την επιφάνεια">
               Η απόσταση από το κέντρο της Γης είναι <b>r = R<sub>Γ</sub> + h</b>. Γι' αυτό στους τύπους των δορυφόρων και της διαφυγής βλέπεις R<sub>Γ</sub> + h στη θέση του r.
-            </Note>
-          </div>
-        </section>
-
-        <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Τυπολόγιο</p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Όλο το κεφάλαιο σε ένα: 18 τύποι και 45 περιπτώσεις ασκήσεων</h2>
-          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
-            Πρώτα οι <b>18 τύποι</b> της θεωρίας, μετά οι <b>45 περιπτώσεις ασκήσεων</b> (Θ1–Θ15 και Π1–Π30), ομαδοποιημένες ανά είδος. Κάθε περίπτωση λέει
-            τι συμβαίνει στην άσκηση και πώς λύνεται, ώστε να ξέρεις ποια να διαβάσεις. Πάτα ένα κουτάκι για το κινούμενο σχέδιο με τη λύση. Για εκτύπωση:{" "}
-            <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
-              τυπολόγιο σε A4
-            </a>{" "}
-            (4 σελίδες: οι τύποι και οι περιπτώσεις).
-          </p>
-          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
-          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
-            Κάθε κουτάκι είναι ένας τύπος της θεωρίας. Ο τίτλος σου λέει <b>τι βρίσκεις</b> με αυτόν, στο κέντρο είναι ο τύπος και από κάτω μια συμβουλή.
-            Πάτα το κουτάκι για να τον δεις με κίνηση σε λυμένο παράδειγμα.
-          </p>
-          <div className="mt-5 space-y-5">
-            {POSTER.map((g) => (
-              <div key={g.title}>
-                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
-                  {g.title}
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-                  {g.cells.map((c) => (
-                    <a
-                      key={c.n}
-                      id={`t${c.n}`}
-                      href={`#k${c.n}`}
-                      className="group flex min-h-[150px] flex-col rounded-2xl border-2 p-3 transition hover:-translate-y-0.5 hover:shadow-md"
-                      style={{ borderColor: g.color, backgroundColor: g.bg }}
-                    >
-                      <span className="flex items-start gap-2">
-                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: g.color }}>
-                          {c.n}
-                        </span>
-                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{withSubs(c.title)}</span>
-                      </span>
-                      <span className="my-3 flex flex-1 items-center justify-center text-center font-serif text-lg text-[#1c2433]">
-                        {c.f}
-                      </span>
-                      <span className="text-xs leading-5 text-[#5c534c]">{c.hint}</span>
-                      <span className="mt-1 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
-                        ▶ δες το με κίνηση
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <h3 id="typologio-periptoseis" className="mt-8 scroll-mt-20 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">
-            Μέρος 2 · Οι 45 περιπτώσεις ασκήσεων: ποια διαβάζω;
-          </h3>
-          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
-            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος, ποιες ακόμη ασκήσεις λύνονται με τον ίδιο τρόπο, και ο βασικός τύπος.
-          </p>
-          <div className="mt-4 space-y-5">
-            {CASE_GROUPS.map((g) => (
-              <div key={g.title}>
-                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
-                  {g.title} <span className="font-normal text-[#857261]">· {g.cases.length}</span>
-                </p>
-                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {g.cases.map((c) => (
-                    <a
-                      key={c.n}
-                      href={`#k${c.n}`}
-                      className="group flex flex-col rounded-2xl border-2 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-md"
-                      style={{ borderColor: g.color }}
-                    >
-                      <span className="flex items-start gap-2">
-                        <span className="mt-0.5 flex h-7 min-w-9 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold text-white" style={{ background: g.color }}>
-                          {c.id}
-                        </span>
-                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{c.title}</span>
-                      </span>
-                      <span className="mt-2 text-xs leading-5 text-[#5c534c]">
-                        <b style={{ color: g.color }}>Πώς: </b>
-                        {subs(c.how)}
-                      </span>
-                      {c.also ? (
-                        <span className="mt-1 text-xs leading-5 text-[#5c534c]">
-                          <b style={{ color: g.color }}>Ίδιος τρόπος και για: </b>
-                          {subs(c.also)}
-                        </span>
-                      ) : null}
-                      <span className="mt-2 rounded-xl px-2 py-1.5 text-center font-serif text-[15px] text-[#1c2433]" style={{ backgroundColor: g.bg }}>
-                        {subs(c.f)}
-                      </span>
-                      <span className="mt-2 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
-                        ▶ δες τη λύση με κίνηση
-                      </span>
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-5">
-            <Note tone="info" title="Το κόλπο που σώζει τις ασκήσεις: G·M = g₀·R²">
-              Πολλές ασκήσεις δεν δίνουν ούτε G ούτε M, δίνουν όμως g₀ = 10 m/s² και R = 6.400 km. Όπου δεις <b>GM</b>, βάλε <b>g₀R²</b>.
             </Note>
           </div>
         </section>
@@ -652,10 +548,115 @@ export default function VarytikoPage() {
           n={4}
           id="periptoseis-provlimaton"
           title="Οι περιπτώσεις των προβλημάτων"
-          text="Τα προβλήματα του βιβλίου (10.1–10.6, 10.68–10.98) και τα Θέματα Δ της Τράπεζας, χωρισμένα σε 17 περιπτώσεις. Οι Π18 και Π19 είναι από το Isaac Science (Πανεπιστήμιο του Cambridge), για όσα λείπουν από το σχολικό και την Τράπεζα: δυναμικό έξω από δύο μάζες, απόσταση ή μάζα από το δυναμικό, μάζα του Ήλιου από μια τροχιά και ο 3ος νόμος του Kepler. Οι Π20 και Π21 είναι από τη θεωρία του Giancoli: πώς βρήκε ο Newton το 1/r² από τη Σελήνη (g/3600 και 60R), και το φαινόμενο βάρος στο ασανσέρ μέχρι την αβαρία στον δορυφόρο. Οι Π22–Π26 είναι από το βιβλίο Cambridge International AS & A Level Physics (κεφ. 18): δυναμικές γραμμές και γιατί 1/r², σύγκριση «πηγαδιών» δυναμικού, παλίρροιες (Ήλιος ή Σελήνη;), το βουνό που εκτρέπει το βαρίδι και η καθυστέρηση σήματος μέσω γεωστατικού. Οι Π27–Π29 είναι από τις αφίσες φυσικής PVL: το κανόνι του Newton (γιατί ο δορυφόρος πέφτει συνέχεια χωρίς να φτάνει στη Γη), βότσαλο και διαστημόπλοιο (ίδια ταχύτητα διαφυγής, άλλη ενέργεια) και η ώθηση του πυραύλου απέναντι στο βάρος. Ίδιος τρόπος: εξήγηση με κίνηση μία φορά, και μετά οι ίδιες ασκήσεις, για να δεις πολλά διαφορετικά προβλήματα."
+          text="Τα προβλήματα του βιβλίου (10.1–10.6, 10.68–10.98) και τα Θέματα Δ της Τράπεζας, χωρισμένα σε 17 περιπτώσεις. Οι Π18 και Π19 είναι από το Isaac Science (Πανεπιστήμιο του Cambridge), για όσα λείπουν από το σχολικό και την Τράπεζα: δυναμικό έξω από δύο μάζες, απόσταση ή μάζα από το δυναμικό, μάζα του Ήλιου από μια τροχιά και ο 3ος νόμος του Kepler. Οι Π20 και Π21 είναι από τη θεωρία του Giancoli: πώς βρήκε ο Newton το 1/r² από τη Σελήνη (g/3600 και 60R), και το φαινόμενο βάρος στο ασανσέρ μέχρι την αβαρία στον δορυφόρο. Οι Π22–Π26 είναι από το βιβλίο Cambridge International AS & A Level Physics (κεφ. 18): δυναμικές γραμμές και γιατί 1/r², σύγκριση «πηγαδιών» δυναμικού, παλίρροιες (Ήλιος ή Σελήνη;), το βουνό που εκτρέπει το βαρίδι και η καθυστέρηση σήματος μέσω γεωστατικού. Οι Π27–Π29 είναι από τις αφίσες φυσικής PVL: το κανόνι του Newton (γιατί ο δορυφόρος πέφτει συνέχεια χωρίς να φτάνει στη Γη), βότσαλο και διαστημόπλοιο (ίδια ταχύτητα διαφυγής, άλλη ενέργεια) και η ώθηση του πυραύλου απέναντι στο βάρος. Η Π30 είναι για διαγωνισμό: ελλειπτική τροχιά με τον 2ο νόμο του Kepler και ΑΔΜΕ. Ίδιος τρόπος: εξήγηση με κίνηση μία φορά, και μετά οι ίδιες ασκήσεις, για να δεις πολλά διαφορετικά προβλήματα."
         />
         <section className="rounded-3xl border border-[#1f6fd1]/30 bg-[#f1f6fd] p-4 sm:p-6">
           <ProblemCasesClient />
+        </section>
+
+        <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Επανάληψη · Τυπολόγιο</p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Όλο το κεφάλαιο σε ένα: 18 τύποι και 45 περιπτώσεις ασκήσεων</h2>
+          <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
+            Πρώτα οι <b>18 τύποι</b> της θεωρίας, μετά οι <b>45 περιπτώσεις ασκήσεων</b> (Θ1–Θ15 και Π1–Π30), ομαδοποιημένες ανά είδος. Κάθε περίπτωση λέει
+            τι συμβαίνει στην άσκηση και πώς λύνεται, ώστε να ξέρεις ποια να διαβάσεις. Πάτα ένα κουτάκι για το κινούμενο σχέδιο με τη λύση. Για εκτύπωση:{" "}
+            <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
+              τυπολόγιο σε A4
+            </a>{" "}
+            (4 σελίδες: οι τύποι και οι περιπτώσεις).
+          </p>
+          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
+          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
+            Κάθε κουτάκι είναι ένας τύπος της θεωρίας. Ο τίτλος σου λέει <b>τι βρίσκεις</b> με αυτόν, στο κέντρο είναι ο τύπος και από κάτω μια συμβουλή.
+            Πάτα το κουτάκι για να τον δεις με κίνηση σε λυμένο παράδειγμα.
+          </p>
+          <div className="mt-5 space-y-5">
+            {POSTER.map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
+                  {g.title}
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+                  {g.cells.map((c) => (
+                    <a
+                      key={c.n}
+                      id={`t${c.n}`}
+                      href={`#k${c.n}`}
+                      className="group flex min-h-[150px] flex-col rounded-2xl border-2 p-3 transition hover:-translate-y-0.5 hover:shadow-md"
+                      style={{ borderColor: g.color, backgroundColor: g.bg }}
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ background: g.color }}>
+                          {c.n}
+                        </span>
+                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{withSubs(c.title)}</span>
+                      </span>
+                      <span className="my-3 flex flex-1 items-center justify-center text-center font-serif text-lg text-[#1c2433]">
+                        {c.f}
+                      </span>
+                      <span className="text-xs leading-5 text-[#5c534c]">{c.hint}</span>
+                      <span className="mt-1 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
+                        ▶ δες το με κίνηση
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <h3 id="typologio-periptoseis" className="mt-8 scroll-mt-20 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">
+            Μέρος 2 · Οι 45 περιπτώσεις ασκήσεων: ποια διαβάζω;
+          </h3>
+          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
+            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος, ποιες ακόμη ασκήσεις λύνονται με τον ίδιο τρόπο, και ο βασικός τύπος.
+          </p>
+          <div className="mt-4 space-y-5">
+            {CASE_GROUPS.map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
+                  {g.title} <span className="font-normal text-[#857261]">· {g.cases.length}</span>
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {g.cases.map((c) => (
+                    <a
+                      key={c.n}
+                      href={`#k${c.n}`}
+                      className="group flex flex-col rounded-2xl border-2 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-md"
+                      style={{ borderColor: g.color }}
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="mt-0.5 flex h-7 min-w-9 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold text-white" style={{ background: g.color }}>
+                          {c.id}
+                        </span>
+                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{c.title}</span>
+                      </span>
+                      <span className="mt-2 text-xs leading-5 text-[#5c534c]">
+                        <b style={{ color: g.color }}>Πώς: </b>
+                        {subs(c.how)}
+                      </span>
+                      {c.also ? (
+                        <span className="mt-1 text-xs leading-5 text-[#5c534c]">
+                          <b style={{ color: g.color }}>Ίδιος τρόπος και για: </b>
+                          {subs(c.also)}
+                        </span>
+                      ) : null}
+                      <span className="mt-2 rounded-xl px-2 py-1.5 text-center font-serif text-[15px] text-[#1c2433]" style={{ backgroundColor: g.bg }}>
+                        {subs(c.f)}
+                      </span>
+                      <span className="mt-2 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
+                        ▶ δες τη λύση με κίνηση
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="mt-5">
+            <Note tone="info" title="Το κόλπο που σώζει τις ασκήσεις: G·M = g₀·R²">
+              Πολλές ασκήσεις δεν δίνουν ούτε G ούτε M, δίνουν όμως g₀ = 10 m/s² και R = 6.400 km. Όπου δεις <b>GM</b>, βάλε <b>g₀R²</b>.
+            </Note>
+          </div>
         </section>
 
         <PartTitle
