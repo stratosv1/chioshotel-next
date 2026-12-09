@@ -293,7 +293,7 @@ export default function VarytikoPage() {
             <a href="/mixalis/varytiko-typologio-A4-periptoseis-3.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
               Περιπτώσεις Ε–Η
             </a>
-            <a href="#typologio" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+            <a href="#typologio-a4" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
               Τυπολόγιο στη σελίδα ↓
             </a>
           </div>
@@ -393,6 +393,28 @@ export default function VarytikoPage() {
             </a>{" "}
             (4 σελίδες: οι τύποι και οι περιπτώσεις).
           </p>
+          <div id="typologio-a4" className="mt-4 scroll-mt-20 rounded-2xl border border-black/10 bg-[#fbf8f3] p-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-sm font-bold text-[#1c2433]">Το τυπολόγιο σε A4 · 4 σελίδες</p>
+              <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="rounded-full bg-[#2c2825] px-4 py-1.5 text-sm font-semibold text-white hover:bg-black">
+                ⬇ PDF για εκτύπωση
+              </a>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {[
+                ["/mixalis/varytiko-typologio-A4.svg", "1 · Οι τύποι"],
+                ["/mixalis/varytiko-typologio-A4-periptoseis.svg", "2 · Περιπτώσεις Α–Β"],
+                ["/mixalis/varytiko-typologio-A4-periptoseis-2.svg", "3 · Περιπτώσεις Γ–Δ"],
+                ["/mixalis/varytiko-typologio-A4-periptoseis-3.svg", "4 · Περιπτώσεις Ε–Η"],
+              ].map(([src, label]) => (
+                <a key={src} href={src} target="_blank" rel="noopener" className="group block overflow-hidden rounded-xl border border-black/10 bg-white hover:shadow-md">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={src} alt={`Τυπολόγιο βαρυτικού A4, σελίδα ${label}`} loading="lazy" className="aspect-[1/1.414] w-full object-contain object-top" />
+                  <span className="block border-t border-black/10 px-2 py-1.5 text-center text-xs font-semibold text-[#4d4138] group-hover:underline">{label} ↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
           <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 βασικοί τύποι: τι υπολογίζει ο καθένας</h3>
           <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
             Κάθε κουτάκι είναι ένας τύπος της θεωρίας. Ο τίτλος σου λέει <b>τι βρίσκεις</b> με αυτόν, στο κέντρο είναι ο τύπος και από κάτω μια συμβουλή.

@@ -345,9 +345,22 @@ export default async function MixalisDashboardPage() {
                   <article key={lesson.href} className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition hover:shadow-md">
                     <div className={`h-1.5 ${s.accent}`} />
                     <div className="flex flex-col gap-3 p-5">
-                      <L href={lesson.href} plain={lesson.plain} className="group">
-                        <h3 className="text-lg font-semibold tracking-tight group-hover:underline sm:text-xl">{lesson.title}</h3>
-                      </L>
+                      <div className="flex items-start justify-between gap-2">
+                        <L href={lesson.href} plain={lesson.plain} className="group">
+                          <h3 className="text-lg font-semibold tracking-tight group-hover:underline sm:text-xl">{lesson.title}</h3>
+                        </L>
+                        {lesson.pdf ? (
+                          <a
+                            href={lesson.pdf}
+                            target="_blank"
+                            rel="noopener"
+                            className="shrink-0 rounded-full border border-black/10 bg-[#fbf8f3] px-2.5 py-0.5 text-xs font-semibold text-[#5f5045] hover:bg-[#f3efe8]"
+                            aria-label={`Τυπολόγιο A4: ${lesson.title}`}
+                          >
+                            A4
+                          </a>
+                        ) : null}
+                      </div>
                       {lesson.study ? <LessonProgress lesson={lesson.study} /> : null}
                     </div>
                   </article>
