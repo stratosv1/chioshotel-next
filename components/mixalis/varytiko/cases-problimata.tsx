@@ -8,6 +8,7 @@ import { ISAAC_CASES } from "./cases-isaac";
 import { GIANCOLI_CASES } from "./cases-giancoli";
 import { CAMBRIDGE_CASES } from "./cases-cambridge";
 import { PVL_CASES } from "./cases-pvl";
+import { KEPLER2_CASES } from "./cases-kepler2";
 
 /**
  * Ενότητα 4 · Περιπτώσεις προβλημάτων.
@@ -1727,4 +1728,5 @@ export const PROBLEM_CASES: ProblemCase[] = [
   ...GIANCOLI_CASES,
   ...CAMBRIDGE_CASES,
   ...PVL_CASES,
+  ...KEPLER2_CASES,
 ];

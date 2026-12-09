@@ -8,7 +8,7 @@ Writes into public/mixalis/:
   varytiko-typologio-A4-periptoseis.svg   page 2: exercise cases, groups Α–Β
   varytiko-typologio-A4-periptoseis-2.svg page 3: exercise cases, groups Γ–Δ
   varytiko-typologio-A4-periptoseis-3.svg page 4: exercise cases, groups Ε–Η
-                                          (the 44 cases Θ1–Θ15, Π1–Π29 come from
+                                          (the 45 cases Θ1–Θ15, Π1–Π30 come from
                                           components/mixalis/varytiko/typologio-cases.json)
   varytiko-typologio-A4.pdf               all as A4 pages (needs rsvg-convert, pypdf)
 
@@ -474,7 +474,7 @@ def a4_poster() -> tuple[str, int, int]:
     W = 14 * 2 + 6 * 2 + CELL_W * 5 + 6 * 4
     s = Svg()
     s.text(W / 2, 48, "ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 1. ΟΙ ΤΥΠΟΙ", 34, "#14306b", bold=True)
-    s.text(W / 2, 76, "30 τύποι με σχήμα • στη 2η σελίδα οι 44 περιπτώσεις ασκήσεων • Φυσική Προσανατολισμού Β΄ Λυκείου • g₀ = 10 m/s^2 • R = 6400 km", 16, "#1e5fb4")
+    s.text(W / 2, 76, "30 τύποι με σχήμα • στη 2η σελίδα οι 45 περιπτώσεις ασκήσεων • Φυσική Προσανατολισμού Β΄ Λυκείου • g₀ = 10 m/s^2 • R = 6400 km", 16, "#1e5fb4")
     s.text(W / 2, 96, "σχήμα → ποιος νόμος (Newton, ΑΔΜΕ, ΑΔΟ, κεντρομόλος) → πρώτα το r από το κέντρο → μετά οι αριθμοί", 12.5, MUTED, bold=False)
     top = 108
     band_h = 32 + CELL_H + 8
@@ -517,7 +517,7 @@ def cases_poster(groups: list[dict], page: str) -> tuple[str, int, int]:
     W = 14 * 2 + 6 * 2 + CELL_W * 5 + 6 * 4
     cw = (W - 28 - 12 - gap * (cols - 1)) / cols
     s = Svg()
-    s.text(W / 2, 46, f"ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 44 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ ({page})", 26, "#14306b", bold=True)
+    s.text(W / 2, 46, f"ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 45 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ ({page})", 26, "#14306b", bold=True)
     s.text(W / 2, 72, "Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · «Και για» = ασκήσεις που λύνονται ίδια · στο χρωματιστό ο βασικός τύπος", 13, "#1e5fb4")
     s.text(W / 2, 91, "Θ = άσκηση θεωρίας (βήμα 3) • Π = πρόβλημα (βήμα 4) • κάθε περίπτωση έχει λύση με κίνηση στη σελίδα /mixalis/varytiko", 11.5, MUTED, bold=False)
     y = 104

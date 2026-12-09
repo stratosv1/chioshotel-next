@@ -14,6 +14,11 @@ const TOLERANCE = 0.04; // 4%: accepts both π² = 10 and exact π²
 export function parseAnswer(raw: string): number | null {
   let s = raw.trim().toLowerCase();
   if (!s) return null;
+  // Εκθέτες γραμμένοι με δείκτες (10⁷, 10⁻⁹) → 10^7, 10^-9
+  const SUP: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-", "⁺": "+" };
+  s = s.replace(/(\d|\))([⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+)/gu, (_m, base: string, exp: string) => `${base}^(${[...exp].map((c) => SUP[c]).join("")})`);
+  // Ελληνική γραφή χιλιάδων: 6.400 ή 11.300,5 → 6400 / 11300,5 (η τελεία χωρίζει χιλιάδες, το κόμμα δεκαδικά)
+  s = s.replace(/(^|[^\d.,])([1-9]\d{0,2}(?:\.\d{3})+)(?![\d.])/gu, (_m, pre: string, num: string) => pre + num.replace(/\./g, ""));
   s = s
     .replace(/,/g, ".")
     .replace(/[·×x]/g, "*")
@@ -22,7 +27,7 @@ export function parseAnswer(raw: string): number | null {
     .replace(/\s+/g, "")
     .replace(/pi/g, "π");
   // strip a trailing unit the student might have typed
-  s = s.replace(/(m\/s²|m\/s2|m\/s|rad\/s|rad|hz|kg|km\/h|m|s|n|j)$/u, "");
+  s = s.replace(/(kg\*m\/s|j\/kg|n\/kg|m\/s²|m\/s2|m\/s|rad\/s|rad|hz|kg|km\/h|km|m|s|n|j)$/u, "");
   if (!/^[0-9.+\-*/()π√^e]+$/u.test(s)) return null;
   // implicit multiplication: 10π, 2(…), π(…), )(
   s = s.replace(/(\d|\)|π)(?=π|\(|√)/gu, "$1*");

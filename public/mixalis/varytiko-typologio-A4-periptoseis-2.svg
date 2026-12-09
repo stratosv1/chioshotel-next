@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1194 1315" width="1194" height="1315" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
-<rect width="1194" height="1315" fill="#fbfaf7"/>
-<text x="597.0" y="46.0" font-size="26" fill="#14306b" text-anchor="middle" font-weight="bold">ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 44 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ (Γ–Δ)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1194 1514" width="1194" height="1514" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
+<rect width="1194" height="1514" fill="#fbfaf7"/>
+<text x="597.0" y="46.0" font-size="26" fill="#14306b" text-anchor="middle" font-weight="bold">ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 45 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ (Γ–Δ)</text>
 <text x="597.0" y="72.0" font-size="13" fill="#1e5fb4" text-anchor="middle" font-weight="bold">Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · «Και για» = ασκήσεις που λύνονται ίδια · στο χρωματιστό ο βασικός τύπος</text>
 <text x="597.0" y="91.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">Θ = άσκηση θεωρίας (βήμα 3) • Π = πρόβλημα (βήμα 4) • κάθε περίπτωση έχει λύση με κίνηση στη σελίδα /mixalis/varytiko</text>
 <rect x="14.0" y="104.0" width="1166.0" height="592.0" fill="#fdf3e6" stroke="#c9822f" stroke-width="1.5" rx="10"/>
@@ -94,10 +94,10 @@
 <text x="420.0" y="645.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">(αυτό είναι στην ύλη).</text>
 <rect x="416.0" y="660.0" width="362.0" height="26.0" fill="#fdf3e6" rx="6"/>
 <text x="597.0" y="676.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">R<tspan dy="4.0" font-size="9.4">s</tspan><tspan dy="-4.0">​</tspan> = 2GM/c²</text>
-<rect x="14.0" y="702.0" width="1166.0" height="577.0" fill="#fcecea" stroke="#d9342b" stroke-width="1.5" rx="10"/>
+<rect x="14.0" y="702.0" width="1166.0" height="776.0" fill="#fcecea" stroke="#d9342b" stroke-width="1.5" rx="10"/>
 <rect x="14.0" y="702.0" width="1166.0" height="26.0" fill="#d9342b" rx="10"/>
 <rect x="14.0" y="718.0" width="1166.0" height="10.0" fill="#d9342b"/>
-<text x="26.0" y="720.5" font-size="13.5" fill="#ffffff" text-anchor="start" font-weight="bold">Δ · Δορυφόροι: ταχύτητα, περίοδος, Kepler  (9)</text>
+<text x="26.0" y="720.5" font-size="13.5" fill="#ffffff" text-anchor="start" font-weight="bold">Δ · Δορυφόροι: ταχύτητα, περίοδος, Kepler  (10)</text>
 <rect x="20.0" y="732.0" width="378.0" height="185.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="28.0" y="740.0" width="28.0" height="20.0" fill="#d9342b" rx="10"/>
 <text x="42.0" y="754.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π9</text>
@@ -158,7 +158,7 @@
 <text x="808.0" y="1036.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">εκτοξεύουμε προς τα ανατολικά.</text>
 <rect x="804.0" y="1051.0" width="362.0" height="26.0" fill="#fcecea" rx="6"/>
 <text x="985.0" y="1067.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">1/t = 1/T<tspan dy="4.0" font-size="9.4">δ</tspan><tspan dy="-4.0">​</tspan> − 1/T<tspan dy="4.0" font-size="9.4">Γ</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="20.0" y="1104.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="20.0" y="1104.0" width="378.0" height="204.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="28.0" y="1112.0" width="34.0" height="20.0" fill="#d9342b" rx="10"/>
 <text x="45.0" y="1126.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π26</text>
 <text x="32.0" y="1145.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Τηλεφωνώ μέσω γεωστατικού δορυφόρου: πόση</text>
@@ -169,7 +169,7 @@
 <text x="32.0" y="1228.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">γύρω από τον Γανυμήδη.</text>
 <rect x="28.0" y="1243.0" width="362.0" height="26.0" fill="#fcecea" rx="6"/>
 <text x="209.0" y="1259.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">r³ = GM·T²/4π² · t = 2h/c</text>
-<rect x="408.0" y="1104.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="408.0" y="1104.0" width="378.0" height="204.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="416.0" y="1112.0" width="34.0" height="20.0" fill="#d9342b" rx="10"/>
 <text x="433.0" y="1126.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Θ10</text>
 <text x="420.0" y="1145.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Περιήλιο και αφήλιο: πού τρέχει πιο</text>
@@ -179,15 +179,28 @@
 <text x="420.0" y="1213.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">σε κοινό κύκλο.</text>
 <rect x="416.0" y="1228.0" width="362.0" height="26.0" fill="#fcecea" rx="6"/>
 <text x="597.0" y="1244.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">½υ<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>² − GM/r<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan> = ½υ<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan>² − GM/r<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan></text>
-<rect x="796.0" y="1104.0" width="378.0" height="167.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="796.0" y="1104.0" width="378.0" height="204.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
 <rect x="804.0" y="1112.0" width="34.0" height="20.0" fill="#d9342b" rx="10"/>
-<text x="821.0" y="1126.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π13</text>
-<text x="808.0" y="1145.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Διπλός αστέρας: δύο αστέρια γυρίζουν γύρω</text>
-<text x="808.0" y="1163.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">από κοινό κέντρο</text>
-<text x="808.0" y="1183.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ίδια περίοδος. Στη δύναμη η απόσταση d, στον</text>
-<text x="808.0" y="1198.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">κύκλο το r του καθενός.</text>
-<text x="808.0" y="1213.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Κινητική ενέργεια κάθε αστεριού.</text>
-<rect x="804.0" y="1228.0" width="362.0" height="26.0" fill="#fcecea" rx="6"/>
-<text x="985.0" y="1244.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m₁r₁ = m₂r₂ · Gm₁m₂/d² = m₁ω²r₁</text>
-<text x="597.0" y="1301.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">GM = g₀R<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • r = R + h (από το κέντρο) • δυναμικά: αριθμοί που προστίθενται • εντάσεις και δυνάμεις: διανύσματα • m·g·h μόνο κοντά στο έδαφος</text>
+<text x="821.0" y="1126.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π30</text>
+<text x="808.0" y="1145.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Ελλειπτική τροχιά: πόσο γρήγορα στο</text>
+<text x="808.0" y="1163.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">περίγειο και πόσο στο απόγειο;</text>
+<text x="808.0" y="1181.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">(διαγωνισμός)</text>
+<text x="808.0" y="1201.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Δύο εξισώσεις: 2ος νόμος του Kepler στα άκρα και</text>
+<text x="808.0" y="1216.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">ΑΔΜΕ ανάμεσά τους.</text>
+<text x="808.0" y="1231.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Περίοδος έλλειψης με τον μεγάλο ημιάξονα a =</text>
+<text x="808.0" y="1246.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">(r<tspan dy="3.4" font-size="8.0">Π</tspan><tspan dy="-3.4">​</tspan> + r<tspan dy="3.4" font-size="8.0">Α</tspan><tspan dy="-3.4">​</tspan>)/2 · κομήτης του Halley.</text>
+<rect x="804.0" y="1261.0" width="362.0" height="45.0" fill="#fcecea" rx="6"/>
+<text x="985.0" y="1277.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">r<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>·υ<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan> = r<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan>·υ<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan> · ½υ<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan>² − GM/r<tspan dy="4.0" font-size="9.4">Π</tspan><tspan dy="-4.0">​</tspan> = ½υ<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan>² −</text>
+<text x="985.0" y="1296.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">GM/r<tspan dy="4.0" font-size="9.4">Α</tspan><tspan dy="-4.0">​</tspan></text>
+<rect x="20.0" y="1318.0" width="378.0" height="152.0" fill="#ffffff" stroke="#d6dae1" stroke-width="1" rx="7"/>
+<rect x="28.0" y="1326.0" width="34.0" height="20.0" fill="#d9342b" rx="10"/>
+<text x="45.0" y="1340.5" font-size="12" fill="#ffffff" text-anchor="middle" font-weight="bold">Π13</text>
+<text x="32.0" y="1359.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">Διπλός αστέρας: δύο αστέρια γυρίζουν γύρω</text>
+<text x="32.0" y="1377.0" font-size="13.5" fill="#1c2433" text-anchor="start" font-weight="bold">από κοινό κέντρο</text>
+<text x="32.0" y="1397.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Πώς: Ίδια περίοδος. Στη δύναμη η απόσταση d, στον</text>
+<text x="32.0" y="1412.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">κύκλο το r του καθενός.</text>
+<text x="32.0" y="1427.0" font-size="11.5" fill="#5b6577" text-anchor="start" font-weight="normal">Και για: Κινητική ενέργεια κάθε αστεριού.</text>
+<rect x="28.0" y="1442.0" width="362.0" height="26.0" fill="#fcecea" rx="6"/>
+<text x="209.0" y="1458.0" font-size="13.5" fill="#1c2433" text-anchor="middle" font-weight="bold" font-style="italic">m₁r₁ = m₂r₂ · Gm₁m₂/d² = m₁ω²r₁</text>
+<text x="597.0" y="1500.0" font-size="11.5" fill="#5b6577" text-anchor="middle" font-weight="normal">GM = g₀R<tspan dy="-4.6" font-size="8.0">2</tspan><tspan dy="4.6">​</tspan> • r = R + h (από το κέντρο) • δυναμικά: αριθμοί που προστίθενται • εντάσεις και δυνάμεις: διανύσματα • m·g·h μόνο κοντά στο έδαφος</text>
 </svg>
