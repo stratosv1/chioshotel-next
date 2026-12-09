@@ -303,7 +303,6 @@ function L({ href, plain, className, children }: { href: string; plain?: boolean
 
 export default async function MixalisDashboardPage() {
   const courses = await listPhysicsCourses();
-  const lessonCount = SUBJECTS.reduce((n, s) => n + s.lessons.length, 0);
 
   return (
     <main className="min-h-screen bg-[#f3efe8] px-4 py-5 text-[#2c2825] sm:px-8 sm:py-8">
@@ -312,9 +311,6 @@ export default async function MixalisDashboardPage() {
           <div>
             <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#857261]">Β΄ Λυκείου</p>
             <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">Τα μαθήματα του Μιχάλη</h1>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#6b625b] sm:text-base">
-              {lessonCount} μαθήματα σε {SUBJECTS.length} αντικείμενα. Πάτησε ένα μάθημα για να το ανοίξεις ή μια ενότητα για να πας κατευθείαν εκεί.
-            </p>
           </div>
           <form action="/mixalis/auth/logout" method="post">
             <button type="submit" className="rounded-xl border border-black/15 bg-white px-4 py-2.5 text-sm font-medium transition hover:bg-[#f7f4ef]">
@@ -344,50 +340,15 @@ export default async function MixalisDashboardPage() {
                 <h2 className="text-2xl font-semibold tracking-tight">{s.name}</h2>
               </div>
 
-              <div className="grid gap-5 md:grid-cols-2">
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                 {s.lessons.map((lesson) => (
-                  <article key={lesson.href} className="flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white shadow-sm">
+                  <article key={lesson.href} className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition hover:shadow-md">
                     <div className={`h-1.5 ${s.accent}`} />
-                    <div className="flex flex-1 flex-col gap-4 p-6">
-                      <div>
-                        <L href={lesson.href} plain={lesson.plain} className="group inline-flex items-baseline gap-2">
-                          <h3 className="text-xl font-semibold tracking-tight group-hover:underline sm:text-2xl">{lesson.title}</h3>
-                        </L>
-                        <p className="mt-2 text-sm leading-6 text-[#6f665f] sm:text-base">{lesson.subtitle}</p>
-                      </div>
-
+                    <div className="flex flex-col gap-3 p-5">
+                      <L href={lesson.href} plain={lesson.plain} className="group">
+                        <h3 className="text-lg font-semibold tracking-tight group-hover:underline sm:text-xl">{lesson.title}</h3>
+                      </L>
                       {lesson.study ? <LessonProgress lesson={lesson.study} /> : null}
-
-                      {lesson.links.length > 0 && (
-                        <ul className="flex flex-wrap gap-2">
-                          {lesson.links.map((link) => (
-                            <li key={link.href}>
-                              <L
-                                href={link.href}
-                                plain={lesson.plain}
-                                className="inline-block rounded-full border border-black/10 bg-[#f7f4ef] px-3 py-1.5 text-sm font-medium text-[#4d4138] transition hover:bg-[#ece4da]"
-                              >
-                                {link.label}
-                              </L>
-                            </li>
-                          ))}
-                        </ul>
-                      )}
-
-                      <div className="mt-auto flex flex-wrap items-center gap-3 border-t border-black/10 pt-4">
-                        <L
-                          href={lesson.href}
-                          plain={lesson.plain}
-                          className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition hover:opacity-90 ${s.accent}`}
-                        >
-                          Άνοιγμα μαθήματος →
-                        </L>
-                        {lesson.pdf && (
-                          <a href={lesson.pdf} target="_blank" rel="noopener" className="text-sm font-semibold text-[#5f5045] underline-offset-4 hover:underline">
-                            Τυπολόγιο A4 (PDF)
-                          </a>
-                        )}
-                      </div>
                     </div>
                   </article>
                 ))}
