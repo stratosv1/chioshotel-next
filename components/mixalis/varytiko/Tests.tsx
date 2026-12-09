@@ -52,8 +52,17 @@ function ReviewLink({ r }: { r?: Review }) {
 
 const STORAGE_KEY = "mixalis-varytiko-tests-v1";
 const LETTERS = ["α", "β", "γ", "δ"];
-const B_POINTS = 12.5; // κάθε ερώτηση του Θέματος Β
+const B_POINTS = 12.5; // κάθε ερώτηση του Θέματος Β (εύκολα τεστ)
 const D_POINTS = 25; // όλο το Θέμα Δ
+/** Δομή Τράπεζας Θεμάτων (μέτρια και δύσκολα): 2.x = Α) επιλογή 4 + Β) αιτιολόγηση 8 ή 9, 4.x = 6, 6, 6, 7. */
+const BANK_CHOICE = 4;
+const BANK_JUSTIFY = [8, 9];
+const bankPartMarks = (n: number) => (n === 4 ? [6, 6, 6, 7] : Array.from({ length: n }, (_, i) => (i === n - 1 ? 25 - Math.floor(25 / n) * (n - 1) : Math.floor(25 / n))));
+const SELF = [
+  { v: 1, label: "Πλήρης" },
+  { v: 0.5, label: "Μισή" },
+  { v: 0, label: "Λάθος ή κενή" },
+];
 
 type Result = { last: number; best: number; when: string };
 type Results = Record<string, Result>;
@@ -79,6 +88,21 @@ function saveResult(id: string, score: number): Results {
   return all;
 }
 
+function updateResult(id: string, score: number): Results {
+  const all = loadResults();
+  const prev = all[id];
+  all[id] = { last: score, best: Math.max(score, prev?.best ?? 0), when: prev?.when ?? new Date().toLocaleDateString("el-GR") };
+  try {
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(all));
+  } catch {
+    /* no storage */
+  }
+  return all;
+}
+
+/** Δεκαδικά με κόμμα: 45.5 → 45,5 */
+const gr = (n: number) => String(n).replace(".", ",");
+
 const mmss = (s: number) => `${Math.floor(s / 60)}:${String(Math.max(0, s) % 60).padStart(2, "0")}`;
 
 function grade(pct: number) {
@@ -93,6 +117,10 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
   const [left, setLeft] = useState(total);
   const [choices, setChoices] = useState<(number | null)[]>([null, null]);
   const [inputs, setInputs] = useState<string[]>(test.problem.parts.map(() => ""));
+  const bank = test.level !== "easy";
+  const [justif, setJustif] = useState<string[]>(["", ""]);
+  const [self, setSelf] = useState<(number | null)[]>([null, null]);
+  const partMarks = bankPartMarks(test.problem.parts.length);
   const [done, setDone] = useState(false);
   const startRef = useRef(Date.now());
   const topRef = useRef<HTMLDivElement>(null);
@@ -119,18 +147,21 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
     return () => clearInterval(id);
   }, [done, total, finish]);
 
-  const bScore = test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? B_POINTS : 0), 0);
+  const bScore = bank
+    ? test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? BANK_CHOICE + (self[i] ?? 0) * BANK_JUSTIFY[i] : 0), 0)
+    : test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? B_POINTS : 0), 0);
   const perPart = D_POINTS / test.problem.parts.length;
-  const dScore = test.problem.parts.reduce((s, _, i) => s + (partOk(i) ? perPart : 0), 0);
+  const dScore = test.problem.parts.reduce((s, _, i) => s + (partOk(i) ? (bank ? partMarks[i] : perPart) : 0), 0);
   const score = Math.round((bScore + dScore) * 10) / 10;
   const pct = Math.round((score / 50) * 100);
 
-  // Αποθήκευση μία φορά, όταν τελειώσει.
-  const saved = useRef(false);
+  // Αποθήκευση όταν τελειώσει (και ξανά αν αλλάξει η αυτοβαθμολόγηση της αιτιολόγησης).
+  const savedPct = useRef<number | null>(null);
   useEffect(() => {
-    if (done && !saved.current) {
-      saved.current = true;
-      onSaved(saveResult(test.id, pct));
+    if (done && savedPct.current !== pct) {
+      const first = savedPct.current === null;
+      savedPct.current = pct;
+      onSaved(first ? saveResult(test.id, pct) : updateResult(test.id, pct));
     }
   }, [done, pct, test.id, onSaved]);
 
@@ -165,11 +196,15 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
         <div className="rounded-3xl border-2 p-5" style={{ borderColor: grade(pct).color, backgroundColor: "#fff" }}>
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#857261]">Αποτέλεσμα</p>
           <p className="mt-1 text-4xl font-bold" style={{ color: grade(pct).color }}>
-            {score} / 50 <span className="text-2xl">({pct}%)</span>
+            {gr(score)} / 50 <span className="text-2xl">({pct}%)</span>
           </p>
           <p className="mt-1 text-sm text-[#4d4138]">
-            Θέμα Β: {bScore} / 25 · Θέμα Δ: {Math.round(dScore * 10) / 10} / 25
+            {bank ? "ΘΕΜΑ 2" : "Θέμα Β"}: {gr(Math.round(bScore * 10) / 10)} / 25 · {bank ? "ΘΕΜΑ 4" : "Θέμα Δ"}: {gr(Math.round(dScore * 10) / 10)} / 25
+            {bank ? <> · <b>στα 20: {gr(Math.round((score / 50) * 200) / 10)}</b></> : null}
           </p>
+          {bank && self.some((v, i) => v === null && choices[i] === test.theory[i].correct) ? (
+            <p className="mt-1 text-sm font-semibold text-[#c9822f]">Βαθμολόγησε πιο κάτω την αιτιολόγησή σου στο ΘΕΜΑ 2, για να βγει ο τελικός βαθμός.</p>
+          ) : null}
           <p className="mt-2 font-semibold" style={{ color: grade(pct).color }}>
             {grade(pct).text}
           </p>
@@ -193,7 +228,11 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
               </div>
             );
           })()}
-          <p className="mt-1 text-xs text-[#857261]">Στο Θέμα Β βαθμολογείται μόνο η επιλογή. Στο γραπτό σου θα έπρεπε να γράψεις και την αιτιολόγηση: τη βρίσκεις πιο κάτω.</p>
+          <p className="mt-1 text-xs text-[#857261]">
+            {bank
+              ? "Όπως στην Τράπεζα Θεμάτων: στο ΘΕΜΑ 2 η αιτιολόγηση παίρνει μονάδες μόνο αν η επιλογή είναι σωστή. Σύγκρινε τη δική σου με τη σωστή και βαθμολόγησέ τη τίμια."
+              : "Στο Θέμα Β βαθμολογείται μόνο η επιλογή. Στο γραπτό σου θα έπρεπε να γράψεις και την αιτιολόγηση: τη βρίσκεις πιο κάτω."}
+          </p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button type="button" onClick={onExit} className="rounded-full bg-[#2c2825] px-4 py-1.5 text-sm font-semibold text-white">
               ← Πίσω στα τεστ
@@ -202,7 +241,98 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
         </div>
       ) : null}
 
-      {/* Θέμα Β */}
+      {/* Θέμα Β / ΘΕΜΑ 2 */}
+      {bank ? (
+        <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
+          <h3 className="text-lg font-bold text-[#1c2433]">ΘΕΜΑ 2</h3>
+          <ol className="mt-3 space-y-6">
+            {test.theory.map((q, qi) => {
+              const picked = choices[qi];
+              const right = picked === q.correct;
+              return (
+                <li key={qi}>
+                  <p className="text-[15px] leading-6 text-[#2c2825]">
+                    <b className="mr-1 text-[#c9822f]">2.{qi + 1}.</b>
+                    {rich(q.text)}
+                  </p>
+                  <SrcLine src={q.src} kind="ΘΕΜΑ 2" level={lv} />
+                  <p className="mt-3 text-sm font-semibold text-[#2c2825]">
+                    Α) Να επιλέξετε τη σωστή απάντηση. <span className="font-normal text-[#857261]">(Μονάδες {BANK_CHOICE})</span>
+                  </p>
+                  <div className="mt-1.5 grid gap-1.5">
+                    {q.options.map((o, i) => {
+                      const sel = picked === i;
+                      const cls = !done
+                        ? sel
+                          ? "border-[#2c2825] bg-[#2c2825] text-white"
+                          : "border-black/10 bg-[#fbf8f3] text-[#3d4452] hover:bg-[#f3efe8]"
+                        : i === q.correct
+                          ? "border-[#2e8b57] bg-[#ecf7f0] font-semibold text-[#245c3d]"
+                          : sel
+                            ? "border-[#c0392b] bg-[#fdeeec] text-[#7a2c22]"
+                            : "border-black/10 bg-white text-[#9aa3b2]";
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          disabled={done}
+                          onClick={() => setChoices((c) => c.map((v, k) => (k === qi ? i : v)))}
+                          aria-pressed={sel}
+                          className={`rounded-xl border px-3 py-2 text-left text-sm leading-5 transition ${cls}`}
+                        >
+                          <b className="mr-1">{LETTERS[i]})</b>
+                          {rich(o)}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <p className="mt-3 text-sm font-semibold text-[#2c2825]">
+                    Β) Να δικαιολογήσετε την επιλογή σας. <span className="font-normal text-[#857261]">(Μονάδες {BANK_JUSTIFY[qi]})</span>
+                  </p>
+                  <textarea
+                    value={justif[qi]}
+                    disabled={done}
+                    onChange={(e) => setJustif((arr) => arr.map((v, k) => (k === qi ? e.target.value : v)))}
+                    rows={3}
+                    placeholder="Γράψε την αιτιολόγηση όπως στο γραπτό: τύπος, αντικατάσταση, συμπέρασμα."
+                    aria-label={`Αιτιολόγηση 2.${qi + 1}`}
+                    className="mt-1.5 w-full rounded-xl border border-black/15 bg-white px-3 py-2 text-sm leading-6 outline-none focus:ring-2 focus:ring-[#c9822f]/40"
+                  />
+                  {done ? (
+                    <div className="mt-2 rounded-xl bg-[#ecf7f0] px-3 py-2 text-sm leading-6 text-[#2c2825]">
+                      <b className={right ? "text-[#2e8b57]" : "text-[#c0392b]"}>
+                        {right ? `Α) Σωστά ✓ (${BANK_CHOICE} μονάδες). ` : picked === null ? "Α) Δεν απάντησες (0). " : "Α) Λάθος (0). "}
+                      </b>
+                      <b>Σωστή η {LETTERS[q.correct]}). Η σωστή αιτιολόγηση: </b>
+                      {rich(q.why)}
+                      {right ? (
+                        <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                          <span className="text-xs font-semibold text-[#4d4138]">Β) Η αιτιολόγησή σου ήταν:</span>
+                          {SELF.map((o) => (
+                            <button
+                              key={o.label}
+                              type="button"
+                              onClick={() => setSelf((arr) => arr.map((v, k) => (k === qi ? o.v : v)))}
+                              aria-pressed={self[qi] === o.v}
+                              className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${self[qi] === o.v ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/15 bg-white text-[#4d4138]"}`}
+                            >
+                              {o.label} ({gr(Math.round(o.v * BANK_JUSTIFY[qi] * 10) / 10)})
+                            </button>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="mt-1 text-xs text-[#7a2c22]">Β) Με λάθος επιλογή η αιτιολόγηση παίρνει 0 μονάδες.</p>
+                      )}
+                      <SimilarLine hrefs={[REVIEW[test.id]?.theory[qi]?.href].filter((h): h is string => !!h)} />
+                      {!right ? <ReviewLink r={REVIEW[test.id]?.theory[qi]} /> : null}
+                    </div>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      ) : (
       <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
         <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Β · ερωτήσεις θεωρίας ({B_POINTS} μονάδες η καθεμία)</h3>
         <ol className="mt-3 space-y-4">
@@ -259,10 +389,12 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
         </ol>
       </section>
 
+      )}
+
       {/* Θέμα Δ */}
       <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
-        <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Δ · πρόβλημα ({D_POINTS} μονάδες)</h3>
-        <SrcLine src={test.problem.src} kind="Πρόβλημα · Θέμα Δ" level={lv} />
+        <h3 className="text-lg font-bold text-[#1c2433]">{bank ? "ΘΕΜΑ 4" : `Θέμα Δ · πρόβλημα (${D_POINTS} μονάδες)`}</h3>
+        <SrcLine src={test.problem.src} kind={bank ? "ΘΕΜΑ 4" : "Πρόβλημα · Θέμα Δ"} level={lv} />
         <p className="mt-2 text-[15px] leading-6 text-[#2c2825]">{rich(test.problem.stem)}</p>
         <p className="mt-1 text-sm text-[#5b6577]">
           <b>Δίνονται:</b> {rich(test.problem.given)}
@@ -274,8 +406,9 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
             return (
               <li key={i} className={`rounded-xl border px-3 py-2.5 ${done ? (ok ? "border-[#2e8b57] bg-[#ecf7f0]" : "border-[#c0392b]/50 bg-[#fdeeec]") : "border-black/10 bg-[#fbf8f3]"}`}>
                 <p className="text-sm text-[#2c2825]">
-                  <b className="mr-1 text-[#c9822f]">Δ{i + 1}.</b>
+                  <b className="mr-1 text-[#c9822f]">{bank ? `4.${i + 1}.` : `Δ${i + 1}.`}</b>
                   {rich(p.ask)}
+                  {bank ? <span className="ml-1 text-[#857261]">(Μονάδες {partMarks[i]})</span> : null}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center gap-2">
                   <input
@@ -284,7 +417,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
                     onChange={(e) => setInputs((arr) => arr.map((v, k) => (k === i ? e.target.value : v)))}
                     inputMode="decimal"
                     placeholder="αποτέλεσμα"
-                    aria-label={`Απάντηση Δ${i + 1}`}
+                    aria-label={bank ? `Απάντηση 4.${i + 1}` : `Απάντηση Δ${i + 1}`}
                     className="w-44 rounded-lg border border-black/15 bg-white px-2.5 py-1.5 font-mono text-sm outline-none focus:ring-2 focus:ring-[#c9822f]/40"
                   />
                   {p.unit ? <span className="text-sm text-[#857261]">{p.unit}</span> : null}
@@ -354,7 +487,9 @@ export function Tests() {
     <div className="space-y-4">
       <div className="rounded-2xl border border-black/10 bg-[#fbf8f3] p-4 text-sm leading-6 text-[#3d4452]">
         <p>
-          <b>Πώς δουλεύει:</b> κάθε τεστ είναι σαν μικρό διαγώνισμα: ένα <b>Θέμα Β</b> (2 ερωτήσεις θεωρίας) και ένα <b>Θέμα Δ</b> (πρόβλημα). Μόλις πατήσεις
+          <b>Πώς δουλεύει:</b> κάθε τεστ είναι σαν μικρό διαγώνισμα: ένα θέμα θεωρίας (2 ερωτήσεις) και ένα πρόβλημα. Τα <b>μέτρια και τα δύσκολα</b> έχουν
+          ακριβώς τη δομή της Τράπεζας Θεμάτων: <b>ΘΕΜΑ 2</b> (2.1 και 2.2: Α) επιλογή, Β) αιτιολόγηση, μονάδες 4 + 8 και 4 + 9) και <b>ΘΕΜΑ 4</b> (4.1–4.4,
+          μονάδες 6 + 6 + 6 + 7), σύνολο 50. Μόλις πατήσεις
           «Ξεκίνα», αρχίζει η αντίστροφη μέτρηση. Όταν τελειώσει ο χρόνος, το τεστ παραδίδεται μόνο του. Η βαθμολογία και η λύση βήμα-βήμα εμφανίζονται
           στο τέλος.
         </p>
@@ -373,7 +508,7 @@ export function Tests() {
               </span>
               <h3 className="mt-2 text-lg font-semibold text-[#1c2433]">{t.title}</h3>
               <p className="text-sm text-[#5b6577]">
-                ⏱ {t.minutes} λεπτά · Θέμα Β + Θέμα Δ
+                ⏱ {t.minutes} λεπτά · {t.level === "easy" ? "Θέμα Β + Θέμα Δ" : "ΘΕΜΑ 2 + ΘΕΜΑ 4 (δομή Τράπεζας)"}
               </p>
               <p className="mt-1 text-xs text-[#857261]">Πρόβλημα: {t.problem.src.replace(" · Θέμα 4", "")}</p>
               {r ? (
