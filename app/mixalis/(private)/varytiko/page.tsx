@@ -7,6 +7,7 @@ import { Note } from "@/components/mixalis/omali/shared";
 import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
 import { VarytikoAnimationsClient } from "@/components/mixalis/varytiko/VarytikoAnimationsClient";
+import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { DrillsClient, PagidesClient, ProblemCasesClient, TestsClient, TheoryCasesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
 
 export const metadata: Metadata = {
@@ -111,6 +112,22 @@ const QUICK: QuickFormula[] = [
   { label: "Ταχύτητα διαφυγής", f: <>υ<sub>δ</sub> = <Sqrt><Frac n={<>2G·M<sub>Γ</sub></>} d={<>R<sub>Γ</sub> + h</>} /></Sqrt></>, note: "από ύψος h · από την επιφάνεια h = 0", box: 12 },
 ];
 
+/** «E_{τρ}» ή «g_Π» → δείκτες (για τις κάρτες των περιπτώσεων). */
+function subs(node: string): ReactNode {
+  const parts = node.split(/_\{([^}]*)\}|_(\S)/);
+  const out: ReactNode[] = [];
+  for (let i = 0; i < parts.length; i += 3) {
+    if (parts[i]) out.push(parts[i]);
+    const sub = parts[i + 1] ?? parts[i + 2];
+    if (sub) out.push(<sub key={i}>{sub}</sub>);
+  }
+  return out;
+}
+
+type TypCase = { id: string; n: number; title: string; how: string; f: string };
+type TypGroup = { title: string; color: string; bg: string; cases: TypCase[] };
+const CASE_GROUPS = TYPOLOGIO_CASES.groups as TypGroup[];
+
 /** «g_Π» → g με δείκτη Π (ένα γράμμα δείκτη). */
 function withSubs(node: string): ReactNode {
   if (!node.includes("_")) return node;
@@ -119,8 +136,8 @@ function withSubs(node: string): ReactNode {
 }
 
 const PLAN = [
-  { day: 1, what: "Διαφάνειες θεωρίας και τυπολόγιο, κουτάκια 1–9", href: "#eisagogi", time: "≈ 60΄" },
-  { day: 2, what: "Τυπολόγιο, κουτάκια 10–18, και οι 18 εύκολες ασκήσεις", href: "#askiseis", time: "≈ 60΄" },
+  { day: 1, what: "Διαφάνειες θεωρίας και τυπολόγιο, τύποι 1–9", href: "#eisagogi", time: "≈ 60΄" },
+  { day: 2, what: "Τυπολόγιο, τύποι 10–18 και οι 44 περιπτώσεις με μια ματιά, και οι 18 εύκολες ασκήσεις", href: "#askiseis", time: "≈ 60΄" },
   { day: 3, what: "Περιπτώσεις θεωρίας Θ1–Θ8 (πρώτα τις ● ασκήσεις)", href: "#k101", time: "≈ 50΄" },
   { day: 4, what: "Θ9–Θ15 και προβλήματα Π1–Π5", href: "#k109", time: "≈ 60΄" },
   { day: 5, what: "Προβλήματα Π6–Π29 (τις ●●● στο τέλος, οι Π18–Π19 από το Isaac, οι Π20–Π21 από τον Giancoli, οι Π22–Π26 από το Cambridge, οι Π27–Π29 από τις αφίσες PVL)", href: "#k206", time: "≈ 70΄" },
@@ -176,10 +193,19 @@ export default function VarytikoPage() {
           </p>
           <div className="mt-5 flex flex-wrap gap-2 text-sm font-semibold">
             <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="rounded-full bg-[#2c2825] px-4 py-1.5 text-white hover:bg-black">
-              Τυπολόγιο σε A4 (PDF, 1 σελίδα)
+              Τυπολόγιο σε A4 (PDF, 3 σελίδες)
             </a>
             <a href="/mixalis/varytiko-typologio-A4.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
-              Σε πλήρες μέγεθος
+              Οι τύποι σε πλήρες μέγεθος
+            </a>
+            <a href="/mixalis/varytiko-typologio-A4-periptoseis.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+              Περιπτώσεις Α–Γ
+            </a>
+            <a href="/mixalis/varytiko-typologio-A4-periptoseis-2.svg" target="_blank" rel="noopener" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+              Περιπτώσεις Δ–Η
+            </a>
+            <a href="#typologio-periptoseis" className="rounded-full border border-black/10 bg-white px-4 py-1.5 hover:bg-[#f3efe8]">
+              Ποια περίπτωση διαβάζω; ↓
             </a>
           </div>
         </header>
@@ -269,14 +295,16 @@ export default function VarytikoPage() {
 
         <section id="typologio" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Τυπολόγιο</p>
-          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">18 περιπτώσεις βαρυτικού πεδίου</h2>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Όλο το κεφάλαιο σε ένα: 18 τύποι και 44 περιπτώσεις ασκήσεων</h2>
           <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
-            Πάτα ένα κουτάκι για να δεις την περίπτωση με κίνηση και λυμένο παράδειγμα. Για εκτύπωση και πλαστικοποίηση υπάρχει το{" "}
+            Πρώτα οι <b>18 τύποι</b> της θεωρίας, μετά οι <b>44 περιπτώσεις ασκήσεων</b> (Θ1–Θ15 και Π1–Π29), ομαδοποιημένες ανά είδος. Κάθε περίπτωση λέει
+            τι συμβαίνει στην άσκηση και πώς λύνεται, ώστε να ξέρεις ποια να διαβάσεις. Πάτα ένα κουτάκι για το κινούμενο σχέδιο με τη λύση. Για εκτύπωση:{" "}
             <a href="/mixalis/varytiko-typologio-A4.pdf" target="_blank" rel="noopener" className="font-semibold text-[#1f6fd1] underline">
-              τυπολόγιο σε μία σελίδα A4
-            </a>
-            , με όλες τις 30 περιπτώσεις του κεφαλαίου (μαζί με αυτές των βημάτων 3 και 4).
+              τυπολόγιο σε A4
+            </a>{" "}
+            (3 σελίδες: οι τύποι και οι περιπτώσεις).
           </p>
+          <h3 className="mt-6 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">Μέρος 1 · Οι 18 τύποι</h3>
           <div className="mt-5 space-y-5">
             {POSTER.map((g) => (
               <div key={g.title}>
@@ -304,6 +332,48 @@ export default function VarytikoPage() {
                       <span className="text-xs leading-5 text-[#5c534c]">{c.hint}</span>
                       <span className="mt-1 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
                         ▶ δες το με κίνηση
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+          <h3 id="typologio-periptoseis" className="mt-8 scroll-mt-20 text-lg font-semibold tracking-tight text-[#1c2433] sm:text-xl">
+            Μέρος 2 · Οι 44 περιπτώσεις ασκήσεων: ποια διαβάζω;
+          </h3>
+          <p className="mt-1 max-w-3xl text-sm leading-6 text-[#5c534c]">
+            Βρες την ομάδα που μοιάζει με την άσκησή σου και διάβασε τον τίτλο: σου λέει τι συμβαίνει. Από κάτω, με μια ματιά, ο τρόπος και ο βασικός τύπος.
+          </p>
+          <div className="mt-4 space-y-5">
+            {CASE_GROUPS.map((g) => (
+              <div key={g.title}>
+                <p className="mb-2 text-sm font-bold" style={{ color: g.color }}>
+                  {g.title} <span className="font-normal text-[#857261]">· {g.cases.length}</span>
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                  {g.cases.map((c) => (
+                    <a
+                      key={c.n}
+                      href={`#k${c.n}`}
+                      className="group flex flex-col rounded-2xl border-2 bg-white p-3 transition hover:-translate-y-0.5 hover:shadow-md"
+                      style={{ borderColor: g.color }}
+                    >
+                      <span className="flex items-start gap-2">
+                        <span className="mt-0.5 flex h-7 min-w-9 shrink-0 items-center justify-center rounded-full px-1.5 text-xs font-bold text-white" style={{ background: g.color }}>
+                          {c.id}
+                        </span>
+                        <span className="text-sm font-semibold leading-5 text-[#1c2433]">{c.title}</span>
+                      </span>
+                      <span className="mt-2 text-xs leading-5 text-[#5c534c]">
+                        <b style={{ color: g.color }}>Πώς: </b>
+                        {subs(c.how)}
+                      </span>
+                      <span className="mt-2 rounded-xl px-2 py-1.5 text-center font-serif text-[15px] text-[#1c2433]" style={{ backgroundColor: g.bg }}>
+                        {subs(c.f)}
+                      </span>
+                      <span className="mt-2 text-xs font-semibold group-hover:underline" style={{ color: g.color }}>
+                        ▶ δες τη λύση με κίνηση
                       </span>
                     </a>
                   ))}

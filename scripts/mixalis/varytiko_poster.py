@@ -4,14 +4,19 @@
   python3 scripts/mixalis/varytiko_poster.py
 
 Writes into public/mixalis/:
-  varytiko-typologio-A4.svg   30 cells, 6 bands × 5, sized for an A4 portrait page
-  varytiko-typologio-A4.pdf   the same, one A4 page (needs rsvg-convert)
+  varytiko-typologio-A4.svg               page 1: 30 formula cells, 6 bands × 5
+  varytiko-typologio-A4-periptoseis.svg   page 2: exercise cases, groups Α–Γ
+  varytiko-typologio-A4-periptoseis-2.svg page 3: exercise cases, groups Δ–Η
+                                          (the 44 cases Θ1–Θ15, Π1–Π29 come from
+                                          components/mixalis/varytiko/typologio-cases.json)
+  varytiko-typologio-A4.pdf               all three as A4 pages (needs rsvg-convert, pypdf)
 
 Drawing primitives come from ergo_poster.py, so the sheets of the lessons look alike.
 """
 
 from __future__ import annotations
 
+import json
 import math
 import subprocess
 import sys
@@ -456,8 +461,8 @@ def cell(s: Svg, n: int, x: float, y: float, color: str):
 def a4_poster() -> tuple[str, int, int]:
     W = 14 * 2 + 6 * 2 + CELL_W * 5 + 6 * 4
     s = Svg()
-    s.text(W / 2, 48, "ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ", 36, "#14306b", bold=True)
-    s.text(W / 2, 76, "30 περιπτώσεις • Φυσική Προσανατολισμού Β΄ Λυκείου • g₀ = 10 m/s^2 • R = 6400 km", 16, "#1e5fb4")
+    s.text(W / 2, 48, "ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 1. ΟΙ ΤΥΠΟΙ", 34, "#14306b", bold=True)
+    s.text(W / 2, 76, "30 τύποι με σχήμα • στη 2η σελίδα οι 44 περιπτώσεις ασκήσεων • Φυσική Προσανατολισμού Β΄ Λυκείου • g₀ = 10 m/s^2 • R = 6400 km", 16, "#1e5fb4")
     s.text(W / 2, 96, "σχήμα → ποιος νόμος (Newton, ΑΔΜΕ, ΑΔΟ, κεντρομόλος) → πρώτα το r από το κέντρο → μετά οι αριθμοί", 12.5, MUTED, bold=False)
     top = 108
     band_h = 32 + CELL_H + 8
@@ -477,6 +482,78 @@ def a4_poster() -> tuple[str, int, int]:
     return wrap(s, W, H), W, H
 
 
+CASES_JSON = Path(__file__).resolve().parents[2] / "components" / "mixalis" / "varytiko" / "typologio-cases.json"
+
+
+def wrap_text(text: str, max_chars: int) -> list[str]:
+    """Greedy word wrap by character count (the cards use one font size per line kind)."""
+    lines, cur = [], ""
+    for word in text.split():
+        if cur and len(cur) + 1 + len(word.replace("_{", "").replace("}", "").replace("_", "")) > max_chars:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = f"{cur} {word}" if cur else word
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def cases_poster(groups: list[dict], page: str) -> tuple[str, int, int]:
+    """Pages 2–3: the 44 exercise cases, each with a clear title, the method and the key formula."""
+    cols, gap = 3, 10
+    W = 14 * 2 + 6 * 2 + CELL_W * 5 + 6 * 4
+    cw = (W - 28 - 12 - gap * (cols - 1)) / cols
+    s = Svg()
+    s.text(W / 2, 46, f"ΒΑΡΥΤΙΚΟ ΠΕΔΙΟ · ΤΥΠΟΛΟΓΙΟ · 2. ΟΙ 44 ΠΕΡΙΠΤΩΣΕΙΣ ΑΣΚΗΣΕΩΝ ({page})", 26, "#14306b", bold=True)
+    s.text(W / 2, 72, "Βρες την ομάδα που μοιάζει με την άσκησή σου · ο τίτλος λέει τι συμβαίνει · «Πώς» = ο τρόπος · στο χρωματιστό ο βασικός τύπος", 13, "#1e5fb4")
+    s.text(W / 2, 91, "Θ = άσκηση θεωρίας (βήμα 3) • Π = πρόβλημα (βήμα 4) • κάθε περίπτωση έχει λύση με κίνηση στη σελίδα /mixalis/varytiko", 11.5, MUTED, bold=False)
+    y = 104
+    for g in groups:
+        color, bg = g["color"], g["bg"]
+        cards = []
+        for c in g["cases"]:
+            t_lines = wrap_text(c["title"], int((cw - 24) / 8.4))
+            h_lines = wrap_text("Πώς: " + c["how"], int((cw - 22) / 6.5))
+            f_lines = wrap_text(c["f"], int((cw - 24) / 8.0))
+            h = 30 + 18 * len(t_lines) + 4 + 15 * len(h_lines) + 6 + 19 * len(f_lines) + 12
+            cards.append((c, t_lines, h_lines, f_lines, h))
+        rows = [cards[i : i + cols] for i in range(0, len(cards), cols)]
+        row_h = [max(cd[4] for cd in r) for r in rows]
+        band_h = 30 + sum(row_h) + gap * (len(rows) - 1) + 8
+        s.rect(14, y, W - 28, band_h, bg, color, 1.5, 10)
+        s.rect(14, y, W - 28, 26, color, rx=10)
+        s.rect(14, y + 16, W - 28, 10, color)
+        s.text(26, y + 18.5, f'{g["title"]}  ({len(g["cases"])})', 13.5, "#ffffff", "start")
+        yy = y + 30
+        for r, rh in zip(rows, row_h):
+            for k, (c, t_lines, h_lines, f_lines, _h) in enumerate(r):
+                x = 20 + k * (cw + gap)
+                s.rect(x, yy, cw, rh, "#ffffff", "#d6dae1", 1, 7)
+                bw = 34 if len(c["id"]) > 2 else 28
+                s.rect(x + 8, yy + 8, bw, 20, color, rx=10)
+                s.text(x + 8 + bw / 2, yy + 22.5, c["id"], 12, "#ffffff")
+                ty = yy + 21
+                ty += 20
+                for line in t_lines:
+                    s.text(x + 12, ty, line, 13.5, INK, "start")
+                    ty += 18
+                ty += 2
+                for i, line in enumerate(h_lines):
+                    s.text(x + 12, ty, line, 11.5, MUTED, "start", bold=False)
+                    ty += 15
+                fy = ty + 2
+                s.rect(x + 8, fy - 2, cw - 16, 19 * len(f_lines) + 7, bg, rx=6)
+                for line in f_lines:
+                    s.text(x + cw / 2, fy + 14, line, 13.5, INK, italic=True)
+                    fy += 19
+            yy += rh + gap
+        y += band_h + 6
+    s.text(W / 2, y + 16, "GM = g₀R^2 • r = R + h (από το κέντρο) • δυναμικά: αριθμοί που προστίθενται • εντάσεις και δυνάμεις: διανύσματα • m·g·h μόνο κοντά στο έδαφος", 11.5, MUTED, bold=False)
+    H = int(y + 30)
+    return wrap(s, W, H), W, H
+
+
 def wrap(s: Svg, W: int, H: int) -> str:
     return (
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" '
@@ -485,19 +562,43 @@ def wrap(s: Svg, W: int, H: int) -> str:
     )
 
 
-if __name__ == "__main__":
-    svg, w, h = a4_poster()
-    svg_path = OUT / "varytiko-typologio-A4.svg"
-    svg_path.write_text(svg, encoding="utf-8")
-    print("a4", w, h, round(h / w, 3))
-    # A4 portrait 595 × 842 pt, the drawing scaled to fit the width and centred vertically.
+def pdf_page(svg_path: Path, w: int, h: int, out: Path) -> None:
+    # A4 portrait 595 × 842 pt, the drawing scaled to fit and centred.
     pw, ph = 595.28, 841.89
     scale = min(pw / w, ph / h)
     subprocess.run(
         ["rsvg-convert", "-f", "pdf", "--page-width", f"{pw}pt", "--page-height", f"{ph}pt",
          "--left", f"{(pw - w * scale) / 2:.2f}pt", "--top", f"{(ph - h * scale) / 2:.2f}pt",
          "--width", f"{w * scale:.2f}pt", "--height", f"{h * scale:.2f}pt",
-         "-o", str(OUT / "varytiko-typologio-A4.pdf"), str(svg_path)],
+         "-o", str(out), str(svg_path)],
         check=True,
     )
-    print("pdf written")
+
+
+if __name__ == "__main__":
+    import tempfile
+
+    svg, w, h = a4_poster()
+    svg_path = OUT / "varytiko-typologio-A4.svg"
+    svg_path.write_text(svg, encoding="utf-8")
+    print("a4 page 1", w, h, round(h / w, 3))
+    groups = json.loads(CASES_JSON.read_text(encoding="utf-8"))["groups"]
+    halves = [(groups[:3], "Α–Γ", "varytiko-typologio-A4-periptoseis.svg"), (groups[3:], "Δ–Η", "varytiko-typologio-A4-periptoseis-2.svg")]
+    pages = [(svg_path, w, h)]
+    for part, label, name in halves:
+        svg2, w2, h2 = cases_poster(part, label)
+        path2 = OUT / name
+        path2.write_text(svg2, encoding="utf-8")
+        print("a4 cases", label, w2, h2, round(h2 / w2, 3))
+        pages.append((path2, w2, h2))
+    with tempfile.TemporaryDirectory() as tmp:
+        from pypdf import PdfWriter
+
+        writer = PdfWriter()
+        for i, (pth, pw_, ph_) in enumerate(pages):
+            out = Path(tmp) / f"{i}.pdf"
+            pdf_page(pth, pw_, ph_, out)
+            writer.append(str(out))
+        with open(OUT / "varytiko-typologio-A4.pdf", "wb") as fh:
+            writer.write(fh)
+    print("pdf written (3 pages)")
