@@ -4,7 +4,7 @@ import { C, Tag, lerp, num, seg } from "@/components/mixalis/ormi/kit";
 import { BarsE, EC, HLines, PanelE, Plates, TE, sci, type ECase } from "./kitE";
 
 /** Capacitor drawn as two vertical plates around x = 96, with a battery when connected. */
-function Cap({ gap, connected, diel = 0, plus = "+Q", minus = "−Q" }: { gap: number; connected: boolean; diel?: number; plus?: string; minus?: string }) {
+function Cap({ gap, connected, diel = 0, plus = "+Q", minus = "−Q", field = 1 }: { gap: number; connected: boolean; diel?: number; plus?: string; minus?: string; field?: number }) {
   const cx = 96;
   const x1 = cx - gap / 2;
   const x2 = cx + gap / 2;
@@ -12,7 +12,7 @@ function Cap({ gap, connected, diel = 0, plus = "+Q", minus = "−Q" }: { gap: n
     <g>
       {diel > 0 ? <rect x={x1 + 4} y={42} width={gap - 8} height={112} fill="#c8e6c9" opacity={diel} /> : null}
       <Plates x1={x1} x2={x2} y1={40} y2={156} signs={false} />
-      <HLines x1={x1 + 5} x2={x2 - 5} ys={[62, 98, 134]} opacity={0.6} />
+      {field > 0 ? <HLines x1={x1 + 5} x2={x2 - 5} ys={[62, 98, 134]} opacity={0.6 * field} /> : null}
       <TE x={x1 - 6} y={36} s={plus} size={10} color={EC.pos} anchor="end" />
       <TE x={x2 + 6} y={36} s={minus} size={10} color={EC.neg} anchor="start" />
       {connected ? (
@@ -61,7 +61,7 @@ const case26: ECase = {
     const C0 = 5e-13;
     return (
       <g>
-        <Cap gap={70} connected={t >= 3.6} plus={ch > 0 ? "+Q" : ""} minus={ch > 0 ? "−Q" : ""} />
+        <Cap gap={70} connected={t >= 3.6} plus={ch > 0 ? "+Q" : ""} minus={ch > 0 ? "−Q" : ""} field={ch} />
         <PanelE
           lines={
             t < 3.6

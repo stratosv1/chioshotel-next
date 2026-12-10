@@ -659,8 +659,12 @@ const k30: ECase = {
     const qc = floor - 7;
     const px = 86;
     const qx = 70;
-    const k = seg(t, 3.6, 14.2);
-    const h = 0.2 + 1.6 * (1 - Math.cos(Math.PI * k)) / 2;
+    // Rise to d₂ = 0,6 m (speeding up), wait there while the ΑΔΜΕ step is read, then slow down to 1,8 m.
+    const h =
+      t < 11
+        ? 0.2 + 0.4 * (1 - Math.cos((Math.PI / 2) * seg(t, 3.6, 7.2)))
+        : 0.6 + 1.2 * Math.sin((Math.PI / 2) * seg(t, 11.1, 14.6));
+    const atMax = Math.abs(h - 0.6) < 0.005;
     const y = qc - h * px;
     const F = 0.036 / (h * h);
     const K = Math.max(0, 0.2 - 0.1 * h - 0.036 / h);
@@ -685,7 +689,13 @@ const k30: ECase = {
         <Arr x={qx - 12} y={y} dx={0} dy={-Math.min(44, F * 100)} color={EC.F} label="F" lx={-8} ly={0} width={2.4} />
         <Arr x={qx - 26} y={y} dx={0} dy={10} color={EC.g} label="B" lx={-8} ly={4} width={2.4} />
         {v > 0.1 ? <Arr x={qx + 12} y={y} dx={0} dy={-v * 7} color={EC.v} label="υ" lx={8} ly={0} width={2.2} /> : null}
-        <Tag x={120} y={196} s={h < 0.6 ? "F > B: επιταχύνεται" : "F < B: φρενάρει"} color={h < 0.6 ? EC.F : EC.g} show={t >= 3.5} />
+        <Tag
+          x={120}
+          y={196}
+          s={atMax ? "F = B: υ μέγιστη" : h < 0.6 ? "F > B: επιταχύνεται" : "F < B: φρενάρει"}
+          color={atMax ? EC.v : h < 0.6 ? EC.F : EC.g}
+          show={t >= 3.5}
+        />
         <PanelE
           lines={
             t < 3.5
@@ -823,7 +833,7 @@ const k32: ECase = {
           <g>
             <Arr x={A.x} y={y} dx={(toB.x / nb) * L} dy={(toB.y / nb) * L} color={EC.F} width={2} opacity={0.7} />
             <Arr x={A.x} y={y} dx={(toG.x / nb) * L} dy={(toG.y / nb) * L} color={EC.F} width={2} opacity={0.7} />
-            <Arr x={A.x + 12} y={y} dx={0} dy={(2 * toB.y / nb) * L * 0.8} color={EC.F} label="ΣF" lx={14} ly={2} width={2.8} size={10} />
+            <Arr x={A.x} y={y + 6} dx={0} dy={(2 * toB.y / nb) * L * 0.8} color={EC.F} label="ΣF" lx={14} ly={4} width={2.8} size={10} />
           </g>
         ) : null}
         <PanelE
@@ -868,7 +878,7 @@ const k33: ECase = {
   ],
   Scene: ({ t }) => {
     const y = 120;
-    const xs = [30, 100, 170];
+    const xs = [40, 100, 160];
     const out = t >= 3.5 && t < 8 ? 18 * seg(t, 3.6, 7.8) : 0;
     const up = t >= 8 ? 90 * seg(t, 8.4, 14.6) * (0.6 + 0.4 * seg(t, 8.4, 14.6)) : 0;
     return (
@@ -877,8 +887,8 @@ const k33: ECase = {
         <Charge x={xs[0] - out} y={y} sign={1} r={8} label="Σ₁" labelDy={-14} />
         <Charge x={xs[1] + up * 0.35} y={y - up} sign={1} r={7} label="Σ₂" labelDy={-13} />
         <Charge x={xs[2] + out} y={y} sign={1} r={8} label="Σ₃" labelDy={-14} />
-        <TE x={65} y={y + 24} s="3 m" size={9.5} color={C.muted} bold={false} />
-        <TE x={135} y={y + 24} s="3 m" size={9.5} color={C.muted} bold={false} />
+        <TE x={70} y={y + 24} s="3 m" size={9.5} color={C.muted} bold={false} />
+        <TE x={130} y={y + 24} s="3 m" size={9.5} color={C.muted} bold={false} />
         {t < 3.5 ? (
           <g>
             <Arr x={xs[1] - 8} y={y + 16} dx={-16} color={EC.F} width={2.2} />
@@ -888,8 +898,8 @@ const k33: ECase = {
         ) : null}
         {out > 1 ? (
           <g>
-            <Arr x={xs[0] - out - 10} y={y + 16} dx={-18} color={EC.v} label="50" ly={14} width={2.2} size={9} />
-            <Arr x={xs[2] + out + 10} y={y + 16} dx={18} color={EC.v} label="50" ly={14} width={2.2} size={9} />
+            <Arr x={xs[0] - out} y={y + 16} dx={-16} color={EC.v} label="50" ly={14} width={2.2} size={9} />
+            <Arr x={xs[2] + out} y={y + 16} dx={16} color={EC.v} label="50" ly={14} width={2.2} size={9} />
           </g>
         ) : null}
         {up > 1 ? <Arr x={xs[1] + up * 0.35 + 8} y={y - up} dx={8} dy={-22} color={EC.v} label="υ" lx={8} width={2.2} /> : null}
