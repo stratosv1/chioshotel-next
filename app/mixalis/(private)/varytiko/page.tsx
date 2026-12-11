@@ -269,6 +269,9 @@ export default function VarytikoPage() {
             <Link href="/mixalis/pedio" prefetch={false} className="text-sm font-semibold text-[#857261] hover:text-[#5f5045]">
               Ηλεκτρικό πεδίο →
             </Link>
+            <Link href="/mixalis/varytiko/thema2" prefetch={false} className="text-sm font-semibold text-[#c9822f] hover:text-[#a96a20]">
+              Θέμα 2 · Προπόνηση που προσαρμόζεται →
+            </Link>
           </div>
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Φυσική Β΄ Λυκείου</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Βαρυτικό πεδίο</h1>
