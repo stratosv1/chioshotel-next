@@ -197,7 +197,19 @@ export default function PlanBoard() {
     : RANGES[rangeIndex];
   const end = addDays(start, range.days);
   const days = useMemo(() => Array.from({ length: range.days }, (_, i) => addDays(start, i)), [start, range.days]);
-  const W = range.width;
+  // The grid fills the available width: in the short views the day columns stretch instead of
+  // leaving an empty strip on the right (audit 2026-12-12).
+  const planRef = useRef<HTMLElement>(null);
+  const [planWidth, setPlanWidth] = useState(0);
+  useEffect(() => {
+    const el = planRef.current;
+    if (!el) return;
+    const ro = new ResizeObserver(() => setPlanWidth(el.clientWidth));
+    ro.observe(el);
+    setPlanWidth(el.clientWidth);
+    return () => ro.disconnect();
+  }, []);
+  const W = Math.max(range.width, planWidth ? Math.floor((planWidth - ROOM_W) / range.days) : 0);
   const goMonth = (ym: string) => {
     setMonth(ym);
     setPickYear(Number(ym.slice(0, 4)));
@@ -208,6 +220,11 @@ export default function PlanBoard() {
     setMonth(null);
     setStart(day);
   };
+  // The year above the month buttons follows the plan when it moves outside the month view
+  // (Σήμερα, ‹ ›, search, date box); the year arrows alone still only change the picker.
+  useEffect(() => {
+    if (!month) setPickYear(Number(addDays(start, 1).slice(0, 4)));
+  }, [start, month]);
 
   const [bookings, setBookings] = useState<PlanBooking[]>([]);
   const [cells, setCells] = useState<PlanCell[]>([]);
@@ -231,6 +248,28 @@ export default function PlanBoard() {
     if (q.get("open")) setOpenId(q.get("open"));
   }, []);
   const [newBooking, setNewBooking] = useState<{ room: number; checkin: string; checkout?: string } | null>(null);
+  // Escape closes the dialog on top (audit 2026-12-12). With unsaved typing it asks first.
+  const dialogDirty = useRef(false);
+  useEffect(() => {
+    const onKey = (e: globalThis.KeyboardEvent) => {
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      const leave = () => !dialogDirty.current || window.confirm("Υπάρχουν αλλαγές που δεν αποθηκεύτηκαν. Κλείσιμο χωρίς αποθήκευση;");
+      if (confirm) setConfirm(null);
+      else if (rangePick) setRangePick(null);
+      else if (offerDraft) setOfferDraft(null);
+      else if (newBooking) {
+        if (leave()) setNewBooking(null);
+      } else if (openId) {
+        if (leave()) setOpenId(null);
+      } else return;
+      e.preventDefault();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [confirm, rangePick, offerDraft, newBooking, openId]);
+  useEffect(() => {
+    dialogDirty.current = false;
+  }, [newBooking, openId]);
 
   // Crosshair (owner, 2026-12-04): the hovered or chosen cell lights up its room row and its date
   // column in the same soft tint as the cell hover, to check room and date at a glance. Done with a
@@ -258,7 +297,7 @@ export default function PlanBoard() {
   // Open faults / jobs per room (Βλάβες & εργασίες) for a 🔧 badge next to the room name.
   const [roomTasks, setRoomTasks] = useState<Map<number, { count: number; urgent: boolean; titles: string[] }>>(new Map());
   useEffect(() => {
-    fetch("/api/staff/pyrgos/tasks", { cache: "no-store" })
+    fetch("/api/staff/pyrgos/tasks/", { cache: "no-store" })
       .then((res) => res.json())
       .then((json) => {
         if (!json.ok) return;
@@ -497,7 +536,7 @@ export default function PlanBoard() {
   const gridWidth = ROOM_W + days.length * W;
 
   return (
-    <div className="min-h-screen bg-[#eef3f7] text-[#1f2a3c]">
+    <div lang="el" className="min-h-screen bg-[#eef3f7] text-[#1f2a3c]">
       <div className="flex flex-wrap">
         <PyrgosNav wide="xl" />
 
@@ -576,7 +615,7 @@ export default function PlanBoard() {
           {error && <p className="rounded-xl bg-[#fff4dc] px-4 py-3 text-sm font-semibold text-[#92400e]">{error}</p>}
 
           <style ref={crossRef} />
-          <section aria-label="Πλάνο" className="overflow-x-auto rounded-2xl border border-[#e3e9f0] bg-white" onPointerLeave={restCross}>
+          <section ref={planRef} aria-label="Πλάνο" className="overflow-x-auto rounded-2xl border border-[#e3e9f0] bg-white" onPointerLeave={restCross}>
             <div style={{ width: gridWidth }} className={loading ? "opacity-60" : ""}>
               <div className="sticky top-0 z-20 flex border-b border-[#e3e9f0] bg-white">
                 <div style={{ width: ROOM_W }} className={`sticky left-0 z-30 flex items-end justify-between bg-white pb-2 text-xs font-bold text-[#5b6b80] ${narrow ? "px-1" : "px-3"}`}>
@@ -758,9 +797,10 @@ export default function PlanBoard() {
                               </span>
                             ) : null}
                             {b.hold ? <span aria-label="σε αναμονή" title={`Σε αναμονή · υπενθύμιση ${dm(b.hold.remindOn)}`}>⏳</span> : null}
-                            {b.masterId ? <span aria-label="μέρος group">🔗</span> : null}
-                            {b.notes ? <span aria-label="έχει σημείωση">📝</span> : null}
-                            <span className="truncate">{b.status === "black" ? "Μπλοκ" : `${b.firstName} ${b.lastName}`.trim() || "Χωρίς όνομα"}</span>
+                            {/* Narrow chips (month view) keep the room for the name (audit 2026-12-12). */}
+                            {b.masterId && width >= 110 ? <span aria-label="μέρος group">🔗</span> : null}
+                            {b.notes && width >= 110 ? <span aria-label="έχει σημείωση">📝</span> : null}
+                            <span className="truncate">{b.status === "black" ? "Μπλοκ" : (width < 110 ? b.lastName || b.firstName : `${b.firstName} ${b.lastName}`).trim() || "Χωρίς όνομα"}</span>
                           </span>
                           {b.status !== "black" && (
                             <span className="truncate text-[10px] font-semibold opacity-90">
@@ -829,6 +869,7 @@ export default function PlanBoard() {
           onSwap={(a, b) => swapWith(a, b)}
           planBookings={bookings}
           setConfirm={setConfirm}
+          dirtyRef={dialogDirty}
         />
       )}
 
@@ -837,6 +878,7 @@ export default function PlanBoard() {
           initial={newBooking}
           onClose={() => setNewBooking(null)}
           setConfirm={setConfirm}
+          dirtyRef={dialogDirty}
           onCreated={(text) => {
             setNewBooking(null);
             setToast({ text });
@@ -930,7 +972,7 @@ function SearchBox({ onPick }: { onPick: (b: PlanBooking) => void }) {
     }
     const t = setTimeout(async () => {
       const json = await api(`/api/staff/pyrgos/plan/?q=${encodeURIComponent(q)}`);
-      if (json.ok) setResults(json.results);
+      if (json.ok) setResults([...json.results].sort((a: PlanBooking, b: PlanBooking) => a.checkin.localeCompare(b.checkin) || a.room - b.room));
     }, 300);
     return () => clearTimeout(t);
   }, [q]);
@@ -945,7 +987,7 @@ function SearchBox({ onPick }: { onPick: (b: PlanBooking) => void }) {
         className="h-10 w-72 rounded-full border border-[#dbe3ec] bg-white px-4 text-sm"
       />
       {results.length > 0 && (
-        <ul className="absolute right-0 z-50 mt-1 max-h-80 w-96 overflow-y-auto rounded-xl border border-[#e3e9f0] bg-white shadow-lg">
+        <ul className="absolute left-0 z-50 mt-1 max-h-80 w-96 max-w-[calc(100vw-2rem)] overflow-y-auto rounded-xl border border-[#e3e9f0] bg-white shadow-lg">
           {results.map((b) => (
             <li key={b.id}>
               <button
@@ -1036,6 +1078,7 @@ function BookingPanel({
   onSwap,
   planBookings,
   setConfirm,
+  dirtyRef,
 }: {
   id: string;
   onClose: () => void;
@@ -1044,6 +1087,7 @@ function BookingPanel({
   onSwap: (a: PlanBooking, b: PlanBooking) => void;
   planBookings: PlanBooking[];
   setConfirm: (c: ConfirmState) => void;
+  dirtyRef: { current: boolean };
 }) {
   const [data, setData] = useState<{ booking: PlanBooking; history: any[]; group: { id: string; room: number }[]; initial: any } | null>(null);
   const [error, setError] = useState("");
@@ -1208,6 +1252,7 @@ function BookingPanel({
   const bedsDirty = changed(BEDS_KEYS);
   const arrivalDirty = Boolean(arrival && arrivalInitial && (arrival.time !== arrivalInitial.time || arrival.details !== arrivalInitial.details));
   const dirty = stayDirty || moneyDirty || bedsDirty || arrivalDirty;
+  dirtyRef.current = dirty;
   const roomWarning = Number(form.room) !== b.room ? categoryWarning(b, Number(form.room)) : undefined;
 
   function changeLines() {
@@ -2162,11 +2207,13 @@ function NewBookingDialog({
   onClose,
   onCreated,
   setConfirm,
+  dirtyRef,
 }: {
   initial: { room: number; checkin: string; checkout?: string };
   onClose: () => void;
   onCreated: (text: string) => void;
   setConfirm: (c: ConfirmState) => void;
+  dirtyRef: { current: boolean };
 }) {
   const [f, setF] = useState<any>({
     room: initial.room,
@@ -2205,6 +2252,7 @@ function NewBookingDialog({
   const [step, setStep] = useState(0);
   const set = (patch: Record<string, unknown>) => setF((cur: any) => ({ ...cur, ...patch }));
   const nights = diffDays(f.checkin, f.checkout);
+  dirtyRef.current = Boolean(f.firstName || f.lastName || f.email || f.phone || f.total || f.night || f.notes || f.guestNote);
   const selectedRooms: number[] = f.group ? f.rooms : f.room ? [Number(f.room)] : [];
 
   useEffect(() => {
