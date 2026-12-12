@@ -84,6 +84,28 @@ const SUBJECTS: Subject[] = [
     ],
   },
   {
+    key: "oikiaki",
+    name: "Οικιακή Οικονομία",
+    badge: "🍎",
+    accent: "bg-[#b5562a] text-white",
+    soft: "bg-[#fdf0e8] text-[#86391a]",
+    lessons: [
+      {
+        title: "Κεφάλαιο 3: Διατροφή",
+        subtitle:
+          "Τρόφιμο, θρεπτικά συστατικά και θερμίδες, αναιμία και οστεοπόρωση, οι 5 ομάδες τροφίμων, γάλα, φρούτα και φυτικές ίνες. Με παιχνίδια, κάρτες και διαγώνισμα σε 4 θέματα.",
+        href: "/sideris/oikiaki",
+        links: [
+          { label: "Θρεπτικά συστατικά", href: "/sideris/oikiaki#oik-3" },
+          { label: "5 ομάδες", href: "/sideris/oikiaki#oik-4" },
+          { label: "Φρούτα – χορταρικά", href: "/sideris/oikiaki#oik-6" },
+          { label: "Κάρτες", href: "/sideris/oikiaki#oik-kartes" },
+          { label: "Διαγώνισμα", href: "/sideris/oikiaki#oik-test" },
+        ],
+      },
+    ],
+  },
+  {
     key: "agglika",
     name: "Αγγλικά",
     badge: "EN",
