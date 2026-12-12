@@ -90,6 +90,17 @@ function Field({ q, a, set, shown }: { q: BQ; a: Ans; set: (a: Ans) => void; sho
     const arr = (a as string[] | undefined) ?? [];
     const bits = q.q.split("___");
     return (
+      <>
+      {q.bank?.length ? (
+        <p className="mb-1 flex flex-wrap items-center gap-2 text-sm">
+          <span className="font-semibold text-[#6b625b]">Λέξεις (κάποιες περισσεύουν):</span>
+          {q.bank.map((w) => (
+            <span key={w} className="rounded-full border border-black/10 bg-[#f7f4ef] px-2.5 py-0.5 font-semibold text-[#4d4138]">
+              {w}
+            </span>
+          ))}
+        </p>
+      ) : null}
       <p className="text-[17px] leading-[2.6]">
         {bits.map((b, i) => (
           <span key={i}>
@@ -119,6 +130,7 @@ function Field({ q, a, set, shown }: { q: BQ; a: Ans; set: (a: Ans) => void; sho
           </span>
         ))}
       </p>
+      </>
     );
   }
 
