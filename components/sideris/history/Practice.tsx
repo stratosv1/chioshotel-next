@@ -2,7 +2,8 @@
 
 import { useMemo, useState } from "react";
 import type { Civ, MatchPair } from "@/lib/sideris/history-types";
-import { FILL_ITEMS, MATCH_PAIRS, MC_QUESTIONS, TF_STATEMENTS } from "@/lib/sideris/history-data";
+import { MATCH_PAIRS, MC_QUESTIONS, TF_STATEMENTS } from "@/lib/sideris/history-data";
+import { ALL_FILLS } from "@/lib/sideris/history-lessons";
 import { Btn, Card, CivTag, SectionTitle, blankOk, parseBlanks, sample, shuffle, useProgress } from "./common";
 
 /* ───────── αντιστοίχιση ───────── */
@@ -183,7 +184,7 @@ export function TfView({ i, onDone }: { i: number; onDone: (ok: boolean) => void
 }
 
 export function FillView({ i, onDone }: { i: number; onDone: (ok: boolean) => void }) {
-  const parts = useMemo(() => parseBlanks(FILL_ITEMS[i].text), [i]);
+  const parts = useMemo(() => parseBlanks(ALL_FILLS[i].text), [i]);
   const blanks = parts.filter((p): p is { answers: string[] } => "answers" in p);
   const [vals, setVals] = useState<string[]>(() => blanks.map(() => ""));
   const [checked, setChecked] = useState(false);
@@ -242,7 +243,7 @@ function buildItems(mode: Mode, civ: Civ | "all", mistakes: Record<string, numbe
   const inCiv = (c: Civ) => civ === "all" || c === civ;
   const mc = MC_QUESTIONS.map((q, i) => ({ type: "mc" as const, key: `mc:${i}`, civ: q.civ, i })).filter((x) => inCiv(x.civ));
   const tf = TF_STATEMENTS.map((q, i) => ({ type: "tf" as const, key: `tf:${i}`, civ: q.civ, i })).filter((x) => inCiv(x.civ));
-  const fill = FILL_ITEMS.map((q, i) => ({ type: "fill" as const, key: `fill:${i}`, civ: q.civ, i })).filter((x) => inCiv(x.civ));
+  const fill = ALL_FILLS.map((q, i) => ({ type: "fill" as const, key: `fill:${i}`, civ: q.civ, i })).filter((x) => inCiv(x.civ));
   const pool = MATCH_PAIRS.filter((p) => inCiv(p.civ));
   const match = (): Item => ({ type: "match", key: "match", civ, data: buildMatch(pool.length >= 6 ? pool : MATCH_PAIRS) });
   switch (mode) {
@@ -388,7 +389,7 @@ export function Practice({ civ }: { civ: Civ | "all" }) {
       <SectionTitle
         kicker="Εξάσκηση"
         title="Σύντομοι γύροι"
-        lead={`${MC_QUESTIONS.length} ερωτήσεις πολλαπλής, ${TF_STATEMENTS.length} Σ/Λ, ${MATCH_PAIRS.length} ζεύγη αντιστοίχισης και ${FILL_ITEMS.length} κείμενα με κενά. Κάθε λάθος μπαίνει στα «Τα λάθη μου» μέχρι να το πετύχεις.`}
+        lead={`${MC_QUESTIONS.length} ερωτήσεις πολλαπλής, ${TF_STATEMENTS.length} Σ/Λ, ${MATCH_PAIRS.length} ζεύγη αντιστοίχισης και ${ALL_FILLS.length} κείμενα με κενά. Κάθε λάθος μπαίνει στα «Τα λάθη μου» μέχρι να το πετύχεις.`}
       />
       <div className="grid gap-3 sm:grid-cols-[repeat(2,minmax(0,1fr))] lg:grid-cols-[repeat(3,minmax(0,1fr))]">
         {MODES.map((m) => (
