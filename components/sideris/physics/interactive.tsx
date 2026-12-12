@@ -121,8 +121,8 @@ function PracticeCard({ q, n, onResult }: { q: PQ; n: number; onResult: (ok: boo
   );
 }
 
-export function MiniQuiz({ id }: { id: string }) {
-  const qs = MINI[id] ?? [];
+export function MiniQuiz({ id, data = MINI }: { id: string; data?: Record<string, PQ[]> }) {
+  const qs = data[id] ?? [];
   const [done, setDone] = useState<Record<string, boolean>>({});
   const score = Object.values(done).filter(Boolean).length;
   return (
@@ -143,8 +143,8 @@ export function MiniQuiz({ id }: { id: string }) {
 }
 
 // ───────────────────────────── τελικό τεστ ─────────────────────────────
-export function FinalTest() {
-  const all = FINAL.flatMap((g) => g.questions);
+export function FinalTest({ groups = FINAL }: { groups?: { title: string; questions: PQ[] }[] }) {
+  const all = groups.flatMap((g) => g.questions);
   const [answers, setAnswers] = useState<Record<string, Ans>>({});
   const [submitted, setSubmitted] = useState(false);
   const [round, setRound] = useState(0);
@@ -203,7 +203,7 @@ export function FinalTest() {
       {only && !submitted ? (
         <p className="rounded-2xl bg-[#f1eafa] px-4 py-3 font-semibold text-[#55307f]">Ξαναδοκιμάζεις μόνο τις {only.length} που έχασες. Τα σωστά σου μένουν!</p>
       ) : null}
-      {FINAL.filter((g) => g.questions.some(shown)).map((g) => (
+      {groups.filter((g) => g.questions.some(shown)).map((g) => (
         <div key={g.title} className="space-y-3">
           <h4 className="pt-2 text-base font-bold text-[#6b3fa0]">{g.title}</h4>
           {g.questions.filter(shown).map((q) => {
