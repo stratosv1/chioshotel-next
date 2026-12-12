@@ -24,6 +24,25 @@ export const PHYSICS_CHAPTERS: PhysicsChapter[] = [
       { id: "test", code: "🏁", title: "Διαγώνισμα" },
     ],
   },
+  {
+    number: 3,
+    slug: "kefalaio-3",
+    title: "Μετρήσεις μάζας – Μάζα και βάρος",
+    summary:
+      "Τι είναι μάζα και τι βάρος, g – kg – t, ο ζυγός και το δυναμόμετρο, ταξίδι στη Σελήνη, σπιτικό δυναμόμετρο και διάγραμμα. Με παιχνίδια, ασκήσεις, κάρτες και διαγώνισμα στα 20.",
+    sections: [
+      { id: "k3-plano", code: "📋", title: "Πλάνο" },
+      { id: "k3-1", code: "1", title: "Μάζα" },
+      { id: "k3-2", code: "2", title: "Μονάδες" },
+      { id: "k3-3", code: "3", title: "Ζυγός" },
+      { id: "k3-4", code: "4", title: "Βάρος" },
+      { id: "k3-5", code: "5", title: "Η διαφορά" },
+      { id: "k3-6", code: "6", title: "Πείραμα – διάγραμμα" },
+      { id: "k3-askiseis", code: "✏️", title: "Ασκήσεις" },
+      { id: "k3-kartes", code: "🃏", title: "Κάρτες" },
+      { id: "k3-test", code: "🏁", title: "Διαγώνισμα" },
+    ],
+  },
 ];
 
 export function getPhysicsChapter(slug: string) {
