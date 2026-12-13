@@ -96,6 +96,22 @@ export async function ensureBookingsTable() {
   ready = true;
 }
 
+// Owner, 2026-12-13: the CARME group always pays €80 per room per night. Their Beds24 bookings
+// come without a price, so every CARME stay without an owner price gets it here (written only
+// when something is missing; never touches Beds24).
+const CARME_NIGHT_PRICE = 80;
+
+export async function applyFixedGroupPrices() {
+  const rows = (await getSql()`
+    update public.pyrgos_bookings set price = ${CARME_NIGHT_PRICE} * nights, price_source = 'owner', updated_at = now()
+    where lower(trim(coalesce(first_name, ''))) = 'carme'
+      and status in ('confirmed', 'new', 'black') and nights > 0
+      and coalesce(price_source, '') <> 'owner'
+    returning booking_id
+  `) as unknown[];
+  return rows.length;
+}
+
 /** Copies 2025–2026 bookings from public.beds24_bookings (keeps any price already filled from Beds24). */
 export async function importFromLocal(fromDate = "2025-01-01", toDate = "2028-12-31") {
   await ensureBookingsTable();
@@ -178,6 +194,7 @@ export async function importFromLocal(fromDate = "2025-01-01", toDate = "2028-12
         coalesce(nullif(excluded.country, ''), p.country), coalesce(excluded.referer, p.referer), coalesce(p.price, excluded.price))
     returning p.booking_id
   `) as unknown[];
+  if (rows.length) await applyFixedGroupPrices().catch((error) => console.error("[pyrgos] CARME price failed", error));
   return rows.length;
 }
 
@@ -334,6 +351,7 @@ export async function upsertApiRows(rows: ReturnType<typeof rowFromApi>[]) {
         coalesce(excluded.commission, p.commission), coalesce(excluded.booked_at, p.booked_at)) or p.notes is distinct from coalesce(excluded.notes, p.notes)
     returning p.booking_id
   `) as unknown[];
+  if (result.length) await applyFixedGroupPrices().catch((error) => console.error("[pyrgos] CARME price failed", error));
   return result.length;
 }
 
