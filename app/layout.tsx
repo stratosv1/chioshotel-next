@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { headers } from "next/headers";
 import { BookingFunnelAnalytics } from "@/components/analytics/BookingFunnelAnalytics";
 import { ConsentAnalytics } from "@/components/analytics/ConsentAnalytics";
-import { ConsentRealtimeProbe } from "@/components/analytics/ConsentRealtimeProbe";
 import { ContentEngagementAnalytics } from "@/components/analytics/ContentEngagementAnalytics";
 import { RoutePageViewAnalytics } from "@/components/analytics/RoutePageViewAnalytics";
 import { RoomFinderWebMCP } from "@/components/ai/webmcp/RoomFinderWebMCP";
@@ -202,7 +201,6 @@ export default async function RootLayout({
             </Suspense>
             <BookingFunnelAnalytics language={htmlLanguage} pathname={pathname} />
             <ContentEngagementAnalytics language={htmlLanguage} pathname={pathname} />
-            <ConsentRealtimeProbe language={htmlLanguage} pathname={pathname} />
             <ConsentAnalytics language={htmlLanguage} />
           </>
         ) : null}

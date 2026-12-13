@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, CalendarDays, Check, ChevronDown, MessageCircle, Phone, RotateCcw, Send, Users } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics/lead";
+import { trackEvent } from "@/lib/analytics/track";
 import {
   ROOM_FINDER_COPY,
   ROOM_FINDER_LANGUAGES,
@@ -343,6 +344,42 @@ export function RoomFinderProduction({
   const pendingCategoryFocus = useRef<number[] | null>(null);
   const pendingAutoLanguageMessage = useRef<string | null>(null);
 
+  // Analytics funnel: opened → first message → search → rooms shown / no rooms → request sent.
+  const trackedFinderSteps = useRef(new Set<string>());
+  const userMessageCount = finder.messages.filter(message => message.role === "user").length;
+  useEffect(() => {
+    if (trackedFinderSteps.current.has("open")) return;
+    trackedFinderSteps.current.add("open");
+    trackEvent("ai_finder_open", { finder_language: language });
+  }, []);
+  useEffect(() => {
+    if (userMessageCount < 1 || trackedFinderSteps.current.has("start")) return;
+    trackedFinderSteps.current.add("start");
+    trackEvent("ai_finder_start", { finder_language: language });
+  }, [userMessageCount]);
+  useEffect(() => {
+    const stepParams = {
+      finder_language: language,
+      checkin: finder.checkin || undefined,
+      nights: finder.nights || undefined,
+      guests: finder.guestTotal || undefined,
+      rooms: finder.roomCount || undefined,
+    };
+    if (finder.step === "searching") {
+      trackEvent("ai_finder_search", stepParams);
+    } else if (finder.step === "selecting" && finder.visibleOffers.length > 0) {
+      const key = `results:${finder.checkin}:${finder.checkout}:${finder.guestTotal}`;
+      if (trackedFinderSteps.current.has(key)) return;
+      trackedFinderSteps.current.add(key);
+      trackEvent("ai_finder_results", { ...stepParams, results: finder.visibleOffers.length });
+    } else if (finder.step === "unavailable") {
+      const key = `unavailable:${finder.checkin}:${finder.checkout}:${finder.guestTotal}`;
+      if (trackedFinderSteps.current.has(key)) return;
+      trackedFinderSteps.current.add(key);
+      trackEvent("ai_finder_no_availability", stepParams);
+    }
+  }, [finder.step, finder.visibleOffers.length]);
+
   // Room-type cards already in the chat follow a language switch.
   const showsRoomTypes = finder.messages.some(message => message.kind === "room_types");
   const roomTypesLoaded = finder.roomTypes.length > 0;
@@ -643,9 +680,11 @@ export function RoomFinderProduction({
       : null;
     if (isTouchKeyboardDevice()) composerInputRef.current?.blur();
     setDetail(offer);
+    trackEvent("ai_finder_room_view", { room_name: offer.name, room_number: offer.roomNumber ? String(offer.roomNumber) : undefined, value: offer.directTotal, currency: "EUR" });
   }
 
   function openWhatsApp(text: string) {
+    trackEvent("whatsapp_lead", { lead_source: "ai_room_finder", step: finder.step });
     window.open(
       `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
       "_blank",
@@ -728,7 +767,15 @@ export function RoomFinderProduction({
       });
       if (!response.ok) throw new Error("Request send failed");
       setSendStatus("sent");
-      trackLead("ai_room_finder_request", { lead_channel: "email", nights: finder.nights, guests: finder.guestTotal });
+      trackLead("ai_room_finder_request", {
+        lead_channel: "email",
+        nights: finder.nights,
+        guests: finder.guestTotal,
+        // Estimated stay value: GA4 shows it as the lead's value (EUR).
+        value: Math.round(roomTotal + breakfastTotal),
+        currency: "EUR",
+        breakfast: finder.breakfast,
+      });
     } catch {
       setSendStatus("error");
     }
@@ -1460,7 +1507,7 @@ export function RoomFinderProduction({
         </div>
       </div>
 
-      <form onSubmit={submitComposer} className="room-finder-composer relative shrink-0 border-t border-[#e2d9cd] bg-[#fbf8f3]/95 shadow-[0_-8px_24px_rgba(70,55,35,.04)]">
+      <form onSubmit={submitComposer} data-analytics-ignore="" className="room-finder-composer relative shrink-0 border-t border-[#e2d9cd] bg-[#fbf8f3]/95 shadow-[0_-8px_24px_rgba(70,55,35,.04)]">
         {undoSnapshot && (
           <div
             role="status"

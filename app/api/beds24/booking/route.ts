@@ -7,6 +7,7 @@ import { guestCountry, guestPhone } from "@/lib/crm/beds24-contacts";
 import { maybeSendOtaOutreach } from "@/lib/crm/ota-outreach";
 import { BOOKING_CORE_DEALS_CACHE_TAG } from "@/lib/booking-core/cache-tags";
 import { upsertFromWebhook } from "@/lib/pyrgos/bookings";
+import { reportWebsitePurchase } from "@/lib/analytics/ga4-purchase";
 import {
   isBeds24CancellationStatus,
   reconcileBookingCoreBookingEvent,
@@ -332,6 +333,13 @@ export async function POST(request: Request) {
       await upsertFromWebhook(apiLookup.booking);
     } catch (pyrgosError) {
       console.error("Beds24 webhook could not update pyrgos_bookings", pyrgosError);
+    }
+
+    // Website bookings → GA4 "purchase" (once per booking; never blocks the webhook).
+    try {
+      await reportWebsitePurchase(apiLookup.booking);
+    } catch (gaError) {
+      console.error("Beds24 webhook could not report the GA4 purchase", gaError);
     }
     const bookingCore = await reconcileBookingCoreBookingEvent({
       bookingId,

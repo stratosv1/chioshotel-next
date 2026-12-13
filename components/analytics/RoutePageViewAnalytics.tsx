@@ -27,6 +27,14 @@ export function RoutePageViewAnalytics() {
         page_location: pageLocation,
         page_path: pagePath,
       });
+      // Next.js' built-in 404 page: report broken links so they can be fixed or redirected.
+      if (/^404\b/.test(document.title) || document.querySelector("h1.next-error-h1")?.textContent?.trim() === "404") {
+        window.gtag?.("event", "page_not_found", {
+          send_to: GA_ID,
+          page_path: pagePath,
+          page_referrer: document.referrer || undefined,
+        });
+      }
     };
 
     // Let Next.js finish updating the document metadata before reading title.

@@ -43,19 +43,22 @@ export function ConsentAnalytics({ language: _language }: { language: LanguageCo
           }
           window.dataLayer = window.dataLayer || [];
           // Bot filter: automated visits (thousands per day from data-centre
-          // and proxy IPs) load "/" and leave within a second without any
-          // input. Hold every GA hit in a local queue and only hand it to
-          // gtag.js once the visitor shows a human signal (scroll, mouse,
-          // touch, key) or keeps the tab visible for a few seconds.
+          // and proxy IPs, mostly "Singapore") load a page without any input.
+          // Hold every GA hit in a local queue and only hand it to gtag.js
+          // once the visitor shows a human signal (mouse, touch, wheel, key).
+          // There is deliberately no "visible for N seconds" release: headless
+          // browsers keep the tab visible, so a timer let them all through.
           var vhGaHuman = false;
           var vhGaQueue = [];
-          var vhGaEvents = ['pointerdown', 'pointermove', 'touchstart', 'scroll', 'wheel', 'keydown'];
+          // No 'scroll': scripts scroll pages too. Only trusted (real) input counts.
+          var vhGaEvents = ['pointerdown', 'pointermove', 'touchstart', 'wheel', 'keydown'];
           function gtag(){
             if (vhGaHuman) { dataLayer.push(arguments); } else { vhGaQueue.push(arguments); }
           }
           window.gtag = window.gtag || gtag;
-          function vhGaRelease(){
+          function vhGaRelease(event){
             if (vhGaHuman) return;
+            if (event && event.isTrusted === false) return;
             vhGaHuman = true;
             for (var i = 0; i < vhGaQueue.length; i++) dataLayer.push(vhGaQueue[i]);
             vhGaQueue = [];
@@ -64,12 +67,6 @@ export function ConsentAnalytics({ language: _language }: { language: LanguageCo
           vhGaEvents.forEach(function (name) {
             window.addEventListener(name, vhGaRelease, { capture: true, passive: true });
           });
-          var vhGaVisibleMs = 0;
-          var vhGaTimer = window.setInterval(function () {
-            if (vhGaHuman) { window.clearInterval(vhGaTimer); return; }
-            if (document.visibilityState === 'visible') vhGaVisibleMs += 1000;
-            if (vhGaVisibleMs >= 8000) { window.clearInterval(vhGaTimer); vhGaRelease(); }
-          }, 1000);
           gtag('js', new Date());
           gtag('config', '${GA_ID}', { send_page_view: false });
         `}

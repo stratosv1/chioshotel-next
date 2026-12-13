@@ -65,7 +65,7 @@ function channelLabel(value: string) {
   if (raw.includes("booking.com")) return "Booking.com";
   if (raw.includes("expedia") || raw.includes("hotels.com")) return "Expedia / Hotels.com";
   if (raw.includes("airbnb")) return "Airbnb";
-  const directTerms = ["voulamandis", "direct", "stratos", "andreas", "wordpress", "iframe", "bookinglink", "booker secure", "mike"];
+  const directTerms = ["voulamandis", "direct", "stratos", "andreas", "wordpress", "iframe", "website", "bookinglink", "booker secure", "mike"];
   if (directTerms.some((term) => raw.includes(term))) return "Απευθείας";
   return "Άλλο";
 }

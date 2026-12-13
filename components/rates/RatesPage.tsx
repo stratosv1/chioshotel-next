@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { heroImageAlt } from "@/lib/seo/hero-image-alt";
 import Image from "next/image";
+import { Beds24IframeAttribution } from "@/components/analytics/Beds24IframeAttribution";
 import { PropertyFaqSection } from "@/components/faq/PropertyFaqSection";
 import { CommercialRoomGallery } from "@/components/landing/CommercialRoomGallery";
 import type { RatesPageData } from "@/content/rates";
@@ -422,6 +423,7 @@ export function RatesPage({ data }: RatesPageProps) {
                 loading="lazy"
                 title={data.booking.iframeTitle}
               />
+              <Beds24IframeAttribution />
             </div>
 
             <article className="mx-auto max-w-[920px] px-5 py-8 text-[15px] leading-7 text-stone-600 md:px-8">
