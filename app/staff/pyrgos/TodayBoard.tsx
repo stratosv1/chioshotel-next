@@ -5,6 +5,7 @@ import { useBeds24Sync } from "./useBeds24Sync";
 import type { HousekeepingTask, TodayData, TodayStay } from "@/lib/pyrgos/today";
 import PyrgosNav from "./PyrgosNav";
 import OpenTasksCard from "./OpenTasksCard";
+import StatsCard from "./StatsCard";
 
 type BedSetup = "double" | "twin" | "double_single" | "double_two_singles";
 type Status = HousekeepingTask["status"];
@@ -484,6 +485,7 @@ export default function TodayBoard() {
                 </section>
               </div>
               <OpenTasksCard />
+              <StatsCard />
               <HistoryCard onDone={() => load(day)} />
             </>
           )}

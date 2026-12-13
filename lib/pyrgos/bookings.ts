@@ -10,6 +10,10 @@ import { getSql } from "./store";
 export type PyrgosChannel = "Booking" | "Expedia" | "Airbnb" | "Alexandria" | "Απευθείας";
 
 // Owner, 2026-11-18: Booking.com 15%, Expedia 20% (used when Beds24 has no commission).
+// Bookings that count as real stays for revenue and statistics (owner, 2026-12-13: Beds24 "black"
+// bookings are normal bookings, not blocks).
+export const REVENUE_STATUSES = ["confirmed", "new", "black"] as const;
+
 export const COMMISSION_RATE: Record<PyrgosChannel, number> = {
   Booking: 0.15,
   Expedia: 0.2,
@@ -313,9 +317,11 @@ export async function upsertApiRows(rows: ReturnType<typeof rowFromApi>[]) {
       first_name = coalesce(excluded.first_name, p.first_name), last_name = coalesce(excluded.last_name, p.last_name),
       email = coalesce(excluded.email, p.email), phone = coalesce(excluded.phone, p.phone),
       country = coalesce(excluded.country, p.country), language = coalesce(excluded.language, p.language),
-      price = coalesce(excluded.price, p.price), commission = coalesce(excluded.commission, p.commission),
+      -- A price the owner set himself (price_source 'owner', e.g. the CARME group 2026) is never overwritten.
+      price = case when p.price_source = 'owner' then p.price else coalesce(excluded.price, p.price) end,
+      commission = coalesce(excluded.commission, p.commission),
       booked_at = coalesce(excluded.booked_at, p.booked_at),
-      price_source = case when excluded.price is not null then 'beds24_api' else p.price_source end,
+      price_source = case when p.price_source = 'owner' then p.price_source when excluded.price is not null then 'beds24_api' else p.price_source end,
       notes = coalesce(excluded.notes, p.notes),
       updated_at = now()
     where (p.status, p.channel, p.checkin, p.checkout, p.room_number, p.adults, p.children, p.first_name, p.last_name, p.email,
@@ -323,7 +329,8 @@ export async function upsertApiRows(rows: ReturnType<typeof rowFromApi>[]) {
       is distinct from (excluded.status, excluded.channel, excluded.checkin, excluded.checkout,
         coalesce(excluded.room_number, p.room_number), coalesce(excluded.adults, p.adults), coalesce(excluded.children, p.children),
         coalesce(excluded.first_name, p.first_name), coalesce(excluded.last_name, p.last_name), coalesce(excluded.email, p.email),
-        coalesce(excluded.phone, p.phone), coalesce(excluded.country, p.country), coalesce(excluded.price, p.price),
+        coalesce(excluded.phone, p.phone), coalesce(excluded.country, p.country),
+        case when p.price_source = 'owner' then p.price else coalesce(excluded.price, p.price) end,
         coalesce(excluded.commission, p.commission), coalesce(excluded.booked_at, p.booked_at)) or p.notes is distinct from coalesce(excluded.notes, p.notes)
     returning p.booking_id
   `) as unknown[];
@@ -412,18 +419,18 @@ export type YearSummary = {
   net: number;
 };
 
-/** Per-year totals of real stays (no blocks, no cancellations) for the summary card. */
+/** Per-year totals of real stays (confirmed, new, black; no cancellations) for the summary card. */
 export async function bookingsSummary(): Promise<YearSummary[]> {
   await ensureBookingsTable();
   const rows = (await getSql()`
     select extract(year from checkin)::int as year,
-      count(*) filter (where status in ('confirmed', 'new')) as bookings,
+      count(*) filter (where status in ('confirmed', 'new', 'black')) as bookings,
       count(*) filter (where status = 'cancelled') as cancelled,
-      coalesce(sum(nights) filter (where status in ('confirmed', 'new')), 0) as nights,
-      count(*) filter (where status in ('confirmed', 'new') and price is not null) as priced,
-      coalesce(sum(price) filter (where status in ('confirmed', 'new')), 0) as gross,
+      coalesce(sum(nights) filter (where status in ('confirmed', 'new', 'black')), 0) as nights,
+      count(*) filter (where status in ('confirmed', 'new', 'black') and price is not null) as priced,
+      coalesce(sum(price) filter (where status in ('confirmed', 'new', 'black')), 0) as gross,
       coalesce(sum(price - coalesce(commission, price * case channel when 'Booking' then 0.15 when 'Expedia' then 0.20 else 0 end))
-        filter (where status in ('confirmed', 'new')), 0) as net
+        filter (where status in ('confirmed', 'new', 'black')), 0) as net
     from public.pyrgos_bookings
     group by 1 order by 1
   `) as any[];

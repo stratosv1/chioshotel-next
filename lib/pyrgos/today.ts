@@ -82,7 +82,7 @@ async function getApt11Day(day: string) {
       c.arrival_time, c.arrival_details
     from public.pyrgos_bookings p
     left join public.crm_booking_contacts c on c.booking_id = p.booking_id and c.arrival_saved_at is not null
-    where p.room_number = 11 and p.status in ('confirmed', 'new')
+    where p.room_number = 11 and p.status in ('confirmed', 'new', 'black')
       and p.checkin <= ${day}::date and p.checkout >= ${day}::date
   `) as any[];
   const toStay = (row: any): RoomStay => ({
@@ -147,7 +147,7 @@ export async function getToday(day: string): Promise<TodayData> {
   const seasonPromise = ensureBookingsTable().then(
     () =>
       sql`select channel, price, commission from public.pyrgos_bookings
-        where status in ('confirmed', 'new') and checkin >= ${seasonFrom}::date and checkin < ${seasonTo}::date` as Promise<any[]>,
+        where status in ('confirmed', 'new', 'black') and checkin >= ${seasonFrom}::date and checkin < ${seasonTo}::date` as Promise<any[]>,
   );
   // Upsell charges (control tower charge lines) on season stays, by stay check-in month.
   const upsellPromise = ensureBookingsTable()
@@ -157,7 +157,7 @@ export async function getToday(day: string): Promise<TodayData> {
             case when c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast)' then 'breakfast' else 'marmalade' end as kind
           from public.pyrgos_booking_charges c
           join public.pyrgos_bookings b on b.booking_id = c.booking_id
-          where c.deleted_at is null and b.status in ('confirmed', 'new')
+          where c.deleted_at is null and b.status in ('confirmed', 'new', 'black')
             and b.checkin >= ${seasonFrom}::date and b.checkin < ${seasonTo}::date
             and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast|μαρμελ|Μαρμελ|ΜΑΡΜΕΛ|marmalade)'` as Promise<any[]>,
     )
@@ -168,7 +168,7 @@ export async function getToday(day: string): Promise<TodayData> {
   const aheadPromise = ensureBookingsTable().then(
     () =>
       sql`select channel, price, commission from public.pyrgos_bookings
-        where status in ('confirmed', 'new') and checkin >= ${day}::date` as Promise<any[]>,
+        where status in ('confirmed', 'new', 'black') and checkin >= ${day}::date` as Promise<any[]>,
   );
   const [bookingRows, extras, housekeeping, attention, monthRows, feedRows] = await Promise.all([
     ids.length
@@ -188,7 +188,7 @@ export async function getToday(day: string): Promise<TodayData> {
     ensureBookingsTable().then(
       () =>
         sql`select channel, price, commission from public.pyrgos_bookings
-          where status in ('confirmed', 'new') and to_char(checkin, 'YYYY-MM') = ${month}` as Promise<any[]>,
+          where status in ('confirmed', 'new', 'black') and to_char(checkin, 'YYYY-MM') = ${month}` as Promise<any[]>,
     ),
     // Feed (owner, 2026-11-20): clear new / change / cancel, room number, year, price; up to 40, the board shows 5 and expands.
     ensureBookingsTable().then(

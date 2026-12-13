@@ -62,10 +62,10 @@ const staffLinks = [
     className: styles.performance,
   },
   {
-    href: "/staff/statistics",
+    href: "/staff/pyrgos/#statistika",
     icon: "📈",
     label: "Στατιστικά Voulamandis House",
-    subText: "Αναμενόμενα έσοδα από επόμενα check-in · 2026 έναντι 2025",
+    subText: "Μέσα στο «Σήμερα» · πληρότητα, έσοδα, κανάλια, σύγκριση με πέρσι",
     className: styles.performance,
   },
   {

@@ -1,0 +1,263 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import type { StatsResponse } from "@/lib/pyrgos/stats";
+
+// Στατιστικά σεζόν, embedded in «Σήμερα» (owner, 2026-12-13) — replaces /staff/statistics.
+
+const MONTHS: Record<number, string> = {
+  3: "Μάρτιος", 4: "Απρίλιος", 5: "Μάιος", 6: "Ιούνιος", 7: "Ιούλιος", 8: "Αύγουστος", 9: "Σεπτέμβριος", 10: "Οκτώβριος",
+};
+const euro = (n: number) => new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
+const pct = (n: number) => `${Math.round(n * 100)}%`;
+const int = (n: number) => new Intl.NumberFormat("el-GR").format(n);
+const signedEuro = (n: number) => `${n > 0 ? "+" : n < 0 ? "−" : ""}${euro(Math.abs(n))}`;
+const signed = (n: number, suffix = "") => `${n > 0 ? "+" : n < 0 ? "−" : ""}${int(Math.abs(n))}${suffix}`;
+const roomName = (room: number) => (room === 11 ? "Apt 11" : room >= 8 ? `Διαμ. ${room}` : `Δωμ. ${room}`);
+const date = (day: string) =>
+  new Intl.DateTimeFormat("el-GR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
+const delta = (n: number) => (n > 0 ? "text-[#15803d]" : n < 0 ? "text-[#b91c1c]" : "text-[#5b6b80]");
+
+type Payload = StatsResponse & { ok: boolean; error?: string };
+
+export default function StatsCard() {
+  const [open, setOpen] = useState(false);
+  const [season, setSeason] = useState<number | null>(null);
+  const [data, setData] = useState<Payload | null>(null);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  // Old links to /staff/statistics land on /staff/pyrgos/#statistika with the section open.
+  useEffect(() => {
+    if (window.location.hash === "#statistika") setOpen(true);
+  }, []);
+
+  const load = useCallback(async (wanted: number | null) => {
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch(`/api/staff/pyrgos/stats/${wanted ? `?season=${wanted}` : ""}`, { cache: "no-store" });
+      const json = (await res.json()) as Payload;
+      if (!res.ok || !json.ok) throw new Error(json.error || "Τα στατιστικά δεν φόρτωσαν.");
+      setData(json);
+      setSeason(json.season);
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Τα στατιστικά δεν φόρτωσαν.");
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (open && !data && !loading) load(season);
+  }, [open, data, loading, load, season]);
+
+  const prev = data?.previous ?? null;
+  const t = data?.totals;
+
+  return (
+    <section id="statistika" aria-labelledby="stats-title" className="space-y-4 rounded-2xl border border-[#e3e9f0] bg-white p-5">
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        aria-expanded={open}
+        className="flex w-full items-center justify-between gap-3 text-left"
+      >
+        <h2 id="stats-title" className="text-lg font-black">📊 Στατιστικά σεζόν</h2>
+        <span className="rounded-full bg-[#e9e4fe] px-4 py-2 text-sm font-bold text-[#3b2f8a]">{open ? "Κλείσιμο" : "Άνοιγμα"}</span>
+      </button>
+
+      {open && (
+        <>
+          {data && (
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Σεζόν">
+              {data.seasons.map((year) => (
+                <button
+                  key={year}
+                  type="button"
+                  onClick={() => load(year)}
+                  aria-pressed={year === season}
+                  className={`min-h-10 rounded-full px-4 text-sm font-bold ${
+                    year === season ? "bg-[#5443c9] text-white" : "bg-[#f1f4f8] text-[#334155]"
+                  }`}
+                >
+                  {year}
+                  {year === data.currentSeason ? " · τρέχουσα" : ""}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {error && <p className="rounded-xl bg-[#fff4dc] px-3 py-2 text-sm font-semibold text-[#92400e]">{error}</p>}
+          {loading && <p className="text-sm text-[#5b6b80]">Φόρτωση…</p>}
+
+          {data && t && !loading && (
+            <>
+              {data.pace && (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="rounded-2xl bg-[#5443c9] p-4 text-white">
+                    <div className="text-sm font-semibold opacity-85">Κλεισμένα σήμερα για τη σεζόν {data.season}</div>
+                    <div className="mt-1 text-3xl font-black">{euro(data.pace.now.gross)}</div>
+                    <div className="text-xs opacity-85">
+                      {int(data.pace.now.bookings)} κρατήσεις · {int(data.pace.now.nights)} νύχτες
+                    </div>
+                  </div>
+                  <div className="rounded-2xl bg-[#f1f4f8] p-4 text-[#1f2a3c]">
+                    <div className="text-sm font-semibold text-[#5b6b80]">
+                      Τέτοια μέρα πέρσι ({date(data.pace.lastYearAsOf)}) για το {data.season - 1}
+                    </div>
+                    <div className="mt-1 text-3xl font-black">{euro(data.pace.lastYear.gross)}</div>
+                    <div className="text-xs text-[#5b6b80]">
+                      {int(data.pace.lastYear.bookings)} κρατήσεις · {int(data.pace.lastYear.nights)} νύχτες ·{" "}
+                      <b className={delta(data.pace.now.gross - data.pace.lastYear.gross)}>
+                        φέτος {signedEuro(data.pace.now.gross - data.pace.lastYear.gross)}
+                      </b>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+                <Kpi
+                  label="Πληρότητα σεζόν"
+                  value={pct(t.occupancy)}
+                  note={prev ? `${prev.season}: ${pct(prev.totals.occupancy)}` : `${int(t.nights)} / ${int(t.capacity)} νύχτες`}
+                  diff={prev ? Math.round((t.occupancy - prev.totals.occupancy) * 100) : null}
+                  diffText={(n) => signed(n, " μον.")}
+                />
+                <Kpi
+                  label="Μικτά έσοδα"
+                  value={euro(t.gross)}
+                  note={`καθαρά ${euro(t.net)}${prev ? ` · ${prev.season}: ${euro(prev.totals.gross)}` : ""}`}
+                  diff={prev ? t.gross - prev.totals.gross : null}
+                  diffText={signedEuro}
+                />
+                <Kpi
+                  label="Νύχτες"
+                  value={int(t.nights)}
+                  note={`${int(t.bookings)} κρατήσεις${prev ? ` · ${prev.season}: ${int(prev.totals.nights)}` : ""}`}
+                  diff={prev ? t.nights - prev.totals.nights : null}
+                  diffText={(n) => signed(n)}
+                />
+                <Kpi
+                  label="Μέση τιμή / νύχτα"
+                  value={euro(t.adr)}
+                  note={prev ? `${prev.season}: ${euro(prev.totals.adr)}` : "μόνο κρατήσεις με τιμή"}
+                  diff={prev ? t.adr - prev.totals.adr : null}
+                  diffText={signedEuro}
+                />
+              </div>
+              {t.unpriced > 0 && (
+                <p className="rounded-xl bg-[#fff4dc] px-3 py-2 text-sm font-semibold text-[#92400e]">
+                  {t.unpriced} κρατήσεις χωρίς τιμή: μετράνε στην πληρότητα αλλά όχι στα έσοδα.
+                </p>
+              )}
+
+              <div>
+                <h3 className="mb-2 font-black">Ανά μήνα</h3>
+                <ul className="divide-y divide-[#eef2f6]">
+                  {data.monthly.map((m) => {
+                    const old = prev?.monthly.find((row) => row.month === m.month);
+                    const occ = m.capacity ? m.nights / m.capacity : 0;
+                    return (
+                      <li key={m.month} className="py-2">
+                        <div className="flex items-baseline justify-between gap-3 text-sm">
+                          <span className="font-bold">{MONTHS[m.month]}</span>
+                          <span>
+                            <b>{pct(occ)}</b> · {euro(m.gross)}
+                          </span>
+                        </div>
+                        <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#e9e4fe]">
+                          <div className="h-2 rounded-full bg-[#5443c9]" style={{ width: `${Math.min(100, occ * 100)}%` }} />
+                        </div>
+                        {old && (
+                          <div className="mt-1 text-xs text-[#5b6b80]">
+                            {prev?.season}: {pct(old.capacity ? old.nights / old.capacity : 0)} · {euro(old.gross)}
+                          </div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <div>
+                <h3 className="mb-2 font-black">Ανά δωμάτιο</h3>
+                <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+                  {[...data.roomStats]
+                    .sort((a, b) => b.gross - a.gross)
+                    .map((r) => {
+                      const old = prev?.roomStats.find((row) => row.room === r.room);
+                      return (
+                        <div key={r.room} className="rounded-xl border border-[#e3e9f0] p-3">
+                          <div className="text-xs font-bold text-[#5b6b80]">{roomName(r.room)}</div>
+                          <div className="text-xl font-black">{euro(r.gross)}</div>
+                          <div className="text-xs text-[#5b6b80]">
+                            {pct(r.capacity ? r.nights / r.capacity : 0)} · {r.nights} νύχτες
+                            {old ? ` · ${prev?.season}: ${euro(old.gross)}` : ""}
+                          </div>
+                        </div>
+                      );
+                    })}
+                </div>
+              </div>
+
+              <div>
+                <h3 className="mb-2 font-black">Κανάλια</h3>
+                <ul className="divide-y divide-[#eef2f6] text-sm">
+                  {data.channels.map((c) => (
+                    <li key={c.channel} className="flex items-baseline justify-between gap-3 py-2">
+                      <span>
+                        <b>{c.channel}</b>
+                        <span className="text-xs text-[#5b6b80]"> · {c.bookings} κρατήσεις · {c.nights} νύχτες</span>
+                      </span>
+                      <span className="text-right">
+                        <b>{euro(c.gross)}</b>
+                        <span className="block text-xs text-[#5b6b80]">
+                          {t.gross ? pct(c.gross / t.gross) : "0%"} · καθαρά {euro(c.net)}
+                        </span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <p className="text-xs leading-5 text-[#5b6b80]">
+                Σεζόν 1 Μαρτίου–31 Οκτωβρίου. Νύχτες και έσοδα μετριούνται ανά βράδυ μέσα στη σεζόν. Μετράνε κρατήσεις Confirmed, New
+                και Black, όχι αιτήματα και ακυρώσεις. Καθαρά = μετά την προμήθεια Booking 15% / Expedia 20%.{" "}
+                {data.source === "report"
+                  ? "Το 2025 βγαίνει από το τελευταίο report πληρωμών του Beds24 (10 δωμάτια, όλες οι χρεώσεις)."
+                  : "Από ζωντανά δεδομένα του Πύργου, 11 μονάδες μαζί με το Apt 11."}
+                {prev?.source === "report" ? " Η σύγκριση με το 2025 είναι από το report του Beds24, που μετράει όλες τις χρεώσεις." : ""}
+                {data.pace ? " «Τέτοια μέρα πέρσι» = όσες κρατήσεις είχαν γίνει ως εκείνη την ημερομηνία και δεν ακυρώθηκαν." : ""}
+              </p>
+            </>
+          )}
+        </>
+      )}
+    </section>
+  );
+}
+
+function Kpi({
+  label,
+  value,
+  note,
+  diff,
+  diffText,
+}: {
+  label: string;
+  value: string;
+  note: string;
+  diff: number | null;
+  diffText: (n: number) => string;
+}) {
+  return (
+    <div className="rounded-2xl bg-[#f6f4ff] p-4 text-[#1f2a3c]">
+      <div className="text-sm font-semibold text-[#5b6b80]">{label}</div>
+      <div className="mt-1 text-2xl font-black">{value}</div>
+      {diff !== null && <div className={`text-xs font-bold ${delta(diff)}`}>{diffText(diff)}</div>}
+      <div className="text-xs text-[#5b6b80]">{note}</div>
+    </div>
+  );
+}
