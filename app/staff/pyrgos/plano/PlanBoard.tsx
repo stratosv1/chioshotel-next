@@ -1721,7 +1721,9 @@ type GuestProfile = {
   timeline: { at: string; channel: string; direction: "in" | "out"; title: string; body: string; status: string }[];
 };
 
-const MAPS = "https://www.google.com/maps/place/Voulamandis+House";
+// Our own directions page: Google Maps alone can route guests through a lane too narrow for cars
+// (same advice as the Beds24 WhatsApp instructions; audit 2026-12-12).
+const DIRECTIONS = { el: "https://chioshotel.gr/el/pre-arrival/", en: "https://chioshotel.gr/pre-arrival/" };
 
 function templates(lang: "el" | "en" | "tr", name: string, checkin: string) {
   const first = (name || "").split(" ")[0];
@@ -1729,14 +1731,14 @@ function templates(lang: "el" | "en" | "tr", name: string, checkin: string) {
     return [
       { label: "Ώρα άφιξης", text: `Γεια σας ${first}, ευχαριστούμε για την κράτηση στο Voulamandis House! Τι ώρα περίπου θα φτάσετε στις ${dm(checkin)}; Το check-in είναι από τις 14:00.` },
       { label: "Προσωπικό email", text: `Γεια σας ${first}, μπορείτε να μας στείλετε το προσωπικό σας email για να σας στείλουμε την επιβεβαίωση και πληροφορίες για τη διαμονή σας;` },
-      { label: "Οδηγίες", text: `Γεια σας ${first}, η τοποθεσία μας στον χάρτη: ${MAPS} . Για οτιδήποτε χρειαστείτε είμαστε εδώ. Voulamandis House` },
+      { label: "Οδηγίες", text: `Γεια σας ${first}, για να φτάσετε εύκολα, ακολουθήστε τις οδηγίες μας: ${DIRECTIONS.el} (το Google Maps μερικές φορές οδηγεί από δρόμο πολύ στενό για αυτοκίνητα). Για οτιδήποτε χρειαστείτε είμαστε εδώ. Voulamandis House` },
       { label: "Ευχαριστώ", text: `Ευχαριστούμε πολύ ${first}! Σας περιμένουμε. Voulamandis House` },
     ];
   }
   return [
     { label: "Ώρα άφιξης", text: `Hello ${first}, thank you for booking Voulamandis House! Around what time will you arrive on ${dm(checkin)}? Check-in is from 14:00.` },
     { label: "Προσωπικό email", text: `Hello ${first}, could you send us your personal email so we can send you the confirmation and information about your stay?` },
-    { label: "Οδηγίες", text: `Hello ${first}, here is our location: ${MAPS} . We are here for anything you need. Voulamandis House` },
+    { label: "Οδηγίες", text: `Hello ${first}, for an easy arrival please follow our directions: ${DIRECTIONS.en} (Google Maps sometimes uses a lane that is too narrow for cars). We are here for anything you need. Voulamandis House` },
     { label: "Ευχαριστώ", text: `Thank you ${first}! We look forward to welcoming you. Voulamandis House` },
   ];
 }

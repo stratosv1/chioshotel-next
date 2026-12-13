@@ -70,7 +70,8 @@ function preArrivalUrl(language: EmailLanguage, ctx: EmailContext) {
   const query = params.toString();
   return `${SITE_URL}${language === "en" ? "" : `/${language}`}/pre-arrival/${query ? `?${query}` : ""}`;
 }
-const WELCOME_URL = `${SITE_URL}/welcome/`;
+// Stay guide in the guest's language, like the Beds24 welcome email (audit 2026-12-12).
+const welcomeUrl = (language: EmailLanguage) => `${SITE_URL}${language === "en" ? "" : `/${language}`}/welcome/`;
 const AI_URL = `${SITE_URL}/ai-assistant/`;
 const BREAKFAST_IMAGE = `${SITE_URL}/images/welcome/voulamandis-breakfast.jpg`;
 
@@ -225,11 +226,11 @@ function entries(language: EmailLanguage, ctx: EmailContext): Record<EmailType, 
     }[language],
     welcome: {
       en: { subject: "Welcome to Voulamandis House", eyebrow: "Today is the day", heading: "Welcome to Voulamandis House", preheader: "Everything you need for your stay, in one place.",
-        body: p(`Dear ${full},`) + p("Welcome to our family accommodation. Michalis, Stratos and Angeliki are here to help in any way, and will be happy to give you any information you need for a pleasant stay and an interesting exploration of Chios.") + p("Please take 2 minutes to read our stay guide, with all the useful information for your stay.") + button(WELCOME_URL, "Open your stay guide") },
+        body: p(`Dear ${full},`) + p("Welcome to our family accommodation. Michalis, Stratos and Angeliki are here to help in any way, and will be happy to give you any information you need for a pleasant stay and an interesting exploration of Chios.") + p("Please take 2 minutes to read our stay guide, with all the useful information for your stay.") + button(welcomeUrl("en"), "Open your stay guide") },
       el: { subject: "Καλώς ήρθατε στο Voulamandis House", eyebrow: "Η μέρα έφτασε", heading: "Καλώς ήρθατε στο Voulamandis House", preheader: "Όλα όσα χρειάζεστε για τη διαμονή σας, σε ένα σημείο.",
-        body: p(`Αγαπητέ/ή ${full},`) + p("Καλώς ήρθατε στο οικογενειακό μας κατάλυμα. Ο Μιχάλης, ο Στράτος και η Αγγελική είναι εδώ για ό,τι χρειαστείτε και θα χαρούν να σας δώσουν κάθε πληροφορία για μια ευχάριστη διαμονή και μια ενδιαφέρουσα εξερεύνηση της Χίου.") + p("Αφιερώστε 2 λεπτά στον οδηγό διαμονής μας, με όλες τις χρήσιμες πληροφορίες για τη διαμονή σας.") + button(WELCOME_URL, "Ανοίξτε τον οδηγό διαμονής") },
+        body: p(`Αγαπητέ/ή ${full},`) + p("Καλώς ήρθατε στο οικογενειακό μας κατάλυμα. Ο Μιχάλης, ο Στράτος και η Αγγελική είναι εδώ για ό,τι χρειαστείτε και θα χαρούν να σας δώσουν κάθε πληροφορία για μια ευχάριστη διαμονή και μια ενδιαφέρουσα εξερεύνηση της Χίου.") + p("Αφιερώστε 2 λεπτά στον οδηγό διαμονής μας, με όλες τις χρήσιμες πληροφορίες για τη διαμονή σας.") + button(welcomeUrl("el"), "Ανοίξτε τον οδηγό διαμονής") },
       tr: { subject: "Voulamandis House’a hoş geldiniz", eyebrow: "Beklenen gün geldi", heading: "Voulamandis House’a hoş geldiniz", preheader: "Konaklamanız için ihtiyacınız olan her şey tek bir yerde.",
-        body: p(`Sevgili ${full},`) + p("Aile işletmemize hoş geldiniz. Michalis, Stratos ve Angeliki her konuda yardımcı olmak için burada ve keyifli bir konaklama ile Sakız Adası’nı keşfetmeniz için ihtiyacınız olan bilgileri memnuniyetle paylaşacak.") + p("Lütfen konaklamanız için tüm faydalı bilgileri içeren rehberimize 2 dakikanızı ayırın.") + button(WELCOME_URL, "Konaklama rehberini açın") },
+        body: p(`Sevgili ${full},`) + p("Aile işletmemize hoş geldiniz. Michalis, Stratos ve Angeliki her konuda yardımcı olmak için burada ve keyifli bir konaklama ile Sakız Adası’nı keşfetmeniz için ihtiyacınız olan bilgileri memnuniyetle paylaşacak.") + p("Lütfen konaklamanız için tüm faydalı bilgileri içeren rehberimize 2 dakikanızı ayırın.") + button(welcomeUrl("tr"), "Konaklama rehberini açın") },
     }[language],
     daily: {
       en: { subject: "Today in Chios: our suggestion", eyebrow: "Your day in Chios", heading: `Good morning ${ctx.firstName}`.trim(), preheader: "A day plan based on today’s weather and sea.", body: dailyBody("en", ctx) },

@@ -7,7 +7,8 @@ export type EmailLanguage = "el" | "en" | "tr";
 export const SITE_URL = "https://chioshotel.gr";
 export const RESERVATIONS_EMAIL = "vhouse.reservations@gmail.com";
 export const WHATSAPP_URL = "https://wa.me/306944474226";
-export const MAPS_URL = "https://www.google.com/maps/place/Voulamandis+House";
+// The Google Business listing itself (name, photos, reviews); the old /place/ link opened a bare pin (audit 2026-12-12).
+export const MAPS_URL = "https://www.google.com/maps?cid=17744350448758931651";
 const HERO_IMAGE = `${SITE_URL}/images/voulamandis-house-og.jpg`;
 
 const INK = "#1d2b25";

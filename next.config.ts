@@ -1079,6 +1079,12 @@ const legacyRedirects = [
         "permanent":  true
     },
     {
+        // Old WordPress arrival instructions, still linked from the Greek Beds24 WhatsApp message (audit 2026-12-12).
+        "source":  "/el/odigies-2-2",
+        "destination":  "/el/pre-arrival/",
+        "permanent":  true
+    },
+    {
         "source":  "/chios-ai-chatbox",
         "destination":  "/chios-island/",
         "permanent":  true
