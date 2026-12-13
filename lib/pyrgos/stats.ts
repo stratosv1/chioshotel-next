@@ -61,6 +61,8 @@ type Stay = {
   commission: number | null;
   channel: string;
   bookedAt: string | null;
+  /** Athens date the booking was cancelled (only for cancelled bookings, known since 2026-12-13). */
+  cancelledAt?: string | null;
 };
 
 const iso = (d: Date) => d.toISOString().slice(0, 10);
@@ -157,16 +159,19 @@ function build(season: number, source: "live" | "report", roomCount: number, sta
   };
 }
 
-async function liveStays(season: number): Promise<Stay[]> {
+async function liveStays(season: number, withCancelled = false): Promise<Stay[]> {
   await ensureBookingsTable();
+  const statuses = withCancelled ? [...REVENUE_STATUSES, "cancelled"] : [...REVENUE_STATUSES];
   const rows = (await getSql()`
     select room_number, to_char(checkin, 'YYYY-MM-DD') as checkin, to_char(checkout, 'YYYY-MM-DD') as checkout,
-      nights, price, commission, channel, to_char(booked_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as booked_at
+      nights, price, commission, channel, to_char(booked_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as booked_at,
+      status, to_char(cancelled_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as cancelled_at
     from public.pyrgos_bookings
-    where status = any(${REVENUE_STATUSES as unknown as string[]}::text[]) and room_number is not null
+    where status = any(${statuses}::text[]) and room_number is not null
       and checkin < ${`${season}-11-01`}::date and checkout > ${`${season}-03-01`}::date
   `) as any[];
   return rows.map((row) => ({
+    cancelledAt: row.status === "cancelled" ? (row.cancelled_at ?? "unknown") : null,
     room: Number(row.room_number),
     checkin: row.checkin,
     checkout: row.checkout,
@@ -221,12 +226,19 @@ async function seasonStats(season: number) {
     return stays.length ? { stats: build(season, "report", 10, stays), stays } : null;
   }
   if (season < FIRST_LIVE_SEASON) return null;
-  const stays = await liveStays(season);
-  return { stats: build(season, "live", 11, stays), stays };
+  const all = await liveStays(season, true);
+  return { stats: build(season, "live", 11, all.filter((s) => !s.cancelledAt)), stays: all };
 }
 
+/**
+ * What was on the books on `asOf`: booked by that day and not cancelled by that day. A booking
+ * cancelled later still counts (it was on the books then). Cancellations from before 2026-12-13
+ * have no date ("unknown") and are left out, as before.
+ */
 function paceTotals(stays: Stay[], season: number, asOf: string) {
-  const booked = stays.filter((s) => s.bookedAt !== null && s.bookedAt <= asOf);
+  const booked = stays.filter(
+    (s) => s.bookedAt !== null && s.bookedAt <= asOf && (!s.cancelledAt || (s.cancelledAt !== "unknown" && s.cancelledAt > asOf)),
+  );
   const stats = build(season, "live", 11, booked);
   return { bookings: stats.totals.bookings, nights: stats.totals.nights, gross: stats.totals.gross };
 }

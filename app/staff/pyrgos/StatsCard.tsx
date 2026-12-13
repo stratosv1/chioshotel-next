@@ -94,25 +94,26 @@ export default function StatsCard() {
           {data && t && !loading && (
             <>
               {data.pace && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl bg-[#5443c9] p-4 text-white">
-                    <div className="text-sm font-semibold opacity-85">Κλεισμένα σήμερα για τη σεζόν {data.season}</div>
-                    <div className="mt-1 text-3xl font-black">{euro(data.pace.now.gross)}</div>
-                    <div className="text-xs opacity-85">
-                      {int(data.pace.now.bookings)} κρατήσεις · {int(data.pace.now.nights)} νύχτες
-                    </div>
-                  </div>
-                  <div className="rounded-2xl bg-[#f1f4f8] p-4 text-[#1f2a3c]">
-                    <div className="text-sm font-semibold text-[#5b6b80]">
-                      Τέτοια μέρα πέρσι ({date(data.pace.lastYearAsOf)}) για το {data.season - 1}
-                    </div>
-                    <div className="mt-1 text-3xl font-black">{euro(data.pace.lastYear.gross)}</div>
-                    <div className="text-xs text-[#5b6b80]">
-                      {int(data.pace.lastYear.bookings)} κρατήσεις · {int(data.pace.lastYear.nights)} νύχτες ·{" "}
-                      <b className={delta(data.pace.now.gross - data.pace.lastYear.gross)}>
-                        φέτος {signedEuro(data.pace.now.gross - data.pace.lastYear.gross)}
-                      </b>
-                    </div>
+                <div className="rounded-2xl border-2 border-[#5443c9] p-4">
+                  <h3 className="font-black">Πώς πάω για τη σεζόν {data.season}</h3>
+                  <p className="text-xs text-[#5b6b80]">
+                    Σήμερα ({date(data.pace.asOf)}) έναντι τέτοια μέρα πέρσι ({date(data.pace.lastYearAsOf)}) για τη σεζόν {data.season - 1}
+                  </p>
+                  <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                    {(
+                      [
+                        ["Κρατήσεις", data.pace.now.bookings, data.pace.lastYear.bookings, (n: number) => int(n), (n: number) => signed(n)],
+                        ["Νύχτες", data.pace.now.nights, data.pace.lastYear.nights, (n: number) => int(n), (n: number) => signed(n)],
+                        ["Έσοδα", data.pace.now.gross, data.pace.lastYear.gross, euro, signedEuro],
+                      ] as [string, number, number, (n: number) => string, (n: number) => string][]
+                    ).map(([label, now, last, fmt, diffFmt]) => (
+                      <div key={label} className="rounded-xl bg-[#f6f4ff] px-2 py-3">
+                        <div className="text-xs font-bold text-[#5b6b80]">{label}</div>
+                        <div className="text-2xl font-black text-[#3b2f8a]">{fmt(now)}</div>
+                        <div className="text-xs text-[#5b6b80]">πέρσι {fmt(last)}</div>
+                        <div className={`text-sm font-bold ${delta(now - last)}`}>{diffFmt(now - last)}</div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               )}
@@ -229,7 +230,7 @@ export default function StatsCard() {
                   ? "Το 2025 βγαίνει από το τελευταίο report πληρωμών του Beds24 (10 δωμάτια, όλες οι χρεώσεις)."
                   : "Από ζωντανά δεδομένα του Πύργου, 11 μονάδες μαζί με το Apt 11."}
                 {prev?.source === "report" ? " Η σύγκριση με το 2025 είναι από το report του Beds24, που μετράει όλες τις χρεώσεις." : ""}
-                {data.pace ? " «Τέτοια μέρα πέρσι» = όσες κρατήσεις είχαν γίνει ως εκείνη την ημερομηνία και δεν ακυρώθηκαν." : ""}
+                {data.pace ? " «Πώς πάω» = όσες κρατήσεις υπήρχαν εκείνη τη μέρα (μετράνε και όσες ακυρώθηκαν αργότερα· οι ακυρώσεις πριν τις 13/12/2026 δεν έχουν ημερομηνία και δεν μετράνε). Τα έσοδα μετράνε μόνο κρατήσεις με τιμή." : ""}
               </p>
             </>
           )}

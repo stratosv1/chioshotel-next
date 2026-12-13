@@ -333,7 +333,7 @@ export async function cancelBooking(body: any) {
         502,
       );
     }
-    await getSql()`update public.pyrgos_bookings set status = 'cancelled', updated_at = now() where booking_id = ${b.id}`;
+    await getSql()`update public.pyrgos_bookings set status = 'cancelled', cancelled_at = now(), updated_at = now() where booking_id = ${b.id}`;
     await logHistory(b.id, "Ακύρωση", `${roomLabel(b.room)} · ${b.checkin}–${b.checkout}${isMaster ? " · όλο το group" : ""}`, "ok");
     await closeHold(b.id, "cancelled");
     done.push(b.id);

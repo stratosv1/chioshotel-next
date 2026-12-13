@@ -93,6 +93,11 @@ export async function ensureBookingsTable() {
   const cols = (await sql`select 1 from information_schema.columns
     where table_schema = 'public' and table_name = 'pyrgos_bookings' and column_name = 'notes'`) as unknown[];
   if (!cols.length) await sql`alter table public.pyrgos_bookings add column if not exists notes text`;
+  // Added 2026-12-13 for «Τέτοια μέρα πέρσι»: when a booking was cancelled, so last year's
+  // comparison can still count bookings that were on the books that day and were cancelled later.
+  const cancelCol = (await sql`select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'pyrgos_bookings' and column_name = 'cancelled_at'`) as unknown[];
+  if (!cancelCol.length) await sql`alter table public.pyrgos_bookings add column if not exists cancelled_at timestamptz`;
   ready = true;
 }
 
@@ -170,6 +175,8 @@ export async function importFromLocal(fromDate = "2025-01-01", toDate = "2028-12
     on conflict (booking_id) do update set
       master_id = coalesce(excluded.master_id, p.master_id),
       status = excluded.status,
+      cancelled_at = case when excluded.status = 'cancelled' and p.status <> 'cancelled' then now()
+        when excluded.status <> 'cancelled' then null else p.cancelled_at end,
       referer = coalesce(excluded.referer, p.referer),
       channel = case when excluded.referer is not null then excluded.channel else p.channel end,
       room_number = coalesce(excluded.room_number, p.room_number),
@@ -328,6 +335,8 @@ export async function upsertApiRows(rows: ReturnType<typeof rowFromApi>[]) {
     on conflict (booking_id) do update set
       master_id = coalesce(excluded.master_id, p.master_id),
       status = excluded.status, channel = excluded.channel, referer = coalesce(excluded.referer, p.referer),
+      cancelled_at = case when excluded.status = 'cancelled' and p.status <> 'cancelled' then now()
+        when excluded.status <> 'cancelled' then null else p.cancelled_at end,
       room_number = coalesce(excluded.room_number, p.room_number),
       checkin = excluded.checkin, checkout = excluded.checkout, nights = excluded.nights,
       adults = coalesce(excluded.adults, p.adults), children = coalesce(excluded.children, p.children),
