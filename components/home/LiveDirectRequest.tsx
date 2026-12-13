@@ -33,6 +33,7 @@ import {
   liveRequestLocale,
   type LiveRequestLocale,
 } from "@/components/home/LiveDirectRequestFrame";
+import { MessageCircle, User } from "lucide-react";
 
 type LastMinuteData = HomePageData["lastMinute"];
 type NightInfo = NonNullable<ReturnType<typeof getNightInfo>>;
@@ -447,6 +448,17 @@ function localizeRoomType(value: string, copy: (typeof LIVE_REQUEST_COPY)[LiveRe
   return copy.roomTypes[value] || value;
 }
 
+function BadgeText({ value }: { value: string }) {
+  const guests = value.match(/^👤\s*(.*)$/u);
+  if (!guests) return <>{value}</>;
+  return (
+    <span className="inline-flex items-center gap-1">
+      <User aria-hidden="true" width={13} height={13} strokeWidth={2} />
+      {guests[1]}
+    </span>
+  );
+}
+
 function localizeBadge(value: string, copy: (typeof LIVE_REQUEST_COPY)[LiveRequestLocale]) {
   if (/^👤×\d+/.test(value)) return value;
   return copy.badges[value] || value;
@@ -598,7 +610,7 @@ function RoomCard({
         </span>
         <span className="mt-auto flex flex-nowrap gap-1.5 overflow-hidden pt-2">
           {featureBadges.map((badge) => (
-            <span key={badge} className="inline-flex flex-none items-center whitespace-nowrap rounded-md bg-stone-100/90 px-2 py-1 text-[12px] font-bold leading-4 text-stone-700 ring-1 ring-stone-200">{badge}</span>
+            <span key={badge} className="inline-flex flex-none items-center whitespace-nowrap rounded-md bg-stone-100/90 px-2 py-1 text-[12px] font-bold leading-4 text-stone-700 ring-1 ring-stone-200"><BadgeText value={badge} /></span>
           ))}
         </span>
       </span>
@@ -933,7 +945,7 @@ export function LiveDirectRequest({ data, canonicalPath }: { data: LastMinuteDat
             guestsControl={
               <select value={guests} onChange={(event) => setGuests(Number(event.target.value))} className={GUESTS_SELECT_CLASS}>
                 {data.widget.guestButtons.map((button) => (
-                  <option key={button.value} value={button.value}>{button.label}</option>
+                  <option key={button.value} value={button.value}>{button.label.replace(/^👤\s*×?\s*/u, "")}</option>
                 ))}
               </select>
             }
@@ -999,7 +1011,7 @@ export function LiveDirectRequest({ data, canonicalPath }: { data: LastMinuteDat
                     <p className="mt-0.5 font-bold text-amber-800">{localizeRoomType(selectedRoom.type, copy)}</p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
                       {selectedRoom.featureBadges.map((badge) => (
-                        <span key={badge} className="rounded-md bg-stone-100/90 px-2.5 py-1 text-[12px] font-bold text-stone-700 ring-1 ring-stone-200">{localizeBadge(badge, copy)}</span>
+                        <span key={badge} className="rounded-md bg-stone-100/90 px-2.5 py-1 text-[12px] font-bold text-stone-700 ring-1 ring-stone-200"><BadgeText value={localizeBadge(badge, copy)} /></span>
                       ))}
                     </div>
                     <p className="mt-2 line-clamp-1 max-w-2xl text-sm leading-6 text-stone-600">{copy.selectedText}</p>
@@ -1045,7 +1057,7 @@ export function LiveDirectRequest({ data, canonicalPath }: { data: LastMinuteDat
 
               <div className="mt-3 grid grid-cols-2 gap-2">
                 <a href={requestHref} target="_blank" rel="noopener noreferrer" className="col-span-2 flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#17351f] px-4 text-center text-[13px] font-black uppercase leading-tight tracking-[0.06em] !text-white shadow-md shadow-emerald-950/15 transition hover:-translate-y-0.5 hover:bg-[#224d2d] md:col-span-1">
-                  <span aria-hidden="true">💬</span>{copy.whatsapp}
+                  <MessageCircle aria-hidden="true" width={16} height={16} strokeWidth={1.8} />{copy.whatsapp}
                 </a>
                 <a href={smsHref} className="flex min-h-12 items-center justify-center rounded-xl border border-emerald-700/30 bg-white px-3 text-center text-[13px] font-black uppercase leading-tight tracking-[0.06em] !text-emerald-800 transition hover:bg-emerald-50 md:hidden">{copy.sms}</a>
                 <button

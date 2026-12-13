@@ -78,13 +78,13 @@ export function MobileStickyContact({ call, chat, heroId = "home-hero" }: Mobile
       <div className="grid grid-cols-2 gap-3">
         <a
           href={call.href}
-          className="inline-flex min-h-12 items-center justify-center break-words rounded-full border border-amber-900/15 bg-white px-5 text-sm font-black uppercase tracking-[0.08em] text-stone-800 shadow-md transition hover:-translate-y-0.5 hover:bg-amber-50"
+          className="inline-flex min-h-12 items-center justify-center break-words rounded-full border border-amber-900/15 bg-white px-5 text-sm font-semibold text-stone-800 shadow-md transition hover:-translate-y-0.5 hover:bg-amber-50"
         >
           {call.label}
         </a>
         <a
           href={chatHref}
-          className="break-words inline-flex min-h-12 items-center justify-center rounded-full bg-green-600 px-6 text-sm font-black uppercase tracking-[0.08em] text-white shadow-lg shadow-green-900/20 transition hover:-translate-y-0.5 hover:bg-green-700"
+          className="break-words inline-flex min-h-12 items-center justify-center rounded-full bg-green-600 px-6 text-sm font-semibold text-white shadow-lg shadow-green-900/20 transition hover:-translate-y-0.5 hover:bg-green-700"
         >
           {chat.label}
         </a>

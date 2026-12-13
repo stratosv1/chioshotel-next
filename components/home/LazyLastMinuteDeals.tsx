@@ -100,7 +100,7 @@ export function LazyLastMinuteDeals({
               guestsControl={
                 <select disabled value={2} className={GUESTS_SELECT_CLASS} aria-hidden="true" tabIndex={-1} onChange={() => undefined}>
                   {weeklyData.widget.guestButtons.map((button) => (
-                    <option key={button.value} value={button.value}>{button.label}</option>
+                    <option key={button.value} value={button.value}>{button.label.replace(/^👤\s*×?\s*/u, "")}</option>
                   ))}
                 </select>
               }

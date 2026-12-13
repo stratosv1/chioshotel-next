@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Zap } from "lucide-react";
 import { MarkerText } from "@/components/effects/MarkerText";
 import { roomFinderHrefForLanguage } from "@/lib/room-finder-cta-routing";
 
@@ -54,7 +55,7 @@ export function LiveDirectHeader({
   return (
     <>
       <div className="mb-4 flex justify-center rounded-full bg-amber-100/90 px-4 py-2.5 text-[11px] font-black uppercase tracking-[0.15em] text-amber-800 ring-1 ring-amber-900/10 md:inline-flex md:justify-start">
-        <span className="mr-2" aria-hidden="true">⚡</span>
+        <span className="mr-2 inline-flex" aria-hidden="true"><Zap width={14} height={14} strokeWidth={1.8} /></span>
         {copy.pill}
       </div>
       <div className="grid gap-4 xl:grid-cols-[1fr_250px] xl:items-end">

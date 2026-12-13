@@ -1,5 +1,6 @@
 import type { HomePageData } from "@/content/home";
 import { HomePageTailwind } from "@/components/home/HomePageTailwind";
+import { withoutEmoji } from "@/components/home/HomeLineIcon";
 
 type HomePageTailwindV3Props = {
   data: HomePageData;
@@ -220,7 +221,7 @@ export function HomePageTailwindV3({ data }: HomePageTailwindV3Props) {
         },
       }
     : data;
-  const renderedData = localizeInheritedCopy(dataWithAccommodationLink);
+  const renderedData = withoutEmoji(localizeInheritedCopy(dataWithAccommodationLink));
 
   return <HomePageTailwind data={renderedData} />;
 }
