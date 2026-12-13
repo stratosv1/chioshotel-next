@@ -18,6 +18,10 @@ const diffDays = (a: string, b: string) => Math.round((Date.parse(`${b}T12:00:00
 const WD = ["Κυρ", "Δευ", "Τρί", "Τετ", "Πέμ", "Παρ", "Σάβ"];
 const wd = (iso: string) => WD[new Date(`${iso}T12:00:00Z`).getUTCDay()];
 const dm = (iso: string) => `${Number(iso.slice(8, 10))}/${Number(iso.slice(5, 7))}`;
+const MONTHS_SHORT = ["Ιαν", "Φεβ", "Μαρ", "Απρ", "Μαΐ", "Ιουν", "Ιουλ", "Αυγ", "Σεπ", "Οκτ", "Νοε", "Δεκ"];
+// Day, month name and year, so a wrong month/year is obvious before saving (owner, 2026-12-13:
+// a March group went in as December because «13/12» looked like the right day).
+const dmy = (iso: string) => (iso ? `${wd(iso)} ${Number(iso.slice(8, 10))} ${MONTHS_SHORT[Number(iso.slice(5, 7)) - 1]} ${iso.slice(0, 4)}` : "—");
 const euro = (n: number | null | undefined) =>
   n === null || n === undefined ? "—" : new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", maximumFractionDigits: 2 }).format(n);
 const roomLabel = (n: number | null) => roomByNumber(n)?.label ?? "χωρίς δωμάτιο";
@@ -576,7 +580,7 @@ export default function PlanBoard() {
               </button>
               {syncInfo && <span className="text-xs font-semibold text-[#5b6b80]">{syncInfo}</span>}
               <button type="button" onClick={() => newOffer(1, today, addDays(today, 3))} title="Προσφορά δωματίου για τη σελίδα Προσφορών (WhatsApp)" className="h-10 rounded-full bg-[#fef3c7] px-4 text-sm font-bold text-[#92400e]">+ Προσφορά</button>
-              <button type="button" onClick={() => setNewBooking({ room: 0, checkin: today })} className="h-10 rounded-full bg-[#e9e4fe] px-4 text-sm font-bold text-[#3b2f8a]">+ Νέα κράτηση</button>
+              <button type="button" onClick={() => setNewBooking({ room: 0, checkin: month && `${month}-01` > today ? `${month}-01` : !month && start > today ? start : today })} className="h-10 rounded-full bg-[#e9e4fe] px-4 text-sm font-bold text-[#3b2f8a]">+ Νέα κράτηση</button>
             </div>
           </header>
 
@@ -1092,6 +1096,8 @@ function BookingPanel({
   const [data, setData] = useState<{ booking: PlanBooking; history: any[]; group: { id: string; room: number }[]; initial: any } | null>(null);
   const [error, setError] = useState("");
   const [form, setForm] = useState<any>(null);
+  // Group bookings: apply dates / people / guest details to every room of the group at once (owner, 2026-12-13).
+  const [applyGroup, setApplyGroup] = useState(true);
   // Must stay above the early return below — hooks after it crash the panel (React #310).
   const [sendingConfirmation, setSendingConfirmation] = useState(false);
   // «🔔 Υπενθύμιση» form, opened from the top-right button (owner, 2026-12-04).
@@ -1254,11 +1260,20 @@ function BookingPanel({
   const dirty = stayDirty || moneyDirty || bedsDirty || arrivalDirty;
   dirtyRef.current = dirty;
   const roomWarning = Number(form.room) !== b.room ? categoryWarning(b, Number(form.room)) : undefined;
+  const groupOthers = data.group.filter((g) => g.id !== b.id);
+  // What can be copied to the rest of the group: everything in «stay» except the room.
+  const groupPatch: Record<string, unknown> = {};
+  if (form.checkin !== b.checkin || form.checkout !== b.checkout) Object.assign(groupPatch, { checkin: form.checkin, checkout: form.checkout });
+  if (Number(form.adults) !== Number(initial.adults) || Number(form.children) !== Number(initial.children)) Object.assign(groupPatch, { adults: Number(form.adults), children: Number(form.children) });
+  if (form.firstName !== initial.firstName || form.lastName !== initial.lastName) Object.assign(groupPatch, { firstName: form.firstName, lastName: form.lastName });
+  if (form.email !== initial.email) groupPatch.email = form.email;
+  if (form.phone !== initial.phone) groupPatch.phone = form.phone;
+  const groupApplies = applyGroup && groupOthers.length > 0 && Object.keys(groupPatch).length > 0;
 
   function changeLines() {
     const lines: string[] = [];
     if (Number(form.room) !== b.room) lines.push(`Δωμάτιο: ${roomLabel(b.room)} → ${roomLabel(Number(form.room))}`);
-    if (form.checkin !== b.checkin || form.checkout !== b.checkout) lines.push(`Ημερομηνίες: ${dm(b.checkin)}–${dm(b.checkout)} → ${dm(form.checkin)}–${dm(form.checkout)}`);
+    if (form.checkin !== b.checkin || form.checkout !== b.checkout) lines.push(`Ημερομηνίες: ${dmy(b.checkin)} – ${dmy(b.checkout)} → ${dmy(form.checkin)} – ${dmy(form.checkout)}`);
     if (Number(form.adults) !== Number(initial.adults) || Number(form.children) !== Number(initial.children)) lines.push(`Άτομα: ${people(b)} → ${Number(form.children) ? `${form.adults}+${form.children}` : form.adults}`);
     if (form.firstName !== initial.firstName || form.lastName !== initial.lastName) lines.push(`Όνομα: ${form.firstName} ${form.lastName}`);
     if (form.email !== initial.email) lines.push(`Email: ${form.email || "—"}`);
@@ -1279,7 +1294,11 @@ function BookingPanel({
     if (!dirty) return;
     setConfirm({
       title: "Αποθήκευση αλλαγών",
-      lines: [...changeLines(), "Θα γραφτούν και στο Beds24."],
+      lines: [
+        ...changeLines(),
+        ...(groupApplies ? [`Ίδια αλλαγή και στα άλλα ${groupOthers.length} δωμάτια του group: ${groupOthers.map((g) => roomLabel(g.room)).join(", ")} (μία μία κράτηση).`] : []),
+        "Θα γραφτούν και στο Beds24.",
+      ],
       warning: roomWarning,
       requireCheck: roomWarning ? "Ναι, θέλω αλλαγή κατηγορίας" : undefined,
       onConfirm: async () => {
@@ -1296,6 +1315,14 @@ function BookingPanel({
         for (const step of steps) {
           const json = await post(step);
           if (!json.ok && json.code !== "category") failed.push(json.error || `Απέτυχε: ${step.action}`);
+        }
+        if (groupApplies && !failed.length) {
+          // Beds24 changes each booking of a group separately: one request per room, in turn.
+          for (const g of groupOthers) {
+            const json = await post({ action: "update", id: g.id, ...groupPatch });
+            if (!json.ok) failed.push(`${roomLabel(g.room)}: ${json.error || "απέτυχε"}`);
+            await new Promise((r) => setTimeout(r, 400));
+          }
         }
         if (arrivalDirty && arrival) {
           const json = await api("/api/staff/pyrgos/guest/", {
@@ -1455,7 +1482,13 @@ function BookingPanel({
             <label className="text-xs font-bold">Ενήλικες<input type="number" min={1} max={8} value={form.adults} onChange={(e) => set({ adults: e.target.value })} className={input} /></label>
             <label className="text-xs font-bold">Παιδιά<input type="number" min={0} max={6} value={form.children} onChange={(e) => set({ children: e.target.value })} className={input} /></label>
           </div>
-          <p className="text-xs text-[#5b6b80]">{nights > 0 ? `${nights} νύχτες` : "Έλεγξε τις ημερομηνίες"}</p>
+          <p className="text-xs text-[#5b6b80]">{nights > 0 ? `${dmy(form.checkin)} → ${dmy(form.checkout)} · ${nights} νύχτες` : "Έλεγξε τις ημερομηνίες"}</p>
+          {groupOthers.length > 0 && (
+            <label className="flex min-h-11 items-center gap-2 rounded-xl bg-[#f3f0ff] px-3 text-sm font-bold text-[#3b2f8a]">
+              <input type="checkbox" className="h-4 w-4" checked={applyGroup} onChange={(e) => setApplyGroup(e.target.checked)} />
+              🔗 Αλλαγές ημερομηνιών, ατόμων και στοιχείων πελάτη σε όλο το group ({data.group.length} δωμάτια)
+            </label>
+          )}
           <div className="grid grid-cols-[7rem_1fr] gap-2">
             <label className="text-xs font-bold">
               Ώρα άφιξης
@@ -2294,7 +2327,7 @@ function NewBookingDialog({
       title: "Νέα κράτηση",
       lines: [
         `${f.firstName} ${f.lastName} · ${f.children ? `${f.adults}+${f.children}` : f.adults} άτομα`,
-        `${rooms.map((r) => roomLabel(r)).join(", ")} · ${dm(f.checkin)} → ${dm(f.checkout)} · ${nights} νύχτες`,
+        `${rooms.map((r) => roomLabel(r)).join(", ")} · ${dmy(f.checkin)} → ${dmy(f.checkout)} · ${nights} νύχτες`,
         `Σύνολο ${f.total ? euro(Number(f.total)) : "χωρίς τιμή"}${rooms.length > 1 ? " για όλο το group" : ""}${f.deposit ? ` · προκαταβολή ${euro(Number(f.deposit))}` : ""}`,
         ...(rooms.length > 1 ? [`Group: ${rooms.length} κρατήσεις στο Beds24, η τιμή στην πρώτη (${roomLabel(rooms[0])}).`, "Τα άτομα ισχύουν για κάθε δωμάτιο."] : []),
         `${CLIMATE_FEE_LABEL}: ${nights * rooms.length} × ${euro(CLIMATE_FEE_PER_NIGHT)} = ${euro(nights * rooms.length * CLIMATE_FEE_PER_NIGHT)} (μπαίνει στο τιμολόγιο Beds24)`,
@@ -2413,6 +2446,7 @@ function NewBookingDialog({
             <div className="grid grid-cols-2 gap-2">
               <label className="text-xs font-bold">Check-in<input type="date" value={f.checkin} onChange={(e) => set({ checkin: e.target.value, checkout: e.target.value >= f.checkout ? addDays(e.target.value, 1) : f.checkout })} className={input} /></label>
               <label className="text-xs font-bold">Check-out<input type="date" value={f.checkout} min={addDays(f.checkin, 1)} onChange={(e) => set({ checkout: e.target.value })} className={input} /></label>
+              <p className="col-span-2 rounded-lg bg-[#eef6ff] px-2 py-1 text-sm font-bold text-[#0c4a6e]">{dmy(f.checkin)} → {dmy(f.checkout)}{nights > 0 ? ` · ${nights} νύχτες` : ""}</p>
               <label className="text-xs font-bold">Ενήλικες<input type="number" min={1} max={8} value={f.adults} onChange={(e) => set({ adults: e.target.value })} className={input} /></label>
               <label className="text-xs font-bold">Παιδιά<input type="number" min={0} max={6} value={f.children} onChange={(e) => set({ children: e.target.value })} className={input} /></label>
             </div>
