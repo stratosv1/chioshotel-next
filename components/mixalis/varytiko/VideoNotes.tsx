@@ -261,6 +261,76 @@ function TriangleFigure() {
   );
 }
 
+/** Διπλό αστέρι: m_Α = 4m_Β γύρω από το κοινό κέντρο μάζας Κ. */
+function BinaryFigure() {
+  const K = { x: 250, y: 120 }, rA = 25, rB = 100;
+  const Sub = ({ a, b }: { a: string; b: string }) => (
+    <>
+      {a}
+      <tspan fontSize="10" dy="4">{b}</tspan>
+      <tspan dy="-4"> </tspan>
+    </>
+  );
+  return (
+    <svg viewBox="0 0 640 240" className="mt-4 w-full max-w-3xl" role="img" aria-label="Δύο αστέρια με μάζες 4m και m περιστρέφονται γύρω από το κοινό κέντρο μάζας Κ, που είναι πιο κοντά στο βαρύ αστέρι">
+      <circle cx={K.x} cy={K.y} r={rA} fill="none" stroke="#c9822f" strokeDasharray="5 5" />
+      <circle cx={K.x} cy={K.y} r={rB} fill="none" stroke="#1f6fd1" strokeDasharray="5 5" />
+      <line x1={K.x - rA} y1={K.y} x2={K.x + rB} y2={K.y} stroke="#857261" />
+      <circle cx={K.x - rA} cy={K.y} r="17" fill="#f4b740" />
+      <text x={K.x - rA} y={K.y + 5} textAnchor="middle" fontSize="13" fontWeight="600" fill="#5f4630">Α</text>
+      <circle cx={K.x} cy={K.y} r="4" fill="#2c2825" />
+      <text x={K.x + 4} y={K.y - 10} fontSize="13" fill="#2c2825">Κ</text>
+      <circle cx={K.x + rB} cy={K.y} r="9" fill="#3a7bd5" />
+      <text x={K.x + rB + 16} y={K.y + 5} fontSize="13" fontWeight="600" fill="#1f6fd1">Β</text>
+      <text x={K.x - 10} y={K.y + 36} textAnchor="middle" fontSize="12" fill="#c9822f">d/5</text>
+      <text x={K.x + 55} y={K.y + 20} textAnchor="middle" fontSize="12" fill="#1f6fd1">4d/5</text>
+      <text x="420" y="60" fontSize="14" fill="#1c2433"><Sub a="m" b="Α" />= 4·<Sub a="m" b="Β" /></text>
+      <text x="420" y="84" fontSize="13" fill="#5c534c">ίδια ω, ίδια T</text>
+      <text x="420" y="108" fontSize="13" fill="#5c534c"><Sub a="m" b="Α" />·<Sub a="r" b="Α" />= <Sub a="m" b="Β" />·<Sub a="r" b="Β" /></text>
+      <text x="420" y="132" fontSize="13" fill="#5c534c"><Sub a="r" b="Α" />+ <Sub a="r" b="Β" />= d</text>
+    </svg>
+  );
+}
+
+/** Τρία ίσα αστέρια σε ισόπλευρο τρίγωνο πάνω σε κύκλο. */
+function ThreeStarsFigure() {
+  const C = { x: 220, y: 125 }, R = 95;
+  const pts = [-90, 30, 150].map((a) => ({ x: C.x + R * Math.cos((a * Math.PI) / 180), y: C.y + R * Math.sin((a * Math.PI) / 180) }));
+  const A = pts[0];
+  const toward = (p: { x: number; y: number }, len: number) => {
+    const dx = p.x - A.x, dy = p.y - A.y, n = Math.hypot(dx, dy);
+    return { x: A.x + (dx / n) * len, y: A.y + (dy / n) * len };
+  };
+  const f1 = toward(pts[1], 60), f2 = toward(pts[2], 60);
+  return (
+    <svg viewBox="0 0 640 250" className="mt-4 w-full max-w-3xl" role="img" aria-label="Τρία ίσα αστέρια σε ισόπλευρο τρίγωνο πλευράς L πάνω σε κύκλο· η συνισταμένη των δύο έλξεων δείχνει προς το κέντρο">
+      <defs>
+        <marker id="vn-arr2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="#d9342b" />
+        </marker>
+      </defs>
+      <circle cx={C.x} cy={C.y} r={R} fill="none" stroke="#9aa7b8" strokeDasharray="5 5" />
+      <polygon points={pts.map((p) => `${p.x},${p.y}`).join(" ")} fill="none" stroke="#c9b9a6" strokeWidth="2" />
+      <line x1={C.x} y1={C.y} x2={pts[1].x} y2={pts[1].y} stroke="#6a4c93" strokeDasharray="3 4" />
+      <text x={(C.x + pts[1].x) / 2 + 4} y={(C.y + pts[1].y) / 2 - 6} fontSize="13" fill="#6a4c93">R = L/√3</text>
+      <circle cx={C.x} cy={C.y} r="4" fill="#2c2825" />
+      <line x1={A.x} y1={A.y} x2={f1.x} y2={f1.y} stroke="#d9342b" strokeWidth="2.5" markerEnd="url(#vn-arr2)" />
+      <line x1={A.x} y1={A.y} x2={f2.x} y2={f2.y} stroke="#d9342b" strokeWidth="2.5" markerEnd="url(#vn-arr2)" />
+      <line x1={A.x} y1={A.y} x2={A.x} y2={A.y + 104} stroke="#1f8a70" strokeWidth="3" markerEnd="url(#vn-arr2)" />
+      {pts.map((p, i) => (
+        <g key={i}>
+          <circle cx={p.x} cy={p.y} r="11" fill="#f4b740" />
+          <text x={p.x} y={p.y + 4} textAnchor="middle" fontSize="11" fontWeight="600" fill="#5f4630">m</text>
+        </g>
+      ))}
+      <text x={(pts[1].x + pts[2].x) / 2} y={pts[1].y + 22} textAnchor="middle" fontSize="13" fill="#2c2825">L</text>
+      <text x="400" y="70" fontSize="14" fill="#d9342b">F = G·m²/L² (κάθε έλξη)</text>
+      <text x="400" y="94" fontSize="14" fill="#1f8a70">ΣF = √3·F, προς το κέντρο</text>
+      <text x="400" y="118" fontSize="13" fill="#5c534c">γωνία ανάμεσα στις F: 60°</text>
+    </svg>
+  );
+}
+
 /* ---------- περιεχόμενο ---------- */
 
 const EX_A: Example[] = [
@@ -281,6 +351,48 @@ const EX_A: Example[] = [
     ],
     answer: <>F = F′ ≈ 3,6·10²² N, αντίθετης φοράς.</>,
   },
+  {
+    title: "Διπλό αστέρι: m_Α = 4·m_Β σε απόσταση d",
+    asks: (
+      <>
+        Δύο αστέρια Α και Β με m<sub>Α</sub> = 4m<sub>Β</sub> απέχουν d (διάκεντρος) και περιστρέφονται γύρω από το κοινό κέντρο μάζας τους. Το σύστημα είναι
+        μονωμένο: η μόνη δύναμη είναι η μεταξύ τους έλξη. Βρες τις ακτίνες r<sub>Α</sub>, r<sub>Β</sub> και τις ταχύτητες υ<sub>Α</sub>, υ<sub>Β</sub>.
+      </>
+    ),
+    steps: [
+      <>Πού είναι το κέντρο μάζας Κ; Σκέψου μια ράβδο με τα δύο σώματα που θες να ισορροπήσει πάνω σε μια ακίδα: η ακίδα μπαίνει <b>πιο κοντά στο βαρύ</b>. Το Κ είναι ανάμεσά τους, πιο κοντά στο Α.</>,
+      <>Τα δύο αστέρια είναι πάντα απέναντι, άρα έχουν <b>ίδια περίοδο</b> T και ίδια γωνιακή ταχύτητα ω = 2π/T.</>,
+      <>Η έλξη F = G·m<sub>Α</sub>m<sub>Β</sub>/d² είναι η μόνη δύναμη σε κάθε αστέρι, άρα η κεντρομόλος του: F = m<sub>Α</sub>ω²r<sub>Α</sub> = m<sub>Β</sub>ω²r<sub>Β</sub> (με υ = ωr).</>,
+      <>Το ω² φεύγει: m<sub>Α</sub>r<sub>Α</sub> = m<sub>Β</sub>r<sub>Β</sub> ⇒ 4m<sub>Β</sub>r<sub>Α</sub> = m<sub>Β</sub>r<sub>Β</sub> ⇒ r<sub>Β</sub> = 4r<sub>Α</sub>.</>,
+      <>r<sub>Α</sub> + r<sub>Β</sub> = d ⇒ 5r<sub>Α</sub> = d ⇒ <b>r<sub>Α</sub> = d/5</b> και <b>r<sub>Β</sub> = 4d/5</b>.</>,
+      <>Για το Β: G·m<sub>Α</sub>m<sub>Β</sub>/d² = m<sub>Β</sub>υ<sub>Β</sub>²/r<sub>Β</sub> ⇒ υ<sub>Β</sub>² = G·m<sub>Α</sub>·(4d/5)/d² = 4Gm<sub>Α</sub>/(5d) = 16Gm<sub>Β</sub>/(5d) ⇒ υ<sub>Β</sub> = 4·√(Gm<sub>Β</sub>/(5d)).</>,
+      <>Για το Α: G·m<sub>Α</sub>m<sub>Β</sub>/d² = m<sub>Α</sub>υ<sub>Α</sub>²/r<sub>Α</sub> ⇒ υ<sub>Α</sub>² = G·m<sub>Β</sub>·(d/5)/d² ⇒ υ<sub>Α</sub> = √(Gm<sub>Β</sub>/(5d)).</>,
+      <>Έλεγχος: ίδια ω ⇒ υ<sub>Β</sub>/υ<sub>Α</sub> = r<sub>Β</sub>/r<sub>Α</sub> = 4. ✓ Το ελαφρύ αστέρι κάνει μεγάλο κύκλο και τρέχει 4 φορές πιο γρήγορα.</>,
+    ],
+    answer: (
+      <>
+        r<sub>Α</sub> = d/5, r<sub>Β</sub> = 4d/5 · υ<sub>Α</sub> = √(Gm<sub>Β</sub>/5d), υ<sub>Β</sub> = 4·√(Gm<sub>Β</sub>/5d). (Στο βίντεο η υ<sub>Β</sub> βγαίνει
+        λάθος· με τον έλεγχο υ<sub>Β</sub> = 4υ<sub>Α</sub> το βλέπεις αμέσως.)
+      </>
+    ),
+  },
+  {
+    title: "Τρία ίσα αστέρια σε ισόπλευρο τρίγωνο",
+    asks: (
+      <>
+        Τρεις όμοιες σφαίρες μάζας m κινούνται ομαλά πάνω σε κύκλο, ώστε κάθε στιγμή να σχηματίζουν ισόπλευρο τρίγωνο πλευράς L. Το σύστημα είναι μονωμένο. Βρες την
+        ταχύτητα περιστροφής.
+      </>
+    ),
+    steps: [
+      <>Κοιτάω τη σφαίρα Α. Δέχεται δύο έλξεις, από τη Β και τη Γ, με ίσο μέτρο F = G·m²/L² (ίσες μάζες, ίσες αποστάσεις), και γωνία 60° μεταξύ τους.</>,
+      <>Συνισταμένη με τον νόμο των συνημιτόνων: ΣF = √(F² + F² + 2F·F·συν60°) = √(3F²) = √3·F. Δείχνει πάνω στη διχοτόμο, δηλαδή <b>προς το κέντρο του κύκλου</b>: είναι η κεντρομόλος.</>,
+      <>Ακτίνα: στο ισόπλευρο τρίγωνο το κέντρο Κ είναι και σημείο τομής των διχοτόμων. Στο ορθογώνιο τρίγωνο ΒΚΔ (Δ μέσο της ΒΓ): ΒΔ = L/2 και γωνία 30°, άρα R = ΒΚ = (L/2)/συν30° = L/√3.</>,
+      <>Κεντρομόλος: √3·G·m²/L² = m·υ²/R = m·υ²·√3/L.</>,
+      <>Η m φεύγει, το √3 φεύγει, ένα L φεύγει: G·m/L = υ² ⇒ υ = √(Gm/L).</>,
+    ],
+    answer: <>υ = √(G·m/L), ίδια και για τις τρεις σφαίρες.</>,
+  },
 ];
 
 const EX_B: Example[] = [
@@ -293,7 +405,7 @@ const EX_B: Example[] = [
       <>Διαιρώ κατά μέλη: g/g₀ = R²/(4R²) = 1/4. Τα G και M φεύγουν, γι' αυτό δεν χρειάζεται να τα ξέρω.</>,
       <>g = g₀/4 = 10/4 = 2,5 m/s².</>,
     ],
-    answer: <>g = 2,5 m/s² (το ένα τέταρτο, όχι το μισό!).</>,
+    answer: <>g = 2,5 m/s² (το ένα τέταρτο, όχι το μισό!). Όποιος ζυγίζει 800 N στην επιφάνεια, εκεί πάνω θα ζύγιζε μόλις 200 N.</>,
   },
   {
     title: "Πόλοι ή ισημερινός: πού είναι μεγαλύτερο το g;",
@@ -381,6 +493,18 @@ const EX_C: Example[] = [
 ];
 
 const CHECK_A: ThinkQuestion[] = [
+  {
+    prompt: "Διπλό αστέρι: το Α έχει 4 φορές τη μάζα του Β. Ποιο κάνει τον μικρότερο κύκλο γύρω από το κοινό κέντρο μάζας;",
+    choices: ["Το Α (το βαρύ)", "Το Β (το ελαφρύ)", "Κάνουν ίσους κύκλους", "Το Α μένει ακίνητο"],
+    correct: 0,
+    explain: "Ίδια ω και ίδια δύναμη ⇒ m_Α·r_Α = m_Β·r_Β. Το βαρύ είναι πιο κοντά στο κέντρο μάζας: r_Α = d/5, r_Β = 4d/5. Ακίνητο δεν μένει, απλώς κάνει μικρό κύκλο.",
+  },
+  {
+    prompt: "Στο διπλό αστέρι, τι είναι ίδιο και για τα δύο αστέρια;",
+    choices: ["Η ταχύτητα υ", "Η ακτίνα r", "Η περίοδος T (και η ω)", "Η κεντρομόλος επιτάχυνση"],
+    correct: 2,
+    explain: "Είναι πάντα απέναντι, πάνω στην ίδια ευθεία με το κέντρο μάζας, άρα κάνουν τον γύρο στον ίδιο χρόνο. Ίδια είναι και η δύναμη (δράση–αντίδραση), όχι όμως η επιτάχυνση: α = F/m.",
+  },
   {
     prompt: "Ο Ήλιος έλκει τη Γη με δύναμη F. Με πόση δύναμη έλκει η Γη τον Ήλιο;",
     choices: ["Πολύ μικρότερη, γιατί η Γη έχει μικρή μάζα", "Ίση σε μέτρο και αντίθετης φοράς", "Μηδέν: μόνο ο Ήλιος έλκει", "Μεγαλύτερη, γιατί η Γη κινείται"],
@@ -581,6 +705,13 @@ export function VideoNotes() {
         G·<F n={<>M<sub>Ήλ</sub>·m<sub>Γ</sub></>} d="r²" /> = <F n={<>m<sub>Γ</sub>·υ²</>} d="r" /> ⇒ υ = √<F n={<>G·M<sub>Ήλ</sub></>} d="r" />
       </Formula>
       <P>Αν ξέρουμε τη μάζα του Ήλιου και την απόσταση, βρίσκουμε αμέσως την ταχύτητα της Γης. Με τον ίδιο τρόπο βρίσκουμε την ταχύτητα της Σελήνης γύρω από τη Γη.</P>
+      <p className="mt-5 text-base font-semibold text-[#1c2433]">Εφαρμογές από το βίντεο: πολλά σώματα που γυρίζουν μαζί</p>
+      <P>
+        Η ίδια ιδέα δουλεύει όταν γυρίζουν δύο ή τρία αστέρια το ένα γύρω από το άλλο: σε κάθε σώμα, η συνισταμένη των έλξεων που δέχεται είναι η κεντρομόλος
+        του. Στο διπλό αστέρι τα δύο σώματα γυρίζουν γύρω από το <b>κοινό κέντρο μάζας</b> με την <b>ίδια περίοδο</b>.
+      </P>
+      <BinaryFigure />
+      <ThreeStarsFigure />
       {EX_A.map((ex, i) => (
         <Solved key={i} ex={ex} n={i + 1} />
       ))}
