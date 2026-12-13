@@ -777,7 +777,7 @@ export const homePageEn: HomePageData = {
   },
     mobileSticky: {
     call: {
-      label: "📞 CALL",
+      label: "📞 Call",
       href: "tel:+306944764654",
     },
     viber: {
@@ -1248,7 +1248,7 @@ export const homePageEl: HomePageData = {
 
   mobileSticky: {
     call: {
-      label: "📞 ΚΛΗΣΗ",
+      label: "📞 Κλήση",
       href: "tel:+306944764654",
     },
     viber: {
@@ -1693,7 +1693,7 @@ export const homePageFr: HomePageData = {
 
   mobileSticky: {
     call: {
-      label: "📞 APPELER",
+      label: "📞 Appeler",
       href: "tel:+306944764654",
     },
     viber: {
@@ -2135,7 +2135,7 @@ export const homePageDe: HomePageData = {
 
   mobileSticky: {
     call: {
-      label: "📞 ANRUFEN",
+      label: "📞 Anrufen",
       href: "tel:+306944764654",
     },
     viber: {
@@ -2580,7 +2580,7 @@ export const homePageIt: HomePageData = {
 
   mobileSticky: {
     call: {
-      label: "📞 CHIAMA",
+      label: "📞 Chiama",
       href: "tel:+306944764654",
     },
     viber: {
@@ -3026,7 +3026,7 @@ export const homePageEs: HomePageData = {
 
   mobileSticky: {
     call: {
-      label: "📞 LLAMAR",
+      label: "📞 Llamar",
       href: "tel:+306944764654",
     },
     viber: {
@@ -3468,7 +3468,7 @@ export const homePageTr: HomePageData = {
 
   mobileSticky: {
     call: {
-      label: "📞 ARA",
+      label: "📞 Ara",
       href: "tel:+306944764654",
     },
     viber: {
