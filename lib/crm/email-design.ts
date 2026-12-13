@@ -128,7 +128,7 @@ export function stayTicket(language: EmailLanguage, rooms: { room: string; check
 }
 
 const FOOTER = {
-  el: { sign: "Με εκτίμηση,", team: "Αγγελική, Στράτος &amp; Μιχάλης", map: "Χάρτης", site: "Ιστοσελίδα", place: "Κάμπος, Χίος" },
+  el: { sign: "Με θερμούς χαιρετισμούς,", team: "Αγγελική, Στράτος &amp; Μιχάλης", map: "Χάρτης", site: "Ιστοσελίδα", place: "Κάμπος, Χίος" },
   en: { sign: "Warm regards,", team: "Angeliki, Stratos &amp; Mike", map: "Map", site: "Website", place: "Kambos, Chios" },
   tr: { sign: "Sevgilerimizle,", team: "Angeliki, Stratos &amp; Mike", map: "Harita", site: "Web sitesi", place: "Kambos, Sakız Adası" },
 };
@@ -166,7 +166,9 @@ export function htmlToText(html: string) {
   return html
     .replace(/<div style="display:none[\s\S]*?<\/div>/, "")
     .replace(/<title>[\s\S]*?<\/title>/, "")
-    .replace(/<a href="(?!mailto)([^"]+)"[^>]*>([\s\S]*?)<\/a>/g, "$2: $1")
+    // A note under a link sits in its own <div>: keep it on its own line.
+    .replace(/<div(?=[\s>])/g, "\n<div")
+    .replace(/<a href="(?!mailto)([^"]+)"[^>]*>([\s\S]*?)(?: →)?<\/a>/g, "$2: $1")
     .replace(/<br\s*\/?>/g, "\n")
     .replace(/<\/(p|div|tr|h1|li)>/g, "\n")
     .replace(/<\/td>/g, "  ")

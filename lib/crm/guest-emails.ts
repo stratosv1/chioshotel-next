@@ -113,9 +113,11 @@ export async function listDueEmails(today = athensToday()): Promise<DueEmail[]> 
       lower(trim(coalesce(nullif(c.real_email, ''), s.email))) as email,
       o.language as override_language, o.country as override_country,
       to_char(s.checkin, 'YYYY-MM-DD') as checkin, to_char(s.checkout, 'YYYY-MM-DD') as checkout,
-      (s.raw_json::text ilike '%alexandria%') as alexandria_marked
+      (s.raw_json::text ilike '%alexandria%') as alexandria_marked,
+      coalesce(x.breakfast, false) as breakfast_included
     from public.beds24_bookings s
     left join public.crm_booking_contacts c using (booking_id)
+    left join public.pyrgos_booking_extras x using (booking_id)
     left join public.crm_guest_overrides o on o.email = lower(trim(coalesce(nullif(c.real_email, ''), s.email)))
     where lower(s.status) in ('confirmed', 'new')
       and coalesce(c.ignored, false) = false
@@ -139,6 +141,8 @@ export async function listDueEmails(today = athensToday()): Promise<DueEmail[]> 
       const arrivalKey = `arrival:${row.email}:${row.checkin}`;
       const awaitingArrival = arrivalOn && !sentArrival.has(arrivalKey);
       if (type === "arrival_time" && knownArrival.has(row.booking_id)) continue;
+      // Breakfast already in the booking: no "breakfast tomorrow? €12" reminder (audit 2026-12-13).
+      if (type === "breakfast" && row.breakfast_included) continue;
       // Never two arrival emails in one morning: the pre-arrival goes first.
       if ((type === "arrival_time" || type === "chios_info") && awaitingArrival) continue;
       const room = { room: row.room ?? "", checkin: row.checkin, checkout: row.checkout };
