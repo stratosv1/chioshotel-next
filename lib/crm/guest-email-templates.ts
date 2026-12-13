@@ -72,7 +72,6 @@ function preArrivalUrl(language: EmailLanguage, ctx: EmailContext) {
 }
 // Stay guide in the guest's language, like the Beds24 welcome email (audit 2026-12-12).
 const welcomeUrl = (language: EmailLanguage) => `${SITE_URL}${language === "en" ? "" : `/${language}`}/welcome/`;
-const AI_URL = `${SITE_URL}/ai-assistant/`;
 const BREAKFAST_IMAGE = `${SITE_URL}/images/welcome/voulamandis-breakfast.jpg`;
 
 const REFERENCE = { el: "Αριθμός κράτησης", en: "Booking no.", tr: "Rezervasyon no." };
@@ -213,15 +212,15 @@ function entries(language: EmailLanguage, ctx: EmailContext): Record<EmailType, 
     chios_info: {
       en: {
         subject: "Get ready for Chios", eyebrow: "Your Chios guide", heading: "Get ready for Chios", preheader: "Our best beaches, villages, food and useful tips.",
-        body: p("We are excited to welcome you to our beautiful island. To help you plan your days, we have gathered our very best suggestions. It is all just a click away!") + ticket + island + callout("Ask our AI assistant", `Get personalised day trips, find things to do based on your interests, or ask any question about the island.<br><a href="${AI_URL}" style="color:#2f6b4f;font-weight:700">Try the assistant →</a>`),
+        body: p("We are excited to welcome you to our beautiful island. To help you plan your days, we have gathered our very best suggestions. It is all just a click away!") + ticket + island,
       },
       el: {
         subject: "Ετοιμαστείτε για τη Χίο", eyebrow: "Ο οδηγός σας για τη Χίο", heading: "Ετοιμαστείτε για τη Χίο", preheader: "Οι καλύτερες παραλίες, χωριά, φαγητό και χρήσιμες πληροφορίες.",
-        body: p("Ανυπομονούμε να σας υποδεχτούμε στο όμορφο νησί μας. Για να οργανώσετε τις μέρες σας, μαζέψαμε τις καλύτερες προτάσεις μας, όλες με ένα κλικ!") + ticket + island + callout("Ρωτήστε τον AI βοηθό μας", `Πάρτε εξατομικευμένες ημερήσιες εκδρομές, βρείτε τι να κάνετε με βάση τα ενδιαφέροντά σας ή ρωτήστε ό,τι θέλετε για το νησί.<br><a href="${AI_URL}" style="color:#2f6b4f;font-weight:700">Δοκιμάστε τον βοηθό →</a>`),
+        body: p("Ανυπομονούμε να σας υποδεχτούμε στο όμορφο νησί μας. Για να οργανώσετε τις μέρες σας, μαζέψαμε τις καλύτερες προτάσεις μας, όλες με ένα κλικ!") + ticket + island,
       },
       tr: {
         subject: "Sakız Adası için hazırlanın", eyebrow: "Sakız rehberiniz", heading: "Sakız Adası için hazırlanın", preheader: "En güzel plajlar, köyler, yemekler ve faydalı bilgiler.",
-        body: p("Sizi güzel adamızda ağırlamak için sabırsızlanıyoruz. Günlerinizi planlamanıza yardımcı olmak için en iyi önerilerimizi bir araya getirdik, hepsi bir tık uzağınızda!") + ticket + island + callout("Yapay zekâ asistanımıza sorun", `Size özel günlük geziler alın, ilgi alanlarınıza göre yapılacaklar bulun veya ada hakkında istediğinizi sorun.<br><a href="${AI_URL}" style="color:#2f6b4f;font-weight:700">Asistanı deneyin →</a>`),
+        body: p("Sizi güzel adamızda ağırlamak için sabırsızlanıyoruz. Günlerinizi planlamanıza yardımcı olmak için en iyi önerilerimizi bir araya getirdik, hepsi bir tık uzağınızda!") + ticket + island,
       },
     }[language],
     welcome: {
