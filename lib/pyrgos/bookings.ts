@@ -101,20 +101,33 @@ export async function ensureBookingsTable() {
   ready = true;
 }
 
-// Owner, 2026-12-13: the CARME group always pays €80 per room per night. Their Beds24 bookings
-// come without a price, so every CARME stay without an owner price gets it here (written only
-// when something is missing; never touches Beds24).
-const CARME_NIGHT_PRICE = 80;
+// Owner, 2026-12-13: fixed group prices per room per night. These groups' bookings come without a
+// price, so every stay without an owner price gets it here (written only when something is
+// missing; never touches Beds24). CARME always pays €80. For 2027 (owner, 2026-12-13):
+// «kseri ftelia» March €70, Gregor April €70, «green tours» March €100.
+// The name key is first + last name, lower-case, letters only (e.g. "kseri ftelia" → "kseriftelia").
+const FIXED_GROUP_PRICES: { pattern: string; price: number; month?: string; firstNameOnly?: boolean }[] = [
+  { pattern: "carme", price: 80, firstNameOnly: true },
+  { pattern: "%kseriftelia%", price: 70, month: "2027-03" },
+  { pattern: "%gregor%", price: 70, month: "2027-04" },
+  { pattern: "%greentours%", price: 100, month: "2027-03" },
+];
 
 export async function applyFixedGroupPrices() {
-  const rows = (await getSql()`
-    update public.pyrgos_bookings set price = ${CARME_NIGHT_PRICE} * nights, price_source = 'owner', updated_at = now()
-    where lower(trim(coalesce(first_name, ''))) = 'carme'
-      and status in ('confirmed', 'new', 'black') and nights > 0
-      and coalesce(price_source, '') <> 'owner'
-    returning booking_id
-  `) as unknown[];
-  return rows.length;
+  const sql = getSql();
+  let total = 0;
+  for (const group of FIXED_GROUP_PRICES) {
+    const rows = (await sql`
+      update public.pyrgos_bookings set price = ${group.price} * nights, price_source = 'owner', updated_at = now()
+      where regexp_replace(lower(coalesce(first_name, '') || case when ${group.firstNameOnly ?? false} then '' else coalesce(last_name, '') end), '[^a-z]', '', 'g') like ${group.pattern}
+        and (${group.month ?? null}::text is null or to_char(checkin::date, 'YYYY-MM') = ${group.month ?? null}::text)
+        and status in ('confirmed', 'new', 'black') and nights > 0
+        and coalesce(price_source, '') <> 'owner'
+      returning booking_id
+    `) as unknown[];
+    total += rows.length;
+  }
+  return total;
 }
 
 /** Copies 2025–2026 bookings from public.beds24_bookings (keeps any price already filled from Beds24). */
@@ -201,7 +214,7 @@ export async function importFromLocal(fromDate = "2025-01-01", toDate = "2028-12
         coalesce(nullif(excluded.country, ''), p.country), coalesce(excluded.referer, p.referer), coalesce(p.price, excluded.price))
     returning p.booking_id
   `) as unknown[];
-  if (rows.length) await applyFixedGroupPrices().catch((error) => console.error("[pyrgos] CARME price failed", error));
+  if (rows.length) await applyFixedGroupPrices().catch((error) => console.error("[pyrgos] group price failed", error));
   return rows.length;
 }
 
@@ -360,7 +373,7 @@ export async function upsertApiRows(rows: ReturnType<typeof rowFromApi>[]) {
         coalesce(excluded.commission, p.commission), coalesce(excluded.booked_at, p.booked_at)) or p.notes is distinct from coalesce(excluded.notes, p.notes)
     returning p.booking_id
   `) as unknown[];
-  if (result.length) await applyFixedGroupPrices().catch((error) => console.error("[pyrgos] CARME price failed", error));
+  if (result.length) await applyFixedGroupPrices().catch((error) => console.error("[pyrgos] group price failed", error));
   return result.length;
 }
 
