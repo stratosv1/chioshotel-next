@@ -8,7 +8,7 @@ import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
 import { VarytikoAnimationsClient } from "@/components/mixalis/varytiko/VarytikoAnimationsClient";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
-import { DrillsClient, PagidesClient, ProblemCasesClient, TestsClient, TheoryCasesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
+import { DrillsClient, PagidesClient, ProblemCasesClient, TestsClient, TheoryCasesClient, VideoNotesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
 
 export const metadata: Metadata = {
   title: { absolute: "Βαρυτικό πεδίο · Τυπολόγιο · Physics Workspace" },
@@ -221,7 +221,7 @@ function withSubs(node: string): ReactNode {
 }
 
 const PLAN = [
-  { day: 1, what: "Η θεωρία με κίνηση και οι 10 βασικοί τύποι", href: "#eisagogi", time: "≈ 60΄" },
+  { day: 1, what: "Η θεωρία με κίνηση, οι σημειώσεις από τα βίντεο και οι 10 βασικοί τύποι", href: "#eisagogi", time: "≈ 75΄" },
   { day: 2, what: "Οι 18 τύποι με κίνηση (ενότητες 1–5), «Ποιο εργαλείο πότε» και οι 18 εύκολες ασκήσεις", href: "#enotita-1", time: "≈ 70΄" },
   { day: 3, what: "Περιπτώσεις θεωρίας Θ1–Θ15 (πρώτα τις ● ασκήσεις)", href: "#k101", time: "≈ 60΄" },
   { day: 4, what: "Προβλήματα Π1–Π12: δύναμη, δυναμικό, εκτόξευση, δορυφόροι, έκρηξη και κρούση", href: "#k201", time: "≈ 70΄" },
@@ -355,6 +355,18 @@ export default function VarytikoPage() {
           </div>
           <VarytikoIntroEmbed />
           <StudyMark lesson="varytiko" id="eisagogi" title="Εισαγωγή στο βαρυτικό πεδίο" path="/mixalis/varytiko" className="mt-4 px-2 sm:px-1" />
+        </section>
+
+        <section id="video" data-study-lesson="varytiko" data-study-id="video" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-3 shadow-sm sm:p-6">
+          <div className="px-2 pb-2 pt-1 sm:px-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Σημειώσεις από τα βίντεο</p>
+            <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-3xl">Η παράδοση του καθηγητή, καθαρογραμμένη</h2>
+            <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">
+              Έλξη Ήλιου–Γης, βαρυτικό πεδίο, δυναμικό, ταχύτητα διαφυγής και δορυφόροι: με σχήματα, λυμένα παραδείγματα βήμα βήμα και ερωτήσεις σε κάθε κομμάτι.
+            </p>
+          </div>
+          <VideoNotesClient />
+          <StudyMark lesson="varytiko" id="video" title="Σημειώσεις από τα βίντεο" path="/mixalis/varytiko" className="mt-4 px-2 sm:px-1" />
         </section>
 
         <section id="typoi" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
