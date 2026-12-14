@@ -126,20 +126,51 @@ function OptionList({
   );
 }
 
-function MisCard({ id, tone = "red" }: { id: MisId; tone?: "red" | "amber" }) {
-  const m = MISCONCEPTIONS[id];
+type ReviewPartData = { label: string; ask: string; picked: Step["opts"][number] | undefined; correct: Step["opts"][number]; ok: boolean; mis?: MisId };
+
+function reviewParts(q: Question, ans: Answer): ReviewPartData[] {
+  const make = (label: string, ask: string, st: Step, i: number): ReviewPartData => {
+    const picked = st.opts[i];
+    const correct = st.opts.find((o) => o.ok)!;
+    return { label, ask, picked, correct, ok: !!picked?.ok, mis: picked?.mis };
+  };
+  return [
+    make("Α · Η απάντηση", q.a.q || "Η απάντηση", q.a, ans.a),
+    make("Βήμα 1 · Ο τύπος", q.b1.q, q.b1, ans.b1),
+    make("Βήμα 2 · Τι βγαίνει", q.b2.q, q.b2, ans.b2),
+  ];
+}
+
+function ReviewPart({ part, showWhy }: { part: ReviewPartData; showWhy: boolean }) {
+  const m = part.mis ? MISCONCEPTIONS[part.mis] : null;
   return (
-    <div className={`rounded-2xl border-l-4 p-4 ${tone === "red" ? "border-[#d9342b] bg-[#fdf4f3]" : "border-[#c9822f] bg-[#fdf6ec]"}`}>
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#a3261f]">Τι μπερδεύτηκε</p>
-      <p className="mt-1 text-[17px] font-semibold leading-7 text-[#2c2825]">
-        <Rich t={m.title} />
+    <div className={`rounded-2xl border-2 p-4 ${part.ok ? "border-[#1f8a70]/30 bg-[#f4fbf8]" : "border-[#d9342b]/30 bg-[#fdf6f5]"}`}>
+      <p className="flex items-center gap-2 text-[15px] font-semibold text-[#2c2825]">
+        <span className={`grid h-6 w-6 shrink-0 place-items-center rounded-full text-xs font-bold text-white ${part.ok ? "bg-[#1f8a70]" : "bg-[#d9342b]"}`}>{part.ok ? "✓" : "✗"}</span>
+        {part.label}
       </p>
-      <p className="mt-2 text-[15px] leading-7 text-[#4d4138]">
-        <Rich t={m.explain} />
-      </p>
-      <p className="mt-3 rounded-xl bg-white/80 px-3 py-2 text-[15px] font-semibold text-[#2c2825]">
-        Κανόνας: <Rich t={m.rule} />
-      </p>
+      {part.ok ? (
+        <p className="mt-2 text-[16px] leading-7 text-[#14523f]">
+          Σωστά: <b><Rich t={part.correct.t} /></b>
+        </p>
+      ) : (
+        <div className="mt-2 space-y-1 text-[16px] leading-7">
+          <p className="text-[#7c1d17]">
+            Εσύ διάλεξες: <Rich t={part.picked?.t ?? "–"} />
+          </p>
+          <p className="text-[#14523f]">
+            Το σωστό είναι: <b><Rich t={part.correct.t} /></b>
+          </p>
+          {m && showWhy && (
+            <div className="mt-3 rounded-xl bg-white px-4 py-3 text-[15px] leading-7 text-[#4d4138]">
+              <p className="font-semibold text-[#a3261f]">Γιατί είναι λάθος: <Rich t={lcFirst(m.title)} /></p>
+              <p className="mt-1"><Rich t={m.explain} /></p>
+              <p className="mt-2 font-semibold text-[#2c2825]">Να θυμάσαι: <Rich t={m.rule} /></p>
+            </div>
+          )}
+          {m && !showWhy && <p className="text-[14px] text-[#857261]">Ίδιο λάθος με πιο πάνω.</p>}
+        </div>
+      )}
     </div>
   );
 }
@@ -200,7 +231,7 @@ export function Thema2Gym() {
 
   const { q, task } = cur;
   const skill = SKILLS.find((s) => s.id === q.skill)!;
-  const correctLetter = LETTERS[q.a.opts.findIndex((o) => o.ok)];
+  const correctA = q.a.opts.find((o) => o.ok)!;
   const allChosen = ans.a !== null && ans.b1 !== null && ans.b2 !== null;
   const review = phase === "review";
   const levelUp = result && result.after.skills[q.skill].level > result.before.skills[q.skill].level;
@@ -264,27 +295,27 @@ export function Thema2Gym() {
             <h3 className="text-lg font-semibold text-[#2c2825]">
               Α. Να επιλέξετε τη σωστή απάντηση <span className="text-sm font-normal text-[#857261]">(4 μονάδες)</span>
             </h3>
-            {q.a.q && (
+            {q.a.q && !review && (
               <p className="mt-1 font-semibold text-[#4d4138]">
                 <Rich t={q.a.q} />
               </p>
             )}
-            <OptionList step={q.a} name="Μέρος Α" chosen={ans.a} onPick={(i) => setAns((s) => ({ ...s, a: i }))} review={review} />
+            {!review && <OptionList step={q.a} name="Μέρος Α" chosen={ans.a} onPick={(i) => setAns((s) => ({ ...s, a: i }))} review={false} />}
           </div>
 
           {/* Μέρος Β */}
-          {(ans.a !== null || review) && (
+          {ans.a !== null && !review && (
             <div className="mt-8 border-t border-black/10 pt-6">
               <h3 className="text-lg font-semibold text-[#2c2825]">
                 Β. Να αιτιολογήσετε την επιλογή σας <span className="text-sm font-normal text-[#857261]">(8 μονάδες)</span>
               </h3>
-              <p className="mt-1 text-[15px] text-[#5c534c]">Η αιτιολόγηση χτίζεται σε βήματα. Διάλεξε το σωστό σε κάθε βήμα, όπως θα το έγραφες στο γραπτό.</p>
+              <p className="mt-1 text-[15px] text-[#5c534c]">Στο γραπτό η αιτιολόγηση γράφεται σε δύο βήματα: πρώτα ο τύπος, μετά τι βγαίνει από αυτόν. Διάλεξε το σωστό σε κάθε βήμα.</p>
               <p className="mt-4 font-semibold text-[#4d4138]">Βήμα 1 · {q.b1.q}</p>
-              <OptionList step={q.b1} name="Βήμα 1" chosen={ans.b1} onPick={(i) => setAns((s) => ({ ...s, b1: i }))} review={review} />
-              {(ans.b1 !== null || review) && (
+              <OptionList step={q.b1} name="Βήμα 1" chosen={ans.b1} onPick={(i) => setAns((s) => ({ ...s, b1: i }))} review={false} />
+              {ans.b1 !== null && (
                 <>
                   <p className="mt-5 font-semibold text-[#4d4138]">Βήμα 2 · {q.b2.q}</p>
-                  <OptionList step={q.b2} name="Βήμα 2" chosen={ans.b2} onPick={(i) => setAns((s) => ({ ...s, b2: i }))} review={review} />
+                  <OptionList step={q.b2} name="Βήμα 2" chosen={ans.b2} onPick={(i) => setAns((s) => ({ ...s, b2: i }))} review={false} />
                 </>
               )}
             </div>
@@ -312,38 +343,28 @@ export function Thema2Gym() {
                 >
                   {result.g.pts}/12
                 </span>
-                <span className="text-[15px] text-[#4d4138]">
-                  Α {result.g.okA ? "✓" : "✗"} · Βήμα 1 {result.g.okB1 ? "✓" : "✗"} · Βήμα 2 {result.g.okB2 ? "✓" : "✗"}
+                <span className="text-[16px] font-semibold text-[#2c2825]">
+                  {result.g.full ? "Τέλεια! Σωστή επιλογή και σωστή αιτιολόγηση." : result.g.okA ? "Σωστή επιλογή, αλλά η αιτιολόγηση έχει λάθος." : "Δες παρακάτω πού ήταν το λάθος."}
                 </span>
               </div>
 
-              {result.g.full && (
-                <p className="rounded-2xl bg-[#e9f6f1] px-4 py-3 text-[16px] font-semibold text-[#14523f]">
-                  Τέλεια! Σωστή επιλογή ΚΑΙ σωστή αιτιολόγηση.
-                  {levelUp && ` Ανεβαίνεις επίπεδο: από εδώ και πέρα «${LEVEL_NAME[result.after.skills[q.skill].level]}» ασκήσεις σε αυτή την ενότητα.`}
-                  {!levelUp && result.after.skills[q.skill].mastered && !result.before.skills[q.skill].mastered && " Κατέκτησες όλη την ενότητα!"}
-                </p>
-              )}
-              {result.g.okA && !result.g.full && (
-                <p className="rounded-2xl bg-[#fdf3e6] px-4 py-3 text-[16px] text-[#6b4510]">
-                  Βρήκες τη σωστή απάντηση, αλλά η αιτιολόγηση έχει λάθος βήμα. Στο γραπτό αυτό κοστίζει μονάδες: η αιτιολόγηση πιάνει τα 8 από τα 12.
-                </p>
-              )}
-              {levelDown && (
-                <p className="rounded-2xl bg-[#f3efe8] px-4 py-3 text-[15px] text-[#4d4138]">Γυρνάμε ένα επίπεδο πίσω σε αυτή την ενότητα, για να στεριώσει η βάση. Θα ξανανέβεις γρήγορα.</p>
-              )}
-              {newlyFixed.map((m) => (
-                <p key={m} className="rounded-2xl bg-[#e9f6f1] px-4 py-3 text-[15px] font-semibold text-[#14523f]">
-                  ✓ Ξεπέρασες την παγίδα: <Rich t={lcFirst(MISCONCEPTIONS[m].title)} />
-                </p>
-              ))}
+              <div className="space-y-3">
+                {reviewParts(q, ans as Answer).map((part, idx, all) => (
+                  <ReviewPart key={part.label} part={part} showWhy={!part.ok && all.findIndex((x) => !x.ok && x.mis === part.mis) === idx} />
+                ))}
+              </div>
 
-              {result.g.caught.map((m) => (
-                <MisCard key={m} id={m} />
-              ))}
+              {(levelUp || levelDown || newlyFixed.length > 0 || (!levelUp && result.after.skills[q.skill].mastered && !result.before.skills[q.skill].mastered)) && (
+                <p className="rounded-2xl bg-[#f3efe8] px-4 py-3 text-[15px] text-[#4d4138]">
+                  {levelUp && `Ανεβαίνεις επίπεδο: από εδώ και πέρα «${LEVEL_NAME[result.after.skills[q.skill].level]}» ασκήσεις σε αυτή την ενότητα. `}
+                  {!levelUp && result.after.skills[q.skill].mastered && !result.before.skills[q.skill].mastered && "Κατέκτησες όλη την ενότητα! "}
+                  {levelDown && "Γυρνάμε ένα επίπεδο πίσω σε αυτή την ενότητα, για να στεριώσει η βάση. "}
+                  {newlyFixed.length > 0 && "Ξεπέρασες μια παγίδα που σε έπιανε πριν."}
+                </p>
+              )}
 
               <div className="rounded-2xl bg-[#f6f2ec] p-4 sm:p-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#857261]">Έτσι γράφεται στο γραπτό</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#857261]">Όλη η λύση, όπως γράφεται στο γραπτό</p>
                 <ol className="mt-3 space-y-2 text-[16px] leading-7 text-[#1c2433]">
                   {q.sol.map((line, i) => (
                     <li key={i} className="flex gap-3">
@@ -355,7 +376,7 @@ export function Thema2Gym() {
                   ))}
                   <li className="flex gap-3 font-semibold">
                     <span className="mt-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-[#1f8a70] text-xs font-bold text-white">✓</span>
-                    <span>Σωστή απάντηση η ({correctLetter}).</span>
+                    <span>Σωστή απάντηση: <Rich t={correctA.t} /></span>
                   </li>
                 </ol>
               </div>
