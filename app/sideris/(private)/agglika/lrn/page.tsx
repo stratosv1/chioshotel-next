@@ -1,17 +1,18 @@
 import Link from "next/link";
 import { LRN_MC_TESTS } from "@/lib/sideris/lrn-exercises";
-import { LRN_TOPICS } from "@/lib/sideris/lrn";
+import { LRN_GLOSSARIES, LRN_TOPICS } from "@/lib/sideris/lrn";
 
 export default function LrnPage() {
-  const words = LRN_TOPICS.reduce((n, t) => n + t.words.length, 0);
+  const decks = [...LRN_GLOSSARIES, ...LRN_TOPICS];
+  const words = decks.reduce((n, t) => n + t.words.length, 0);
   const questions = LRN_MC_TESTS.reduce((n, t) => n + t.questions.length, 0);
   const sections = [
     {
       href: "/sideris/agglika/lrn/lexilogio",
       badge: "Aa",
       title: "Λεξιλόγιο",
-      text: "Flashcards ανά θέμα: άκουσε τη λέξη, δες τη μετάφραση και μια πρόταση που δείχνει πώς χρησιμοποιείται.",
-      count: `${LRN_TOPICS.length} θέματα · ${words} λέξεις`,
+      text: "Flashcards με το glossary κάθε τεστ και λέξεις ανά θέμα: άκουσε τη λέξη, δες τη μετάφραση και μια πρόταση που δείχνει πώς χρησιμοποιείται.",
+      count: `${decks.length} ενότητες · ${words} λέξεις`,
     },
     {
       href: "/sideris/agglika/lrn/multiple-choice",
