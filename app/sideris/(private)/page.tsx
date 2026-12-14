@@ -119,6 +119,15 @@ const SUBJECTS: Subject[] = [
         links: [],
       },
       {
+        title: "Προετοιμασία LRN B2",
+        subtitle: "Λεξιλόγιο με flashcards ανά θέμα των εξετάσεων και τα multiple choice του βιβλίου με εξήγηση σε κάθε λάθος.",
+        href: "/sideris/agglika/lrn",
+        links: [
+          { label: "Λεξιλόγιο", href: "/sideris/agglika/lrn/lexilogio" },
+          { label: "Multiple Choice", href: "/sideris/agglika/lrn/multiple-choice" },
+        ],
+      },
+      {
         title: "Verb Quest · Ανώμαλα ρήματα",
         subtitle: "10 διαστημικές αποστολές με 100 ρήματα, γραπτά boss και αστέρια.",
         href: "/sideris/agglika/anomala-rimata",
