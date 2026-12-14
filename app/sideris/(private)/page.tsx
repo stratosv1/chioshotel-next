@@ -2,7 +2,6 @@ import Link from "next/link";
 import { MATH_CHAPTERS } from "@/lib/sideris/math";
 import { PHYSICS_CHAPTERS } from "@/lib/sideris/physics";
 import { BIOLOGY_CHAPTERS } from "@/lib/sideris/biology";
-import { LRN_TOPICS } from "@/lib/sideris/lrn";
 
 type SubLink = { label: string; href: string };
 type Lesson = {
@@ -121,9 +120,12 @@ const SUBJECTS: Subject[] = [
       },
       {
         title: "Προετοιμασία LRN B2",
-        subtitle: "Λεξιλόγιο ανά θέμα των εξετάσεων με flashcards: άκουσε τη λέξη, δες τη μετάφραση και μια πρόταση που δείχνει πώς χρησιμοποιείται.",
+        subtitle: "Λεξιλόγιο με flashcards ανά θέμα των εξετάσεων και τα multiple choice του βιβλίου με εξήγηση σε κάθε λάθος.",
         href: "/sideris/agglika/lrn",
-        links: LRN_TOPICS.map((t) => ({ label: t.title, href: `/sideris/agglika/lrn/lexilogio/${t.slug}` })),
+        links: [
+          { label: "Λεξιλόγιο", href: "/sideris/agglika/lrn/lexilogio" },
+          { label: "Multiple Choice", href: "/sideris/agglika/lrn/multiple-choice" },
+        ],
       },
       {
         title: "Verb Quest · Ανώμαλα ρήματα",

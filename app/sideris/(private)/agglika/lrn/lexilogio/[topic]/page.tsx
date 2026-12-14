@@ -11,7 +11,7 @@ export default async function LrnVocabTopicPage({ params }: { params: Promise<{ 
   return (
     <main className="min-h-screen bg-[#f3efe8] px-4 py-5 text-[#2c2825] sm:px-8 sm:py-8">
       <div className="mx-auto max-w-3xl">
-        <Link href="/sideris/agglika/lrn#lexilogio" prefetch={false} className="text-sm font-semibold text-[#5f5045] hover:underline">
+        <Link href="/sideris/agglika/lrn/lexilogio" prefetch={false} className="text-sm font-semibold text-[#5f5045] hover:underline">
           ← Προετοιμασία LRN · Λεξιλόγιο
         </Link>
         <header className="mt-3 mb-6">
