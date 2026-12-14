@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MATH_CHAPTERS } from "@/lib/sideris/math";
 import { PHYSICS_CHAPTERS } from "@/lib/sideris/physics";
 import { BIOLOGY_CHAPTERS } from "@/lib/sideris/biology";
+import { LRN_TOPICS } from "@/lib/sideris/lrn";
 
 type SubLink = { label: string; href: string };
 type Lesson = {
@@ -117,6 +118,12 @@ const SUBJECTS: Subject[] = [
         subtitle: "Οι λέξεις κάθε κεφαλαίου από φωτογραφία, flashcards με προφορά και επαναληπτικό κάθε 5 κεφάλαια.",
         href: "/sideris/agglika/lexeis",
         links: [],
+      },
+      {
+        title: "Προετοιμασία LRN B2",
+        subtitle: "Λεξιλόγιο ανά θέμα των εξετάσεων με flashcards: άκουσε τη λέξη, δες τη μετάφραση και μια πρόταση που δείχνει πώς χρησιμοποιείται.",
+        href: "/sideris/agglika/lrn",
+        links: LRN_TOPICS.map((t) => ({ label: t.title, href: `/sideris/agglika/lrn/lexilogio/${t.slug}` })),
       },
       {
         title: "Verb Quest · Ανώμαλα ρήματα",
