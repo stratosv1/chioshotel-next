@@ -7,6 +7,7 @@ import { track } from "@vercel/analytics";
 import type { DealsPageData } from "@/content/deals";
 import type { HomePageData } from "@/content/home";
 import { LazyLastMinuteDeals } from "@/components/home/LazyLastMinuteDeals";
+import { offSeasonSpringYear } from "@/lib/season";
 import { LocalizedChiosHotelsLiveSearch } from "@/components/booking/LocalizedChiosHotelsLiveSearch";
 import { CHIOS_HOTELS_GUIDE_PATHS } from "@/lib/chios-hotels-guide-i18n";
 import { NewsletterSignupForm } from "@/components/newsletter/NewsletterSignupForm";
@@ -675,7 +676,7 @@ export function DealsPage({ data, lastMinute }: DealsPageProps) {
             </span>
             <p className="mt-3 text-[15px] leading-7 text-stone-600">{labels.lastMinuteText}</p>
           </header>
-          <LazyLastMinuteDeals data={lastMinute} canonicalPath={data.seo.canonicalPath} title={labels.lastMinuteTitle} anchorId="last-minute-widget" />
+          <LazyLastMinuteDeals data={lastMinute} canonicalPath={data.seo.canonicalPath} title={labels.lastMinuteTitle} anchorId="last-minute-widget" springYear={offSeasonSpringYear()} />
         </section>
       ) : null}
 

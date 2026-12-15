@@ -33,6 +33,7 @@ import {
   liveRequestLocale,
   type LiveRequestLocale,
 } from "@/components/home/LiveDirectRequestFrame";
+import { LiveDirectNoRooms } from "@/components/home/LiveDirectNoRooms";
 import { MessageCircle, User } from "lucide-react";
 
 type LastMinuteData = HomePageData["lastMinute"];
@@ -658,7 +659,7 @@ function DateChip({
   );
 }
 
-export function LiveDirectRequest({ data, canonicalPath }: { data: LastMinuteData; canonicalPath: string }) {
+export function LiveDirectRequest({ data, canonicalPath, springYear }: { data: LastMinuteData; canonicalPath: string; springYear: number | null }) {
   const [deals, setDeals] = useState<DealsResponse | null>(null);
   const [guests, setGuests] = useState(2);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -933,6 +934,16 @@ export function LiveDirectRequest({ data, canonicalPath }: { data: LastMinuteDat
   }
 
   const showSkeleton = loading;
+  // "No room at all this week" is different from "none for this many guests".
+  const hasAnyRoom = (deals?.days || []).some((day) =>
+    Object.values(day.results || {}).some((quotes) =>
+      Object.values(quotes.byGuests || {}).some((quote) => quote.available),
+    ),
+  );
+
+  if (!hasAnyRoom && (springYear || (!loading && !failed))) {
+    return <LiveDirectNoRooms locale={locale} springYear={springYear} />;
+  }
 
   return (
     <section className={LIVE_SECTION_CLASS} aria-labelledby="live-direct-title" aria-busy={loading}>

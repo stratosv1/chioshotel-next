@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT_LABEL } from "@/lib/google-reviews";
 import { siteImageAssets } from "@/lib/site-assets";
 
 export type HomePageData = {
@@ -271,7 +272,7 @@ export const homePageEn: HomePageData = {
 
   hero: {
     rating: "4.8 / 5",
-    reviews: "182 reviews",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} reviews`,
     kicker: "KAMPOS CHIOS • VOULAMANDIS HOUSE",
     title: "Chios Accommodation: Rooms & Apartments",
     tagline: "Stay in historic Kambos, Chios",
@@ -802,7 +803,7 @@ export const homePageEl: HomePageData = {
   hero: {
     ...homePageEn.hero,
     rating: "4.8 / 5",
-    reviews: "182 κριτικές",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} κριτικές`,
     kicker: "ΚΑΜΠΟΣ ΧΙΟΥ • VOULAMANDIS HOUSE",
     title: "Ενοικιαζόμενα Δωμάτια στη Χίο",
     tagline: "Διαμονή στον υπέροχο Κάμπο της Χίου",
@@ -1272,7 +1273,7 @@ export const homePageFr: HomePageData = {
 
   hero: {
     ...homePageEn.hero,
-    reviews: "182 avis",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} avis`,
     kicker: "KAMPOS CHIOS • VOULAMANDIS HOUSE",
     title: "Hébergement à Chios : chambres et appartements",
     tagline: "Séjournez dans le Kambos historique de Chios",
@@ -1718,7 +1719,7 @@ export const homePageDe: HomePageData = {
 
   hero: {
     ...homePageEn.hero,
-    reviews: "182 Bewertungen",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} Bewertungen`,
     kicker: "KAMPOS CHIOS • VOULAMANDIS HOUSE",
     title: "Unterkunft auf Chios: Zimmer & Apartments",
     tagline: "Übernachten im historischen Kambos auf Chios",
@@ -2159,7 +2160,7 @@ export const homePageIt: HomePageData = {
 
   hero: {
     ...homePageEn.hero,
-    reviews: "182 recensioni",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} recensioni`,
     kicker: "KAMPOS CHIOS • VOULAMANDIS HOUSE",
     title: "Alloggi a Chios: camere e appartamenti",
     tagline: "Soggiorna nello storico Kambos di Chios",
@@ -2605,7 +2606,7 @@ export const homePageEs: HomePageData = {
 
   hero: {
     ...homePageEn.hero,
-    reviews: "182 reseñas",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} reseñas`,
     kicker: "KAMPOS CHIOS • VOULAMANDIS HOUSE",
     title: "Alojamiento en Quíos: habitaciones y apartamentos",
     tagline: "Alójate en el histórico Kambos de Quíos",
@@ -3051,7 +3052,7 @@ export const homePageTr: HomePageData = {
 
   hero: {
     ...homePageEn.hero,
-    reviews: "182 yorum",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} yorum`,
     kicker: "KAMPOS SAKIZ • VOULAMANDIS HOUSE",
     title: "Sakız Adası Konaklama: Odalar ve Daireler",
     tagline: "Tarihi Kambos bölgesinde konaklayın",

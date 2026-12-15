@@ -2,6 +2,7 @@
 
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import type { HomePageData } from "@/content/home";
+import { LiveDirectNoRooms } from "@/components/home/LiveDirectNoRooms";
 import {
   GUESTS_SELECT_CLASS,
   LIVE_CARD_CLASS,
@@ -47,12 +48,15 @@ export function LazyLastMinuteDeals({
   canonicalPath,
   title,
   anchorId = "vh-lastminute-title",
+  springYear,
 }: {
   data: LastMinuteData;
   canonicalPath: string;
   /** Optional heading override (e.g. on the deals page). */
   title?: string;
   anchorId?: string;
+  /** Set off season (see lib/season.ts); decided on the server so the HTML always matches. */
+  springYear: number | null;
 }) {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -89,7 +93,10 @@ export function LazyLastMinuteDeals({
 
   // Same header and footprint as the loaded widget, so jumping here from the
   // hero "Offers" link lands in the right place and nothing shifts later.
-  const placeholder = (
+  // Off season the spring card is the expected outcome, so it is also the placeholder.
+  const placeholder = springYear ? (
+      <LiveDirectNoRooms locale={liveRequestLocale(canonicalPath)} springYear={springYear} />
+  ) : (
       <section className={LIVE_SECTION_CLASS} aria-labelledby="live-direct-placeholder-title" aria-busy="true">
         <div className={LIVE_CARD_CLASS}>
           <div className="min-w-0 p-4 md:p-7 lg:p-8">
@@ -115,7 +122,7 @@ export function LazyLastMinuteDeals({
     <div id={anchorId} ref={rootRef} className="scroll-mt-24 md:scroll-mt-28">
       {shouldLoad ? (
         <Suspense fallback={placeholder}>
-          <LiveDirectRequestClient data={weeklyData} canonicalPath={canonicalPath} />
+          <LiveDirectRequestClient data={weeklyData} canonicalPath={canonicalPath} springYear={springYear} />
         </Suspense>
       ) : placeholder}
     </div>

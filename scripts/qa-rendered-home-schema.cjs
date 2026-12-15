@@ -140,8 +140,8 @@ async function main() {
     assert(
       lodging.aggregateRating.ratingValue === 4.8 &&
         lodging.aggregateRating.bestRating === 5 &&
-        lodging.aggregateRating.reviewCount === 182,
-      "Rendered AggregateRating must match the visible 4.8/5 rating from 182 reviews.",
+        lodging.aggregateRating.reviewCount === 185,
+      "Rendered AggregateRating must match the visible 4.8/5 rating from 185 reviews.",
     );
 
     for (const route of ["/", "/fr/", "/de/", "/it/", "/es/", "/tr/"]) {
@@ -154,7 +154,7 @@ async function main() {
       assert(
         localizedLodging?.aggregateRating?.ratingValue === 4.8 &&
           localizedLodging.aggregateRating.bestRating === 5 &&
-          localizedLodging.aggregateRating.reviewCount === 182,
+          localizedLodging.aggregateRating.reviewCount === 185,
         `Rendered AggregateRating is missing or incorrect for ${route}.`,
       );
     }
