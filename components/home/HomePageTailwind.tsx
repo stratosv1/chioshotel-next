@@ -11,6 +11,10 @@ import { getCategoryFromPrices, type RoomCategoryId } from "@/lib/booking-core/c
 import { HomeReviews } from "@/components/home/HomeReviews";
 import { HomeGallery } from "@/components/home/HomeGallery";
 import { LazyLastMinuteDeals } from "@/components/home/LazyLastMinuteDeals";
+import { NO_ROOMS_COPY } from "@/components/home/LiveDirectNoRooms";
+import { liveRequestLocale } from "@/components/home/LiveDirectRequestFrame";
+import { roomFinderHrefForLanguage } from "@/lib/room-finder-cta-routing";
+import { offSeasonSpringYear } from "@/lib/season";
 import { NewsletterSignupCard, type NewsletterLocale } from "@/components/newsletter/NewsletterSignupForm";
 import { MobileStickyContact } from "@/components/home/MobileStickyContact";
 import { HeroChiosMenu } from "@/components/home/HeroChiosMenu";
@@ -379,6 +383,17 @@ function DirectBookingBox({ data }: { data: HomePageData }) {
 export function HomePageTailwind({ data }: HomePageTailwindProps) {
   const introRightTitle = data.intro.right.title.replace("Six reasons", "6 reasons");
   const locale = getLocale(data.seo.canonicalPath);
+  // Off season there are no rooms "this week": point to spring dates instead.
+  const springYear = offSeasonSpringYear();
+  const liveLocale = liveRequestLocale(data.seo.canonicalPath);
+  const announceBar = springYear
+    ? {
+        href: roomFinderHrefForLanguage(liveLocale),
+        icon: "📅",
+        text: NO_ROOMS_COPY[liveLocale].springTitle(springYear),
+        strongText: NO_ROOMS_COPY[liveLocale].springLink,
+      }
+    : data.announceBar;
 
   return (
     <>
@@ -420,9 +435,9 @@ export function HomePageTailwind({ data }: HomePageTailwindProps) {
           <HeroChiosMenu locale={locale} />
         </section>
 
-        <a href={data.announceBar.href} className="relative z-20 mx-auto -mt-5 flex w-[min(1120px,92vw)] items-center justify-between gap-4 rounded-3xl bg-white px-5 py-4 text-stone-800 shadow-xl shadow-stone-900/10 ring-1 ring-amber-900/10 md:px-7">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-800 ring-1 ring-amber-900/10" aria-hidden="true"><HomeLineIcon emoji={data.announceBar.icon} size={20} /></span>
-          <span className="flex-1 text-sm font-semibold md:text-base"><MarkerText>{data.announceBar.text}</MarkerText> <strong className="text-amber-800">{data.announceBar.strongText}</strong></span>
+        <a href={announceBar.href} data-freshness="ignore" className="relative z-20 mx-auto -mt-5 flex w-[min(1120px,92vw)] items-center justify-between gap-4 rounded-3xl bg-white px-5 py-4 text-stone-800 shadow-xl shadow-stone-900/10 ring-1 ring-amber-900/10 md:px-7">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-800 ring-1 ring-amber-900/10" aria-hidden="true"><HomeLineIcon emoji={announceBar.icon} size={20} /></span>
+          <span className="flex-1 text-sm font-semibold md:text-base"><MarkerText>{announceBar.text}</MarkerText> <strong className="text-amber-800">{announceBar.strongText}</strong></span>
           <span className="text-amber-700" aria-hidden="true">→</span>
         </a>
 
@@ -453,7 +468,7 @@ export function HomePageTailwind({ data }: HomePageTailwindProps) {
         </section>
 
         <RoomsSection data={data} />
-        <LazyLastMinuteDeals data={data.lastMinute} canonicalPath={data.seo.canonicalPath} />
+        <LazyLastMinuteDeals data={data.lastMinute} canonicalPath={data.seo.canonicalPath} springYear={springYear} />
         <DirectBookingBox data={data} />
         <KambosStory data={data} />
         <LocationAndDirect data={data} />

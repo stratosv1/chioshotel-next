@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT_LABEL } from "@/lib/google-reviews";
 import type { HomePageData } from "@/content/home";
 import { siteImageAssets } from "@/lib/site-assets";
 
@@ -26,7 +27,7 @@ export const homePagePl: HomePageData = {
 
   hero: {
     rating: "4.8 / 5",
-    reviews: "182 opinie",
+    reviews: `${GOOGLE_REVIEW_COUNT_LABEL} opinie`,
     kicker: "KAMBOS CHIOS • VOULAMANDIS HOUSE",
     title: "Noclegi na Chios: pokoje i apartamenty",
     tagline: "Zamieszkaj w historycznym Kambos na Chios",

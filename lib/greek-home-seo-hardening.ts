@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT_LABEL } from "@/lib/google-reviews";
 import type { HomePageData } from "@/content/home";
 
 const greekUiReplacements: ReadonlyArray<readonly [string, string]> = [
@@ -57,7 +58,7 @@ export function hardenGreekHomePageData(data: HomePageData): HomePageData {
     ...localized,
     hero: {
       ...localized.hero,
-      reviews: "182 κριτικές",
+      reviews: `${GOOGLE_REVIEW_COUNT_LABEL} κριτικές`,
     },
     location: {
       ...localized.location,

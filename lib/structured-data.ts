@@ -1,3 +1,4 @@
+import { GOOGLE_REVIEW_COUNT } from "@/lib/google-reviews";
 import {
   absoluteUrl,
   getCanonicalUrl,
@@ -31,7 +32,7 @@ export const businessData = {
   aggregateRating: {
     ratingValue: 4.8,
     bestRating: 5,
-    reviewCount: 182,
+    reviewCount: GOOGLE_REVIEW_COUNT,
   },
   address: {
     streetAddress: "Dimarchou Kalvokoressi 117",
