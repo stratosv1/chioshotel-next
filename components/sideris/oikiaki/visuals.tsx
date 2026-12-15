@@ -80,7 +80,7 @@ export function FoodGroups() {
             style={{ borderColor: gr.color, background: g === i ? gr.color : undefined, color: g === i ? undefined : gr.color }}
           >
             <span className="block text-2xl">{gr.n}η</span>
-            <span className="hidden sm:block">{gr.name}</span>
+            <span className="block text-[11px] leading-tight sm:text-xs">{gr.name}</span>
           </button>
         ))}
       </div>
