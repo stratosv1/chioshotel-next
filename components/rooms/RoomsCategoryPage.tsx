@@ -6,6 +6,7 @@ import { GreekRoomWizardTailwind } from "@/components/rooms/GreekRoomWizardTailw
 import { MobileAvailabilityBar } from "@/components/rooms/MobileAvailabilityBar";
 import { RoomsCompareSection, type CompareLocale } from "@/components/rooms/RoomsCompareSection";
 import { RoomWizardTailwind } from "@/components/rooms/RoomWizardTailwind";
+import { StayFactsSection } from "@/components/rooms/StayFactsSection";
 import { RoomCard } from "@/components/rooms/RoomCard";
 import { toRoomCategoryId } from "@/lib/room-category-facts";
 import { TopicBadges } from "@/components/seo/TopicBadges";
@@ -388,6 +389,8 @@ export async function RoomsCategoryPage({ data }: RoomsCategoryPageProps) {
           )}
         </div>
       </section>
+
+      <StayFactsSection locale={compareLocale} />
 
       <PropertyFaqSection
         marker

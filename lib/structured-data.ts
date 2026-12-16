@@ -28,7 +28,8 @@ export const businessData = {
   url: siteUrl,
   telephone: "+302271031733",
   email: "chioshotel@gmail.com",
-  priceRange: "€70-€90",
+  // Live "from" prices are in the room offers; a fixed euro range here goes stale.
+  priceRange: "€€",
   aggregateRating: {
     ratingValue: 4.8,
     bestRating: 5,
@@ -77,8 +78,8 @@ export const businessData = {
       description: "Outdoor garden and terrace areas",
     },
     {
-      name: "Parking available",
-      description: "Parking available for guests",
+      name: "Free private parking",
+      description: "Free private parking at the property, no reservation needed",
     },
     {
       name: "Cleaning service",
@@ -358,7 +359,7 @@ const lodgingBusinessAmenitiesByLanguage: Record<
     { name: "Private bathroom", description: "Private bathroom facilities" },
     { name: "Flat-screen TV", description: "Television in the accommodation" },
     { name: "Garden and terrace", description: "Outdoor garden and terrace areas" },
-    { name: "Parking available", description: "Parking available for guests" },
+    { name: "Free private parking", description: "Free private parking at the property, no reservation needed" },
     { name: "Cleaning service", description: "Cleaning service during the stay" },
   ],
   el: [
@@ -383,8 +384,8 @@ const lodgingBusinessAmenitiesByLanguage: Record<
       description: "Εξωτερικοί χώροι κήπου και βεράντας",
     },
     {
-      name: "Διαθέσιμος χώρος στάθμευσης",
-      description: "Χώρος στάθμευσης διαθέσιμος για τους επισκέπτες",
+      name: "Δωρεάν ιδιωτικό πάρκινγκ",
+      description: "Δωρεάν ιδιωτικός χώρος στάθμευσης στο κατάλυμα, χωρίς κράτηση",
     },
     {
       name: "Υπηρεσία καθαριότητας",
@@ -397,7 +398,7 @@ const lodgingBusinessAmenitiesByLanguage: Record<
     { name: "Eigenes Bad", description: "Private Badezimmereinrichtungen" },
     { name: "Flachbildfernseher", description: "Fernseher in der Unterkunft" },
     { name: "Garten und Terrasse", description: "Außenbereiche mit Garten und Terrasse" },
-    { name: "Parkmöglichkeiten", description: "Parkmöglichkeiten für Gäste" },
+    { name: "Kostenlose Privatparkplätze", description: "Kostenlose Privatparkplätze am Haus, ohne Reservierung" },
     { name: "Reinigungsservice", description: "Reinigungsservice während des Aufenthalts" },
   ],
   fr: [
@@ -406,7 +407,7 @@ const lodgingBusinessAmenitiesByLanguage: Record<
     { name: "Salle de bain privée", description: "Équipements de salle de bain privée" },
     { name: "Télévision à écran plat", description: "Télévision dans l’hébergement" },
     { name: "Jardin et terrasse", description: "Espaces extérieurs avec jardin et terrasse" },
-    { name: "Parking disponible", description: "Parking disponible pour les hôtes" },
+    { name: "Parking privé gratuit", description: "Parking privé gratuit sur place, sans réservation" },
     { name: "Service de nettoyage", description: "Service de nettoyage pendant le séjour" },
   ],
   it: [
@@ -415,7 +416,7 @@ const lodgingBusinessAmenitiesByLanguage: Record<
     { name: "Bagno privato", description: "Servizi bagno privati" },
     { name: "TV a schermo piatto", description: "Televisione nell’alloggio" },
     { name: "Giardino e terrazza", description: "Spazi esterni con giardino e terrazza" },
-    { name: "Parcheggio disponibile", description: "Parcheggio disponibile per gli ospiti" },
+    { name: "Parcheggio privato gratuito", description: "Parcheggio privato gratuito in struttura, senza prenotazione" },
     { name: "Servizio di pulizia", description: "Servizio di pulizia durante il soggiorno" },
   ],
   es: [
@@ -424,7 +425,7 @@ const lodgingBusinessAmenitiesByLanguage: Record<
     { name: "Baño privado", description: "Instalaciones de baño privado" },
     { name: "Televisión de pantalla plana", description: "Televisión en el alojamiento" },
     { name: "Jardín y terraza", description: "Zonas exteriores con jardín y terraza" },
-    { name: "Aparcamiento disponible", description: "Aparcamiento disponible para los huéspedes" },
+    { name: "Aparcamiento privado gratuito", description: "Aparcamiento privado gratuito en el alojamiento, sin reserva" },
     { name: "Servicio de limpieza", description: "Servicio de limpieza durante la estancia" },
   ],
   tr: [
@@ -433,7 +434,7 @@ const lodgingBusinessAmenitiesByLanguage: Record<
     { name: "Özel banyo", description: "Özel banyo olanakları" },
     { name: "Düz ekran TV", description: "Konaklama biriminde televizyon" },
     { name: "Bahçe ve teras", description: "Bahçe ve teras alanları" },
-    { name: "Otopark mevcut", description: "Misafirler için otopark imkanı" },
+    { name: "Ücretsiz özel otopark", description: "Tesiste ücretsiz özel otopark, rezervasyon gerekmez" },
     { name: "Temizlik hizmeti", description: "Konaklama sırasında temizlik hizmeti" },
   ],
 };
@@ -470,6 +471,9 @@ export function buildHotelSchema(
     telephone: businessData.telephone,
     email: businessData.email,
     priceRange: businessData.priceRange,
+    checkinTime: "14:00",
+    checkoutTime: "11:00",
+    petsAllowed: false,
     aggregateRating: options.includeAggregateRating
       ? {
           "@type": "AggregateRating",
