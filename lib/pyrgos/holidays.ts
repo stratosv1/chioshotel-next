@@ -63,6 +63,17 @@ const BAYRAMS: { name: string; first: string; days: number; estimate?: boolean }
   { name: "Kurban Bayramı", first: "2028-05-05", days: 4 },
 ];
 
+// Weekends attached to a Turkish holiday (long weekends people travel on), from the list the
+// Chios municipality tourism office publishes each year. Not public holidays themselves.
+const TURKISH_LONG_WEEKENDS: { name: string; days: string[] }[] = [
+  { name: "Πρωτοχρονιά", days: ["2027-01-02", "2027-01-03"] },
+  { name: "Ramazan Bayramı", days: ["2027-03-06", "2027-03-07"] },
+  { name: "Εθνική Κυριαρχία & Παιδιού", days: ["2027-04-24", "2027-04-25"] },
+  { name: "Πρωτομαγιά", days: ["2027-05-02"] },
+  { name: "Ημέρα Νίκης", days: ["2027-08-28", "2027-08-29"] },
+  { name: "Ημέρα Δημοκρατίας", days: ["2027-10-30", "2027-10-31"] },
+];
+
 const cache = new Map<number, Map<string, Holiday[]>>();
 
 function yearMap(year: number) {
@@ -79,6 +90,9 @@ function yearMap(year: number) {
     const note = b.estimate ? "κατά προσέγγιση, δεν έχει ανακοινωθεί" : undefined;
     add(shift(b.first, -1), { country: "TR", name: `Παραμονή ${b.name} (μισή μέρα)`, note });
     for (let i = 0; i < b.days; i++) add(shift(b.first, i), { country: "TR", name: `${b.name} ${i + 1}η μέρα`, note });
+  }
+  for (const w of TURKISH_LONG_WEEKENDS) {
+    for (const day of w.days) add(day, { country: "TR", name: `${w.name} (Σαββατοκύριακο της αργίας)` });
   }
   cache.set(year, map);
   return map;
