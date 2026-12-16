@@ -538,7 +538,7 @@ export async function BeachSeaTodayBadge({
       <span className={`h-2 w-2 rounded-full ${stateStyles[condition.state].dot}`} aria-hidden="true" />
       {shortDayLabel(language, day)}: {copy.states[condition.state]}
       {showWave && condition.waveHeightM !== null
-        ? ` · ${formatNumber(language, condition.waveHeightM)} ${copy.waveUnit}`
+        ? ` · ${copy.wave} ${formatNumber(language, condition.waveHeightM)} ${copy.waveUnit}`
         : ""}
     </span>
   );

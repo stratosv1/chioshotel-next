@@ -8,7 +8,7 @@ const images = {
   agiaDynami: "/images/beaches/agia-dynami-beach-chios.webp",
   vroulidia: "/images/beaches/vroulidia-2-1.jpg",
   katoFana: "/images/beaches/kato-fana-beach-chios.webp",
-  elinta: "/images/beaches/salagona-beach-chios.webp",
+  elinta: "/images/beaches/elinta-beach-chios.jpg",
   stay: "/images/beaches/voulamandis-house-courtyard-chios.webp",
 };
 
