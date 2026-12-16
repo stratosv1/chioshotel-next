@@ -177,11 +177,12 @@ function WindGuide({ language }: { language: SeaLanguage }) {
     { title: copy.windWest, ids: shelteredBeachesByWind.west, icon: "➡️" },
   ];
   return (
-    <div className="mt-8 rounded-[26px] bg-teal-50 p-5 ring-1 ring-teal-900/10 md:p-7">
-      <h3 className="text-xl font-black leading-tight tracking-[-0.03em] text-[#102b2d] md:text-2xl">
-        {copy.windGuideTitle}
-      </h3>
-      <p className="mt-3 text-sm leading-7 text-slate-700 md:text-base">{copy.windGuideIntro}</p>
+    <details className="group mt-3 rounded-2xl bg-teal-50 px-4 ring-1 ring-teal-900/10">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 py-3 text-[#102b2d] [&::-webkit-details-marker]:hidden">
+        <h3 className="text-base font-black leading-snug md:text-lg">{copy.windGuideTitle}</h3>
+        <span className="ml-auto text-2xl leading-none text-teal-800 transition group-open:rotate-45" aria-hidden="true">+</span>
+      </summary>
+      <p className="mt-1 text-sm leading-7 text-slate-700 md:text-base">{copy.windGuideIntro}</p>
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         {groups.map((group) => (
           <div className="rounded-2xl bg-white p-4 ring-1 ring-teal-900/10" key={group.title}>
@@ -199,10 +200,10 @@ function WindGuide({ language }: { language: SeaLanguage }) {
           </div>
         ))}
       </div>
-      <a className="mt-5 inline-flex text-sm font-black uppercase tracking-[0.08em] text-teal-800" href={copy.shelteredLink.href}>
+      <a className="my-5 inline-flex text-sm font-black uppercase tracking-[0.08em] text-teal-800" href={copy.shelteredLink.href}>
         {copy.shelteredLink.label}
       </a>
-    </div>
+    </details>
   );
 }
 
@@ -328,12 +329,12 @@ function CalmestCards({
                 </div>
               </div>
             </div>
-            <p className="mt-3 text-sm font-semibold text-slate-700">
+            <p className="mt-2 text-sm md:mt-3 font-semibold text-slate-700">
               {copy.wave} {formatNumber(language, condition.waveHeightM)} {copy.waveUnit} ·{" "}
               {windText(language, condition.windDirectionDeg, condition.beaufort)}
             </p>
             {href ? (
-              <span className="mt-3 inline-flex text-xs font-black uppercase tracking-[0.08em] text-teal-800">
+              <span className="mt-3 hidden text-xs md:inline-flex font-black uppercase tracking-[0.08em] text-teal-800">
                 {copy.viewBeach} →
               </span>
             ) : null}
@@ -355,7 +356,6 @@ function CalmestCards({
   );
 }
 
-const HUB_VISIBLE_ROWS = 5;
 
 /** Beaches hub: where is it calm today, island-wide ranking, evergreen wind guide. */
 export async function BeachSeaConditionsHub({ language }: { language: SeaLanguage }) {
@@ -379,47 +379,25 @@ export async function BeachSeaConditionsHub({ language }: { language: SeaLanguag
 
         {outlook && first ? (
           <>
-            <p className="mt-5 rounded-2xl bg-[#102b2d] px-5 py-4 text-base font-bold leading-7 text-white md:text-lg">
-              {copy.hubAnswer(
-                dayLabel(language, first),
-                islandWindText(language, first),
-                calmest.map((id) => beachName(id, language)).join(", "),
-              )}
-            </p>
-
             <h3 className="mb-3 mt-8 text-lg font-black text-[#102b2d] md:text-xl">
               {copy.hubCalmestTitle(dayLabel(language, first))}
             </h3>
             <CalmestCards language={language} day={first} ids={calmest} />
 
-            <h3 className="mb-1 mt-9 text-lg font-black text-[#102b2d] md:text-xl">{copy.hubAllTitle}</h3>
-            <p className="mb-2 text-xs font-semibold text-slate-500">
-              {dayLabel(language, first)} · {copy.hours}
-            </p>
-            <ol className="list-none">
-              {rankedIds.slice(0, HUB_VISIBLE_ROWS).map((id, index) => (
-                <OutlookRow id={id} key={id} language={language} outlook={outlook} rank={index + 1} />
-              ))}
-            </ol>
-            {rankedIds.length > HUB_VISIBLE_ROWS ? (
-              <details className="group mt-1">
-                <summary className="flex cursor-pointer list-none items-center gap-2 rounded-full bg-teal-50 px-4 py-3 text-sm font-black text-teal-900 ring-1 ring-teal-900/10 [&::-webkit-details-marker]:hidden">
-                  <span className="transition group-open:rotate-45" aria-hidden="true">+</span>
-                  {copy.hubMore(rankedIds.length - HUB_VISIBLE_ROWS)}
-                </summary>
-                <ol className="mt-2 list-none" start={HUB_VISIBLE_ROWS + 1}>
-                  {rankedIds.slice(HUB_VISIBLE_ROWS).map((id, index) => (
-                    <OutlookRow
-                      id={id}
-                      key={id}
-                      language={language}
-                      outlook={outlook}
-                      rank={HUB_VISIBLE_ROWS + index + 1}
-                    />
-                  ))}
-                </ol>
-              </details>
-            ) : null}
+            <details className="group mt-5">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center gap-3 rounded-2xl bg-teal-50 px-4 py-3 text-[#102b2d] ring-1 ring-teal-900/10 [&::-webkit-details-marker]:hidden">
+                <h3 className="text-base font-black leading-snug md:text-lg">{copy.hubAllTitle}</h3>
+                <span className="ml-auto text-2xl leading-none text-teal-800 transition group-open:rotate-45" aria-hidden="true">+</span>
+              </summary>
+              <p className="mb-2 mt-4 text-xs font-semibold text-slate-500">
+                {dayLabel(language, first)} · {copy.hours}
+              </p>
+              <ol className="list-none">
+                {rankedIds.map((id, index) => (
+                  <OutlookRow id={id} key={id} language={language} outlook={outlook} rank={index + 1} />
+                ))}
+              </ol>
+            </details>
           </>
         ) : null}
 
@@ -563,10 +541,13 @@ export async function BeachSeaTodayBadge({
   language,
   beachId,
   showWave = false,
+  compact = false,
 }: {
   language: SeaLanguage;
   beachId: string | null;
   showWave?: boolean;
+  /** State and wave height only, for narrow cards. */
+  compact?: boolean;
 }) {
   if (!beachId) return null;
   const outlook = await getBeachSeaOutlook();
@@ -579,7 +560,8 @@ export async function BeachSeaTodayBadge({
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-black ring-1 ${stateStyles[condition.state].chip}`}
     >
       <span className={`h-2 w-2 rounded-full ${stateStyles[condition.state].dot}`} aria-hidden="true" />
-      {shortDayLabel(language, day)}: {copy.states[condition.state]}
+      {compact ? null : `${shortDayLabel(language, day)}: `}
+      {copy.states[condition.state]}
       {showWave && condition.waveHeightM !== null
         ? ` · ${copy.wave} ${formatNumber(language, condition.waveHeightM)} ${copy.waveUnit}`
         : ""}

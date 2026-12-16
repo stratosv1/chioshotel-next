@@ -1,9 +1,7 @@
 import Image from "next/image";
-import { PlaceCard } from "@/components/cards/PlaceCard";
 import type { ChiosBeachesPageData } from "@/content/chios-beaches";
 import { ChiosCollectionImageGallery } from "@/components/chios/ChiosCollectionImageGallery";
 import { AnswerFirstSeoBlock } from "@/components/seo/AnswerFirstSeoBlock";
-import { HorizontalChipScroller } from "@/components/ui/HorizontalChipScroller";
 import {
   BeachSeaConditionsHub,
   BeachSeaHeroStrip,
@@ -21,49 +19,42 @@ const beachesPageUiCopy = {
     beachesTitle: "A visual guide to the island’s coast",
     beachesText:
       "From volcanic black pebbles to golden sand and hidden emerald coves, these are the Chios beaches worth planning your days around.",
-    swipeHint: "Swipe to explore more beaches",
   },
   el: {
     beachesKicker: "Κορυφαίες παραλίες της Χίου",
     beachesTitle: "Οπτικός οδηγός στις ακτές του νησιού",
     beachesText:
       "Από ηφαιστειακά μαύρα βότσαλα μέχρι χρυσαφένια άμμο και κρυφούς σμαραγδένιους όρμους, αυτές είναι οι παραλίες της Χίου που αξίζει να βάλετε στο πρόγραμμά σας.",
-    swipeHint: "Σύρετε για να δείτε περισσότερες παραλίες",
   },
   fr: {
     beachesKicker: "Plus belles plages de Chios",
     beachesTitle: "Un guide visuel du littoral de l’île",
     beachesText:
       "Des galets noirs volcaniques au sable doré et aux criques émeraude cachées, voici les plages de Chios autour desquelles organiser vos journées.",
-    swipeHint: "Faites glisser pour voir plus de plages",
   },
   de: {
     beachesKicker: "Top-Strände auf Chios",
     beachesTitle: "Ein visueller Guide zur Küste der Insel",
     beachesText:
       "Von vulkanischen schwarzen Kieseln bis zu goldenem Sand und versteckten smaragdgrünen Buchten: Diese Strände auf Chios lohnen sich für Ihre Tagesplanung.",
-    swipeHint: "Wischen Sie, um weitere Strände zu sehen",
   },
   it: {
     beachesKicker: "Le migliori spiagge di Chios",
     beachesTitle: "Una guida visiva alla costa dell’isola",
     beachesText:
       "Dai ciottoli neri vulcanici alla sabbia dorata e alle calette color smeraldo nascoste, queste sono le spiagge di Chios da inserire nel vostro itinerario.",
-    swipeHint: "Scorri per vedere altre spiagge",
   },
   es: {
     beachesKicker: "Mejores playas de Chios",
     beachesTitle: "Una guía visual de la costa de la isla",
     beachesText:
       "Desde guijarros negros volcánicos hasta arena dorada y calas escondidas de color esmeralda, estas son las playas de Chios que merece la pena planificar.",
-    swipeHint: "Desliza para ver más playas",
   },
   tr: {
     beachesKicker: "Sakız Adası’nın öne çıkan plajları",
     beachesTitle: "Adanın kıyıları için görsel bir rehber",
     beachesText:
       "Volkanik siyah çakıllardan altın kumlara ve gizli zümrüt koylara kadar, günlerinizi planlamaya değer Sakız Adası plajları burada.",
-    swipeHint: "Daha fazla plaj görmek için kaydırın",
   },
 } as const;
 
@@ -189,6 +180,70 @@ function getExploreBeachLabel(language: BeachesPageUiLanguage, title: string, hr
   return `Explore ${beachName}`;
 }
 
+/** Compact photo card: two per row on phones, four on desktop; the first one is a large tile. */
+function BeachHubCard({
+  beach,
+  featured,
+  language,
+}: {
+  beach: ChiosBeachesPageData["beaches"][number];
+  featured: boolean;
+  language: BeachesPageUiLanguage;
+}) {
+  const separator = beach.title.indexOf(":");
+  const name = separator > 0 ? beach.title.slice(0, separator) : beach.title;
+  const tagline = separator > 0 ? beach.title.slice(separator + 1).trim() : "";
+
+  return (
+    <li className={featured ? "col-span-2 lg:row-span-2" : ""}>
+      <a
+        className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white ring-1 ring-teal-900/10 transition hover:shadow-xl hover:shadow-black/10 focus-visible:outline focus-visible:outline-4 focus-visible:outline-teal-700/40"
+        href={beach.href}
+      >
+        <div className={`relative w-full overflow-hidden ${featured ? "aspect-[16/10] lg:aspect-auto lg:min-h-0 lg:flex-1" : "aspect-[4/3]"}`}>
+          <Image
+            src={beach.image}
+            alt={beach.imageAlt}
+            fill
+            sizes={
+              featured
+                ? "(min-width: 1180px) 580px, (min-width: 1024px) 50vw, 100vw"
+                : "(min-width: 1180px) 280px, (min-width: 1024px) 25vw, 50vw"
+            }
+            className="object-cover transition duration-500 motion-safe:group-hover:scale-[1.03]"
+          />
+        </div>
+        <div className={`flex flex-col ${featured ? "p-4 md:p-6" : "flex-1 p-3 md:p-4"}`}>
+          <p className="text-xs font-semibold text-slate-500">{beach.region}</p>
+          <h3 className={`mt-0.5 font-extrabold leading-tight tracking-[-0.015em] text-[#102b2d] ${featured ? "text-2xl md:text-3xl" : "text-base md:text-lg"}`}>
+            {name}
+            {tagline ? (
+              <>
+                <span className="sr-only">: </span>
+                <span className={`mt-1 block font-medium tracking-normal text-slate-600 ${featured ? "text-base" : "text-[13px] leading-[1.35] md:text-sm"}`}>
+                  {tagline}
+                </span>
+              </>
+            ) : null}
+          </h3>
+          <p className={`mt-2 text-slate-600 ${featured ? "text-sm leading-6" : "line-clamp-2 text-[13px] leading-[1.45] md:line-clamp-3 md:text-sm md:leading-6"}`}>
+            {beach.description}
+          </p>
+          <ul className={`m-0 mt-2 list-none flex-wrap gap-x-3 gap-y-1 p-0 text-xs font-semibold text-teal-900 ${featured ? "flex" : "hidden md:flex"}`}>
+            {[beach.mood, ...beach.badges].map((tag, index) => (
+              <li key={`${tag}-${index}`}>{tag}</li>
+            ))}
+          </ul>
+          <div className="mt-auto pt-2.5 empty:hidden">
+            <BeachSeaTodayBadge beachId={beachIdFromPath(beach.href)} compact language={language} />
+          </div>
+          <span className="sr-only">{getExploreBeachLabel(language, beach.title, beach.href)}</span>
+        </div>
+      </a>
+    </li>
+  );
+}
+
 export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
   const language = getBeachesPageLanguage(data);
   const copy = beachesPageUiCopy[language];
@@ -197,46 +252,52 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
     data.beaches.find((beach) => beach.image === data.hero.image)?.imageAlt ??
     data.hero.title;
 
+  // The hero already shows the first beach, so the large card opens with another one.
+  const featured =
+    data.beaches.find((beach) => beachIdFromPath(beach.href) === "mavra-volia") ?? data.beaches[0];
+  const orderedBeaches = [featured, ...data.beaches.filter((beach) => beach !== featured)];
+  const galleryBeaches = ["komi", "nagos", "lefkathia"].flatMap(
+    (id) => data.beaches.find((beach) => beachIdFromPath(beach.href) === id) ?? [],
+  );
+
   return (
     <main className="overflow-hidden bg-[#eaf5f3] text-[#102b2d]">
-      <section
-        className="relative flex min-h-[68svh] items-end overflow-hidden text-white md:min-h-[620px]"
-        aria-labelledby="beaches-hero-title"
-      >
-        <Image
-          src={data.hero.image}
-          alt={heroImageAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="absolute inset-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 bg-slate-950/45" aria-hidden="true" />
+      <section className="bg-cyan-950 text-white" aria-labelledby="beaches-hero-title">
+        <div className="mx-auto grid max-w-[1180px] md:grid-cols-2 md:items-center md:gap-10 md:px-6 md:py-12">
+          <div className="relative aspect-[4/3] w-full overflow-hidden md:order-2 md:rounded-[32px]">
+            <Image
+              src={data.hero.image}
+              alt={heroImageAlt}
+              fill
+              priority
+              sizes="(min-width: 1180px) 550px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1180px] px-4 py-16 md:px-6 md:py-24">
-          <div className="max-w-[720px] rounded-[34px] border border-white/25 bg-slate-950/35 p-6 shadow-2xl backdrop-blur-md md:p-10">
-            <span className="mb-4 inline-flex items-center gap-3 text-xs font-black uppercase tracking-[0.18em] text-white/90 before:h-px before:w-8 before:bg-current">
+          <div className="px-5 pb-8 pt-6 md:order-1 md:p-0">
+            <span className="block text-xs font-black uppercase tracking-[0.14em] text-cyan-300">
               {data.hero.kicker}
             </span>
             <h1
               id="beaches-hero-title"
-              className="max-w-[12ch] text-[42px] font-black leading-[0.95] tracking-[-0.055em] text-white drop-shadow-xl md:text-[clamp(54px,7vw,88px)]"
+              className="mt-3 text-[2.1rem] font-black leading-[1.08] tracking-[-0.035em] md:text-[2.9rem] lg:text-[3.4rem]"
             >
               {data.hero.title}
             </h1>
-            <p className="mt-6 max-w-[650px] text-base font-semibold leading-8 text-white/90 md:text-lg">
+            <p className="mt-4 text-base leading-7 text-cyan-50/90 md:text-lg md:leading-8">
               {data.hero.description}
             </p>
             <BeachSeaHeroStrip language={language} />
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+            <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
               <a
-                className="inline-flex min-h-[54px] items-center justify-center rounded-full bg-gradient-to-r from-[#0f766e] to-[#115e59] px-7 text-xs font-black uppercase tracking-[0.12em] text-white shadow-xl transition hover:-translate-y-1"
+                className="inline-flex min-h-12 items-center justify-center rounded-full bg-white px-6 text-sm font-black !text-cyan-950 transition hover:-translate-y-0.5"
                 href={data.hero.primaryCta.href}
               >
                 {data.hero.primaryCta.label}
               </a>
               <a
-                className="inline-flex min-h-[54px] items-center justify-center rounded-full border border-white/40 bg-white/15 px-7 text-xs font-black uppercase tracking-[0.12em] text-white transition hover:-translate-y-1 hover:bg-white/25"
+                className="inline-flex min-h-11 items-center text-sm font-bold !text-cyan-100 underline underline-offset-4"
                 href={data.hero.secondaryCta.href}
               >
                 {data.hero.secondaryCta.label}
@@ -246,36 +307,62 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
         </div>
       </section>
 
-      <AnswerFirstSeoBlock kind="beaches" language={language} />
-
-      <ChiosCollectionImageGallery
-        items={data.beaches}
-        kind="beaches"
-        language={language}
-      />
-
-      <BeachSeaConditionsHub language={language} />
-
-      <section className="px-4 pt-4 md:px-6 md:pt-6" aria-labelledby="beach-category-guide-title">
-        <div className="mx-auto max-w-[1180px] rounded-[30px] border border-teal-900/10 bg-white/95 p-4 shadow-xl shadow-black/5 md:p-6">
-          <div className="mb-4 md:flex md:items-end md:justify-between md:gap-6">
-            <div>
-              <span className="text-[11px] font-black uppercase tracking-[0.16em] text-teal-800">
-                {categoryGuide.kicker}
-              </span>
-              <h2 id="beach-category-guide-title" className="mt-2 text-2xl font-black leading-tight tracking-[-0.04em] text-[#102b2d] md:text-3xl">
-                {categoryGuide.title}
-              </h2>
-            </div>
-            <p className="mt-3 max-w-[520px] text-sm leading-6 text-slate-600 md:mt-0 md:text-right">
-              {categoryGuide.text}
+      <section className="px-3 pb-10 pt-9 md:px-6 md:pb-14 md:pt-14" id="beaches" aria-labelledby="beaches-list-title">
+        <div className="mx-auto max-w-[1180px]">
+          <header className="max-w-[820px] px-1 md:px-0">
+            <span className="text-xs font-black uppercase tracking-[0.16em] text-teal-800">
+              {copy.beachesKicker}
+            </span>
+            <h2
+              id="beaches-list-title"
+              className="mt-2 text-[1.7rem] font-extrabold leading-tight tracking-[-0.02em] text-slate-950 md:mt-3 md:text-[2.6rem]"
+            >
+              {copy.beachesTitle}
+            </h2>
+            <p className="mt-3 max-w-[760px] text-[15px] leading-7 text-slate-700 md:text-lg md:leading-8">
+              {copy.beachesText}
             </p>
-          </div>
-          <HorizontalChipScroller ariaLabel={categoryGuide.title} items={categoryGuide.items} />
+          </header>
+
+          <ul className="mt-6 grid list-none grid-cols-2 gap-x-3 gap-y-5 p-0 md:gap-5 lg:grid-cols-4" id="beaches-list">
+            {orderedBeaches.map((beach, index) => (
+              <BeachHubCard beach={beach} featured={index === 0} key={beach.href} language={language} />
+            ))}
+          </ul>
         </div>
       </section>
 
-      <section className="px-4 py-12 md:px-6 md:py-18" aria-labelledby="beaches-intro-title">
+      <section className="px-3 pb-4 md:px-6" aria-labelledby="beach-category-guide-title">
+        <div className="mx-auto max-w-[1180px] rounded-[28px] bg-white p-5 ring-1 ring-teal-900/10 md:p-8">
+          <span className="text-[11px] font-black uppercase tracking-[0.16em] text-teal-800">
+            {categoryGuide.kicker}
+          </span>
+          <h2 id="beach-category-guide-title" className="mt-2 text-2xl font-black leading-tight tracking-[-0.03em] text-[#102b2d] md:text-3xl">
+            {categoryGuide.title}
+          </h2>
+          <p className="mt-2 max-w-[720px] text-sm leading-6 text-slate-600 md:text-base">{categoryGuide.text}</p>
+          <nav aria-label={categoryGuide.title} className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
+            {categoryGuide.items.map((item) => (
+              <a
+                className="flex min-h-14 items-center gap-2 rounded-2xl bg-teal-50 px-2.5 py-2 text-xs min-[380px]:text-[13px] font-bold leading-tight text-[#102b2d] ring-1 ring-teal-900/10 transition hover:bg-teal-100 md:px-5 md:text-base"
+                href={item.href}
+                key={item.href}
+              >
+                <span aria-hidden="true" className="text-lg">{item.icon}</span>
+                <span className="min-w-0">{item.label}</span>
+              </a>
+            ))}
+          </nav>
+        </div>
+      </section>
+
+      <BeachSeaConditionsHub language={language} />
+
+      <AnswerFirstSeoBlock kind="beaches" language={language} />
+
+      <ChiosCollectionImageGallery items={galleryBeaches} kind="beaches" language={language} />
+
+      <section className="px-4 pb-10 pt-5 md:px-6 md:pb-14" aria-labelledby="beaches-intro-title">
         <div className="mx-auto grid max-w-[1180px] gap-5 md:grid-cols-[1.05fr_0.95fr]">
           <article className="rounded-[32px] border border-teal-900/10 bg-white p-6 shadow-xl shadow-black/5 md:p-9">
             <span className="text-xs font-black uppercase tracking-[0.16em] text-teal-800">
@@ -314,50 +401,6 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
               </a>
             </div>
           </aside>
-        </div>
-      </section>
-
-      <section className="px-4 py-12 md:px-6 md:py-18" id="beaches" aria-labelledby="beaches-list-title">
-        <div className="mx-auto max-w-7xl">
-          <header className="mb-6 max-w-[820px] md:mb-8">
-            <span className="text-xs font-black uppercase tracking-[0.16em] text-teal-800">
-              {copy.beachesKicker}
-            </span>
-            <h2
-              id="beaches-list-title"
-              className="mt-4 tracking-[-0.02em] text-[2rem] font-extrabold leading-tight text-slate-950 md:text-5xl"
-            >
-              {copy.beachesTitle}
-            </h2>
-            <p className="mt-5 max-w-[760px] text-base leading-8 text-slate-700 md:text-lg">
-              {copy.beachesText}
-            </p>
-            <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-black uppercase tracking-[0.1em] text-teal-800 shadow-sm ring-1 ring-teal-900/10 md:hidden">
-              {copy.swipeHint} <span aria-hidden="true">→</span>
-            </p>
-          </header>
-
-          <div className="relative">
-            <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pr-0 xl:grid-cols-3" id="beaches-list">
-              {data.beaches.map((beach) => (
-                <PlaceCard
-                  key={beach.href}
-                  href={beach.href}
-                  title={beach.title}
-                  description={beach.description}
-                  image={beach.image}
-                  imageAlt={beach.imageAlt}
-                  topBadge={beach.mood}
-                  bottomBadge={beach.region}
-                  tags={beach.badges}
-                  ctaLabel={getExploreBeachLabel(language, beach.title, beach.href)}
-                  sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 84vw"
-                  extra={<BeachSeaTodayBadge beachId={beachIdFromPath(beach.href)} language={language} showWave />}
-                  className="w-[84vw] max-w-[360px] flex-none snap-start md:w-auto md:max-w-none"
-                />
-              ))}
-            </div>
-          </div>
         </div>
       </section>
 
