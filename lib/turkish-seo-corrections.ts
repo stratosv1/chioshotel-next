@@ -191,12 +191,12 @@ const turkishBeachCorrections = new Map<string, DetailCorrection>([
   [
     "/tr/sakiz-adasi-plajlari/avlonia-plaji/",
     {
-      title: "Avlonia Plajı | Güney Sakız’da sakin koy",
+      title: "Avlonia Plajı Sakız Adası | Mesta yakınında korunaklı koy",
       description:
-        "Pyrgi yakınındaki Avlonia Plajı’nı keşfedin: doğal kıyı, berrak su, sakin atmosfer ve kalabalıktan uzak bir yüzme molası.",
-      heroTitle: "Avlonia Plajı: Güney Sakız’da saklı bir koy",
+        "Sakız Adası’nın güneyinde, Mesta yakınındaki Avlonia Plajı: korunaklı koy, berrak su, küçük çakıllar, asfalt yol, otopark ve sezonda büfe.",
+      heroTitle: "Avlonia Plajı: Mesta yakınında korunaklı bir koy",
       heroDescription:
-        "Pyrgi yakınında, doğal kıyısı ve sakin atmosferiyle daha tenha bir deniz günü arayanlara uygun küçük bir koy.",
+        "Sakız Adası’nın güneyinde sakin ve berrak suyu, küçük çakılları ve iki yanında maskeyle keşfedilecek kayalıkları olan kapalı bir koy.",
     },
   ],
   [

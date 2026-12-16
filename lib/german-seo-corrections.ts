@@ -167,12 +167,12 @@ const germanBeachCorrections = new Map<string, DetailCorrection>([
   [
     "/de/straende-chios/avlonia-strand/",
     {
-      title: "Avlonia-Strand auf Chios | Ruhige Bucht im Süden",
+      title: "Avlonia Strand Chios | Geschützte Bucht bei Mesta",
       description:
-        "Entdecken Sie Avlonia im Süden von Chios, eine abgelegene Bucht nahe Pyrgi mit türkisfarbenem Wasser, natürlicher Landschaft und ruhiger Atmosphäre.",
-      heroTitle: "Avlonia-Strand: Versteckte Bucht im Süden von Chios",
+        "Avlonia Strand bei Mesta im Süden von Chios: geschützte Bucht mit klarem Wasser und kleinen Kieseln, asphaltierter Straße, Parkplatz und Kiosk in der Saison.",
+      heroTitle: "Avlonia Strand: geschützte Bucht bei Mesta",
       heroDescription:
-        "Eine abgelegene Bucht nahe Pyrgi mit türkisfarbenem Wasser, natürlicher Küste und einer ruhigen Atmosphäre abseits organisierter Strände.",
+        "Eine geschlossene Bucht im Süden von Chios mit ruhigem, kristallklarem Wasser, kleinen Kieseln und Felsen auf beiden Seiten, die sich zum Schnorcheln lohnen.",
     },
   ],
   [
