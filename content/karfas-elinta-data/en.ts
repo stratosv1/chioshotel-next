@@ -88,7 +88,7 @@ export const elintaBeachEn: BeachDetailData = {
     {
       "icon": "📍",
       "title": "Location & access",
-      "text": "Elinta is about 25 km from Chios Town and roughly 5 km from Anavatos and Lithi. It is reached by car, with an unpaved section on the final approach."
+      "text": "Elinta is about 25 km from Chios Town, 9 km from Lithi and 14 km from Anavatos. It is reached by car, with an unpaved section on the final approach."
     },
     {
       "icon": "🌊",

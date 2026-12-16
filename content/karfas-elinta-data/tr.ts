@@ -89,7 +89,7 @@ export const elintaBeachTr: BeachDetailData = {
       icon: "📍",
       title: "Konum ve ulaşım",
       text:
-        "Elinta, Sakız merkezine yaklaşık 25 km, Anavatos ve Lithi’ye ise yaklaşık 5 km uzaklıktadır. Arabayla ulaşılır; yolun son bölümünde asfalt olmayan bir kesim bulunur.",
+        "Elinta, Sakız merkezine yaklaşık 25 km, Lithi’ye 9 km, Anavatos’a ise 14 km uzaklıktadır. Arabayla ulaşılır; yolun son bölümünde asfalt olmayan bir kesim bulunur.",
     },
     {
       icon: "🌊",

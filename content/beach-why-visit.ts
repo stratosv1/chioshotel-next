@@ -898,7 +898,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Εξαιρετικά καθαρά, δροσερά γαλαζοπράσινα νερά",
         "Κάτασπρο βότσαλο και πευκόφυτο, εντυπωσιακό τοπίο",
         "Εντελώς ανοργάνωτη και γαλήνια, για όσους αγαπούν τη φύση",
-        "Μόλις 5 χλμ. από τον Ανάβατο και το Λιθί",
+        "Συνδυάζεται με το Λιθί (περίπου 9 χλμ.) και τον Ανάβατο (περίπου 14 χλμ.)",
       ],
     },
     en: {
@@ -908,7 +908,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Exceptionally clear, cool green-blue water",
         "Bright white pebbles and a striking pine-covered landscape",
         "Completely unorganised and peaceful, for nature lovers",
-        "Only 5 km from Anavatos and Lithi",
+        "Easy to combine with Lithi (about 9 km) and Anavatos (about 14 km)",
       ],
     },
     fr: {
@@ -918,7 +918,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Une eau vert-bleu exceptionnellement claire et fraîche",
         "Des galets d’un blanc éclatant et un paysage de pins spectaculaire",
         "Entièrement sauvage et paisible, pour les amoureux de nature",
-        "À seulement 5 km d’Anavatos et de Lithi",
+        "À combiner avec Lithi (environ 9 km) et Anavatos (environ 14 km)",
       ],
     },
     de: {
@@ -928,7 +928,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Außergewöhnlich klares, kühles grünblaues Wasser",
         "Strahlend weiße Kiesel und eine eindrucksvolle Pinienlandschaft",
         "Völlig naturbelassen und friedlich – für Naturliebhaber",
-        "Nur 5 km von Anavatos und Lithi entfernt",
+        "Gut kombinierbar mit Lithi (etwa 9 km) und Anavatos (etwa 14 km)",
       ],
     },
     it: {
@@ -938,7 +938,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Acque verde-azzurre eccezionalmente limpide e fresche",
         "Ciottoli bianchissimi e uno spettacolare paesaggio di pini",
         "Completamente libera e tranquilla, per chi ama la natura",
-        "A soli 5 km da Anavatos e Lithi",
+        "Da abbinare a Lithi (circa 9 km) e Anavatos (circa 14 km)",
       ],
     },
     es: {
@@ -948,7 +948,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Aguas verdiazules excepcionalmente claras y frescas",
         "Guijarros blanquísimos y un espectacular paisaje de pinos",
         "Totalmente sin servicios y tranquila, para amantes de la naturaleza",
-        "A solo 5 km de Anavatos y Lithi",
+        "Se combina bien con Lithi (unos 9 km) y Anavatos (unos 14 km)",
       ],
     },
     tr: {
@@ -958,7 +958,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
         "Olağanüstü berrak, serin yeşil-mavi sular",
         "Bembeyaz çakıllar ve etkileyici çam ormanı manzarası",
         "Doğa severler için tamamen düzenlenmemiş ve huzurlu",
-        "Anavatos ve Lithi’ye yalnızca 5 km",
+        "Lithi (yaklaşık 9 km) ve Anavatos (yaklaşık 14 km) ile birleştirilebilir",
       ],
     },
   },

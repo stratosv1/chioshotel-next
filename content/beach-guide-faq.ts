@@ -880,7 +880,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Αγία Δύναμη: συχνές ερωτήσεις",
       faq: [
         { question: "Πώς είναι ο δρόμος για την Αγία Δύναμη;", answer: "Πηγαίνετε με αυτοκίνητο μέσω Ολύμπων και ακολουθείτε τον δρόμο μετά το σπήλαιο. Το τελευταίο τμήμα είναι χωματόδρομος. Από το Voulamandis House υπολογίστε 35–40 λεπτά. Λεωφορείο δεν υπάρχει." },
-        { question: "Έχει ξαπλώστρες ή καντίνα;", answer: "Μην υπολογίζετε σε αυτά. Πάρτε νερό, φαγητό και ομπρέλα. Το πιο κοντινό σημείο για καφέ είναι το καφέ του σπηλαίου, όταν λειτουργεί." },
+        { question: "Έχει ξαπλώστρες ή καντίνα;", answer: "Συνήθως όχι, αν και αυτό μπορεί να αλλάζει από χρονιά σε χρονιά. Πάρτε νερό, φαγητό και ομπρέλα. Το πιο κοντινό σημείο για καφέ είναι το καφέ του σπηλαίου, όταν λειτουργεί." },
         { question: "Έχει σκιά;", answer: "Λίγη, από μερικά δέντρα. Πηγαίνετε νωρίς για να τη βρείτε ή φέρτε ομπρέλα." },
         { question: "Είναι κατάλληλη για παιδιά;", answer: "Έχει άμμο και στην αρχή τα νερά είναι σχετικά ρηχά. Δεν υπάρχει όμως ναυαγοσώστης ούτε τουαλέτα ή ντους, οπότε οργανωθείτε ανάλογα." },
         { question: "Πόσο απέχει το σπήλαιο των Ολύμπων;", answer: "Λιγότερο από 2 χιλιόμετρα από την παραλία. Είναι επισκέψιμο στη σεζόν. Ελέγξτε τις ώρες πριν ξεκινήσετε." },
@@ -895,7 +895,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Dynami: common questions",
       faq: [
         { question: "What is the road to Agia Dynami like?", answer: "You drive via Olympoi and follow the road past the cave. The last section is a dirt road. Allow 35–40 minutes from Voulamandis House. There is no bus." },
-        { question: "Are there sunbeds or a canteen?", answer: "Do not count on them. Bring water, food and an umbrella. The nearest place for a coffee is the cave café, when it is open." },
+        { question: "Are there sunbeds or a canteen?", answer: "Usually not, although this can change from year to year. Bring water, food and an umbrella. The nearest place for a coffee is the cave café, when it is open." },
         { question: "Is there shade?", answer: "A little, from a few trees. Go early to find a spot, or bring an umbrella." },
         { question: "Is it suitable for children?", answer: "It has sand, and the water is fairly shallow at first. There is no lifeguard, though, and no toilet or shower, so plan accordingly." },
         { question: "How far is the Olympoi cave?", answer: "Less than 2 kilometres from the beach. It can be visited in season. Check the opening hours before you set off." },
@@ -910,7 +910,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Dynami : questions fréquentes",
       faq: [
         { question: "Comment est la route vers Agia Dynami ?", answer: "On passe en voiture par Olympoi et on suit la route après la grotte. La dernière partie est en terre. Comptez 35 à 40 minutes depuis Voulamandis House. Il n’y a pas de bus." },
-        { question: "Y a-t-il des transats ou une buvette ?", answer: "N’y comptez pas. Apportez de l’eau, de quoi manger et un parasol. Le café le plus proche est celui de la grotte, quand il est ouvert." },
+        { question: "Y a-t-il des transats ou une buvette ?", answer: "En général non, même si cela peut changer d’une année à l’autre. Apportez de l’eau, de quoi manger et un parasol. Le café le plus proche est celui de la grotte, quand il est ouvert." },
         { question: "Y a-t-il de l’ombre ?", answer: "Un peu, grâce à quelques arbres. Venez tôt pour en profiter ou apportez un parasol." },
         { question: "Convient-elle aux enfants ?", answer: "Il y a du sable et l’eau est assez peu profonde au début. En revanche, il n’y a ni maître-nageur, ni toilettes, ni douche : prévoyez en conséquence." },
         { question: "À quelle distance est la grotte d’Olympoi ?", answer: "À moins de 2 kilomètres de la plage. Elle se visite en saison. Vérifiez les horaires avant de partir." },
@@ -925,7 +925,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Dynami: häufige Fragen",
       faq: [
         { question: "Wie ist die Straße nach Agia Dynami?", answer: "Sie fahren über Olympoi und folgen der Straße hinter der Höhle. Das letzte Stück ist unbefestigt. Vom Voulamandis House aus rechnen Sie mit 35–40 Minuten. Einen Bus gibt es nicht." },
-        { question: "Gibt es Liegen oder einen Kiosk?", answer: "Rechnen Sie nicht damit. Nehmen Sie Wasser, Essen und einen Schirm mit. Das nächste Café ist das an der Höhle, wenn es geöffnet hat." },
+        { question: "Gibt es Liegen oder einen Kiosk?", answer: "Normalerweise nicht, das kann sich aber von Jahr zu Jahr ändern. Nehmen Sie Wasser, Essen und einen Schirm mit. Das nächste Café ist das an der Höhle, wenn es geöffnet hat." },
         { question: "Gibt es Schatten?", answer: "Ein wenig, von einigen Bäumen. Kommen Sie früh, um einen Platz zu finden, oder bringen Sie einen Schirm mit." },
         { question: "Eignet sich der Strand für Kinder?", answer: "Es gibt Sand, und das Wasser ist anfangs recht flach. Allerdings gibt es weder Badeaufsicht noch Toilette oder Dusche, planen Sie entsprechend." },
         { question: "Wie weit ist die Höhle von Olympoi?", answer: "Weniger als 2 Kilometer vom Strand. Sie ist in der Saison zu besichtigen. Prüfen Sie die Öffnungszeiten, bevor Sie losfahren." },
@@ -940,7 +940,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Dynami: domande frequenti",
       faq: [
         { question: "Com’è la strada per Agia Dynami?", answer: "Si passa in auto da Olympoi e si segue la strada dopo la grotta. L’ultimo tratto è sterrato. Da Voulamandis House calcolate 35–40 minuti. Non c’è autobus." },
-        { question: "Ci sono lettini o un chiosco?", answer: "Non contateci. Portate acqua, cibo e ombrellone. Il caffè più vicino è quello della grotta, quando è aperto." },
+        { question: "Ci sono lettini o un chiosco?", answer: "Di solito no, anche se può cambiare di anno in anno. Portate acqua, cibo e ombrellone. Il caffè più vicino è quello della grotta, quando è aperto." },
         { question: "C’è ombra?", answer: "Poca, da qualche albero. Andate presto per trovarla o portate un ombrellone." },
         { question: "È adatta ai bambini?", answer: "Ha sabbia e all’inizio l’acqua è abbastanza bassa. Non ci sono però bagnino, servizi igienici né docce, quindi organizzatevi di conseguenza." },
         { question: "Quanto dista la grotta di Olympoi?", answer: "Meno di 2 chilometri dalla spiaggia. È visitabile in stagione. Controllate gli orari prima di partire." },
@@ -955,7 +955,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Dynami: preguntas frecuentes",
       faq: [
         { question: "¿Cómo es la carretera a Agia Dynami?", answer: "Se va en coche por Olympoi y se sigue la carretera pasada la cueva. El último tramo es de tierra. Desde Voulamandis House calcule 35–40 minutos. No hay autobús." },
-        { question: "¿Hay tumbonas o quiosco?", answer: "No cuente con ello. Lleve agua, comida y sombrilla. La cafetería más cercana es la de la cueva, cuando está abierta." },
+        { question: "¿Hay tumbonas o quiosco?", answer: "Normalmente no, aunque puede cambiar de un año a otro. Lleve agua, comida y sombrilla. La cafetería más cercana es la de la cueva, cuando está abierta." },
         { question: "¿Hay sombra?", answer: "Poca, de algunos árboles. Vaya temprano para encontrarla o lleve sombrilla." },
         { question: "¿Es adecuada para niños?", answer: "Tiene arena y al principio el agua es bastante poco profunda. Pero no hay socorrista, ni aseo, ni ducha, así que organícese en consecuencia." },
         { question: "¿A qué distancia está la cueva de Olympoi?", answer: "A menos de 2 kilómetros de la playa. Se puede visitar en temporada. Consulte el horario antes de salir." },
@@ -970,7 +970,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Dynami: sık sorulan sorular",
       faq: [
         { question: "Agia Dynami yolu nasıl?", answer: "Arabayla Olympoi üzerinden gider, mağaradan sonra yolu takip edersiniz. Son bölüm toprak yoldur. Voulamandis House’tan 35–40 dakika hesaplayın. Otobüs yoktur." },
-        { question: "Şezlong veya büfe var mı?", answer: "Bunlara güvenmeyin. Su, yiyecek ve şemsiye getirin. En yakın kafe, açık olduğunda mağaranın kafesidir." },
+        { question: "Şezlong veya büfe var mı?", answer: "Genellikle yoktur, ancak bu yıldan yıla değişebilir. Su, yiyecek ve şemsiye getirin. En yakın kafe, açık olduğunda mağaranın kafesidir." },
         { question: "Gölge var mı?", answer: "Birkaç ağaçtan az miktarda. Yer bulmak için erken gidin veya şemsiye getirin." },
         { question: "Çocuklar için uygun mu?", answer: "Kumu vardır ve su başta oldukça sığdır. Ancak cankurtaran, tuvalet ve duş yoktur, buna göre hazırlanın." },
         { question: "Olympoi mağarası ne kadar uzakta?", answer: "Plaja 2 kilometreden az. Sezonda gezilebilir. Yola çıkmadan önce saatleri kontrol edin." },
