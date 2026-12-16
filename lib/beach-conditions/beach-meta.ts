@@ -155,13 +155,15 @@ export function exposedDirections(meta: BeachMarineExposureMeta) {
   return DIRECTIONS.filter((direction) => meta.exposure[direction] >= 0.75);
 }
 
-export type MeltemiFit = "sheltered" | "partly" | "exposed";
+export type MeltemiFit = "sheltered" | "partly" | "exposed" | "northeast";
 
 /** How a beach usually behaves with the summer north/north-east wind (meltemi). */
 export function meltemiFit(meta: BeachMarineExposureMeta): MeltemiFit {
   const value = Math.max(meta.exposure.N, meta.exposure.NE);
   if (value <= 0.2) return "sheltered";
   if (value < 0.6) return "partly";
+  // Calm in a true north wind, open only once it turns north-east (e.g. Karfas).
+  if (meta.exposure.N <= 0.25) return "northeast";
   return "exposed";
 }
 
