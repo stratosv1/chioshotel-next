@@ -89,7 +89,7 @@ export const elintaBeachDe: BeachDetailData = {
       icon: "📍",
       title: "Lage und Anfahrt",
       text:
-        "Elinta liegt etwa 25 km von Chios-Stadt und ungefähr 5 km von Anavatos und Lithi entfernt. Der Strand ist mit dem Auto erreichbar; der letzte Abschnitt der Zufahrt ist nicht asphaltiert.",
+        "Elinta liegt etwa 25 km von Chios-Stadt, 9 km von Lithi und 14 km von Anavatos entfernt. Der Strand ist mit dem Auto erreichbar; der letzte Abschnitt der Zufahrt ist nicht asphaltiert.",
     },
     {
       icon: "🌊",

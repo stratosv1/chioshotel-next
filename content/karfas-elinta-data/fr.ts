@@ -89,7 +89,7 @@ export const elintaBeachFr: BeachDetailData = {
       icon: "📍",
       title: "Situation et accès",
       text:
-        "Elinta se trouve à environ 25 km de la ville de Chios et à près de 5 km d’Anavatos et de Lithi. On y accède en voiture, avec une portion non goudronnée sur la fin du trajet.",
+        "Elinta se trouve à environ 25 km de la ville de Chios, 9 km de Lithi et 14 km d’Anavatos. On y accède en voiture, avec une portion non goudronnée sur la fin du trajet.",
     },
     {
       icon: "🌊",

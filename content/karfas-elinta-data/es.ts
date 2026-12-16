@@ -89,7 +89,7 @@ export const elintaBeachEs: BeachDetailData = {
       icon: "📍",
       title: "Ubicación y acceso",
       text:
-        "Elinta está a unos 25 km de la ciudad de Quíos y a aproximadamente 5 km de Anavatos y Lithi. Se llega en coche y el último tramo del acceso no está asfaltado.",
+        "Elinta está a unos 25 km de la ciudad de Quíos, 9 km de Lithi y 14 km de Anavatos. Se llega en coche y el último tramo del acceso no está asfaltado.",
     },
     {
       icon: "🌊",
