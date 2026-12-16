@@ -1,5 +1,6 @@
+import { getBeachGuide } from "@/content/beach-guide-faq";
 import { beachRoutingById } from "@/content/trip-planner/beach-routing";
-import { beachIdFromPath } from "@/lib/beach-conditions/beach-meta";
+import { beachIdFromPath, languageFromPath } from "@/lib/beach-conditions/beach-meta";
 import type { BeachDetailData } from "@/content/beach-details";
 import {
   absoluteUrl,
@@ -10,6 +11,7 @@ import {
 } from "@/lib/seo";
 import {
   buildBreadcrumbSchema,
+  buildFaqSchema,
   buildHotelSchema,
   buildImageSchema,
   buildOrganizationSchema,
@@ -349,6 +351,7 @@ function buildBeachStayActionSchema(beach: BeachDetailData): SchemaObject {
 
 export function buildBeachDetailSchema(beach: BeachDetailData) {
   const canonicalPath = beach.seo.canonicalPath;
+  const guide = getBeachGuide(beachIdFromPath(canonicalPath), languageFromPath(canonicalPath));
   const labels = getBeachDetailSchemaLabels(canonicalPath);
   const beachesPath = getParentPath(canonicalPath);
 
@@ -370,6 +373,7 @@ export function buildBeachDetailSchema(beach: BeachDetailData) {
     buildBeachDetailsItemListSchema(beach),
     buildBeachLocalTipSchema(beach),
     buildBeachStayActionSchema(beach),
+    buildFaqSchema({ path: canonicalPath, questions: guide?.faq ?? [] }),
     buildBreadcrumbSchema(canonicalPath, [
       {
         name: labels.chiosIsland,

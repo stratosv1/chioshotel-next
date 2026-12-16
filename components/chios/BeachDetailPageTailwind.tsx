@@ -3,6 +3,7 @@ import type { BeachDetailData } from "@/content/beach-details";
 import { BeachSeaConditionsDetail } from "@/components/chios/BeachSeaConditions";
 import { beachIdFromPath, beachName as seaBeachName, greekInBeachPhrase } from "@/lib/beach-conditions/beach-meta";
 import { beachRoutingById } from "@/content/trip-planner/beach-routing";
+import { getBeachGuide } from "@/content/beach-guide-faq";
 import { getBeachWhyVisit } from "@/content/beach-why-visit";
 import {
   chiosBeachesPageDe,
@@ -283,6 +284,7 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
   const roomsLabel = copy.viewRooms;
   const beachName = getBeachDisplayName(beach.hero.title);
   const whyVisit = getBeachWhyVisit(beachId, language);
+  const guide = getBeachGuide(beachId, language);
 
   return (
     <main className="overflow-hidden bg-[#f7fbfc] text-slate-950">
@@ -397,6 +399,21 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
         </div>
       </section>
 
+      {guide ? (
+        <section className="px-3 pb-8 md:px-5 md:pb-10" aria-labelledby="bd-guide-title">
+          <div className="mx-auto max-w-[1180px] rounded-[28px] bg-white p-5 shadow-xl shadow-black/5 ring-1 ring-cyan-900/10 md:rounded-[32px] md:p-8">
+            <h2 id="bd-guide-title" className="text-2xl font-extrabold leading-tight tracking-[-0.02em] text-slate-950 md:text-4xl">
+              {guide.title}
+            </h2>
+            <div className="mt-4 grid gap-4 md:mt-5 md:grid-cols-2 md:gap-10">
+              {guide.paragraphs.map((paragraph) => (
+                <p className="text-base leading-8 text-slate-700" key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="px-3 py-8 md:px-5 md:py-10" aria-label={hasVideo ? copy.mediaLabel : copy.routeMapTitle}>
         <div className={`mx-auto grid max-w-[1180px] gap-5 ${hasVideo ? "md:grid-cols-2" : ""}`}>
           {hasVideo ? (
@@ -479,6 +496,27 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
           </article>
         </div>
       </section>
+
+      {guide ? (
+        <section className="px-3 pb-8 md:px-5 md:pb-10" aria-labelledby="bd-faq-title">
+          <div className="mx-auto max-w-[1180px] rounded-[28px] bg-white p-5 shadow-xl shadow-black/5 ring-1 ring-cyan-900/10 md:rounded-[32px] md:p-8">
+            <h2 id="bd-faq-title" className="text-2xl font-extrabold leading-tight tracking-[-0.02em] text-slate-950 md:text-4xl">
+              {guide.faqTitle}
+            </h2>
+            <div className="mt-5 grid gap-2.5">
+              {guide.faq.map((item, index) => (
+                <details className="group rounded-2xl bg-cyan-50 px-4 py-3.5 ring-1 ring-cyan-900/10 md:px-5" key={item.question} open={index === 0}>
+                  <summary className="flex cursor-pointer list-none items-start justify-between gap-4 [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-base font-extrabold leading-7 text-slate-950">{item.question}</h3>
+                    <span className="shrink-0 text-xl leading-7 text-cyan-800 transition group-open:rotate-45" aria-hidden="true">+</span>
+                  </summary>
+                  <p className="mt-2 max-w-[860px] text-sm leading-7 text-slate-700 md:text-base">{item.answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+      ) : null}
 
       <section className="px-3 pb-8 md:px-5 md:pb-10" aria-label={copy.stayKicker}>
         <div className="mx-auto flex max-w-[1180px] flex-col gap-5 rounded-[28px] bg-white p-6 shadow-xl shadow-black/5 ring-1 ring-cyan-900/10 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
