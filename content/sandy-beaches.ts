@@ -32,13 +32,13 @@ export const sandyBeachAlternates = {
 };
 
 const hrefs = {
-  en: { lithi: "/chios/chios-beaches/lithi-beach/", karfas: "/chios/chios-beaches/#sandy-beaches", komi: "/chios/chios-beaches/komi-beach/", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
-  el: { lithi: "/el/paralies-xios/paralia-lithi/", karfas: "/el/paralies-xios/#sandy-beaches", komi: "/el/paralies-xios/paralia-komi/", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
-  fr: { lithi: "/fr/plages-de-chios/plage-lithi/", karfas: "/fr/plages-de-chios/#sandy-beaches", komi: "/fr/plages-de-chios/plage-komi/", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
-  de: { lithi: "/de/straende-chios/lithi-strand/", karfas: "/de/straende-chios/#sandy-beaches", komi: "/de/straende-chios/komi-strand/", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
-  it: { lithi: "/it/spiagge-chios/spiaggia-lithi/", karfas: "/it/spiagge-chios/#sandy-beaches", komi: "/it/spiagge-chios/spiaggia-komi/", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
-  es: { lithi: "/es/playas-chios/playa-lithi/", karfas: "/es/playas-chios/#sandy-beaches", komi: "/es/playas-chios/playa-komi/", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
-  tr: { lithi: "/tr/sakiz-adasi-plajlari/lithi-plaji/", karfas: "/tr/sakiz-adasi-plajlari/#sandy-beaches", komi: "/tr/sakiz-adasi-plajlari/komi-plaji/", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
+  en: { lithi: "/chios/chios-beaches/lithi-beach/", karfas: "/chios/chios-beaches/karfas-beach/", komi: "/chios/chios-beaches/komi-beach/", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
+  el: { lithi: "/el/paralies-xios/paralia-lithi/", karfas: "/el/paralies-xios/paralia-karfas/", komi: "/el/paralies-xios/paralia-komi/", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
+  fr: { lithi: "/fr/plages-de-chios/plage-lithi/", karfas: "/fr/plages-de-chios/plage-karfas/", komi: "/fr/plages-de-chios/plage-komi/", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
+  de: { lithi: "/de/straende-chios/lithi-strand/", karfas: "/de/straende-chios/karfas-strand/", komi: "/de/straende-chios/komi-strand/", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
+  it: { lithi: "/it/spiagge-chios/spiaggia-lithi/", karfas: "/it/spiagge-chios/spiaggia-karfas/", komi: "/it/spiagge-chios/spiaggia-komi/", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
+  es: { lithi: "/es/playas-chios/playa-lithi/", karfas: "/es/playas-chios/playa-karfas/", komi: "/es/playas-chios/playa-komi/", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
+  tr: { lithi: "/tr/sakiz-adasi-plajlari/lithi-plaji/", karfas: "/tr/sakiz-adasi-plajlari/karfas-plaji/", komi: "/tr/sakiz-adasi-plajlari/komi-plaji/", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
 } as const;
 
 const copy = {

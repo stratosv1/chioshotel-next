@@ -104,10 +104,10 @@ export const elintaBeachEl: BeachDetailData = {
   "media": {
     "video": {
       "title": "Βίντεο από την Ελίντα",
-      "embedUrl": "https://www.youtube.com/embed?listType=search&list=Elinta%20Beach%20Chios",
-      "creditText": "Αποτελέσματα βίντεο για την παραλία Ελίντα στη Χίο.",
-      "creditLabel": "YouTube",
-      "creditHref": "https://www.youtube.com/results?search_query=Elinta+Beach+Chios"
+      "embedUrl": "https://www.youtube.com/embed/GOENUjIC0s4",
+      "creditText": "Ευχαριστούμε τον δημιουργό για το βίντεο.",
+      "creditLabel": "@babis1539",
+      "creditHref": "https://www.youtube.com/@babis1539"
     },
     "map": {
       "title": "Διαδρομή από το Voulamandis House",

@@ -15,9 +15,9 @@ const frenchSeoCorrections: ReadonlyArray<
   [
     "/fr/plages-de-chios/",
     {
-      title: "Plages de Chios : les 11 plus belles + mer et vent du jour",
+      title: "Plages de Chios : les 13 plus belles + mer et vent du jour",
       description:
-        "La mer en direct sur 26 plages de Chios : où elle est calme aujourd'hui, vagues et vent sur 3 jours, et les 11 plus belles plages, de Mavra Volia à Komi.",
+        "La mer en direct sur 26 plages de Chios : où elle est calme aujourd'hui, vagues et vent sur 3 jours, et les 13 plus belles plages, de Mavra Volia à Komi.",
     },
   ],
   [

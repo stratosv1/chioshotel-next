@@ -9,7 +9,7 @@ import {
   BeachSeaHeroStrip,
   BeachSeaTodayBadge,
 } from "@/components/chios/BeachSeaConditions";
-import { beachIdFromPath } from "@/lib/beach-conditions/beach-meta";
+import { beachIdFromPath, greekBeachAccusative } from "@/lib/beach-conditions/beach-meta";
 
 type ChiosBeachesPageProps = {
   data: ChiosBeachesPageData;
@@ -176,10 +176,10 @@ function getBeachesPageLanguage(data: ChiosBeachesPageData): BeachesPageUiLangua
   return "en";
 }
 
-function getExploreBeachLabel(language: BeachesPageUiLanguage, title: string) {
+function getExploreBeachLabel(language: BeachesPageUiLanguage, title: string, href: string) {
   const beachName = title.split(":")[0].trim();
 
-  if (language === "el") return `Δείτε την ${beachName}`;
+  if (language === "el") return `Δείτε ${greekBeachAccusative(beachIdFromPath(href) ?? "")}`;
   if (language === "fr") return `Voir ${beachName}`;
   if (language === "de") return `${beachName} ansehen`;
   if (language === "it") return `Scopri ${beachName}`;
@@ -339,7 +339,7 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
 
           <div className="relative">
             <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pr-0 xl:grid-cols-3" id="beaches-list">
-              {data.beaches.map((beach, index) => (
+              {data.beaches.map((beach) => (
                 <PlaceCard
                   key={beach.href}
                   href={beach.href}
@@ -350,8 +350,7 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
                   topBadge={beach.mood}
                   bottomBadge={beach.region}
                   tags={beach.badges}
-                  ctaLabel={getExploreBeachLabel(language, beach.title)}
-                  priority={index < 2}
+                  ctaLabel={getExploreBeachLabel(language, beach.title, beach.href)}
                   sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 84vw"
                   extra={<BeachSeaTodayBadge beachId={beachIdFromPath(beach.href)} language={language} showWave />}
                   className="w-[84vw] max-w-[360px] flex-none snap-start md:w-auto md:max-w-none"

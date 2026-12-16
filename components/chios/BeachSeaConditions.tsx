@@ -222,20 +222,25 @@ function OutlookRow({
   if (!today) return null;
   const region = beachRegionById[id];
   return (
-    <li className="grid gap-3 border-t border-teal-900/10 py-3.5 first:border-t-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:items-center md:gap-5">
+    <li className="grid gap-1.5 border-t border-teal-900/10 py-3 first:border-t-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:items-center md:gap-5 md:py-3.5">
       <div className="flex min-w-0 items-baseline gap-3">
         <span className="w-6 shrink-0 text-right text-xs font-black text-slate-400">{rank}</span>
         <div className="min-w-0">
           <BeachNameLink id={id} language={language} className="text-base font-black text-[#102b2d]" />
           {region ? <p className="text-xs font-semibold text-slate-500">{copy.regions[region]}</p> : null}
         </div>
+        <span className="ml-auto shrink-0 self-start md:hidden">
+          <StateChip language={language} state={today.state} compact />
+        </span>
       </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pl-9 md:pl-0">
-        <StateChip language={language} state={today.state} />
-        <span className="text-sm font-semibold text-slate-700">
+      <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-1.5 pl-9 md:pl-0">
+        <span className="hidden md:inline-flex">
+          <StateChip language={language} state={today.state} />
+        </span>
+        <span className="text-[13px] font-semibold md:text-sm text-slate-700">
           {copy.wave} {formatNumber(language, today.waveHeightM)} {copy.waveUnit}
         </span>
-        <span className="text-sm font-semibold text-slate-700">
+        <span className="text-[13px] font-semibold md:text-sm text-slate-700">
           {windText(language, today.windDirectionDeg, today.beaufort)}
         </span>
       </div>
@@ -312,7 +317,7 @@ function CalmestCards({
   );
 }
 
-const HUB_VISIBLE_ROWS = 10;
+const HUB_VISIBLE_ROWS = 5;
 
 /** Beaches hub: where is it calm today, island-wide ranking, evergreen wind guide. */
 export async function BeachSeaConditionsHub({ language }: { language: SeaLanguage }) {

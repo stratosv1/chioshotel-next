@@ -86,9 +86,9 @@ const germanPageSeoCorrections = new Map<string, SeoCorrection>([
   [
     "/de/straende-chios/",
     {
-      title: "Strände auf Chios: Die 11 schönsten + Wellen & Wind heute",
+      title: "Strände auf Chios: Die 13 schönsten + Wellen & Wind heute",
       description:
-        "Live-Check für 26 Strände auf Chios: wo das Meer heute ruhig ist, Wellen und Wind für 3 Tage, dazu die 11 schönsten Strände von Mavra Volia bis Komi.",
+        "Live-Check für 26 Strände auf Chios: wo das Meer heute ruhig ist, Wellen und Wind für 3 Tage, dazu die 13 schönsten Strände von Mavra Volia bis Komi.",
     },
   ],
   [

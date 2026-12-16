@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { BeachDetailData } from "@/content/beach-details";
 import { BeachSeaConditionsDetail } from "@/components/chios/BeachSeaConditions";
 import { beachIdFromPath, beachName as seaBeachName, greekInBeachPhrase } from "@/lib/beach-conditions/beach-meta";
+import { beachRoutingById } from "@/content/trip-planner/beach-routing";
 import { getBeachWhyVisit } from "@/content/beach-why-visit";
 import {
   chiosBeachesPageDe,
@@ -247,6 +248,20 @@ function whyVisitTitle(language: BeachUiLanguage, beachId: string | null) {
   }
 }
 
+/** Nearest beaches first, so every page links to real alternatives on the same coast. */
+function sortByDistance(items: ChiosBeachesPageData["beaches"], fromId: string | null) {
+  const from = fromId ? beachRoutingById[fromId]?.coordinates : undefined;
+  if (!from) return items;
+  const distance = (href: string) => {
+    const id = beachIdFromPath(href);
+    const to = id ? beachRoutingById[id]?.coordinates : undefined;
+    if (!to) return Number.POSITIVE_INFINITY;
+    // Longitude degrees are ~0.78 of a latitude degree at Chios.
+    return Math.hypot(to.lat - from.lat, (to.lng - from.lng) * 0.78);
+  };
+  return [...items].sort((a, b) => distance(a.href) - distance(b.href));
+}
+
 function getBeachDisplayName(title: string) {
   return title.split(":")[0].trim();
 }
@@ -255,56 +270,67 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
   const language = getBeachLanguage(beach);
   const copy = beachUiCopy[language];
   const chiosBeachesPage = getChiosBeachesPageForLanguage(language);
-  const relatedBeaches = chiosBeachesPage.beaches.filter(
-    (related) => related.href !== beach.seo.canonicalPath,
+  const beachId = beachIdFromPath(beach.seo.canonicalPath);
+  const relatedBeaches = sortByDistance(
+    chiosBeachesPage.beaches.filter((related) => related.href !== beach.seo.canonicalPath),
+    beachId,
   );
+  const card = chiosBeachesPage.beaches.find((item) => item.href === beach.seo.canonicalPath);
+  const heroImageAlt = card?.imageAlt ?? beach.hero.title;
+  const hasVideo = /\/embed\/[^?&/]+/.test(beach.media.video.embedUrl);
   const videoHref = getYouTubeWatchUrl(beach.media.video.embedUrl);
   const videoImage = getYouTubeThumbnail(beach.media.video.embedUrl, beach.hero.image);
   const roomsLabel = copy.viewRooms;
   const beachName = getBeachDisplayName(beach.hero.title);
-  const beachId = beachIdFromPath(beach.seo.canonicalPath);
   const whyVisit = getBeachWhyVisit(beachId, language);
 
   return (
     <main className="overflow-hidden bg-[#f7fbfc] text-slate-950">
       <section
-        className="relative flex min-h-[68svh] items-end overflow-hidden text-white md:min-h-[620px]"
+        className="bg-cyan-950 text-white"
         aria-labelledby="bd-hero-title"
       >
-        <Image
-          src={beach.hero.image}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="absolute inset-0 z-0 h-full w-full object-cover"
-        />
-        <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/88 via-slate-950/35 to-transparent" />
+        <div className="mx-auto grid max-w-[1180px] md:grid-cols-2 md:items-center md:gap-10 md:px-5 md:py-12">
+          <div className="relative aspect-[4/3] w-full overflow-hidden md:order-2 md:rounded-[32px]">
+            <Image
+              src={beach.hero.image}
+              alt={heroImageAlt}
+              fill
+              priority
+              sizes="(min-width: 1180px) 550px, (min-width: 768px) 50vw, 100vw"
+              className="object-cover"
+            />
+          </div>
 
-        <div className="relative z-20 mx-auto w-full max-w-[1180px] px-4 pb-12 pt-28 md:px-5 md:pb-16">
-          <div className="max-w-[820px] rounded-[36px] border border-white/15 bg-white/10 p-6 shadow-2xl backdrop-blur-md md:p-9">
-            <span className="text-xs font-black uppercase tracking-[0.18em] text-cyan-200">
+          <div className="px-5 pb-9 pt-6 md:order-1 md:p-0">
+            <a
+              className="inline-flex min-h-11 items-center gap-2 text-sm font-bold !text-cyan-100 underline-offset-4 hover:underline"
+              href={chiosBeachesPage.seo.canonicalPath}
+            >
+              <span aria-hidden="true">←</span> {copy.relatedKicker}
+            </a>
+            <span className="mt-2 block text-xs font-black uppercase tracking-[0.14em] text-cyan-300">
               {beach.hero.kicker}
             </span>
             <h1
               id="bd-hero-title"
-              className="mt-4 text-4xl font-black leading-[0.95] tracking-[-0.06em] md:text-7xl"
+              className="mt-3 text-[2.1rem] font-black leading-[1.08] tracking-[-0.035em] md:text-[2.9rem] lg:text-5xl"
             >
               {beach.hero.title}
             </h1>
-            <p className="mt-5 max-w-[680px] text-base leading-8 text-white/82 md:text-lg">
+            <p className="mt-4 text-base leading-7 text-cyan-50/90 md:text-lg md:leading-8">
               {beach.hero.description}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2" aria-label={copy.tagsLabel}>
-              {beach.hero.tags.map((tag) => (
-                <span
-                  className="rounded-full border border-white/25 bg-white/15 px-3.5 py-1.5 text-xs font-black text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur"
+            <ul className="m-0 mt-5 flex list-none flex-wrap gap-2 p-0" aria-label={copy.tagsLabel}>
+              {(card?.badges ?? []).map((tag) => (
+                <li
+                  className="rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-xs font-bold text-white"
                   key={tag}
                 >
                   {tag}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </div>
       </section>
@@ -354,7 +380,7 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
         beachId={beachId}
       />
 
-      <section className="px-3 py-14 md:px-5 md:py-20" aria-label={copy.detailsLabel}>
+      <section className="px-3 py-8 md:px-5 md:py-10" aria-label={copy.detailsLabel}>
         <div className="mx-auto grid max-w-[1180px] gap-4 md:grid-cols-3">
           {beach.details.map((detail) => (
             <article
@@ -371,8 +397,9 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
         </div>
       </section>
 
-      <section className="px-3 py-10 md:px-5 md:py-16" aria-label={copy.mediaLabel}>
-        <div className="mx-auto grid max-w-[1180px] gap-5 md:grid-cols-2">
+      <section className="px-3 py-8 md:px-5 md:py-10" aria-label={hasVideo ? copy.mediaLabel : copy.routeMapTitle}>
+        <div className={`mx-auto grid max-w-[1180px] gap-5 ${hasVideo ? "md:grid-cols-2" : ""}`}>
+          {hasVideo ? (
           <article className="overflow-hidden rounded-[34px] bg-slate-950 text-white shadow-2xl">
             <a
               className="group relative block min-h-[330px] overflow-hidden p-6 text-white md:min-h-[390px] md:p-8"
@@ -409,11 +436,12 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
               </div>
             </a>
           </article>
+          ) : null}
 
           <article className="overflow-hidden rounded-[34px] bg-white shadow-2xl ring-1 ring-slate-900/5">
-            <div className="relative min-h-[330px] overflow-hidden p-6 md:min-h-[390px] md:p-8">
+            <div className={`relative overflow-hidden p-6 md:p-8 ${hasVideo ? "md:min-h-[390px]" : ""}`}>
               <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.20),transparent_34%),linear-gradient(135deg,#ffffff_0%,#ecfeff_52%,#e2e8f0_100%)]" />
-              <div className="relative z-10 flex min-h-[282px] flex-col justify-between md:min-h-[326px]">
+              <div className={`relative z-10 flex flex-col justify-between gap-6 ${hasVideo ? "md:min-h-[326px]" : ""}`}>
                 <div>
                   <span className="text-xs font-black uppercase tracking-[0.16em] text-cyan-800">
                     {copy.routeMapTitle}
@@ -452,54 +480,32 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
         </div>
       </section>
 
-      <section className="px-3 py-10 md:px-5 md:py-16" aria-label={copy.stayKicker}>
-        <div className="mx-auto max-w-[1180px]">
-          <article className="grid overflow-hidden rounded-[38px] bg-cyan-950 text-white shadow-2xl md:grid-cols-[1.05fr_0.95fr]">
-            <div className="p-6 md:p-10">
-              <div className="flex items-center gap-4">
-                <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-cyan-300/15 text-3xl">
-                  {beach.baseTip.icon}
-                </div>
-                <span className="text-xs font-black uppercase tracking-[0.16em] text-cyan-200">
-                  {copy.stayKicker}
-                </span>
-              </div>
-              <h2 className="mt-6 text-3xl font-black tracking-[-0.05em] md:text-5xl">
-                {copy.stayTitle}
-              </h2>
-              <p className="mt-4 max-w-[760px] text-base leading-8 text-white/78">
-                {beach.baseTip.text}
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3" data-gcu-contextual-stay-links>
-                <a
-                  className="inline-flex items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-black !text-slate-950 shadow-lg transition hover:-translate-y-0.5"
-                  href={beach.baseTip.href}
-                >
-                  {roomsLabel}
-                </a>
-                <a
-                  className="inline-flex items-center justify-center rounded-full border border-white/25 px-6 py-3 text-sm font-black !text-white transition hover:-translate-y-0.5 hover:bg-white/10"
-                  href={bookingPageByLanguage[language]}
-                >
-                  {copy.checkRates}
-                </a>
-              </div>
-            </div>
-            <div className="relative min-h-[280px] md:min-h-full">
-              <Image
-                src="/images/beaches/voulamandis-house-courtyard-chios.webp"
-                alt="Voulamandis House courtyard in Kambos Chios"
-                fill
-                sizes="(min-width: 768px) 45vw, 100vw"
-                className="absolute inset-0 h-full w-full object-cover object-center"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-cyan-950/55 via-transparent to-transparent md:bg-gradient-to-r md:from-cyan-950/35 md:via-transparent md:to-transparent" />
-            </div>
-          </article>
+      <section className="px-3 pb-8 md:px-5 md:pb-10" aria-label={copy.stayKicker}>
+        <div className="mx-auto flex max-w-[1180px] flex-col gap-5 rounded-[28px] bg-white p-6 shadow-xl shadow-black/5 ring-1 ring-cyan-900/10 md:flex-row md:items-center md:justify-between md:gap-10 md:p-8">
+          <div className="max-w-[680px]">
+            <h2 className="text-xl font-extrabold tracking-[-0.02em] text-slate-950 md:text-2xl">
+              {copy.stayTitle}
+            </h2>
+            <p className="mt-2 text-sm leading-7 text-slate-700 md:text-base">{beach.baseTip.text}</p>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3" data-gcu-contextual-stay-links>
+            <a
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-cyan-900 px-6 text-sm font-black !text-white transition hover:bg-cyan-800"
+              href={beach.baseTip.href}
+            >
+              {roomsLabel}
+            </a>
+            <a
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-cyan-900/25 px-6 text-sm font-black !text-cyan-900 transition hover:bg-cyan-50"
+              href={bookingPageByLanguage[language]}
+            >
+              {copy.checkRates}
+            </a>
+          </div>
         </div>
       </section>
 
-      <section className="px-3 py-14 md:px-5 md:py-24" aria-labelledby="bd-related-title">
+      <section className="px-3 py-10 md:px-5 md:py-16" aria-labelledby="bd-related-title">
         <div className="mx-auto max-w-7xl">
           <header className="mb-8 max-w-[780px] md:mb-12">
             <span className="text-xs font-black uppercase tracking-[0.16em] text-cyan-800">
@@ -525,7 +531,7 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
               →
             </div>
             <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pr-0 xl:grid-cols-4">
-              {relatedBeaches.slice(0, 8).map((related, index) => (
+              {relatedBeaches.map((related) => (
                 <a
                   className="group w-[84vw] max-w-[380px] flex-none snap-start overflow-hidden rounded-[1.5rem] bg-white shadow-lg shadow-stone-900/5 ring-1 ring-cyan-900/10 transition hover:shadow-xl md:w-auto md:max-w-none md:rounded-[2rem]"
                   href={related.href}
@@ -536,7 +542,6 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
                       src={related.image}
                       alt={related.imageAlt}
                       fill
-                      priority={index < 2}
                       sizes="(min-width: 1280px) 25vw, (min-width: 768px) 50vw, 84vw"
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />

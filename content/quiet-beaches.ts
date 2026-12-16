@@ -32,13 +32,13 @@ export const quietBeachAlternates = {
 };
 
 const hrefs = {
-  en: { elinta: "/chios/chios-beaches/#quiet-beaches", vroulidia: "/chios/chios-beaches/vroulidia-beach/", nagos: "/chios/chios-beaches/nagos-beach/", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
-  el: { elinta: "/el/paralies-xios/#quiet-beaches", vroulidia: "/el/paralies-xios/paralia-vroulidia/", nagos: "/el/paralies-xios/paralia-nagos/", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
-  fr: { elinta: "/fr/plages-de-chios/#quiet-beaches", vroulidia: "/fr/plages-de-chios/plage-vroulidia/", nagos: "/fr/plages-de-chios/plage-nagos/", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
-  de: { elinta: "/de/straende-chios/#quiet-beaches", vroulidia: "/de/straende-chios/vroulidia-strand/", nagos: "/de/straende-chios/nagos-strand/", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
-  it: { elinta: "/it/spiagge-chios/#quiet-beaches", vroulidia: "/it/spiagge-chios/spiaggia-vroulidia/", nagos: "/it/spiagge-chios/spiaggia-nagos/", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
-  es: { elinta: "/es/playas-chios/#quiet-beaches", vroulidia: "/es/playas-chios/playa-vroulidia/", nagos: "/es/playas-chios/playa-nagos/", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
-  tr: { elinta: "/tr/sakiz-adasi-plajlari/#quiet-beaches", vroulidia: "/tr/sakiz-adasi-plajlari/vroulidia-plaji/", nagos: "/tr/sakiz-adasi-plajlari/nagos-plaji/", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
+  en: { elinta: "/chios/chios-beaches/elinta-beach/", vroulidia: "/chios/chios-beaches/vroulidia-beach/", nagos: "/chios/chios-beaches/nagos-beach/", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
+  el: { elinta: "/el/paralies-xios/paralia-elinta/", vroulidia: "/el/paralies-xios/paralia-vroulidia/", nagos: "/el/paralies-xios/paralia-nagos/", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
+  fr: { elinta: "/fr/plages-de-chios/plage-elinta/", vroulidia: "/fr/plages-de-chios/plage-vroulidia/", nagos: "/fr/plages-de-chios/plage-nagos/", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
+  de: { elinta: "/de/straende-chios/elinta-strand/", vroulidia: "/de/straende-chios/vroulidia-strand/", nagos: "/de/straende-chios/nagos-strand/", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
+  it: { elinta: "/it/spiagge-chios/spiaggia-elinta/", vroulidia: "/it/spiagge-chios/spiaggia-vroulidia/", nagos: "/it/spiagge-chios/spiaggia-nagos/", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
+  es: { elinta: "/es/playas-chios/playa-elinta/", vroulidia: "/es/playas-chios/playa-vroulidia/", nagos: "/es/playas-chios/playa-nagos/", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
+  tr: { elinta: "/tr/sakiz-adasi-plajlari/elinta-plaji/", vroulidia: "/tr/sakiz-adasi-plajlari/vroulidia-plaji/", nagos: "/tr/sakiz-adasi-plajlari/nagos-plaji/", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
 } as const;
 
 const copy = {

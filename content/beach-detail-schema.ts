@@ -1,3 +1,5 @@
+import { beachRoutingById } from "@/content/trip-planner/beach-routing";
+import { beachIdFromPath } from "@/lib/beach-conditions/beach-meta";
 import type { BeachDetailData } from "@/content/beach-details";
 import {
   absoluteUrl,
@@ -197,6 +199,9 @@ function buildBeachPlaceSchema(beach: BeachDetailData): SchemaObject {
   const canonicalPath = beach.seo.canonicalPath;
   const labels = getBeachDetailSchemaLabels(canonicalPath);
 
+  const beachId = beachIdFromPath(canonicalPath);
+  const coordinates = beachId ? beachRoutingById[beachId]?.coordinates : undefined;
+
   return {
     "@type": ["Beach", "TouristAttraction"],
     "@id": schemaId(canonicalPath, "beach"),
@@ -215,7 +220,15 @@ function buildBeachPlaceSchema(beach: BeachDetailData): SchemaObject {
       addressRegion: labels.addressRegion,
       addressCountry: "GR",
     },
-    touristType: beach.hero.tags,
+    ...(coordinates
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: coordinates.lat,
+            longitude: coordinates.lng,
+          },
+        }
+      : {}),
     isPartOf: [
       {
         "@id": schemaId(labels.chiosIslandPath, "destination"),
@@ -244,40 +257,7 @@ function buildBeachPlaceSchema(beach: BeachDetailData): SchemaObject {
         name: labels.travelTimeFromVoulamandis,
         value: beach.media.map.time,
       },
-      {
-        "@type": "PropertyValue",
-        name: labels.tags,
-        value: beach.hero.tags.join(", "),
-      },
     ],
-  };
-}
-
-function buildBeachVideoSchema(beach: BeachDetailData): SchemaObject {
-  const canonicalPath = beach.seo.canonicalPath;
-
-  return {
-    "@type": "VideoObject",
-    "@id": schemaId(canonicalPath, "video"),
-    name: beach.media.video.title,
-    description: beach.hero.description,
-    thumbnailUrl: [absoluteUrl(beach.hero.image || beach.seo.ogImage)],
-    uploadDate: "2026-01-01",
-    embedUrl: beach.media.video.embedUrl,
-    url: beach.media.video.embedUrl,
-    creditText: beach.media.video.creditText,
-    inLanguage: getLanguageForPath(canonicalPath),
-    creator: {
-      "@type": "Organization",
-      name: beach.media.video.creditLabel,
-      url: beach.media.video.creditHref,
-    },
-    about: {
-      "@id": schemaId(canonicalPath, "beach"),
-    },
-    isPartOf: {
-      "@id": webPageId(canonicalPath),
-    },
   };
 }
 
@@ -386,7 +366,6 @@ export function buildBeachDetailSchema(beach: BeachDetailData) {
     ),
     buildBeachWebPageSchema(beach),
     buildBeachPlaceSchema(beach),
-    buildBeachVideoSchema(beach),
     buildBeachMapSchema(beach),
     buildBeachDetailsItemListSchema(beach),
     buildBeachLocalTipSchema(beach),

@@ -52,7 +52,7 @@ const greekInPhrase: Record<string, string> = {
   lefkathia: "στη Λευκάθια",
   nagos: "στον Ναγό",
   avlonia: "στην Αυλωνιά",
-  salagona: "στα Σαλάγωνα",
+  salagona: "στη Σαλάγωνα",
   "agia-fotia": "στην Αγία Φωτιά",
   komi: "στην Κώμη",
   "mavra-volia": "στα Μαύρα Βόλια",
@@ -70,6 +70,12 @@ export function beachName(id: string, language: SeaLanguage) {
 
 export function greekInBeachPhrase(id: string) {
   return greekInPhrase[id] ?? `στην παραλία ${beachNames[id]?.el ?? id}`;
+}
+
+/** Greek accusative with article ("τον Ναγό"), for "Δείτε …" labels. */
+export function greekBeachAccusative(id: string) {
+  const phrase = greekInPhrase[id];
+  return phrase ? phrase.replace(/^σ/, "") : `την παραλία ${beachNames[id]?.el ?? id}`;
 }
 
 export const forecastBeachIds = tripBeaches.map((beach) => beach.id);
