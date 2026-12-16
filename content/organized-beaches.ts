@@ -16,7 +16,7 @@ export type OrganizedBeachesPageData = {
 
 const images = {
   hero: "/images/beaches/komi-sandy-beach-chios-hd.webp",
-  karfas: "/images/beaches/agia-fotia-beach-chios.webp",
+  karfas: "/images/beaches/karfas-beach-chios.webp",
   agiaFotia: "/images/beaches/agia-fotia-beach-chios.webp",
   komi: "/images/beaches/komi-sandy-beach-chios-hd.webp",
   emporios: "/images/beaches/mavra-volia-beach-chios-hd.webp",

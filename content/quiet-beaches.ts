@@ -4,9 +4,9 @@ import type { OrganizedBeachesPageData, OrganizedBeachCard } from "@/content/org
 
 const images = {
   hero: "/images/beaches/salagona-beach-chios.webp",
-  elinta: "/images/beaches/salagona-beach-chios.webp",
+  elinta: "/images/beaches/elinta-beach-chios.jpg",
   vroulidia: "/images/beaches/vroulidia-2-1.jpg",
-  nagos: "/images/beaches/salagona-beach-chios.webp",
+  nagos: "/images/beaches/nagos-beach-chios.webp",
   stay: "/images/beaches/voulamandis-house-courtyard-chios.webp",
 };
 
