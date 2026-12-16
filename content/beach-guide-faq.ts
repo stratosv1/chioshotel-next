@@ -19,11 +19,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "Τι να ξέρετε πριν πάτε στα Μαύρα Βόλια",
       paragraphs: [
         "Ο πρώτος κόλπος, ο Μαύρος Γιαλός, είναι ο πιο εύκολος: αφήνετε το αυτοκίνητο και είστε σχεδόν στη θάλασσα. Από εκεί ένα πλακόστρωτο μονοπάτι δίπλα στον βράχο οδηγεί στο Φώκι, που είναι μεγαλύτερο και πιο ήσυχο. Τα νερά βαθαίνουν γρήγορα και στους δύο.",
-        "Το πρωί είναι η καλύτερη ώρα. Βρίσκετε πιο εύκολα πάρκινγκ, τα μαύρα βότσαλα δεν καίνε ακόμη και έχετε ήλιο, γιατί το απόγευμα κρύβεται σχετικά νωρίς πίσω από τα ψηλά βράχια. Πάρτε παπούτσια θαλάσσης, νερό και ομπρέλα.",
+        "Το πρωί είναι η καλύτερη ώρα. Τα μαύρα βότσαλα δεν καίνε ακόμη και έχετε ήλιο, γιατί το απόγευμα κρύβεται σχετικά νωρίς πίσω από τα ψηλά βράχια. Πάρτε παπούτσια θαλάσσης, νερό και ομπρέλα.",
       ],
       faqTitle: "Μαύρα Βόλια: συχνές ερωτήσεις",
       faq: [
-        { question: "Πού παρκάρω στα Μαύρα Βόλια;", answer: "Υπάρχει πάρκινγκ πάνω από την παραλία, αλλά τον Ιούλιο και τον Αύγουστο γεμίζει. Τότε μπορείτε να αφήσετε το αυτοκίνητο στον Εμπορειό και να περπατήσετε λίγο μέχρι την παραλία." },
+        { question: "Πού παρκάρω στα Μαύρα Βόλια;", answer: "Υπάρχει πάρκινγκ στην περιοχή, κοντά στην παραλία. Από εκεί φτάνετε με τα πόδια στον πρώτο κόλπο." },
         { question: "Έχει σκιά και ομπρέλες;", answer: "Μη βασιστείτε στη φυσική σκιά, γιατί είναι λίγη. Πάρτε δική σας ομπρέλα. Για νερό και κάτι πρόχειρο υπάρχει καντίνα στη σεζόν." },
         { question: "Είναι κατάλληλη για μικρά παιδιά;", answer: "Δεν είναι η πιο εύκολη επιλογή: τα νερά βαθαίνουν γρήγορα, το έδαφος είναι βότσαλο και δεν υπάρχει ναυαγοσώστης. Για μικρά παιδιά η Κώμη, που είναι κοντά, έχει άμμο και ρηχά νερά." },
         { question: "Μπορώ να πάρω μαύρα βότσαλα για ενθύμιο;", answer: "Όχι, απαγορεύεται. Τα βότσαλα μένουν στην παραλία για να διατηρηθεί το τοπίο της." },
@@ -34,11 +34,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "What to know before you go to Mavra Volia",
       paragraphs: [
         "The first bay, Mavros Gialos, is the easy one: you park and you are almost at the water. From there a paved path along the cliff leads to Foki, which is longer and quieter. The sea gets deep quickly at both.",
-        "Morning is the best time. Parking is easier, the black pebbles have not heated up yet and you get more sun, because in the afternoon it drops behind the high cliffs fairly early. Bring water shoes, drinking water and an umbrella.",
+        "Morning is the best time. The black pebbles have not heated up yet and you get more sun, because in the afternoon it drops behind the high cliffs fairly early. Bring water shoes, drinking water and an umbrella.",
       ],
       faqTitle: "Mavra Volia: common questions",
       faq: [
-        { question: "Where do I park at Mavra Volia?", answer: "There is parking above the beach, but it fills up in July and August. When it does, leave the car in Emporios and walk the short distance to the beach." },
+        { question: "Where do I park at Mavra Volia?", answer: "There is parking in the area, close to the beach. From there you walk to the first bay." },
         { question: "Is there shade, and can I rent an umbrella?", answer: "Do not count on natural shade, as there is very little. Bring your own umbrella. In season a canteen sells water and snacks." },
         { question: "Is it suitable for small children?", answer: "It is not the easiest choice: the water gets deep quickly, the ground is pebbles and there is no lifeguard. Nearby Komi has sand and shallow water and suits small children better." },
         { question: "Can I take black pebbles home?", answer: "No, it is not allowed. The pebbles stay on the beach so that the landscape is preserved." },
@@ -49,11 +49,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "À savoir avant d’aller à Mavra Volia",
       paragraphs: [
         "La première crique, Mavros Gialos, est la plus accessible : on se gare et on est presque au bord de l’eau. De là, un sentier pavé longe la falaise jusqu’à Foki, plus longue et plus calme. Dans les deux cas, l’eau devient vite profonde.",
-        "Le matin est le meilleur moment. On se gare plus facilement, les galets noirs ne sont pas encore brûlants et on profite davantage du soleil, qui passe assez tôt derrière les hautes falaises l’après-midi. Prévoyez des chaussures d’eau, de l’eau potable et un parasol.",
+        "Le matin est le meilleur moment. Les galets noirs ne sont pas encore brûlants et on profite davantage du soleil, qui passe assez tôt derrière les hautes falaises l’après-midi. Prévoyez des chaussures d’eau, de l’eau potable et un parasol.",
       ],
       faqTitle: "Mavra Volia : questions fréquentes",
       faq: [
-        { question: "Où se garer à Mavra Volia ?", answer: "Il y a un parking au-dessus de la plage, mais il se remplit en juillet et en août. Dans ce cas, laissez la voiture à Emporios et terminez par une courte marche." },
+        { question: "Où se garer à Mavra Volia ?", answer: "Il y a un parking dans le secteur, près de la plage. De là, on rejoint la première crique à pied." },
         { question: "Y a-t-il de l’ombre et des parasols ?", answer: "Ne comptez pas sur l’ombre naturelle, elle est rare. Apportez votre parasol. En saison, une buvette vend de l’eau et de quoi grignoter." },
         { question: "La plage convient-elle aux jeunes enfants ?", answer: "Ce n’est pas le choix le plus simple : l’eau devient vite profonde, le sol est en galets et il n’y a pas de maître-nageur. Tout près, Komi offre du sable et une eau peu profonde, mieux adaptés aux petits." },
         { question: "Peut-on emporter des galets noirs ?", answer: "Non, c’est interdit. Les galets restent sur la plage afin de préserver le paysage." },
@@ -64,11 +64,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "Gut zu wissen vor dem Besuch von Mavra Volia",
       paragraphs: [
         "Die erste Bucht, Mavros Gialos, ist am einfachsten zu erreichen: Man parkt und ist fast schon am Wasser. Von dort führt ein gepflasterter Weg an der Felswand entlang nach Foki, der längeren und ruhigeren Bucht. In beiden wird das Wasser schnell tief.",
-        "Am besten kommen Sie morgens. Dann finden Sie leichter einen Parkplatz, die schwarzen Kiesel sind noch nicht heiß und Sie haben länger Sonne, denn nachmittags verschwindet sie recht früh hinter den hohen Felsen. Nehmen Sie Badeschuhe, Trinkwasser und einen Sonnenschirm mit.",
+        "Am besten kommen Sie morgens. Dann sind die schwarzen Kiesel noch nicht heiß und Sie haben länger Sonne, denn nachmittags verschwindet sie recht früh hinter den hohen Felsen. Nehmen Sie Badeschuhe, Trinkwasser und einen Sonnenschirm mit.",
       ],
       faqTitle: "Mavra Volia: häufige Fragen",
       faq: [
-        { question: "Wo parkt man am Strand Mavra Volia?", answer: "Oberhalb des Strandes gibt es Parkplätze, die im Juli und August aber schnell voll sind. Lassen Sie das Auto dann in Emporios stehen und gehen Sie das kurze Stück zu Fuß." },
+        { question: "Wo parkt man am Strand Mavra Volia?", answer: "In der Gegend gibt es Parkplätze nahe am Strand. Von dort gehen Sie zu Fuß zur ersten Bucht." },
         { question: "Gibt es Schatten und Sonnenschirme?", answer: "Verlassen Sie sich nicht auf natürlichen Schatten, es gibt kaum welchen. Bringen Sie einen eigenen Schirm mit. In der Saison verkauft ein Kiosk Wasser und Snacks." },
         { question: "Eignet sich der Strand für kleine Kinder?", answer: "Er ist nicht die einfachste Wahl: Das Wasser wird schnell tief, der Boden besteht aus Kieseln und es gibt keine Badeaufsicht. Das nahe Komi hat Sand und flaches Wasser und passt für kleine Kinder besser." },
         { question: "Darf man schwarze Kiesel mitnehmen?", answer: "Nein, das ist verboten. Die Kiesel bleiben am Strand, damit die Landschaft erhalten bleibt." },
@@ -79,11 +79,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "Cosa sapere prima di andare a Mavra Volia",
       paragraphs: [
         "La prima baia, Mavros Gialos, è la più comoda: si parcheggia e si è quasi in acqua. Da lì un sentiero lastricato lungo la scogliera porta a Foki, più lunga e più tranquilla. In entrambe l’acqua diventa presto profonda.",
-        "Il mattino è il momento migliore. Si parcheggia più facilmente, i ciottoli neri non scottano ancora e si gode di più il sole, che nel pomeriggio scompare abbastanza presto dietro le alte scogliere. Portate scarpette da mare, acqua e un ombrellone.",
+        "Il mattino è il momento migliore. I ciottoli neri non scottano ancora e si gode di più il sole, che nel pomeriggio scompare abbastanza presto dietro le alte scogliere. Portate scarpette da mare, acqua e un ombrellone.",
       ],
       faqTitle: "Mavra Volia: domande frequenti",
       faq: [
-        { question: "Dove si parcheggia a Mavra Volia?", answer: "C’è un parcheggio sopra la spiaggia, ma a luglio e agosto si riempie. In quel caso lasciate l’auto a Emporios e fate a piedi il breve tratto fino alla spiaggia." },
+        { question: "Dove si parcheggia a Mavra Volia?", answer: "C’è un parcheggio in zona, vicino alla spiaggia. Da lì si raggiunge a piedi la prima baia." },
         { question: "Ci sono ombra e ombrelloni?", answer: "Non contate sull’ombra naturale, perché è poca. Portate il vostro ombrellone. In stagione un chiosco vende acqua e spuntini." },
         { question: "È adatta ai bambini piccoli?", answer: "Non è la scelta più semplice: l’acqua diventa presto profonda, il fondo è di ciottoli e non c’è il bagnino. La vicina Komi ha sabbia e acqua bassa ed è più adatta ai piccoli." },
         { question: "Posso portare via i ciottoli neri?", answer: "No, è vietato. I ciottoli restano sulla spiaggia per conservare il paesaggio." },
@@ -94,11 +94,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "Qué saber antes de ir a Mavra Volia",
       paragraphs: [
         "La primera cala, Mavros Gialos, es la más cómoda: se aparca y se está casi en el agua. Desde allí un sendero empedrado junto al acantilado lleva a Foki, más larga y más tranquila. En ambas el agua se vuelve profunda enseguida.",
-        "La mañana es el mejor momento. Es más fácil aparcar, los guijarros negros aún no queman y se aprovecha más el sol, que por la tarde se oculta bastante pronto tras los altos acantilados. Lleve escarpines, agua y sombrilla.",
+        "La mañana es el mejor momento. Los guijarros negros aún no queman y se aprovecha más el sol, que por la tarde se oculta bastante pronto tras los altos acantilados. Lleve escarpines, agua y sombrilla.",
       ],
       faqTitle: "Mavra Volia: preguntas frecuentes",
       faq: [
-        { question: "¿Dónde se aparca en Mavra Volia?", answer: "Hay aparcamiento encima de la playa, pero en julio y agosto se llena. En ese caso, deje el coche en Emporios y camine el corto tramo hasta la playa." },
+        { question: "¿Dónde se aparca en Mavra Volia?", answer: "Hay aparcamiento en la zona, cerca de la playa. Desde allí se llega a pie a la primera cala." },
         { question: "¿Hay sombra y sombrillas?", answer: "No cuente con la sombra natural, porque hay muy poca. Lleve su propia sombrilla. En temporada un quiosco vende agua y algo de picar." },
         { question: "¿Es adecuada para niños pequeños?", answer: "No es la opción más fácil: el agua se vuelve profunda enseguida, el suelo es de guijarros y no hay socorrista. La cercana Komi tiene arena y aguas poco profundas, mejor para los pequeños." },
         { question: "¿Puedo llevarme guijarros negros?", answer: "No, está prohibido. Los guijarros se quedan en la playa para conservar el paisaje." },
@@ -109,11 +109,11 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       title: "Mavra Volia’ya gitmeden önce bilmeniz gerekenler",
       paragraphs: [
         "İlk koy olan Mavros Gialos en kolay olanıdır: aracınızı park edersiniz ve neredeyse denizdesinizdir. Buradan kayalık boyunca uzanan taş döşeli bir patika, daha uzun ve daha sakin olan Foki’ye götürür. Her ikisinde de su çabuk derinleşir.",
-        "En iyi zaman sabahtır. Park yeri daha kolay bulunur, siyah çakıllar henüz ısınmamıştır ve güneşten daha uzun yararlanırsınız; öğleden sonra güneş yüksek kayalıkların arkasında oldukça erken kaybolur. Deniz ayakkabısı, su ve şemsiye getirin.",
+        "En iyi zaman sabahtır. Siyah çakıllar henüz ısınmamıştır ve güneşten daha uzun yararlanırsınız; öğleden sonra güneş yüksek kayalıkların arkasında oldukça erken kaybolur. Deniz ayakkabısı, su ve şemsiye getirin.",
       ],
       faqTitle: "Mavra Volia: sık sorulan sorular",
       faq: [
-        { question: "Mavra Volia’da nereye park edilir?", answer: "Plajın üst tarafında park yeri vardır, ancak temmuz ve ağustosta dolar. Bu durumda aracı Emporios’ta bırakıp plaja kadar kısa bir yürüyüş yapabilirsiniz." },
+        { question: "Mavra Volia’da nereye park edilir?", answer: "Bölgede, plajın yakınında park yeri vardır. Oradan ilk koya yürüyerek ulaşırsınız." },
         { question: "Gölge ve şemsiye var mı?", answer: "Doğal gölgeye güvenmeyin, çünkü çok azdır. Kendi şemsiyenizi getirin. Sezonda su ve atıştırmalık satan bir büfe bulunur." },
         { question: "Küçük çocuklar için uygun mu?", answer: "En kolay seçenek değildir: su çabuk derinleşir, zemin çakıldır ve cankurtaran yoktur. Yakındaki Komi kumlu ve sığ olduğu için küçük çocuklara daha uygundur." },
         { question: "Siyah çakıllardan hatıra alabilir miyim?", answer: "Hayır, yasaktır. Manzaranın korunması için çakıllar plajda kalmalıdır." },
