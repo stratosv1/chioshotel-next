@@ -324,44 +324,44 @@ export const beachDetails: BeachDetailData[] = [
     slug: "avlonia-beach",
     seo: {
       canonicalPath: "/chios/chios-beaches/avlonia-beach/",
-      title: "Avlonia Beach Chios | Hidden Gem of Southern Chios",
+      title: "Avlonia Beach Chios | Sheltered Bay near Mesta",
       description:
-        "Discover Avlonia Beach in southern Chios, an isolated bay near Pyrgi with turquoise waters, wild beauty, small pebbles and a seabed ideal for snorkeling.",
+        "Plan a visit to Avlonia Beach near Mesta in southern Chios: a sheltered bay with clear water, small pebbles, easy road access, parking and a canteen in season.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Southern Chios • Pyrgousiki Avlonia",
-      title: "Avlonia Beach: The Hidden Gem of the South",
+      kicker: "Southern Chios • Near Mesta",
+      title: "Avlonia Beach: a sheltered bay near Mesta",
       description:
-        "A magical, isolated bay in southern Chios with wild beauty, turquoise crystal-clear waters and an impressive seabed waiting to be explored.",
+        "An enclosed bay in southern Chios with calm, crystal-clear water, small pebbles and rocks on both sides that are worth exploring with a mask.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
-      tags: ["#southern_chios", "#pyrgousiki_avlonia", "#hidden_beach", "#seabed_exploration"],
+      tags: ["#southern_chios", "#mesta", "#hidden_beach", "#seabed_exploration"],
     },
     details: [
       {
         icon: "📍",
         title: "Location & Access",
         text:
-          "Located on the southern side of Chios, about 9 km from the medieval village of Pyrgi. A 700-meter path leads to the bay, adding a sense of adventure.",
+          "About 6 km from the medieval village of Mesta, in southern Chios. The road is paved all the way and there is a large car park by the beach.",
       },
       {
         icon: "🌊",
         title: "Characteristics",
         text:
-          "Known locally as Pyrgousiki Avlonia, it features small pebbles and coarse sand. The crystal-clear waters and seabed make it ideal for snorkeling.",
+          "Small pebbles and clear, calm water in an enclosed bay. The rocks on both sides have small caves, which makes it a good spot for snorkeling.",
       },
       {
         icon: "💡",
         title: "Insider Tip",
         text:
-          "The beach is not organized. Bring an umbrella, plenty of water and snacks. It is worth staying late to enjoy the magical sunset.",
+          "In season there is a canteen with umbrellas and sunbeds, but it gets busy in July and August. Combine it with a walk through Mesta in the late afternoon.",
       },
     ],
     media: {
       video: {
-        title: "The wild beauty of Avlonia",
+        title: "Avlonia from above",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Special thanks to the channel for the wonderful video.",
         creditLabel: "@GeorgeNito",
@@ -371,7 +371,7 @@ export const beachDetails: BeachDetailData[] = [
         title: "Route from Voulamandis House",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 km",
+        distance: "~34 km",
         time: "~45-50 minutes",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",
@@ -2475,44 +2475,44 @@ export const localizedBeachDetails: BeachDetailData[] = [
     slug: "paralia-avlonia",
     seo: {
       canonicalPath: "/el/paralies-xios/paralia-avlonia/",
-      title: "Παραλία Αυλωνιά Χίος | Κρυμμένος θησαυρός της νότιας Χίου",
+      title: "Παραλία Αυλωνιά Χίος | Απάνεμος κόλπος στα Μεστά",
       description:
-        "Ανακαλύψτε την παραλία Αυλωνιά στη νότια Χίο, έναν απομονωμένο κόλπο κοντά στο Πυργί με τιρκουάζ νερά, άγρια ομορφιά, μικρά βότσαλα και βυθό ιδανικό για snorkeling.",
+        "Παραλία Αυλωνιά κοντά στα Μεστά: κλειστός κόλπος με καθαρά νερά και μικρό βότσαλο, άσφαλτος μέχρι την παραλία, πάρκινγκ και καντίνα στη σεζόν.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Νότια Χίος • Πυργούσικη Αυλωνιά",
-      title: "Παραλία Αυλωνιά: ο κρυμμένος θησαυρός του νότου",
+      kicker: "Νότια Χίος • Κοντά στα Μεστά",
+      title: "Παραλία Αυλωνιά: απάνεμος κόλπος κοντά στα Μεστά",
       description:
-        "Ένας μαγικός, απομονωμένος κόλπος στη νότια Χίο με άγρια ομορφιά, τιρκουάζ κρυστάλλινα νερά και εντυπωσιακό βυθό που αξίζει να εξερευνήσετε.",
+        "Ένας κλειστός κόλπος στη νότια Χίο με ήρεμα, κρυστάλλινα νερά, μικρό βότσαλο και βράχια δεξιά και αριστερά που αξίζει να εξερευνήσετε με μάσκα.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
-      tags: ["#νότια_χίος", "#πυργούσικη_αυλωνιά", "#κρυφή_παραλία", "#snorkeling"],
+      tags: ["#νότια_χίος", "#μεστά", "#κρυφή_παραλία", "#snorkeling"],
     },
     details: [
       {
         icon: "📍",
         title: "Τοποθεσία & πρόσβαση",
         text:
-          "Βρίσκεται στη νότια πλευρά της Χίου, περίπου 9 χλμ. από το μεσαιωνικό Πυργί. Ένα μονοπάτι περίπου 700 μέτρων οδηγεί στον κόλπο και προσθέτει αίσθηση περιπέτειας.",
+          "Βρίσκεται περίπου 6 χλμ. από το μεσαιωνικό χωριό Μεστά, στη νότια Χίο. Ο δρόμος είναι άσφαλτος μέχρι κάτω και υπάρχει μεγάλο πάρκινγκ δίπλα στην παραλία.",
       },
       {
         icon: "🌊",
         title: "Χαρακτηριστικά",
         text:
-          "Γνωστή και ως Πυργούσικη Αυλωνιά, έχει μικρά βότσαλα και χοντρή άμμο. Τα καθαρά νερά και ο βυθός την κάνουν ιδανική για snorkeling.",
+          "Μικρό βότσαλο και καθαρά, ήρεμα νερά σε κλειστό κόλπο. Τα βράχια στις δύο πλευρές έχουν μικρές σπηλιές, οπότε είναι καλό σημείο για snorkeling.",
       },
       {
         icon: "💡",
         title: "Τοπική συμβουλή",
         text:
-          "Η παραλία δεν είναι οργανωμένη. Πάρτε ομπρέλα, αρκετό νερό και κάτι για φαγητό. Αξίζει να μείνετε μέχρι αργά για το μαγικό ηλιοβασίλεμα.",
+          "Στη σεζόν έχει καντίνα με ομπρέλες και ξαπλώστρες, αλλά τον Ιούλιο και τον Αύγουστο γεμίζει. Συνδυάστε την με βόλτα στα Μεστά αργά το απόγευμα.",
       },
     ],
     media: {
       video: {
-        title: "Η άγρια ομορφιά της Αυλωνιάς",
+        title: "Η Αυλωνιά από ψηλά",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Ευχαριστούμε το κανάλι για το υπέροχο βίντεο.",
         creditLabel: "@GeorgeNito",
@@ -2522,7 +2522,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Διαδρομή από το Voulamandis House",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 χλμ.",
+        distance: "~34 χλμ.",
         time: "~45-50 λεπτά",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",
@@ -2544,17 +2544,17 @@ export const localizedBeachDetails: BeachDetailData[] = [
     slug: "plage-avlonia",
     seo: {
       canonicalPath: "/fr/plages-de-chios/plage-avlonia/",
-      title: "Plage d’Avlonia à Chios | Joyau caché du sud de Chios",
+      title: "Plage d’Avlonia à Chios | Baie abritée près de Mesta",
       description:
-        "Découvrez la plage d’Avlonia au sud de Chios, une baie isolée près de Pyrgi avec des eaux turquoise, une beauté sauvage, de petits galets et un fond marin idéal pour le snorkeling.",
+        "La plage d’Avlonia, près de Mesta au sud de Chios : baie abritée, eau limpide, petits galets, route goudronnée, parking et buvette en saison.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Sud de Chios • Avlonia de Pyrgi",
-      title: "Plage d’Avlonia : le joyau caché du sud",
+      kicker: "Sud de Chios • Près de Mesta",
+      title: "Plage d’Avlonia : une baie abritée près de Mesta",
       description:
-        "Une baie magique et isolée au sud de Chios, avec une beauté sauvage, des eaux turquoise cristallines et un fond marin impressionnant à explorer.",
+        "Une baie fermée au sud de Chios, aux eaux calmes et cristallines, avec de petits galets et des rochers à explorer avec un masque.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
       tags: ["#sud_de_chios", "#avlonia", "#plage_cachee", "#snorkeling"],
@@ -2564,24 +2564,24 @@ export const localizedBeachDetails: BeachDetailData[] = [
         icon: "📍",
         title: "Emplacement & accès",
         text:
-          "Située au sud de Chios, à environ 9 km du village médiéval de Pyrgi. Un sentier d’environ 700 mètres mène à la baie et ajoute une touche d’aventure.",
+          "À environ 6 km du village médiéval de Mesta, au sud de Chios. La route est goudronnée jusqu’en bas et un grand parking se trouve près de la plage.",
       },
       {
         icon: "🌊",
         title: "Caractéristiques",
         text:
-          "Connue localement comme l’Avlonia de Pyrgi, elle présente de petits galets et du sable grossier. Ses eaux limpides et son fond marin sont parfaits pour le snorkeling.",
+          "De petits galets et une eau claire et calme dans une baie fermée. Les rochers des deux côtés cachent de petites grottes, idéales pour le snorkeling.",
       },
       {
         icon: "💡",
         title: "Conseil local",
         text:
-          "La plage n’est pas organisée. Apportez un parasol, beaucoup d’eau et de quoi manger. Restez jusqu’à tard pour profiter du coucher de soleil.",
+          "En saison, une buvette propose parasols et transats, mais il y a du monde en juillet et en août. Combinez la plage avec une promenade à Mesta en fin d’après-midi.",
       },
     ],
     media: {
       video: {
-        title: "La beauté sauvage d’Avlonia",
+        title: "Avlonia vue du ciel",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Merci à la chaîne pour cette superbe vidéo.",
         creditLabel: "@GeorgeNito",
@@ -2591,7 +2591,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Itinéraire depuis Voulamandis House",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 km",
+        distance: "~34 km",
         time: "~45-50 minutes",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",
@@ -2613,17 +2613,17 @@ export const localizedBeachDetails: BeachDetailData[] = [
     slug: "avlonia-strand",
     seo: {
       canonicalPath: "/de/straende-chios/avlonia-strand/",
-      title: "Avlonia Strand Chios | Verstecktes Juwel im Süden von Chios",
+      title: "Avlonia Strand Chios | Geschützte Bucht bei Mesta",
       description:
-        "Entdecken Sie den Avlonia Strand im Süden von Chios, eine abgelegene Bucht nahe Pyrgi mit türkisfarbenem Wasser, wilder Schönheit, kleinen Kieseln und idealem Meeresgrund zum Schnorcheln.",
+        "Avlonia Strand bei Mesta im Süden von Chios: geschützte Bucht mit klarem Wasser und kleinen Kieseln, asphaltierter Straße, Parkplatz und Kiosk in der Saison.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Süd-Chios • Avlonia bei Pyrgi",
-      title: "Avlonia Strand: das versteckte Juwel des Südens",
+      kicker: "Süd-Chios • Bei Mesta",
+      title: "Avlonia Strand: geschützte Bucht bei Mesta",
       description:
-        "Eine magische, abgelegene Bucht im Süden von Chios mit wilder Schönheit, türkisfarbenem kristallklarem Wasser und einem beeindruckenden Meeresboden.",
+        "Eine geschlossene Bucht im Süden von Chios mit ruhigem, kristallklarem Wasser, kleinen Kieseln und Felsen auf beiden Seiten, die sich zum Schnorcheln lohnen.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
       tags: ["#sued_chios", "#avlonia", "#versteckter_strand", "#schnorcheln"],
@@ -2633,24 +2633,24 @@ export const localizedBeachDetails: BeachDetailData[] = [
         icon: "📍",
         title: "Lage & Zugang",
         text:
-          "Der Strand liegt im Süden von Chios, etwa 9 km vom mittelalterlichen Dorf Pyrgi entfernt. Ein etwa 700 Meter langer Weg führt zur Bucht und sorgt für ein kleines Abenteuer.",
+          "Etwa 6 km vom mittelalterlichen Dorf Mesta entfernt, im Süden von Chios. Die Straße ist bis unten asphaltiert, am Strand gibt es einen großen Parkplatz.",
       },
       {
         icon: "🌊",
         title: "Merkmale",
         text:
-          "Lokal als Pyrgousiki Avlonia bekannt, bietet der Strand kleine Kiesel und groben Sand. Das klare Wasser und der Meeresboden sind ideal zum Schnorcheln.",
+          "Kleine Kiesel und klares, ruhiges Wasser in einer geschlossenen Bucht. In den Felsen auf beiden Seiten liegen kleine Höhlen, gut zum Schnorcheln.",
       },
       {
         icon: "💡",
         title: "Lokaler Tipp",
         text:
-          "Der Strand ist nicht organisiert. Bringen Sie Sonnenschirm, ausreichend Wasser und Snacks mit. Bleiben Sie bis zum Abend, um den Sonnenuntergang zu genießen.",
+          "In der Saison gibt es einen Kiosk mit Schirmen und Liegen, im Juli und August wird es aber voll. Verbinden Sie den Strand am späten Nachmittag mit einem Spaziergang durch Mesta.",
       },
     ],
     media: {
       video: {
-        title: "Die wilde Schönheit von Avlonia",
+        title: "Avlonia von oben",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Vielen Dank an den Kanal für das wunderschöne Video.",
         creditLabel: "@GeorgeNito",
@@ -2660,7 +2660,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Route ab Voulamandis House",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 km",
+        distance: "~34 km",
         time: "~45-50 Minuten",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",
@@ -2682,17 +2682,17 @@ export const localizedBeachDetails: BeachDetailData[] = [
     slug: "spiaggia-avlonia",
     seo: {
       canonicalPath: "/it/spiagge-chios/spiaggia-avlonia/",
-      title: "Spiaggia di Avlonia Chios | Gemma nascosta del sud di Chios",
+      title: "Spiaggia di Avlonia Chios | Baia riparata vicino a Mesta",
       description:
-        "Scopri la spiaggia di Avlonia nel sud di Chios, una baia isolata vicino a Pyrgi con acque turchesi, bellezza selvaggia, piccoli ciottoli e fondale ideale per lo snorkeling.",
+        "Spiaggia di Avlonia vicino a Mesta, nel sud di Chios: baia riparata, acqua limpida, piccoli ciottoli, strada asfaltata, parcheggio e chiosco in stagione.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Chios meridionale • Avlonia di Pyrgi",
-      title: "Spiaggia di Avlonia: la gemma nascosta del sud",
+      kicker: "Chios meridionale • Vicino a Mesta",
+      title: "Spiaggia di Avlonia: una baia riparata vicino a Mesta",
       description:
-        "Una baia magica e isolata nel sud di Chios con bellezza selvaggia, acque turchesi cristalline e un fondale impressionante da esplorare.",
+        "Una baia chiusa nel sud di Chios, con acqua calma e cristallina, piccoli ciottoli e rocce ai due lati da esplorare con la maschera.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
       tags: ["#chios_meridionale", "#avlonia", "#spiaggia_nascosta", "#snorkeling"],
@@ -2702,24 +2702,24 @@ export const localizedBeachDetails: BeachDetailData[] = [
         icon: "📍",
         title: "Posizione & accesso",
         text:
-          "Si trova nella parte meridionale di Chios, a circa 9 km dal villaggio medievale di Pyrgi. Un sentiero di circa 700 metri conduce alla baia e aggiunge un senso di avventura.",
+          "Si trova a circa 6 km dal villaggio medievale di Mesta, nel sud di Chios. La strada è asfaltata fino in fondo e c’è un grande parcheggio vicino alla spiaggia.",
       },
       {
         icon: "🌊",
         title: "Caratteristiche",
         text:
-          "Conosciuta localmente come Pyrgousiki Avlonia, presenta piccoli ciottoli e sabbia grossa. Le acque limpide e il fondale la rendono ideale per lo snorkeling.",
+          "Piccoli ciottoli e acqua limpida e calma in una baia chiusa. Le rocce ai due lati hanno piccole grotte, un buon punto per lo snorkeling.",
       },
       {
         icon: "💡",
         title: "Consiglio locale",
         text:
-          "La spiaggia non è organizzata. Porta ombrellone, acqua e snack. Vale la pena restare fino a tardi per godersi il tramonto.",
+          "In stagione c’è un chiosco con ombrelloni e lettini, ma a luglio e agosto si riempie. Abbinatela a una passeggiata a Mesta nel tardo pomeriggio.",
       },
     ],
     media: {
       video: {
-        title: "La bellezza selvaggia di Avlonia",
+        title: "Avlonia dall’alto",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Grazie al canale per il bellissimo video.",
         creditLabel: "@GeorgeNito",
@@ -2729,7 +2729,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Percorso da Voulamandis House",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 km",
+        distance: "~34 km",
         time: "~45-50 minuti",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",
@@ -2751,17 +2751,17 @@ export const localizedBeachDetails: BeachDetailData[] = [
     slug: "playa-avlonia",
     seo: {
       canonicalPath: "/es/playas-chios/playa-avlonia/",
-      title: "Playa de Avlonia Chios | Joya escondida del sur de Chios",
+      title: "Playa de Avlonia Chios | Bahía resguardada en Mesta",
       description:
-        "Descubre la playa de Avlonia en el sur de Chios, una bahía aislada cerca de Pyrgi con aguas turquesas, belleza salvaje, pequeños guijarros y fondo marino ideal para snorkel.",
+        "Playa de Avlonia cerca de Mesta, al sur de Quíos: bahía resguardada, agua clara, guijarros pequeños, carretera asfaltada, aparcamiento y quiosco en temporada.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Sur de Chios • Avlonia de Pyrgi",
-      title: "Playa de Avlonia: la joya escondida del sur",
+      kicker: "Sur de Chios • Cerca de Mesta",
+      title: "Playa de Avlonia: una bahía resguardada cerca de Mesta",
       description:
-        "Una bahía mágica y aislada en el sur de Chios, con belleza salvaje, aguas turquesas cristalinas y un fondo marino impresionante para explorar.",
+        "Una bahía cerrada en el sur de Quíos, con aguas tranquilas y cristalinas, guijarros pequeños y rocas a ambos lados para explorar con máscara.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
       tags: ["#sur_de_chios", "#avlonia", "#playa_escondida", "#snorkel"],
@@ -2771,24 +2771,24 @@ export const localizedBeachDetails: BeachDetailData[] = [
         icon: "📍",
         title: "Ubicación y acceso",
         text:
-          "Está situada en el sur de Chios, a unos 9 km del pueblo medieval de Pyrgi. Un sendero de unos 700 metros conduce a la bahía y añade un toque de aventura.",
+          "Está a unos 6 km del pueblo medieval de Mesta, en el sur de Quíos. La carretera está asfaltada hasta abajo y hay un aparcamiento grande junto a la playa.",
       },
       {
         icon: "🌊",
         title: "Características",
         text:
-          "Conocida localmente como Pyrgousiki Avlonia, tiene pequeños guijarros y arena gruesa. Sus aguas limpias y su fondo marino son ideales para hacer snorkel.",
+          "Guijarros pequeños y agua clara y tranquila en una bahía cerrada. Las rocas de ambos lados tienen pequeñas cuevas, un buen lugar para hacer snorkel.",
       },
       {
         icon: "💡",
         title: "Consejo local",
         text:
-          "La playa no está organizada. Lleva sombrilla, bastante agua y algo de comida. Merece la pena quedarse hasta tarde para disfrutar del atardecer.",
+          "En temporada hay un quiosco con sombrillas y tumbonas, pero en julio y agosto se llena. Combínela con un paseo por Mesta a última hora de la tarde.",
       },
     ],
     media: {
       video: {
-        title: "La belleza salvaje de Avlonia",
+        title: "Avlonia desde el aire",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Gracias al canal por este maravilloso vídeo.",
         creditLabel: "@GeorgeNito",
@@ -2798,7 +2798,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Ruta desde Voulamandis House",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 km",
+        distance: "~34 km",
         time: "~45-50 minutos",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",
@@ -2820,17 +2820,17 @@ export const localizedBeachDetails: BeachDetailData[] = [
     slug: "avlonia-plaji",
     seo: {
       canonicalPath: "/tr/sakiz-adasi-plajlari/avlonia-plaji/",
-      title: "Avlonia Plajı Sakız Adası | Güney Sakız’ın gizli güzelliği",
+      title: "Avlonia Plajı Sakız Adası | Mesta yakınında korunaklı koy",
       description:
-        "Sakız Adası’nın güneyindeki Avlonia Plajı’nı keşfedin: Pyrgi yakınında turkuaz suları, vahşi güzelliği, küçük çakılları ve şnorkel için ideal deniz tabanıyla izole bir koy.",
+        "Sakız Adası’nın güneyinde, Mesta yakınındaki Avlonia Plajı: korunaklı koy, berrak su, küçük çakıllar, asfalt yol, otopark ve sezonda büfe.",
       ogImage:
         "/images/beaches/avlonia-1024x768.webp",
     },
     hero: {
-      kicker: "Güney Sakız • Pyrgi Avlonia",
-      title: "Avlonia Plajı: güneyin gizli hazinesi",
+      kicker: "Güney Sakız • Mesta yakınında",
+      title: "Avlonia Plajı: Mesta yakınında korunaklı bir koy",
       description:
-        "Sakız Adası’nın güneyinde, vahşi güzelliği, turkuaz kristal suları ve keşfedilmeyi bekleyen etkileyici deniz tabanıyla büyülü ve izole bir koy.",
+        "Sakız Adası’nın güneyinde sakin ve berrak suyu, küçük çakılları ve iki yanında maskeyle keşfedilecek kayalıkları olan kapalı bir koy.",
       image:
         "/images/beaches/avlonia-1024x768.webp",
       tags: ["#guney_sakiz", "#avlonia", "#gizli_plaj", "#snorkel"],
@@ -2840,24 +2840,24 @@ export const localizedBeachDetails: BeachDetailData[] = [
         icon: "📍",
         title: "Konum & ulaşım",
         text:
-          "Sakız Adası’nın güneyinde, Orta Çağ köyü Pyrgi’ye yaklaşık 9 km uzaklıktadır. Koya ulaşan yaklaşık 700 metrelik patika, küçük bir macera hissi katar.",
+          "Sakız Adası’nın güneyinde, Orta Çağ köyü Mesta’ya yaklaşık 6 km uzaklıktadır. Yol plaja kadar asfalttır ve plajın yanında geniş bir otopark vardır.",
       },
       {
         icon: "🌊",
         title: "Özellikler",
         text:
-          "Yerel olarak Pyrgousiki Avlonia diye bilinir; küçük çakıllar ve iri kum bulunur. Berrak suları ve deniz tabanı şnorkel için idealdir.",
+          "Kapalı bir koyda küçük çakıllar ve berrak, sakin su. İki yandaki kayalıklarda küçük mağaralar vardır, şnorkel için iyi bir yerdir.",
       },
       {
         icon: "💡",
         title: "Yerel tavsiye",
         text:
-          "Plaj organize değildir. Şemsiye, bol su ve atıştırmalık alın. Gün batımını görmek için geç saate kadar kalmaya değer.",
+          "Sezonda şemsiye ve şezlongları olan bir büfe vardır, ancak temmuz ve ağustosta dolar. Akşamüstü Mesta’da bir yürüyüşle birleştirin.",
       },
     ],
     media: {
       video: {
-        title: "Avlonia’nın vahşi güzelliği",
+        title: "Havadan Avlonia",
         embedUrl: "https://www.youtube.com/embed/fRkgQeg8j0I",
         creditText: "Bu güzel video için kanala teşekkürler.",
         creditLabel: "@GeorgeNito",
@@ -2867,7 +2867,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Voulamandis House’tan rota",
         embedUrl:
           "https://maps.google.com/maps?saddr=Voulamandis+House,+Chios&daddr=Avlonia+Beach,+Chios&output=embed",
-        distance: "~32 km",
+        distance: "~34 km",
         time: "~45-50 dakika",
         gpsHref:
           "https://www.google.com/maps/dir/Voulamandis+House,+Chios/Avlonia+Beach,+Chios/",

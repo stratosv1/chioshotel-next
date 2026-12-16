@@ -563,9 +563,9 @@ export const seoSnippetOverrides = new Map<string, SeoSnippetOverride>([
   [
     "/fr/plages-de-chios/plage-avlonia/",
     {
-      title: "Plage d’Avlonia à Chios | Joyau caché du sud de Chios",
+      title: "Plage d’Avlonia à Chios | Baie abritée près de Mesta",
       description:
-        "Un joyau caché près de Pyrgi : eaux turquoise, nature sauvage et fonds parfaits pour le snorkeling. Accès et conseils de locaux pour y aller.",
+        "La plage d’Avlonia, près de Mesta au sud de Chios : baie abritée, eau limpide, petits galets, route goudronnée, parking et buvette en saison.",
     },
   ],
   [
@@ -579,17 +579,17 @@ export const seoSnippetOverrides = new Map<string, SeoSnippetOverride>([
   [
     "/el/paralies-xios/paralia-avlonia/",
     {
-      title: "Παραλία Αυλωνιά Χίος | Κρυμμένος θησαυρός της νότιας Χίου",
+      title: "Παραλία Αυλωνιά Χίος | Απάνεμος κόλπος στα Μεστά",
       description:
-        "Κρυμμένος κόλπος κοντά στο Πυργί με τιρκουάζ νερά, άγρια ομορφιά και βυθό ιδανικό για snorkeling. Πώς θα πάτε και συμβουλές από ντόπιους.",
+        "Παραλία Αυλωνιά κοντά στα Μεστά: κλειστός κόλπος με καθαρά νερά και μικρό βότσαλο, άσφαλτος μέχρι την παραλία, πάρκινγκ και καντίνα στη σεζόν.",
     },
   ],
   [
     "/es/playas-chios/playa-avlonia/",
     {
-      title: "Playa de Avlonia Chios | Joya escondida del sur de Chios",
+      title: "Playa de Avlonia Chios | Bahía resguardada en Mesta",
       description:
-        "Una joya escondida cerca de Pyrgi: aguas turquesas, naturaleza salvaje y fondos perfectos para hacer snorkel. Cómo llegar y consejos locales.",
+        "Playa de Avlonia cerca de Mesta, al sur de Quíos: bahía resguardada, agua clara, guijarros pequeños, carretera asfaltada, aparcamiento y quiosco en temporada.",
     },
   ],
   [

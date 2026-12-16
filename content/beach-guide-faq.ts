@@ -345,7 +345,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Αγία Φωτιά: συχνές ερωτήσεις",
       faq: [
         { question: "Πόσο απέχει η Αγία Φωτιά από το Voulamandis House;", answer: "Περίπου 10 χιλιόμετρα, δηλαδή 15–20 λεπτά με το αυτοκίνητο. Είναι από τις πιο κοντινές παραλίες στον Κάμπο." },
-        { question: "Υπάρχει πάρκινγκ;", answer: "Ναι, υπάρχει χώρος κοντά στην παραλία. Τον Ιούλιο και τον Αύγουστο οι θέσεις λιγοστεύουν, οπότε είναι καλύτερα να πάτε νωρίς." },
+        { question: "Υπάρχει πάρκινγκ;", answer: "Ναι, αλλά το δημόσιο πάρκινγκ είναι μικρό, οπότε πηγαίνετε νωρίς. Υπάρχουν και ιδιωτικά πάρκινγκ με χρέωση." },
         { question: "Πάει λεωφορείο στην Αγία Φωτιά;", answer: "Ναι, υπάρχει λεωφορείο από την πόλη της Χίου. Τα δρομολόγια αλλάζουν με την εποχή, γι’ αυτό δείτε πρώτα τις ώρες." },
         { question: "Είναι κατάλληλη για παιδιά;", answer: "Ναι, αν τα παιδιά είναι άνετα στο βότσαλο. Έχει ναυαγοσώστη στη σεζόν και φαγητό δίπλα. Για πολύ μικρά παιδιά ο Καρφάς, με άμμο και ρηχά νερά, είναι πιο εύκολος." },
         { question: "Αγία Φωτιά ή Αγία Φωτεινή;", answer: "Είναι το ίδιο μέρος. Το επίσημο όνομα είναι Αγία Φωτεινή, αλλά οι Χιώτες τη λένε Αγία Φωτιά." },
@@ -360,7 +360,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Fotia: common questions",
       faq: [
         { question: "How far is Agia Fotia from Voulamandis House?", answer: "About 10 kilometres, or 15–20 minutes by car. It is one of the closest beaches to Kambos." },
-        { question: "Is there parking?", answer: "Yes, there is space close to the beach. Places get scarce in July and August, so it is better to arrive early." },
+        { question: "Is there parking?", answer: "Yes, but the public car park is small, so go early. There are also private car parks that charge a fee." },
         { question: "Is there a bus to Agia Fotia?", answer: "Yes, there is a bus from Chios Town. Timetables change with the season, so check the times first." },
         { question: "Is it suitable for children?", answer: "Yes, if they are comfortable on pebbles. There is a lifeguard in season and food close by. For very small children Karfas, with its sand and shallow water, is easier." },
         { question: "Agia Fotia or Agia Fotini?", answer: "They are the same place. The official name is Agia Fotini, but locals call it Agia Fotia." },
@@ -375,7 +375,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Fotia : questions fréquentes",
       faq: [
         { question: "À quelle distance de Voulamandis House se trouve Agia Fotia ?", answer: "À environ 10 kilomètres, soit 15 à 20 minutes en voiture. C’est l’une des plages les plus proches de Kambos." },
-        { question: "Y a-t-il un parking ?", answer: "Oui, on peut se garer près de la plage. Les places se font rares en juillet et en août : mieux vaut arriver tôt." },
+        { question: "Y a-t-il un parking ?", answer: "Oui, mais le parking public est petit : venez tôt. Il existe aussi des parkings privés payants." },
         { question: "Y a-t-il un bus pour Agia Fotia ?", answer: "Oui, un bus part de la ville de Chios. Les horaires changent selon la saison : vérifiez-les d’abord." },
         { question: "Convient-elle aux enfants ?", answer: "Oui, s’ils sont à l’aise sur les galets. Il y a un maître-nageur en saison et de quoi manger tout près. Pour les tout-petits, Karfas, avec son sable et son eau peu profonde, est plus facile." },
         { question: "Agia Fotia ou Agia Fotini ?", answer: "C’est le même endroit. Le nom officiel est Agia Fotini, mais les habitants disent Agia Fotia." },
@@ -390,7 +390,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Fotia: häufige Fragen",
       faq: [
         { question: "Wie weit ist Agia Fotia vom Voulamandis House entfernt?", answer: "Etwa 10 Kilometer, also 15–20 Minuten mit dem Auto. Er gehört zu den Stränden, die Kambos am nächsten liegen." },
-        { question: "Gibt es Parkplätze?", answer: "Ja, in Strandnähe gibt es Platz. Im Juli und August wird es knapp, kommen Sie daher besser früh." },
+        { question: "Gibt es Parkplätze?", answer: "Ja, aber der öffentliche Parkplatz ist klein, kommen Sie also früh. Es gibt auch private, kostenpflichtige Parkplätze." },
         { question: "Fährt ein Bus nach Agia Fotia?", answer: "Ja, von Chios-Stadt fährt ein Bus. Die Fahrpläne wechseln je nach Saison, sehen Sie also vorher nach." },
         { question: "Eignet sich der Strand für Kinder?", answer: "Ja, wenn sie mit Kieseln gut zurechtkommen. In der Saison gibt es eine Badeaufsicht und Essen gleich nebenan. Für sehr kleine Kinder ist Karfas mit Sand und flachem Wasser einfacher." },
         { question: "Agia Fotia oder Agia Fotini?", answer: "Das ist derselbe Ort. Offiziell heißt er Agia Fotini, die Einheimischen sagen Agia Fotia." },
@@ -405,7 +405,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Fotia: domande frequenti",
       faq: [
         { question: "Quanto dista Agia Fotia da Voulamandis House?", answer: "Circa 10 chilometri, cioè 15–20 minuti in auto. È una delle spiagge più vicine a Kambos." },
-        { question: "C’è parcheggio?", answer: "Sì, c’è spazio vicino alla spiaggia. A luglio e agosto i posti scarseggiano, quindi è meglio arrivare presto." },
+        { question: "C’è parcheggio?", answer: "Sì, ma il parcheggio pubblico è piccolo, quindi arrivate presto. Ci sono anche parcheggi privati a pagamento." },
         { question: "C’è un autobus per Agia Fotia?", answer: "Sì, c’è un autobus dalla città di Chios. Gli orari cambiano con la stagione, quindi controllateli prima." },
         { question: "È adatta ai bambini?", answer: "Sì, se si trovano bene sui ciottoli. In stagione c’è il bagnino e si mangia lì accanto. Per i più piccoli è più facile Karfas, con sabbia e acqua bassa." },
         { question: "Agia Fotia o Agia Fotini?", answer: "È lo stesso posto. Il nome ufficiale è Agia Fotini, ma la gente del posto dice Agia Fotia." },
@@ -420,7 +420,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Fotia: preguntas frecuentes",
       faq: [
         { question: "¿A qué distancia está Agia Fotia de Voulamandis House?", answer: "A unos 10 kilómetros, es decir, 15–20 minutos en coche. Es una de las playas más cercanas a Kambos." },
-        { question: "¿Hay aparcamiento?", answer: "Sí, hay sitio cerca de la playa. En julio y agosto las plazas escasean, así que es mejor llegar temprano." },
+        { question: "¿Hay aparcamiento?", answer: "Sí, pero el aparcamiento público es pequeño, así que vaya temprano. También hay aparcamientos privados de pago." },
         { question: "¿Hay autobús a Agia Fotia?", answer: "Sí, hay un autobús desde la ciudad de Quíos. Los horarios cambian según la temporada, así que consúltelos antes." },
         { question: "¿Es adecuada para niños?", answer: "Sí, si se sienten cómodos en los guijarros. Hay socorrista en temporada y comida al lado. Para los más pequeños es más fácil Karfas, con arena y aguas poco profundas." },
         { question: "¿Agia Fotia o Agia Fotini?", answer: "Es el mismo lugar. El nombre oficial es Agia Fotini, pero los lugareños la llaman Agia Fotia." },
@@ -435,7 +435,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Agia Fotia: sık sorulan sorular",
       faq: [
         { question: "Agia Fotia, Voulamandis House’a ne kadar uzak?", answer: "Yaklaşık 10 kilometre, yani arabayla 15–20 dakika. Kambos’a en yakın plajlardan biridir." },
-        { question: "Park yeri var mı?", answer: "Evet, plajın yakınında yer vardır. Temmuz ve ağustosta yerler azalır, erken gitmek daha iyidir." },
+        { question: "Park yeri var mı?", answer: "Evet, ancak halka açık otopark küçüktür, erken gidin. Ücretli özel otoparklar da vardır." },
         { question: "Agia Fotia’ya otobüs var mı?", answer: "Evet, Sakız şehir merkezinden otobüs vardır. Saatler mevsime göre değişir, önce kontrol edin." },
         { question: "Çocuklar için uygun mu?", answer: "Çakılda rahat ediyorlarsa evet. Sezonda cankurtaran ve hemen yanında yemek vardır. Çok küçük çocuklar için kumlu ve sığ Karfas daha kolaydır." },
         { question: "Agia Fotia mı, Agia Fotini mi?", answer: "Aynı yerdir. Resmî adı Agia Fotini’dir, ancak yerliler Agia Fotia der." },
@@ -666,7 +666,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Ελίντα: συχνές ερωτήσεις",
       faq: [
         { question: "Πώς είναι ο δρόμος για την Ελίντα;", answer: "Ορεινός με στροφές. Το τελευταίο τμήμα, περίπου 1 χιλιόμετρο, είναι στενό, με τσιμέντο και χώμα, και θέλει προσοχή. Από το Voulamandis House υπολογίστε 40–45 λεπτά. Λεωφορείο δεν υπάρχει." },
-        { question: "Έχει ξαπλώστρες, καντίνα ή ναυαγοσώστη;", answer: "Όχι, τίποτα από αυτά. Φέρτε μαζί σας ό,τι χρειάζεστε και πάρτε πίσω τα σκουπίδια σας." },
+        { question: "Έχει ξαπλώστρες, καντίνα ή ναυαγοσώστη;", answer: "Όχι, τίποτα από αυτά. Τα νερά βαθαίνουν απότομα, οπότε δεν είναι για πολύ μικρά παιδιά. Φέρτε μαζί σας ό,τι χρειάζεστε και πάρτε πίσω τα σκουπίδια σας." },
         { question: "Έχει σκιά;", answer: "Λίγη, από μερικά αλμυρίκια. Μη βασιστείτε σε αυτήν, πάρτε ομπρέλα." },
         { question: "Έχει σφήκες η Ελίντα;", answer: "Κατά καιρούς ναι, και μέλισσες, επειδή υπάρχει γλυκό νερό στην περιοχή. Κρατήστε σκεπασμένα τα φαγητά και τα ποτά. Αν έχετε αλλεργία στο τσίμπημα, έχετε μαζί σας το φάρμακό σας ή διαλέξτε άλλη παραλία." },
         { question: "Τι άλλο βλέπω κοντά;", answer: "Τα μεσαιωνικά χωριά Αυγώνυμα, όπου μπορείτε και να φάτε, και Ανάβατος, αλλά και το Λιθί με τις ψαροταβέρνες του." },
@@ -681,7 +681,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Elinta: common questions",
       faq: [
         { question: "What is the road to Elinta like?", answer: "Mountainous and winding. The last section, about 1 kilometre, is narrow, part concrete and part dirt, and needs care. Allow 40–45 minutes from Voulamandis House. There is no bus." },
-        { question: "Are there sunbeds, a canteen or a lifeguard?", answer: "No, none of these. Bring everything you need and take your rubbish back with you." },
+        { question: "Are there sunbeds, a canteen or a lifeguard?", answer: "No, none of these. The water gets deep suddenly, so it is not for very small children. Bring everything you need and take your rubbish back with you." },
         { question: "Is there shade?", answer: "A little, from a few tamarisk trees. Do not rely on it, bring an umbrella." },
         { question: "Are there wasps at Elinta?", answer: "At times yes, and bees too, because there is fresh water in the area. Keep food and drinks covered. If you are allergic to stings, carry your medication or choose another beach." },
         { question: "What else is there to see nearby?", answer: "The medieval villages of Avgonyma, where you can also eat, and Anavatos, plus Lithi with its fish taverns." },
@@ -696,7 +696,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Elinta : questions fréquentes",
       faq: [
         { question: "Comment est la route vers Elinta ?", answer: "Montagneuse et sinueuse. La dernière partie, environ 1 kilomètre, est étroite, en béton puis en terre, et demande de la prudence. Comptez 40 à 45 minutes depuis Voulamandis House. Il n’y a pas de bus." },
-        { question: "Y a-t-il des transats, une buvette ou un maître-nageur ?", answer: "Non, rien de tout cela. Apportez tout le nécessaire et remportez vos déchets." },
+        { question: "Y a-t-il des transats, une buvette ou un maître-nageur ?", answer: "Non, rien de tout cela. L’eau devient brusquement profonde : la plage ne convient pas aux tout-petits. Apportez tout le nécessaire et remportez vos déchets." },
         { question: "Y a-t-il de l’ombre ?", answer: "Un peu, grâce à quelques tamaris. Ne comptez pas dessus, apportez un parasol." },
         { question: "Y a-t-il des guêpes à Elinta ?", answer: "Par moments oui, ainsi que des abeilles, car il y a de l’eau douce dans le secteur. Couvrez la nourriture et les boissons. Si vous êtes allergique aux piqûres, gardez votre traitement sur vous ou choisissez une autre plage." },
         { question: "Que voir à proximité ?", answer: "Les villages médiévaux d’Avgonyma, où l’on peut aussi manger, et d’Anavatos, ainsi que Lithi avec ses tavernes de poisson." },
@@ -711,7 +711,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Elinta: häufige Fragen",
       faq: [
         { question: "Wie ist die Straße nach Elinta?", answer: "Bergig und kurvenreich. Das letzte Stück, etwa 1 Kilometer, ist schmal, teils Beton und teils Schotter, und verlangt Vorsicht. Vom Voulamandis House aus rechnen Sie mit 40–45 Minuten. Einen Bus gibt es nicht." },
-        { question: "Gibt es Liegen, einen Kiosk oder eine Badeaufsicht?", answer: "Nein, nichts davon. Bringen Sie alles Nötige mit und nehmen Sie Ihren Müll wieder mit." },
+        { question: "Gibt es Liegen, einen Kiosk oder eine Badeaufsicht?", answer: "Nein, nichts davon. Das Wasser wird plötzlich tief, für sehr kleine Kinder ist der Strand also nichts. Bringen Sie alles Nötige mit und nehmen Sie Ihren Müll wieder mit." },
         { question: "Gibt es Schatten?", answer: "Ein wenig, von einigen Tamarisken. Verlassen Sie sich nicht darauf und bringen Sie einen Schirm mit." },
         { question: "Gibt es in Elinta Wespen?", answer: "Zeitweise ja, auch Bienen, weil es in der Gegend Süßwasser gibt. Decken Sie Essen und Getränke ab. Wenn Sie auf Stiche allergisch reagieren, haben Sie Ihre Medikamente dabei oder wählen Sie einen anderen Strand." },
         { question: "Was gibt es in der Nähe zu sehen?", answer: "Die mittelalterlichen Dörfer Avgonyma, wo man auch essen kann, und Anavatos sowie Lithi mit seinen Fischtavernen." },
@@ -726,7 +726,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Elinta: domande frequenti",
       faq: [
         { question: "Com’è la strada per Elinta?", answer: "Di montagna e piena di curve. L’ultimo tratto, circa 1 chilometro, è stretto, in parte in cemento e in parte sterrato, e richiede attenzione. Da Voulamandis House calcolate 40–45 minuti. Non c’è autobus." },
-        { question: "Ci sono lettini, un chiosco o il bagnino?", answer: "No, niente di tutto questo. Portate con voi il necessario e riportate via i rifiuti." },
+        { question: "Ci sono lettini, un chiosco o il bagnino?", answer: "No, niente di tutto questo. L’acqua diventa profonda all’improvviso, quindi non è adatta ai bambini molto piccoli. Portate con voi il necessario e riportate via i rifiuti." },
         { question: "C’è ombra?", answer: "Poca, da qualche tamerice. Non fateci affidamento e portate un ombrellone." },
         { question: "Ci sono vespe a Elinta?", answer: "A volte sì, e anche api, perché in zona c’è acqua dolce. Tenete coperti cibo e bevande. Se siete allergici alle punture, portate con voi i farmaci o scegliete un’altra spiaggia." },
         { question: "Cosa c’è da vedere nei dintorni?", answer: "I villaggi medievali di Avgonyma, dove si può anche mangiare, e Anavatos, oltre a Lithi con le sue taverne di pesce." },
@@ -741,7 +741,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Elinta: preguntas frecuentes",
       faq: [
         { question: "¿Cómo es la carretera a Elinta?", answer: "De montaña y con curvas. El último tramo, de 1 kilómetro aproximadamente, es estrecho, en parte de cemento y en parte de tierra, y exige cuidado. Desde Voulamandis House calcule 40–45 minutos. No hay autobús." },
-        { question: "¿Hay tumbonas, quiosco o socorrista?", answer: "No, nada de eso. Lleve todo lo que necesite y recoja su basura al irse." },
+        { question: "¿Hay tumbonas, quiosco o socorrista?", answer: "No, nada de eso. El agua se vuelve profunda de golpe, así que no es para niños muy pequeños. Lleve todo lo que necesite y recoja su basura al irse." },
         { question: "¿Hay sombra?", answer: "Poca, de algunos tarays. No cuente con ella y lleve sombrilla." },
         { question: "¿Hay avispas en Elinta?", answer: "A veces sí, y también abejas, porque hay agua dulce en la zona. Tape la comida y las bebidas. Si es alérgico a las picaduras, lleve su medicación o elija otra playa." },
         { question: "¿Qué más hay cerca?", answer: "Los pueblos medievales de Avgonyma, donde también se puede comer, y Anavatos, además de Lithi con sus tabernas de pescado." },
@@ -756,7 +756,7 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       faqTitle: "Elinta: sık sorulan sorular",
       faq: [
         { question: "Elinta yolu nasıl?", answer: "Dağlık ve virajlı. Yaklaşık 1 kilometrelik son bölüm dardır, bir kısmı beton, bir kısmı topraktır ve dikkat ister. Voulamandis House’tan 40–45 dakika hesaplayın. Otobüs yoktur." },
-        { question: "Şezlong, büfe veya cankurtaran var mı?", answer: "Hayır, hiçbiri yok. İhtiyacınız olan her şeyi getirin ve çöpünüzü geri götürün." },
+        { question: "Şezlong, büfe veya cankurtaran var mı?", answer: "Hayır, hiçbiri yok. Su birden derinleşir, çok küçük çocuklar için uygun değildir. İhtiyacınız olan her şeyi getirin ve çöpünüzü geri götürün." },
         { question: "Gölge var mı?", answer: "Birkaç ılgın ağacından az miktarda. Buna güvenmeyin, şemsiye getirin." },
         { question: "Elinta’da yaban arısı var mı?", answer: "Zaman zaman evet, bal arıları da olur, çünkü bölgede tatlı su vardır. Yiyecek ve içecekleri kapalı tutun. Arı sokmasına alerjiniz varsa ilacınızı yanınıza alın veya başka bir plaj seçin." },
         { question: "Yakında başka ne görülür?", answer: "Yemek de yiyebileceğiniz Avgonyma ile Anavatos orta çağ köyleri ve balık tavernalarıyla Lithi." },
@@ -974,6 +974,434 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
         { question: "Gölge var mı?", answer: "Birkaç ağaçtan az miktarda. Yer bulmak için erken gidin veya şemsiye getirin." },
         { question: "Çocuklar için uygun mu?", answer: "Kumu vardır ve su başta oldukça sığdır. Ancak cankurtaran, tuvalet ve duş yoktur, buna göre hazırlanın." },
         { question: "Olympoi mağarası ne kadar uzakta?", answer: "Plaja 2 kilometreden az. Sezonda gezilebilir. Yola çıkmadan önce saatleri kontrol edin." },
+      ],
+    },
+  },
+  "kato-fana": {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στα Κάτω Φανά",
+      paragraphs: [
+        "Τα Κάτω Φανά είναι από τις λίγες παραλίες της νότιας Χίου με άμμο και ρηχά νερά χωρίς πολύ κόσμο. Ένα μέρος του δρόμου είναι χωματόδρομος. Δεν έχει καντίνα ούτε ξαπλώστρες, οπότε πάρτε μαζί σας νερό, φαγητό και ομπρέλα.",
+        "Ο κόλπος είναι προστατευμένος από τον βοριά, και γι’ αυτό στην αρχαιότητα έδεναν εδώ καράβια. Με νοτιοδυτικό αέρα όμως σηκώνει κύμα. Πάνω από την παραλία θα δείτε λίγα ερείπια από τον ναό του Φαναίου Απόλλωνα.",
+      ],
+      faqTitle: "Κάτω Φανά: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πώς πάω στα Κάτω Φανά;", answer: "Με αυτοκίνητο, από τον δρόμο Πυργί–Ολύμποι. Ένα μέρος της διαδρομής είναι χωματόδρομος. Από το Voulamandis House υπολογίστε 35–40 λεπτά. Λεωφορείο δεν υπάρχει." },
+        { question: "Είναι κατάλληλα για μικρά παιδιά;", answer: "Ναι, έχουν άμμο και ρηχά νερά. Δεν υπάρχει όμως ναυαγοσώστης, οπότε μείνετε κοντά τους." },
+        { question: "Έχει καντίνα, ξαπλώστρες ή σκιά;", answer: "Καντίνα και ξαπλώστρες όχι. Φυσική σκιά υπάρχει από δέντρα, αλλά καλύτερα να έχετε και ομπρέλα." },
+        { question: "Τι είναι τα αρχαία δίπλα στην παραλία;", answer: "Λείψανα από το ιερό του Φαναίου Απόλλωνα, του 6ου αιώνα π.Χ. Τα ευρήματα φυλάσσονται στο Αρχαιολογικό Μουσείο Χίου. Μην περιμένετε όρθιο ναό, σώζονται λίγα πράγματα." },
+        { question: "Με τι να τα συνδυάσω;", answer: "Με τους Ολύμπους και το Πυργί, που είναι κοντά. Εκεί θα βρείτε και φαγητό." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Kato Fana",
+      paragraphs: [
+        "Kato Fana is one of the few beaches in southern Chios with sand and shallow water but without big crowds. Part of the road is a dirt track. There is no canteen and there are no sunbeds, so bring water, food and an umbrella.",
+        "The bay is sheltered from the north wind, which is why ships anchored here in antiquity. A south-west wind, though, brings waves. Above the beach you can see a few remains of the temple of Apollo Phanaios.",
+      ],
+      faqTitle: "Kato Fana: common questions",
+      faq: [
+        { question: "How do I get to Kato Fana?", answer: "By car, from the Pyrgi–Olympoi road. Part of the route is a dirt track. Allow 35–40 minutes from Voulamandis House. There is no bus." },
+        { question: "Is it suitable for small children?", answer: "Yes, it has sand and shallow water. There is no lifeguard, though, so stay close to them." },
+        { question: "Is there a canteen, sunbeds or shade?", answer: "No canteen and no sunbeds. There is natural shade from trees, but an umbrella is still a good idea." },
+        { question: "What are the ruins next to the beach?", answer: "Remains of the sanctuary of Apollo Phanaios, from the 6th century BC. The finds are kept in the Archaeological Museum of Chios. Do not expect a standing temple, as little survives." },
+        { question: "What can I combine it with?", answer: "With Olympoi and Pyrgi, which are close by. You will find food there too." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Kato Fana",
+      paragraphs: [
+        "Kato Fana est l’une des rares plages du sud de Chios à offrir du sable et une eau peu profonde sans grande foule. Une partie de la route est en terre. Il n’y a ni buvette ni transats : apportez de l’eau, de quoi manger et un parasol.",
+        "La baie est abritée du vent du nord, c’est pourquoi des navires y mouillaient dans l’Antiquité. Par vent de sud-ouest, en revanche, il y a des vagues. Au-dessus de la plage, on voit quelques vestiges du temple d’Apollon Phanaios.",
+      ],
+      faqTitle: "Kato Fana : questions fréquentes",
+      faq: [
+        { question: "Comment aller à Kato Fana ?", answer: "En voiture, depuis la route Pyrgi–Olympoi. Une partie du trajet est en terre. Comptez 35 à 40 minutes depuis Voulamandis House. Il n’y a pas de bus." },
+        { question: "Convient-elle aux jeunes enfants ?", answer: "Oui, il y a du sable et une eau peu profonde. Mais il n’y a pas de maître-nageur : restez près d’eux." },
+        { question: "Y a-t-il une buvette, des transats ou de l’ombre ?", answer: "Ni buvette ni transats. Des arbres donnent de l’ombre naturelle, mais un parasol reste utile." },
+        { question: "Que sont les ruines près de la plage ?", answer: "Des vestiges du sanctuaire d’Apollon Phanaios, du VIe siècle av. J.-C. Les objets trouvés sont conservés au Musée archéologique de Chios. N’attendez pas un temple debout, il en reste peu de chose." },
+        { question: "Avec quoi la combiner ?", answer: "Avec Olympoi et Pyrgi, tout proches, où vous trouverez aussi à manger." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Kato Fana",
+      paragraphs: [
+        "Kato Fana ist einer der wenigen Strände im Süden von Chios mit Sand und flachem Wasser, aber ohne großen Andrang. Ein Teil der Straße ist unbefestigt. Es gibt weder Kiosk noch Liegen, bringen Sie also Wasser, Essen und einen Schirm mit.",
+        "Die Bucht ist vor Nordwind geschützt, deshalb ankerten hier in der Antike Schiffe. Bei Südwestwind gibt es dagegen Wellen. Oberhalb des Strandes sehen Sie einige Überreste des Tempels des Apollon Phanaios.",
+      ],
+      faqTitle: "Kato Fana: häufige Fragen",
+      faq: [
+        { question: "Wie komme ich nach Kato Fana?", answer: "Mit dem Auto von der Straße Pyrgi–Olympoi aus. Ein Teil der Strecke ist unbefestigt. Vom Voulamandis House aus rechnen Sie mit 35–40 Minuten. Einen Bus gibt es nicht." },
+        { question: "Eignet sich der Strand für kleine Kinder?", answer: "Ja, es gibt Sand und flaches Wasser. Eine Badeaufsicht gibt es aber nicht, bleiben Sie also in ihrer Nähe." },
+        { question: "Gibt es einen Kiosk, Liegen oder Schatten?", answer: "Weder Kiosk noch Liegen. Bäume spenden natürlichen Schatten, ein Schirm ist trotzdem sinnvoll." },
+        { question: "Was sind die Ruinen am Strand?", answer: "Überreste des Heiligtums des Apollon Phanaios aus dem 6. Jahrhundert v. Chr. Die Funde liegen im Archäologischen Museum von Chios. Erwarten Sie keinen stehenden Tempel, es ist nur wenig erhalten." },
+        { question: "Womit lässt sich der Strand verbinden?", answer: "Mit Olympoi und Pyrgi ganz in der Nähe. Dort finden Sie auch etwas zu essen." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Kato Fana",
+      paragraphs: [
+        "Kato Fana è una delle poche spiagge del sud di Chios con sabbia e acqua bassa ma senza grande folla. Una parte della strada è sterrata. Non ci sono né chiosco né lettini, quindi portate acqua, cibo e ombrellone.",
+        "La baia è riparata dal vento da nord, e per questo nell’antichità qui si ancoravano le navi. Con vento da sud-ovest, però, ci sono onde. Sopra la spiaggia si vedono pochi resti del tempio di Apollo Phanaios.",
+      ],
+      faqTitle: "Kato Fana: domande frequenti",
+      faq: [
+        { question: "Come si arriva a Kato Fana?", answer: "In auto, dalla strada Pyrgi–Olympoi. Una parte del percorso è sterrata. Da Voulamandis House calcolate 35–40 minuti. Non c’è autobus." },
+        { question: "È adatta ai bambini piccoli?", answer: "Sì, ha sabbia e acqua bassa. Non c’è però il bagnino, quindi restate vicino a loro." },
+        { question: "Ci sono chiosco, lettini o ombra?", answer: "Né chiosco né lettini. Gli alberi fanno ombra naturale, ma un ombrellone è comunque utile." },
+        { question: "Cosa sono le rovine accanto alla spiaggia?", answer: "Resti del santuario di Apollo Phanaios, del VI secolo a.C. I reperti sono conservati al Museo archeologico di Chios. Non aspettatevi un tempio in piedi, resta poco." },
+        { question: "Con cosa si può abbinare?", answer: "Con Olympoi e Pyrgi, che sono vicini. Lì troverete anche da mangiare." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Kato Fana",
+      paragraphs: [
+        "Kato Fana es una de las pocas playas del sur de Quíos con arena y aguas poco profundas pero sin mucha gente. Parte de la carretera es de tierra. No hay quiosco ni tumbonas, así que lleve agua, comida y sombrilla.",
+        "La bahía está resguardada del viento del norte, por eso en la Antigüedad fondeaban aquí los barcos. Con viento del suroeste, en cambio, hay olas. Sobre la playa se ven algunos restos del templo de Apolo Fanaios.",
+      ],
+      faqTitle: "Kato Fana: preguntas frecuentes",
+      faq: [
+        { question: "¿Cómo se llega a Kato Fana?", answer: "En coche, desde la carretera Pyrgi–Olympoi. Parte del trayecto es de tierra. Desde Voulamandis House calcule 35–40 minutos. No hay autobús." },
+        { question: "¿Es adecuada para niños pequeños?", answer: "Sí, tiene arena y aguas poco profundas. Pero no hay socorrista, así que no se aleje de ellos." },
+        { question: "¿Hay quiosco, tumbonas o sombra?", answer: "Ni quiosco ni tumbonas. Hay sombra natural de árboles, pero conviene llevar sombrilla." },
+        { question: "¿Qué son las ruinas junto a la playa?", answer: "Restos del santuario de Apolo Fanaios, del siglo VI a. C. Los hallazgos se guardan en el Museo Arqueológico de Quíos. No espere un templo en pie, queda poco." },
+        { question: "¿Con qué se puede combinar?", answer: "Con Olympoi y Pyrgi, que están cerca. Allí también encontrará dónde comer." },
+      ],
+    },
+    tr: {
+      title: "Kato Fana’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Kato Fana, Sakız’ın güneyinde kumu ve sığ denizi olup fazla kalabalık olmayan az sayıdaki plajdan biridir. Yolun bir kısmı topraktır. Büfe ve şezlong yoktur; su, yiyecek ve şemsiye getirin.",
+        "Koy kuzey rüzgârından korunaklıdır, bu yüzden antik çağda gemiler burada demirlerdi. Güneybatı rüzgârında ise dalga olur. Plajın üst tarafında Apollon Phanaios tapınağından birkaç kalıntı görebilirsiniz.",
+      ],
+      faqTitle: "Kato Fana: sık sorulan sorular",
+      faq: [
+        { question: "Kato Fana’ya nasıl gidilir?", answer: "Arabayla, Pyrgi–Olympoi yolundan. Yolun bir kısmı topraktır. Voulamandis House’tan 35–40 dakika hesaplayın. Otobüs yoktur." },
+        { question: "Küçük çocuklar için uygun mu?", answer: "Evet, kumu ve sığ denizi vardır. Ancak cankurtaran yoktur, yanlarından ayrılmayın." },
+        { question: "Büfe, şezlong veya gölge var mı?", answer: "Büfe ve şezlong yoktur. Ağaçların doğal gölgesi vardır, yine de şemsiye getirmek iyi olur." },
+        { question: "Plajın yanındaki kalıntılar nedir?", answer: "MÖ 6. yüzyıldan kalma Apollon Phanaios kutsal alanının kalıntılarıdır. Buluntular Sakız Arkeoloji Müzesi’ndedir. Ayakta bir tapınak beklemeyin, geriye az şey kalmıştır." },
+        { question: "Neyle birleştirebilirim?", answer: "Yakındaki Olympoi ve Pyrgi ile. Orada yemek de bulursunuz." },
+      ],
+    },
+  },
+  salagona: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στη Σαλάγωνα",
+      paragraphs: [
+        "Ο χωματόδρομος ξεκινά λίγο μετά τους Ολύμπους, στον δρόμο για τα Μεστά. Περνάει κανονικό αυτοκίνητο, αλλά με χαμηλό χρειάζεται προσοχή. Η παραλία έχει βότσαλο και πέτρες και τα νερά είναι βαθιά, οπότε τα παπούτσια θαλάσσης χρειάζονται.",
+        "Η καλύτερη ώρα είναι το απόγευμα, για το ηλιοβασίλεμα. Υπολογίστε όμως ότι θα γυρίσετε από χωματόδρομο στο σούρουπο. Με νοτιοδυτικό αέρα μπαίνει κύμα.",
+      ],
+      faqTitle: "Σαλάγωνα: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πώς είναι ο δρόμος για τη Σαλάγωνα;", answer: "Το τελευταίο κομμάτι είναι χωματόδρομος. Οδηγείτε αργά, ειδικά με χαμηλό αυτοκίνητο. Από το Voulamandis House υπολογίστε 40–45 λεπτά. Λεωφορείο δεν υπάρχει." },
+        { question: "Έχει καντίνα και ξαπλώστρες;", answer: "Τα τελευταία χρόνια λειτουργεί το καλοκαίρι μικρή καντίνα με ομπρέλες και ξαπλώστρες. Αυτό όμως μπορεί να αλλάζει από χρονιά σε χρονιά, οπότε έχετε μαζί σας νερό." },
+        { question: "Έχει σκιά;", answer: "Όχι, φυσική σκιά δεν υπάρχει. Πάρτε ομπρέλα." },
+        { question: "Είναι καλή για snorkeling και για παιδιά;", answer: "Για snorkeling ναι, τα νερά είναι πολύ καθαρά. Για μικρά παιδιά όχι ιδιαίτερα: είναι βαθιά, έχει πέτρες και δεν υπάρχει ναυαγοσώστης." },
+        { question: "Με τι να τη συνδυάσω;", answer: "Με τους Ολύμπους και το σπήλαιό τους, τα Μεστά ή την Αυλωνιά." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Salagona",
+      paragraphs: [
+        "The dirt road starts just after Olympoi, on the way to Mesta. An ordinary car can manage it, but take care with a low one. The beach is pebbles and stones and the water is deep, so you will want water shoes.",
+        "Late afternoon is the best time, for the sunset. Bear in mind, though, that you will be driving back on a dirt road at dusk. A south-west wind brings waves in.",
+      ],
+      faqTitle: "Salagona: common questions",
+      faq: [
+        { question: "What is the road to Salagona like?", answer: "The last stretch is a dirt road. Drive slowly, especially in a low car. Allow 40–45 minutes from Voulamandis House. There is no bus." },
+        { question: "Is there a canteen, and are there sunbeds?", answer: "In recent years a small canteen with umbrellas and sunbeds has operated in summer. This can change from year to year, though, so have water with you." },
+        { question: "Is there shade?", answer: "No, there is no natural shade. Bring an umbrella." },
+        { question: "Is it good for snorkelling and for children?", answer: "For snorkelling yes, the water is very clear. For small children not really: it is deep, there are stones and there is no lifeguard." },
+        { question: "What can I combine it with?", answer: "With Olympoi and its cave, Mesta or Avlonia beach." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Salagona",
+      paragraphs: [
+        "La piste commence juste après Olympoi, sur la route de Mesta. Une voiture ordinaire passe, mais soyez prudent avec une voiture basse. La plage est faite de galets et de pierres et l’eau est profonde : prévoyez des chaussures d’eau.",
+        "La fin d’après-midi est le meilleur moment, pour le coucher de soleil. Pensez toutefois que vous reprendrez la piste à la tombée du jour. Le vent de sud-ouest y amène des vagues.",
+      ],
+      faqTitle: "Salagona : questions fréquentes",
+      faq: [
+        { question: "Comment est la route vers Salagona ?", answer: "Le dernier tronçon est en terre. Roulez doucement, surtout avec une voiture basse. Comptez 40 à 45 minutes depuis Voulamandis House. Il n’y a pas de bus." },
+        { question: "Y a-t-il une buvette et des transats ?", answer: "Ces dernières années, une petite buvette avec parasols et transats fonctionne l’été. Cela peut toutefois changer d’une année à l’autre : ayez de l’eau avec vous." },
+        { question: "Y a-t-il de l’ombre ?", answer: "Non, il n’y a pas d’ombre naturelle. Apportez un parasol." },
+        { question: "Convient-elle au snorkeling et aux enfants ?", answer: "Au snorkeling oui, l’eau est très claire. Aux jeunes enfants pas vraiment : c’est profond, il y a des pierres et pas de maître-nageur." },
+        { question: "Avec quoi la combiner ?", answer: "Avec Olympoi et sa grotte, Mesta ou la plage d’Avlonia." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Salagona",
+      paragraphs: [
+        "Die unbefestigte Straße beginnt kurz hinter Olympoi in Richtung Mesta. Ein normales Auto schafft sie, mit einem tiefliegenden ist Vorsicht nötig. Der Strand besteht aus Kieseln und Steinen und das Wasser ist tief, Badeschuhe sind also sinnvoll.",
+        "Am schönsten ist der späte Nachmittag wegen des Sonnenuntergangs. Bedenken Sie aber, dass Sie in der Dämmerung auf der Schotterstraße zurückfahren. Südwestwind bringt Wellen in die Bucht.",
+      ],
+      faqTitle: "Salagona: häufige Fragen",
+      faq: [
+        { question: "Wie ist die Straße nach Salagona?", answer: "Das letzte Stück ist unbefestigt. Fahren Sie langsam, vor allem mit einem tiefliegenden Auto. Vom Voulamandis House aus rechnen Sie mit 40–45 Minuten. Einen Bus gibt es nicht." },
+        { question: "Gibt es einen Kiosk und Liegen?", answer: "In den letzten Jahren war im Sommer ein kleiner Kiosk mit Schirmen und Liegen in Betrieb. Das kann sich aber von Jahr zu Jahr ändern, haben Sie also Wasser dabei." },
+        { question: "Gibt es Schatten?", answer: "Nein, natürlichen Schatten gibt es nicht. Bringen Sie einen Schirm mit." },
+        { question: "Eignet er sich zum Schnorcheln und für Kinder?", answer: "Zum Schnorcheln ja, das Wasser ist sehr klar. Für kleine Kinder eher nicht: Es ist tief, es gibt Steine und keine Badeaufsicht." },
+        { question: "Womit lässt sich der Strand verbinden?", answer: "Mit Olympoi und seiner Höhle, mit Mesta oder dem Strand Avlonia." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Salagona",
+      paragraphs: [
+        "Lo sterrato comincia subito dopo Olympoi, sulla strada per Mesta. Un’auto normale passa, ma con una bassa serve attenzione. La spiaggia è di ciottoli e pietre e l’acqua è profonda, quindi servono le scarpette da mare.",
+        "Il momento migliore è il tardo pomeriggio, per il tramonto. Tenete però conto che tornerete sullo sterrato all’imbrunire. Con il vento da sud-ovest entrano le onde.",
+      ],
+      faqTitle: "Salagona: domande frequenti",
+      faq: [
+        { question: "Com’è la strada per Salagona?", answer: "L’ultimo tratto è sterrato. Guidate piano, soprattutto con un’auto bassa. Da Voulamandis House calcolate 40–45 minuti. Non c’è autobus." },
+        { question: "Ci sono un chiosco e i lettini?", answer: "Negli ultimi anni d’estate funziona un piccolo chiosco con ombrelloni e lettini. Può però cambiare di anno in anno, quindi portate acqua." },
+        { question: "C’è ombra?", answer: "No, non c’è ombra naturale. Portate un ombrellone." },
+        { question: "È adatta allo snorkeling e ai bambini?", answer: "Allo snorkeling sì, l’acqua è molto limpida. Ai bambini piccoli non molto: è profonda, ci sono pietre e non c’è il bagnino." },
+        { question: "Con cosa si può abbinare?", answer: "Con Olympoi e la sua grotta, con Mesta o con la spiaggia di Avlonia." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Salagona",
+      paragraphs: [
+        "El camino de tierra empieza justo después de Olympoi, en dirección a Mesta. Un coche normal pasa, pero con uno bajo hay que tener cuidado. La playa es de guijarros y piedras y el agua es profunda, así que conviene llevar escarpines.",
+        "El mejor momento es la última hora de la tarde, por la puesta de sol. Tenga en cuenta, eso sí, que volverá por el camino de tierra al anochecer. Con viento del suroeste entran olas.",
+      ],
+      faqTitle: "Salagona: preguntas frecuentes",
+      faq: [
+        { question: "¿Cómo es la carretera a Salagona?", answer: "El último tramo es de tierra. Conduzca despacio, sobre todo con un coche bajo. Desde Voulamandis House calcule 40–45 minutos. No hay autobús." },
+        { question: "¿Hay quiosco y tumbonas?", answer: "En los últimos años funciona en verano un pequeño quiosco con sombrillas y tumbonas. Pero puede cambiar de un año a otro, así que lleve agua." },
+        { question: "¿Hay sombra?", answer: "No, no hay sombra natural. Lleve sombrilla." },
+        { question: "¿Es buena para hacer snorkel y para niños?", answer: "Para el snorkel sí, el agua es muy clara. Para niños pequeños no tanto: es profunda, hay piedras y no hay socorrista." },
+        { question: "¿Con qué se puede combinar?", answer: "Con Olympoi y su cueva, con Mesta o con la playa de Avlonia." },
+      ],
+    },
+    tr: {
+      title: "Salagona’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Toprak yol, Mesta yönünde Olympoi’den hemen sonra başlar. Normal bir araba geçer, ancak alçak araçla dikkatli olun. Plaj çakıl ve taşlıdır, su derindir; deniz ayakkabısı gerekir.",
+        "Gün batımı için en iyi zaman öğleden sonranın geç saatleridir. Ancak dönüşte alacakaranlıkta toprak yolda süreceğinizi unutmayın. Güneybatı rüzgârında içeri dalga girer.",
+      ],
+      faqTitle: "Salagona: sık sorulan sorular",
+      faq: [
+        { question: "Salagona yolu nasıl?", answer: "Son bölüm toprak yoldur. Özellikle alçak araçla yavaş sürün. Voulamandis House’tan 40–45 dakika hesaplayın. Otobüs yoktur." },
+        { question: "Büfe ve şezlong var mı?", answer: "Son yıllarda yazın şemsiye ve şezlongları olan küçük bir büfe çalışıyor. Ancak bu yıldan yıla değişebilir, yanınızda su bulundurun." },
+        { question: "Gölge var mı?", answer: "Hayır, doğal gölge yoktur. Şemsiye getirin." },
+        { question: "Şnorkel ve çocuklar için uygun mu?", answer: "Şnorkel için evet, su çok berraktır. Küçük çocuklar için pek değil: derindir, taşlıdır ve cankurtaran yoktur." },
+        { question: "Neyle birleştirebilirim?", answer: "Olympoi ve mağarasıyla, Mesta ile veya Avlonia plajıyla." },
+      ],
+    },
+  },
+  avlonia: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στην Αυλωνιά",
+      paragraphs: [
+        "Η Αυλωνιά είναι ο πιο εύκολος από τους κόλπους κοντά στα Μεστά: ο δρόμος είναι άσφαλτος και υπάρχει μεγάλο πάρκινγκ. Στη σεζόν λειτουργεί καντίνα με ξαπλώστρες και ομπρέλες. Δεξιά και αριστερά τα βράχια έχουν μικρές σπηλιές, οπότε πάρτε μάσκα.",
+        "Ο κόλπος είναι κλειστός και με βοριά μένει ήρεμος. Με νότιο αέρα μπαίνει κύμα. Τον Ιούλιο και τον Αύγουστο μαζεύει πολύ κόσμο, γιατί την προτιμούν και οι ντόπιοι.",
+      ],
+      faqTitle: "Αυλωνιά: συχνές ερωτήσεις",
+      faq: [
+        { question: "Υπάρχουν δύο παραλίες Αυλωνιά στη Χίο;", answer: "Ναι. Η σελίδα αυτή είναι για την Αυλωνιά των Μεστών, περίπου 6 χιλιόμετρα από το χωριό, με δρόμο μέχρι την παραλία. Η άλλη, η Πυργούσικη Αυλωνιά, είναι κοντά στο Πυργί, είναι ερημική και θέλει περπάτημα περίπου 700 μέτρων σε μονοπάτι." },
+        { question: "Έχει πάρκινγκ, ξαπλώστρες και φαγητό;", answer: "Ναι, στη σεζόν. Υπάρχει μεγάλο πάρκινγκ, ομπρέλες, ξαπλώστρες και καντίνα με σνακ, καφέ και αναψυκτικά. Εκτός σεζόν πάρτε τα δικά σας." },
+        { question: "Έχει φυσική σκιά;", answer: "Όχι ουσιαστικά. Αν δεν σκοπεύετε να πάρετε ξαπλώστρα, φέρτε ομπρέλα." },
+        { question: "Είναι κατάλληλη για οικογένειες;", answer: "Ναι, έχει εύκολη πρόσβαση και ήρεμα νερά. Η ακτή έχει μικρό βότσαλο, όχι άμμο." },
+        { question: "Πώς πάω στην Αυλωνιά;", answer: "Με αυτοκίνητο, από τη διασταύρωση στην είσοδο των Μεστών. Από το Voulamandis House υπολογίστε 45–50 λεπτά. Λεωφορείο δεν φτάνει στην παραλία." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Avlonia",
+      paragraphs: [
+        "Avlonia is the easiest of the bays near Mesta: the road is paved and there is a large car park. In season there is a canteen with sunbeds and umbrellas. The rocks on both sides have small caves, so bring a mask.",
+        "The bay is enclosed and stays calm in a north wind. A south wind brings waves in. It gets very busy in July and August, because locals like it too.",
+      ],
+      faqTitle: "Avlonia: common questions",
+      faq: [
+        { question: "Are there two Avlonia beaches in Chios?", answer: "Yes. This page is about the Avlonia of Mesta, about 6 kilometres from the village, with a road all the way to the beach. The other one, Pyrgousiki Avlonia, is near Pyrgi. It is deserted and takes a walk of about 700 metres on a path." },
+        { question: "Is there parking, sunbeds and food?", answer: "Yes, in season. There is a large car park, umbrellas, sunbeds and a canteen with snacks, coffee and soft drinks. Out of season bring your own." },
+        { question: "Is there natural shade?", answer: "Not really. If you do not plan to take a sunbed, bring an umbrella." },
+        { question: "Is it suitable for families?", answer: "Yes, access is easy and the water is calm. The shore is small pebbles, not sand." },
+        { question: "How do I get to Avlonia?", answer: "By car, from the junction at the entrance to Mesta. Allow 45–50 minutes from Voulamandis House. No bus goes to the beach." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Avlonia",
+      paragraphs: [
+        "Avlonia est la plus facile des baies proches de Mesta : la route est goudronnée et il y a un grand parking. En saison, une buvette propose transats et parasols. Les rochers des deux côtés cachent de petites grottes : prenez un masque.",
+        "La baie est fermée et reste calme par vent du nord. Le vent du sud y amène des vagues. Il y a beaucoup de monde en juillet et en août, car les habitants l’aiment aussi.",
+      ],
+      faqTitle: "Avlonia : questions fréquentes",
+      faq: [
+        { question: "Y a-t-il deux plages d’Avlonia à Chios ?", answer: "Oui. Cette page concerne l’Avlonia de Mesta, à environ 6 kilomètres du village, avec une route jusqu’à la plage. L’autre, Pyrgousiki Avlonia, est près de Pyrgi : elle est déserte et demande environ 700 mètres de marche sur un sentier." },
+        { question: "Y a-t-il un parking, des transats et à manger ?", answer: "Oui, en saison : grand parking, parasols, transats et buvette avec en-cas, café et boissons. Hors saison, apportez le nécessaire." },
+        { question: "Y a-t-il de l’ombre naturelle ?", answer: "Pas vraiment. Si vous ne comptez pas prendre de transat, apportez un parasol." },
+        { question: "Convient-elle aux familles ?", answer: "Oui, l’accès est facile et l’eau est calme. Le rivage est en petits galets, pas en sable." },
+        { question: "Comment aller à Avlonia ?", answer: "En voiture, depuis le carrefour à l’entrée de Mesta. Comptez 45 à 50 minutes depuis Voulamandis House. Aucun bus ne va jusqu’à la plage." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Avlonia",
+      paragraphs: [
+        "Avlonia ist die am einfachsten erreichbare Bucht bei Mesta: Die Straße ist asphaltiert und es gibt einen großen Parkplatz. In der Saison gibt es einen Kiosk mit Liegen und Schirmen. In den Felsen auf beiden Seiten liegen kleine Höhlen, nehmen Sie also eine Taucherbrille mit.",
+        "Die Bucht ist geschlossen und bleibt bei Nordwind ruhig. Südwind bringt Wellen hinein. Im Juli und August ist es sehr voll, denn auch die Einheimischen kommen gern.",
+      ],
+      faqTitle: "Avlonia: häufige Fragen",
+      faq: [
+        { question: "Gibt es auf Chios zwei Strände namens Avlonia?", answer: "Ja. Diese Seite beschreibt das Avlonia von Mesta, etwa 6 Kilometer vom Dorf, mit einer Straße bis zum Strand. Das andere, Pyrgousiki Avlonia, liegt bei Pyrgi, ist einsam und nur über einen etwa 700 Meter langen Fußweg zu erreichen." },
+        { question: "Gibt es Parkplätze, Liegen und Essen?", answer: "Ja, in der Saison: ein großer Parkplatz, Schirme, Liegen und ein Kiosk mit Snacks, Kaffee und Getränken. Außerhalb der Saison bringen Sie alles selbst mit." },
+        { question: "Gibt es natürlichen Schatten?", answer: "Kaum. Wenn Sie keine Liege nehmen möchten, bringen Sie einen Schirm mit." },
+        { question: "Eignet sich der Strand für Familien?", answer: "Ja, der Zugang ist einfach und das Wasser ruhig. Das Ufer besteht aus kleinen Kieseln, nicht aus Sand." },
+        { question: "Wie komme ich nach Avlonia?", answer: "Mit dem Auto von der Kreuzung am Ortseingang von Mesta. Vom Voulamandis House aus rechnen Sie mit 45–50 Minuten. Bis zum Strand fährt kein Bus." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare ad Avlonia",
+      paragraphs: [
+        "Avlonia è la più comoda delle baie vicino a Mesta: la strada è asfaltata e c’è un grande parcheggio. In stagione c’è un chiosco con lettini e ombrelloni. Le rocce ai due lati hanno piccole grotte, quindi portate la maschera.",
+        "La baia è chiusa e con il vento da nord resta calma. Il vento da sud porta onde. A luglio e agosto è molto affollata, perché piace anche alla gente del posto.",
+      ],
+      faqTitle: "Avlonia: domande frequenti",
+      faq: [
+        { question: "Ci sono due spiagge di nome Avlonia a Chios?", answer: "Sì. Questa pagina riguarda l’Avlonia di Mesta, a circa 6 chilometri dal villaggio, con la strada fino alla spiaggia. L’altra, Pyrgousiki Avlonia, è vicino a Pyrgi, è deserta e richiede circa 700 metri a piedi su un sentiero." },
+        { question: "Ci sono parcheggio, lettini e cibo?", answer: "Sì, in stagione: un grande parcheggio, ombrelloni, lettini e un chiosco con spuntini, caffè e bibite. Fuori stagione portate tutto con voi." },
+        { question: "C’è ombra naturale?", answer: "Praticamente no. Se non pensate di prendere un lettino, portate un ombrellone." },
+        { question: "È adatta alle famiglie?", answer: "Sì, l’accesso è facile e l’acqua è calma. La riva è di piccoli ciottoli, non di sabbia." },
+        { question: "Come si arriva ad Avlonia?", answer: "In auto, dal bivio all’ingresso di Mesta. Da Voulamandis House calcolate 45–50 minuti. Nessun autobus arriva alla spiaggia." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Avlonia",
+      paragraphs: [
+        "Avlonia es la más cómoda de las bahías cercanas a Mesta: la carretera está asfaltada y hay un aparcamiento grande. En temporada hay un quiosco con tumbonas y sombrillas. Las rocas de ambos lados tienen pequeñas cuevas, así que lleve máscara.",
+        "La bahía es cerrada y con viento del norte se mantiene en calma. El viento del sur mete olas. En julio y agosto hay mucha gente, porque también gusta a los lugareños.",
+      ],
+      faqTitle: "Avlonia: preguntas frecuentes",
+      faq: [
+        { question: "¿Hay dos playas llamadas Avlonia en Quíos?", answer: "Sí. Esta página trata de la Avlonia de Mesta, a unos 6 kilómetros del pueblo, con carretera hasta la playa. La otra, Pyrgousiki Avlonia, está cerca de Pyrgi, es solitaria y exige caminar unos 700 metros por un sendero." },
+        { question: "¿Hay aparcamiento, tumbonas y comida?", answer: "Sí, en temporada: un aparcamiento grande, sombrillas, tumbonas y un quiosco con algo de picar, café y refrescos. Fuera de temporada, lleve lo suyo." },
+        { question: "¿Hay sombra natural?", answer: "Prácticamente no. Si no piensa alquilar una tumbona, lleve sombrilla." },
+        { question: "¿Es adecuada para familias?", answer: "Sí, el acceso es fácil y el agua está en calma. La orilla es de guijarros pequeños, no de arena." },
+        { question: "¿Cómo se llega a Avlonia?", answer: "En coche, desde el cruce a la entrada de Mesta. Desde Voulamandis House calcule 45–50 minutos. Ningún autobús llega a la playa." },
+      ],
+    },
+    tr: {
+      title: "Avlonia’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Avlonia, Mesta çevresindeki koyların en kolayıdır: yol asfalttır ve geniş bir otopark vardır. Sezonda şezlong ve şemsiyeleri olan bir büfe çalışır. İki yandaki kayalıklarda küçük mağaralar vardır, maske getirin.",
+        "Koy kapalıdır ve kuzey rüzgârında sakin kalır. Güney rüzgârında içeri dalga girer. Temmuz ve ağustosta çok kalabalık olur, çünkü yerliler de burayı sever.",
+      ],
+      faqTitle: "Avlonia: sık sorulan sorular",
+      faq: [
+        { question: "Sakız’da iki Avlonia plajı mı var?", answer: "Evet. Bu sayfa, köye yaklaşık 6 kilometre uzaklıkta ve plaja kadar yolu olan Mesta’nın Avlonia’sı içindir. Diğeri, Pyrgousiki Avlonia, Pyrgi yakınındadır; ıssızdır ve patikada yaklaşık 700 metre yürümek gerekir." },
+        { question: "Otopark, şezlong ve yiyecek var mı?", answer: "Evet, sezonda: geniş otopark, şemsiye, şezlong ve atıştırmalık, kahve, meşrubat satan bir büfe. Sezon dışında yanınızda getirin." },
+        { question: "Doğal gölge var mı?", answer: "Pek yok. Şezlong almayı düşünmüyorsanız şemsiye getirin." },
+        { question: "Aileler için uygun mu?", answer: "Evet, ulaşımı kolay ve denizi sakindir. Kıyı kum değil, küçük çakıldır." },
+        { question: "Avlonia’ya nasıl gidilir?", answer: "Arabayla, Mesta girişindeki kavşaktan. Voulamandis House’tan 45–50 dakika hesaplayın. Plaja otobüs gitmez." },
+      ],
+    },
+  },
+  lefkathia: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στα Λευκάθια",
+      paragraphs: [
+        "Τα Λευκάθια είναι κλειστός κόλπος δίπλα στο λιμανάκι της Λιμνιάς, 2 χιλιόμετρα από τη Βολισσό. Ο δρόμος είναι άσφαλτος. Η ακτή έχει σκούρα άμμο και μικρό βότσαλο, με beach bar, ξαπλώστρες και αρμυρίκια για σκιά.",
+        "Είναι σχεδόν μία ώρα από τον Κάμπο, οπότε αξίζει να τα συνδυάσετε με το κάστρο της Βολισσού ή την παραλία Λήμνος. Πηγαίνετε νωρίς, ειδικά Σαββατοκύριακο, γιατί ο χώρος γεμίζει. Με νοτιοδυτικό αέρα σηκώνει κύμα.",
+      ],
+      faqTitle: "Λευκάθια: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πόσο μακριά είναι τα Λευκάθια;", answer: "Περίπου 40 χιλιόμετρα από το Voulamandis House, 55–60 λεπτά με το αυτοκίνητο. Λεωφορείο δεν φτάνει στην παραλία." },
+        { question: "Έχει ξαπλώστρες και σκιά;", answer: "Ναι. Στη σεζόν έχει beach bar με ομπρέλες και ξαπλώστρες, και φυσική σκιά από αρμυρίκια." },
+        { question: "Πού τρώω κοντά;", answer: "Στις ταβέρνες της περιοχής, στη Λιμνιά και στη Βολισσό, που είναι πολύ κοντά." },
+        { question: "Είναι κατάλληλα για παιδιά;", answer: "Ναι, ο κόλπος είναι προστατευμένος. Προσέξτε μόνο ότι τα νερά βαθαίνουν και δεν υπάρχει ναυαγοσώστης." },
+        { question: "Τι να δω εκεί γύρω;", answer: "Το κάστρο της Βολισσού, το μοναστήρι της Αγίας Μαρκέλλας και την παραλία Λήμνος. Αν κολυμπάτε καλά, στα βράχια αριστερά του κόλπου υπάρχει ένα γλυπτό του Κυριάκου Ρόκου." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Lefkathia",
+      paragraphs: [
+        "Lefkathia is an enclosed bay next to the small port of Limnia, 2 kilometres from Volissos. The road is paved. The shore is dark sand and small pebbles, with a beach bar, sunbeds and tamarisk trees for shade.",
+        "It is almost an hour from Kambos, so it is worth combining with Volissos castle or Limnos beach. Go early, especially at weekends, because space fills up. A south-west wind brings waves.",
+      ],
+      faqTitle: "Lefkathia: common questions",
+      faq: [
+        { question: "How far is Lefkathia?", answer: "About 40 kilometres from Voulamandis House, 55–60 minutes by car. No bus goes to the beach." },
+        { question: "Are there sunbeds and shade?", answer: "Yes. In season there is a beach bar with umbrellas and sunbeds, and tamarisk trees give natural shade." },
+        { question: "Where can I eat nearby?", answer: "At the taverns in the area, in Limnia and Volissos, both very close." },
+        { question: "Is it suitable for children?", answer: "Yes, the bay is sheltered. Just note that the water gets deep and there is no lifeguard." },
+        { question: "What is there to see around?", answer: "Volissos castle, the monastery of Agia Markella and Limnos beach. If you are a good swimmer, the rocks on the left of the bay have a sculpture by Kyriakos Rokos." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Lefkathia",
+      paragraphs: [
+        "Lefkathia est une baie fermée à côté du petit port de Limnia, à 2 kilomètres de Volissos. La route est goudronnée. Le rivage mêle sable sombre et petits galets, avec un bar de plage, des transats et des tamaris pour l’ombre.",
+        "Elle est à près d’une heure de Kambos : combinez-la avec le château de Volissos ou la plage de Limnos. Venez tôt, surtout le week-end, car la place manque vite. Le vent de sud-ouest lève des vagues.",
+      ],
+      faqTitle: "Lefkathia : questions fréquentes",
+      faq: [
+        { question: "À quelle distance se trouve Lefkathia ?", answer: "À environ 40 kilomètres de Voulamandis House, soit 55 à 60 minutes en voiture. Aucun bus ne va jusqu’à la plage." },
+        { question: "Y a-t-il des transats et de l’ombre ?", answer: "Oui. En saison, un bar de plage propose parasols et transats, et des tamaris donnent de l’ombre naturelle." },
+        { question: "Où manger à proximité ?", answer: "Dans les tavernes du secteur, à Limnia et à Volissos, toutes proches." },
+        { question: "Convient-elle aux enfants ?", answer: "Oui, la baie est abritée. Notez seulement que l’eau devient profonde et qu’il n’y a pas de maître-nageur." },
+        { question: "Que voir dans les environs ?", answer: "Le château de Volissos, le monastère d’Agia Markella et la plage de Limnos. Si vous nagez bien, les rochers à gauche de la baie portent une sculpture de Kyriakos Rokos." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Lefkathia",
+      paragraphs: [
+        "Lefkathia ist eine geschlossene Bucht neben dem kleinen Hafen Limnia, 2 Kilometer von Volissos. Die Straße ist asphaltiert. Das Ufer besteht aus dunklem Sand und kleinen Kieseln, es gibt eine Strandbar, Liegen und Tamarisken als Schattenspender.",
+        "Von Kambos ist es fast eine Stunde, verbinden Sie den Besuch also mit der Burg von Volissos oder dem Strand Limnos. Kommen Sie früh, vor allem am Wochenende, denn der Platz wird schnell knapp. Südwestwind bringt Wellen.",
+      ],
+      faqTitle: "Lefkathia: häufige Fragen",
+      faq: [
+        { question: "Wie weit ist Lefkathia?", answer: "Etwa 40 Kilometer vom Voulamandis House, 55–60 Minuten mit dem Auto. Bis zum Strand fährt kein Bus." },
+        { question: "Gibt es Liegen und Schatten?", answer: "Ja. In der Saison gibt es eine Strandbar mit Schirmen und Liegen, und Tamarisken spenden natürlichen Schatten." },
+        { question: "Wo kann man in der Nähe essen?", answer: "In den Tavernen der Umgebung, in Limnia und Volissos, beide ganz nah." },
+        { question: "Eignet sich der Strand für Kinder?", answer: "Ja, die Bucht ist geschützt. Beachten Sie nur, dass das Wasser tief wird und es keine Badeaufsicht gibt." },
+        { question: "Was gibt es in der Umgebung zu sehen?", answer: "Die Burg von Volissos, das Kloster Agia Markella und den Strand Limnos. Für gute Schwimmer: An den Felsen links der Bucht befindet sich eine Skulptur von Kyriakos Rokos." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Lefkathia",
+      paragraphs: [
+        "Lefkathia è una baia chiusa accanto al porticciolo di Limnia, a 2 chilometri da Volissos. La strada è asfaltata. La riva è di sabbia scura e piccoli ciottoli, con beach bar, lettini e tamerici che fanno ombra.",
+        "Dista quasi un’ora da Kambos, quindi conviene abbinarla al castello di Volissos o alla spiaggia di Limnos. Andateci presto, soprattutto nel fine settimana, perché lo spazio si riempie. Il vento da sud-ovest porta onde.",
+      ],
+      faqTitle: "Lefkathia: domande frequenti",
+      faq: [
+        { question: "Quanto è lontana Lefkathia?", answer: "Circa 40 chilometri da Voulamandis House, 55–60 minuti in auto. Nessun autobus arriva alla spiaggia." },
+        { question: "Ci sono lettini e ombra?", answer: "Sì. In stagione c’è un beach bar con ombrelloni e lettini, e le tamerici fanno ombra naturale." },
+        { question: "Dove si mangia nei dintorni?", answer: "Nelle taverne della zona, a Limnia e a Volissos, entrambe vicinissime." },
+        { question: "È adatta ai bambini?", answer: "Sì, la baia è riparata. Tenete solo presente che l’acqua diventa profonda e non c’è il bagnino." },
+        { question: "Cosa c’è da vedere intorno?", answer: "Il castello di Volissos, il monastero di Agia Markella e la spiaggia di Limnos. Se nuotate bene, sulle rocce a sinistra della baia c’è una scultura di Kyriakos Rokos." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Lefkathia",
+      paragraphs: [
+        "Lefkathia es una bahía cerrada junto al pequeño puerto de Limnia, a 2 kilómetros de Volissos. La carretera está asfaltada. La orilla es de arena oscura y guijarros pequeños, con bar de playa, tumbonas y tarays que dan sombra.",
+        "Está a casi una hora de Kambos, así que conviene combinarla con el castillo de Volissos o la playa de Limnos. Vaya temprano, sobre todo en fin de semana, porque el sitio se llena. Con viento del suroeste hay olas.",
+      ],
+      faqTitle: "Lefkathia: preguntas frecuentes",
+      faq: [
+        { question: "¿A qué distancia está Lefkathia?", answer: "A unos 40 kilómetros de Voulamandis House, 55–60 minutos en coche. Ningún autobús llega a la playa." },
+        { question: "¿Hay tumbonas y sombra?", answer: "Sí. En temporada hay un bar de playa con sombrillas y tumbonas, y los tarays dan sombra natural." },
+        { question: "¿Dónde se come cerca?", answer: "En las tabernas de la zona, en Limnia y en Volissos, ambas muy cerca." },
+        { question: "¿Es adecuada para niños?", answer: "Sí, la bahía está resguardada. Tenga en cuenta que el agua se vuelve profunda y no hay socorrista." },
+        { question: "¿Qué hay para ver alrededor?", answer: "El castillo de Volissos, el monasterio de Agia Markella y la playa de Limnos. Si nada bien, en las rocas a la izquierda de la bahía hay una escultura de Kyriakos Rokos." },
+      ],
+    },
+    tr: {
+      title: "Lefkathia’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Lefkathia, küçük Limnia limanının yanında, Volissos’a 2 kilometre uzaklıkta kapalı bir koydur. Yol asfalttır. Kıyı koyu renk kum ve küçük çakıldır; plaj barı, şezlonglar ve gölge veren ılgın ağaçları vardır.",
+        "Kambos’a neredeyse bir saat uzaktır, bu yüzden Volissos kalesi veya Limnos plajı ile birleştirmeye değer. Özellikle hafta sonu erken gidin, çünkü yer dolar. Güneybatı rüzgârında dalga olur.",
+      ],
+      faqTitle: "Lefkathia: sık sorulan sorular",
+      faq: [
+        { question: "Lefkathia ne kadar uzakta?", answer: "Voulamandis House’tan yaklaşık 40 kilometre, arabayla 55–60 dakika. Plaja otobüs gitmez." },
+        { question: "Şezlong ve gölge var mı?", answer: "Evet. Sezonda şemsiye ve şezlongları olan bir plaj barı vardır, ılgın ağaçları da doğal gölge verir." },
+        { question: "Yakında nerede yemek yenir?", answer: "Çevredeki tavernalarda, çok yakındaki Limnia ve Volissos’ta." },
+        { question: "Çocuklar için uygun mu?", answer: "Evet, koy korunaklıdır. Yalnızca suyun derinleştiğini ve cankurtaran olmadığını unutmayın." },
+        { question: "Çevrede ne görülür?", answer: "Volissos kalesi, Agia Markella manastırı ve Limnos plajı. İyi yüzüyorsanız koyun solundaki kayalarda Kyriakos Rokos’un bir heykeli vardır." },
       ],
     },
   },

@@ -382,7 +382,7 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
   lefkathia: {
     el: {
       answer:
-        "Η Λευκάθια είναι ένας πανέμορφος, ημικυκλικός κλειστός κόλπος στη βορειοδυτική Χίο, δίπλα στη Λιμνιά και τη Βολισσό, με κρυστάλλινα νερά και ένα από τα πιο ρομαντικά ηλιοβασιλέματα του νησιού.",
+        "Τα Λευκάθια είναι ένας πανέμορφος, ημικυκλικός κλειστός κόλπος στη βορειοδυτική Χίο, δίπλα στη Λιμνιά και τη Βολισσό, με κρυστάλλινα νερά και ένα από τα πιο ρομαντικά ηλιοβασιλέματα του νησιού.",
       reasons: [
         "Προστατευμένος κόλπος με κρυστάλλινα, βαθιά και καθαρά νερά",
         "Οργανωμένη με ομπρέλες, ξαπλώστρες και beach bar",
@@ -528,72 +528,72 @@ export const beachWhyVisit: Record<string, BeachWhyVisit> = {
   avlonia: {
     el: {
       answer:
-        "Η Αυλωνιά (η «Πυργούσικη Αυλωνιά») είναι ένας μαγικός, απομονωμένος κόλπος στη νότια Χίο, 9 χλμ. από το Πυργί, με άγρια ομορφιά, τιρκουάζ νερά και εντυπωσιακό βυθό. Η μικρή περιπέτεια της διαδρομής κάνει το μπάνιο ακόμη πιο ξεχωριστό.",
+        "Η Αυλωνιά είναι ένας κλειστός κόλπος στη νότια Χίο, περίπου 6 χλμ. από τα Μεστά, με ήρεμα, πεντακάθαρα νερά και μικρό βότσαλο. Έχει εύκολο δρόμο και καντίνα στη σεζόν, οπότε συνδυάζεται άνετα με βόλτα στα μεσαιωνικά χωριά.",
       reasons: [
-        "Τιρκουάζ, κρυστάλλινα νερά και βυθός ιδανικός για snorkeling",
-        "Απομονωμένος, ήσυχος κόλπος μακριά από τον κόσμο",
-        "Μονοπάτι 700 μέτρων που προσθέτει αίσθηση εξερεύνησης",
-        "Μαγευτικό ηλιοβασίλεμα κοντά στο μεσαιωνικό Πυργί",
+        "Κλειστός κόλπος με ήρεμα νερά, ακόμη και όταν φυσάει βοριάς",
+        "Βράχια με μικρές σπηλιές, ιδανικά για snorkeling",
+        "Άσφαλτος μέχρι την παραλία και μεγάλο πάρκινγκ",
+        "Κοντά στα Μεστά, τους Ολύμπους και το Πυργί",
       ],
     },
     en: {
       answer:
-        "Avlonia (locally “Pyrgousiki Avlonia”) is a magical, secluded bay in southern Chios, 9 km from Pyrgi, with wild beauty, turquoise water and an impressive seabed. The short adventure of getting there makes the swim even more special.",
+        "Avlonia is an enclosed bay in southern Chios, about 6 km from Mesta, with calm, very clear water and small pebbles. The road is easy and there is a canteen in season, so it combines well with a visit to the medieval villages.",
       reasons: [
-        "Turquoise, crystal-clear water and a seabed made for snorkelling",
-        "A secluded, peaceful bay away from the crowds",
-        "A 700-metre path that adds a sense of exploration",
-        "Magical sunsets close to medieval Pyrgi",
+        "An enclosed bay with calm water, even when the north wind blows",
+        "Rocks with small caves, ideal for snorkelling",
+        "A paved road to the beach and a large car park",
+        "Close to Mesta, Olympoi and Pyrgi",
       ],
     },
     fr: {
       answer:
-        "Avlonia (la « Pyrgousiki Avlonia ») est une baie isolée et magique au sud de Chios, à 9 km de Pyrgi, d’une beauté sauvage, avec une eau turquoise et des fonds impressionnants. Le petit trajet d’accès rend la baignade encore plus spéciale.",
+        "Avlonia est une baie fermée au sud de Chios, à environ 6 km de Mesta, avec une eau calme et très claire et de petits galets. La route est facile et une buvette fonctionne en saison : la plage se combine bien avec les villages médiévaux.",
       reasons: [
-        "Une eau turquoise et cristalline et des fonds parfaits pour le snorkeling",
-        "Une baie isolée et paisible, loin de la foule",
-        "Un sentier de 700 mètres qui donne un vrai goût d’exploration",
-        "Des couchers de soleil magiques près de Pyrgi la médiévale",
+        "Une baie fermée aux eaux calmes, même par vent du nord",
+        "Des rochers avec de petites grottes, parfaits pour le snorkeling",
+        "Une route goudronnée jusqu’à la plage et un grand parking",
+        "Tout près de Mesta, Olympoi et Pyrgi",
       ],
     },
     de: {
       answer:
-        "Avlonia (lokal „Pyrgousiki Avlonia“) ist eine magische, abgelegene Bucht im Süden von Chios, 9 km von Pyrgi, mit wilder Schönheit, türkisfarbenem Wasser und beeindruckender Unterwasserwelt. Der kurze Weg dorthin macht das Baden noch besonderer.",
+        "Avlonia ist eine geschlossene Bucht im Süden von Chios, etwa 6 km von Mesta, mit ruhigem, sehr klarem Wasser und kleinen Kieseln. Die Straße ist einfach und in der Saison gibt es einen Kiosk, daher passt der Strand gut zu einem Besuch der mittelalterlichen Dörfer.",
       reasons: [
-        "Türkisfarbenes, kristallklares Wasser – ideal zum Schnorcheln",
-        "Eine abgelegene, ruhige Bucht fernab der Menschenmengen",
-        "Ein 700-Meter-Pfad mit echtem Entdeckergefühl",
-        "Traumhafte Sonnenuntergänge nahe dem Mittelalterdorf Pyrgi",
+        "Geschlossene Bucht mit ruhigem Wasser, auch bei Nordwind",
+        "Felsen mit kleinen Höhlen, ideal zum Schnorcheln",
+        "Asphaltierte Straße bis zum Strand und großer Parkplatz",
+        "Nahe Mesta, Olympoi und Pyrgi",
       ],
     },
     it: {
       answer:
-        "Avlonia (la “Pyrgousiki Avlonia”) è una baia magica e appartata nel sud di Chios, a 9 km da Pyrgi, dalla bellezza selvaggia, con acque turchesi e un fondale spettacolare. La breve avventura per arrivarci rende il bagno ancora più speciale.",
+        "Avlonia è una baia chiusa nel sud di Chios, a circa 6 km da Mesta, con acqua calma e limpidissima e piccoli ciottoli. La strada è facile e in stagione c’è un chiosco, quindi si abbina bene a una visita ai villaggi medievali.",
       reasons: [
-        "Acque turchesi e cristalline e un fondale perfetto per lo snorkeling",
-        "Una baia appartata e tranquilla, lontana dalla folla",
-        "Un sentiero di 700 metri che regala il gusto dell’esplorazione",
-        "Tramonti magici vicino alla medievale Pyrgi",
+        "Baia chiusa con acqua calma, anche con il vento da nord",
+        "Rocce con piccole grotte, ideali per lo snorkeling",
+        "Strada asfaltata fino alla spiaggia e grande parcheggio",
+        "Vicina a Mesta, Olympoi e Pyrgi",
       ],
     },
     es: {
       answer:
-        "Avlonia (la «Pyrgousiki Avlonia») es una bahía mágica y apartada en el sur de Quíos, a 9 km de Pyrgi, de belleza salvaje, con aguas turquesa y un fondo marino impresionante. La pequeña aventura del acceso hace el baño aún más especial.",
+        "Avlonia es una bahía cerrada en el sur de Quíos, a unos 6 km de Mesta, con agua tranquila y muy clara y guijarros pequeños. La carretera es fácil y hay quiosco en temporada, así que combina bien con una visita a los pueblos medievales.",
       reasons: [
-        "Aguas turquesa y cristalinas y un fondo ideal para el snorkel",
-        "Una bahía apartada y tranquila, lejos de las multitudes",
-        "Un sendero de 700 metros con auténtico sabor a exploración",
-        "Atardeceres mágicos cerca de la medieval Pyrgi",
+        "Bahía cerrada con agua tranquila, incluso con viento del norte",
+        "Rocas con pequeñas cuevas, ideales para el snorkel",
+        "Carretera asfaltada hasta la playa y aparcamiento grande",
+        "Cerca de Mesta, Olympoi y Pyrgi",
       ],
     },
     tr: {
       answer:
-        "Avlonia (yerel adıyla “Pyrgousiki Avlonia”), Pyrgi’ye 9 km uzaklıkta, güney Sakız’da vahşi güzelliği, turkuaz suları ve etkileyici deniz tabanıyla büyülü ve ıssız bir koydur. Kısa yürüyüş macerası denize girmeyi daha da özel kılar.",
+        "Avlonia, Sakız’ın güneyinde, Mesta’ya yaklaşık 6 km uzaklıkta, sakin ve çok berrak suyu ve küçük çakılları olan kapalı bir koydur. Yolu kolaydır ve sezonda büfe vardır; Orta Çağ köyleri gezisiyle rahatça birleşir.",
       reasons: [
-        "Turkuaz, kristal berraklığında sular ve şnorkel için harika bir taban",
-        "Kalabalıktan uzak, ıssız ve huzurlu bir koy",
-        "Keşif duygusu katan 700 metrelik bir patika",
-        "Ortaçağ köyü Pyrgi yakınında büyüleyici gün batımı",
+        "Kuzey rüzgârında bile sakin kalan kapalı bir koy",
+        "Küçük mağaraları olan kayalıklar, şnorkel için ideal",
+        "Plaja kadar asfalt yol ve geniş otopark",
+        "Mesta, Olympoi ve Pyrgi’ye yakın",
       ],
     },
   },

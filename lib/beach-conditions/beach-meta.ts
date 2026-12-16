@@ -49,7 +49,7 @@ const beachNames: Record<string, { el: string; latin: string }> = {
 const greekInPhrase: Record<string, string> = {
   "agia-dynami": "στην Αγία Δύναμη",
   lithi: "στο Λιθί",
-  lefkathia: "στη Λευκάθια",
+  lefkathia: "στα Λευκάθια",
   nagos: "στον Ναγό",
   avlonia: "στην Αυλωνιά",
   salagona: "στη Σαλάγωνα",
