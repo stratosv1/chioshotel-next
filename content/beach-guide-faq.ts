@@ -656,6 +656,327 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       ],
     },
   },
+  elinta: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στην Ελίντα",
+      paragraphs: [
+        "Ο δρόμος είναι ορεινός με στροφές. Το τελευταίο χιλιόμετρο περίπου είναι στενό, με τσιμέντο και χώμα, οπότε οδηγήστε αργά. Στην παραλία δεν υπάρχει τίποτα οργανωμένο: πάρτε νερό, φαγητό και ομπρέλα. Τα παπούτσια θαλάσσης βοηθούν στις πέτρες, εκεί που μπαίνετε στο νερό.",
+        "Στην περιοχή υπάρχει γλυκό νερό και κατά καιρούς μαζεύονται σφήκες και μέλισσες, κυρίως το καλοκαίρι. Κρατήστε κλειστά τα φαγητά και τα γλυκά ποτά. Για φαγητό σε ταβέρνα μετά το μπάνιο, συνδυάστε την με τα Αυγώνυμα, τον Ανάβατο ή το Λιθί.",
+      ],
+      faqTitle: "Ελίντα: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πώς είναι ο δρόμος για την Ελίντα;", answer: "Ορεινός με στροφές. Το τελευταίο τμήμα, περίπου 1 χιλιόμετρο, είναι στενό, με τσιμέντο και χώμα, και θέλει προσοχή. Από το Voulamandis House υπολογίστε 40–45 λεπτά. Λεωφορείο δεν υπάρχει." },
+        { question: "Έχει ξαπλώστρες, καντίνα ή ναυαγοσώστη;", answer: "Όχι, τίποτα από αυτά. Φέρτε μαζί σας ό,τι χρειάζεστε και πάρτε πίσω τα σκουπίδια σας." },
+        { question: "Έχει σκιά;", answer: "Λίγη, από μερικά αλμυρίκια. Μη βασιστείτε σε αυτήν, πάρτε ομπρέλα." },
+        { question: "Έχει σφήκες η Ελίντα;", answer: "Κατά καιρούς ναι, και μέλισσες, επειδή υπάρχει γλυκό νερό στην περιοχή. Κρατήστε σκεπασμένα τα φαγητά και τα ποτά. Αν έχετε αλλεργία στο τσίμπημα, έχετε μαζί σας το φάρμακό σας ή διαλέξτε άλλη παραλία." },
+        { question: "Τι άλλο βλέπω κοντά;", answer: "Τα μεσαιωνικά χωριά Αυγώνυμα, όπου μπορείτε και να φάτε, και Ανάβατος, αλλά και το Λιθί με τις ψαροταβέρνες του." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Elinta",
+      paragraphs: [
+        "The road is mountainous and winding. Roughly the last kilometre is narrow, part concrete and part dirt, so drive slowly. Nothing on the beach is organised: bring water, food and an umbrella. Water shoes help on the stones where you enter the sea.",
+        "There is fresh water in the area, and at times wasps and bees gather, mainly in summer. Keep food and sweet drinks covered. For a tavern meal after your swim, combine it with Avgonyma, Anavatos or Lithi.",
+      ],
+      faqTitle: "Elinta: common questions",
+      faq: [
+        { question: "What is the road to Elinta like?", answer: "Mountainous and winding. The last section, about 1 kilometre, is narrow, part concrete and part dirt, and needs care. Allow 40–45 minutes from Voulamandis House. There is no bus." },
+        { question: "Are there sunbeds, a canteen or a lifeguard?", answer: "No, none of these. Bring everything you need and take your rubbish back with you." },
+        { question: "Is there shade?", answer: "A little, from a few tamarisk trees. Do not rely on it, bring an umbrella." },
+        { question: "Are there wasps at Elinta?", answer: "At times yes, and bees too, because there is fresh water in the area. Keep food and drinks covered. If you are allergic to stings, carry your medication or choose another beach." },
+        { question: "What else is there to see nearby?", answer: "The medieval villages of Avgonyma, where you can also eat, and Anavatos, plus Lithi with its fish taverns." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Elinta",
+      paragraphs: [
+        "La route est montagneuse et sinueuse. Le dernier kilomètre environ est étroit, en partie bétonné et en partie en terre : roulez doucement. Rien n’est aménagé sur la plage : apportez de l’eau, de quoi manger et un parasol. Des chaussures d’eau sont utiles sur les pierres à l’entrée dans la mer.",
+        "Il y a de l’eau douce dans le secteur, et des guêpes et des abeilles s’y rassemblent par moments, surtout en été. Couvrez la nourriture et les boissons sucrées. Pour manger en taverne après la baignade, combinez-la avec Avgonyma, Anavatos ou Lithi.",
+      ],
+      faqTitle: "Elinta : questions fréquentes",
+      faq: [
+        { question: "Comment est la route vers Elinta ?", answer: "Montagneuse et sinueuse. La dernière partie, environ 1 kilomètre, est étroite, en béton puis en terre, et demande de la prudence. Comptez 40 à 45 minutes depuis Voulamandis House. Il n’y a pas de bus." },
+        { question: "Y a-t-il des transats, une buvette ou un maître-nageur ?", answer: "Non, rien de tout cela. Apportez tout le nécessaire et remportez vos déchets." },
+        { question: "Y a-t-il de l’ombre ?", answer: "Un peu, grâce à quelques tamaris. Ne comptez pas dessus, apportez un parasol." },
+        { question: "Y a-t-il des guêpes à Elinta ?", answer: "Par moments oui, ainsi que des abeilles, car il y a de l’eau douce dans le secteur. Couvrez la nourriture et les boissons. Si vous êtes allergique aux piqûres, gardez votre traitement sur vous ou choisissez une autre plage." },
+        { question: "Que voir à proximité ?", answer: "Les villages médiévaux d’Avgonyma, où l’on peut aussi manger, et d’Anavatos, ainsi que Lithi avec ses tavernes de poisson." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Elinta",
+      paragraphs: [
+        "Die Straße führt kurvenreich durch die Berge. Etwa der letzte Kilometer ist schmal, teils betoniert und teils unbefestigt, fahren Sie also langsam. Am Strand ist nichts organisiert: Nehmen Sie Wasser, Essen und einen Sonnenschirm mit. Badeschuhe helfen auf den Steinen beim Einstieg ins Wasser.",
+        "In der Gegend gibt es Süßwasser, deshalb sammeln sich zeitweise Wespen und Bienen, vor allem im Sommer. Halten Sie Essen und süße Getränke abgedeckt. Für ein Essen in der Taverne nach dem Baden verbinden Sie den Ausflug mit Avgonyma, Anavatos oder Lithi.",
+      ],
+      faqTitle: "Elinta: häufige Fragen",
+      faq: [
+        { question: "Wie ist die Straße nach Elinta?", answer: "Bergig und kurvenreich. Das letzte Stück, etwa 1 Kilometer, ist schmal, teils Beton und teils Schotter, und verlangt Vorsicht. Vom Voulamandis House aus rechnen Sie mit 40–45 Minuten. Einen Bus gibt es nicht." },
+        { question: "Gibt es Liegen, einen Kiosk oder eine Badeaufsicht?", answer: "Nein, nichts davon. Bringen Sie alles Nötige mit und nehmen Sie Ihren Müll wieder mit." },
+        { question: "Gibt es Schatten?", answer: "Ein wenig, von einigen Tamarisken. Verlassen Sie sich nicht darauf und bringen Sie einen Schirm mit." },
+        { question: "Gibt es in Elinta Wespen?", answer: "Zeitweise ja, auch Bienen, weil es in der Gegend Süßwasser gibt. Decken Sie Essen und Getränke ab. Wenn Sie auf Stiche allergisch reagieren, haben Sie Ihre Medikamente dabei oder wählen Sie einen anderen Strand." },
+        { question: "Was gibt es in der Nähe zu sehen?", answer: "Die mittelalterlichen Dörfer Avgonyma, wo man auch essen kann, und Anavatos sowie Lithi mit seinen Fischtavernen." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Elinta",
+      paragraphs: [
+        "La strada è di montagna e piena di curve. L’ultimo chilometro circa è stretto, in parte in cemento e in parte sterrato, quindi guidate piano. In spiaggia non c’è nulla di attrezzato: portate acqua, cibo e ombrellone. Le scarpette da mare aiutano sulle pietre all’ingresso in acqua.",
+        "In zona c’è acqua dolce e a volte si radunano vespe e api, soprattutto d’estate. Tenete coperti cibo e bevande dolci. Per mangiare in taverna dopo il bagno, abbinatela ad Avgonyma, Anavatos o Lithi.",
+      ],
+      faqTitle: "Elinta: domande frequenti",
+      faq: [
+        { question: "Com’è la strada per Elinta?", answer: "Di montagna e piena di curve. L’ultimo tratto, circa 1 chilometro, è stretto, in parte in cemento e in parte sterrato, e richiede attenzione. Da Voulamandis House calcolate 40–45 minuti. Non c’è autobus." },
+        { question: "Ci sono lettini, un chiosco o il bagnino?", answer: "No, niente di tutto questo. Portate con voi il necessario e riportate via i rifiuti." },
+        { question: "C’è ombra?", answer: "Poca, da qualche tamerice. Non fateci affidamento e portate un ombrellone." },
+        { question: "Ci sono vespe a Elinta?", answer: "A volte sì, e anche api, perché in zona c’è acqua dolce. Tenete coperti cibo e bevande. Se siete allergici alle punture, portate con voi i farmaci o scegliete un’altra spiaggia." },
+        { question: "Cosa c’è da vedere nei dintorni?", answer: "I villaggi medievali di Avgonyma, dove si può anche mangiare, e Anavatos, oltre a Lithi con le sue taverne di pesce." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Elinta",
+      paragraphs: [
+        "La carretera es de montaña y con curvas. El último kilómetro, más o menos, es estrecho, en parte de cemento y en parte de tierra, así que conduzca despacio. En la playa no hay nada organizado: lleve agua, comida y sombrilla. Los escarpines ayudan en las piedras al entrar al mar.",
+        "En la zona hay agua dulce y a veces se juntan avispas y abejas, sobre todo en verano. Mantenga tapadas la comida y las bebidas dulces. Para comer en una taberna después del baño, combínela con Avgonyma, Anavatos o Lithi.",
+      ],
+      faqTitle: "Elinta: preguntas frecuentes",
+      faq: [
+        { question: "¿Cómo es la carretera a Elinta?", answer: "De montaña y con curvas. El último tramo, de 1 kilómetro aproximadamente, es estrecho, en parte de cemento y en parte de tierra, y exige cuidado. Desde Voulamandis House calcule 40–45 minutos. No hay autobús." },
+        { question: "¿Hay tumbonas, quiosco o socorrista?", answer: "No, nada de eso. Lleve todo lo que necesite y recoja su basura al irse." },
+        { question: "¿Hay sombra?", answer: "Poca, de algunos tarays. No cuente con ella y lleve sombrilla." },
+        { question: "¿Hay avispas en Elinta?", answer: "A veces sí, y también abejas, porque hay agua dulce en la zona. Tape la comida y las bebidas. Si es alérgico a las picaduras, lleve su medicación o elija otra playa." },
+        { question: "¿Qué más hay cerca?", answer: "Los pueblos medievales de Avgonyma, donde también se puede comer, y Anavatos, además de Lithi con sus tabernas de pescado." },
+      ],
+    },
+    tr: {
+      title: "Elinta’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Yol dağlık ve virajlıdır. Yaklaşık son bir kilometre dardır; bir kısmı beton, bir kısmı topraktır, yavaş sürün. Plajda hiçbir düzenli hizmet yoktur: su, yiyecek ve şemsiye getirin. Denize girişteki taşlarda deniz ayakkabısı işe yarar.",
+        "Bölgede tatlı su vardır ve özellikle yazın zaman zaman yaban arıları ile bal arıları toplanır. Yiyecekleri ve tatlı içecekleri kapalı tutun. Denizden sonra tavernada yemek için Avgonyma, Anavatos veya Lithi ile birleştirin.",
+      ],
+      faqTitle: "Elinta: sık sorulan sorular",
+      faq: [
+        { question: "Elinta yolu nasıl?", answer: "Dağlık ve virajlı. Yaklaşık 1 kilometrelik son bölüm dardır, bir kısmı beton, bir kısmı topraktır ve dikkat ister. Voulamandis House’tan 40–45 dakika hesaplayın. Otobüs yoktur." },
+        { question: "Şezlong, büfe veya cankurtaran var mı?", answer: "Hayır, hiçbiri yok. İhtiyacınız olan her şeyi getirin ve çöpünüzü geri götürün." },
+        { question: "Gölge var mı?", answer: "Birkaç ılgın ağacından az miktarda. Buna güvenmeyin, şemsiye getirin." },
+        { question: "Elinta’da yaban arısı var mı?", answer: "Zaman zaman evet, bal arıları da olur, çünkü bölgede tatlı su vardır. Yiyecek ve içecekleri kapalı tutun. Arı sokmasına alerjiniz varsa ilacınızı yanınıza alın veya başka bir plaj seçin." },
+        { question: "Yakında başka ne görülür?", answer: "Yemek de yiyebileceğiniz Avgonyma ile Anavatos orta çağ köyleri ve balık tavernalarıyla Lithi." },
+      ],
+    },
+  },
+  vroulidia: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στα Βρουλίδια",
+      paragraphs: [
+        "Παρκάρετε ψηλά, δίπλα στην καντίνα, και κατεβαίνετε με μονοπάτι και σκαλιά. Η παραλία είναι μικρή, με χοντρή άμμο και ψιλό βότσαλο, κάτω από λευκά βράχια. Πάρτε μόνο όσα μπορείτε να ανεβάσετε μετά.",
+        "Είναι από τις καλές επιλογές όταν φυσάει βοριάς. Με νότιο ή νοτιοδυτικό αέρα, όμως, το κύμα μπαίνει κατευθείαν μέσα. Συνήθως είναι ήσυχη, με περισσότερο κόσμο τα Σαββατοκύριακα.",
+      ],
+      faqTitle: "Βρουλίδια: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πού παρκάρω και πώς κατεβαίνω;", answer: "Υπάρχει πάρκινγκ πάνω από την παραλία, δίπλα στην καντίνα. Από εκεί κατεβαίνετε με τα πόδια, από μονοπάτι και σκαλιά." },
+        { question: "Έχει σκιά και ξαπλώστρες;", answer: "Φυσική σκιά έχει ελάχιστη και ξαπλώστρες μην περιμένετε. Πάρτε δική σας ομπρέλα." },
+        { question: "Βρίσκω νερό και φαγητό;", answer: "Στη σεζόν η καντίνα έχει νερό, καφέ και κάτι πρόχειρο. Για κανονικό φαγητό πηγαίνετε στον Εμπορειό, που είναι κοντά. Εκτός σεζόν φέρτε τα δικά σας." },
+        { question: "Είναι κατάλληλη για μικρά παιδιά ή για καρότσι;", answer: "Για καρότσι όχι, λόγω των σκαλιών. Με μικρά παιδιά θέλει προσοχή, γιατί δεν υπάρχει ναυαγοσώστης. Η Κώμη, με άμμο και ρηχά νερά, είναι πιο εύκολη." },
+        { question: "Πάει λεωφορείο στα Βρουλίδια;", answer: "Όχι, χρειάζεστε δικό σας μέσο. Από το Voulamandis House είναι περίπου 30 χιλιόμετρα, 40 λεπτά με το αυτοκίνητο." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Vroulidia",
+      paragraphs: [
+        "You park above, next to the canteen, and walk down a path and steps. The beach is small, with coarse sand and fine pebbles beneath white cliffs. Take only what you are happy to carry back up.",
+        "It is one of the good choices when the north wind blows. With a south or south-west wind, though, waves come straight in. It is usually quiet, with more people at weekends.",
+      ],
+      faqTitle: "Vroulidia: common questions",
+      faq: [
+        { question: "Where do I park, and how do I get down?", answer: "There is parking above the beach, next to the canteen. From there you walk down a path and steps." },
+        { question: "Is there shade, and are there sunbeds?", answer: "There is very little natural shade, and do not expect sunbeds. Bring your own umbrella." },
+        { question: "Can I get water and food?", answer: "In season the canteen has water, coffee and snacks. For a proper meal go to nearby Emporios. Out of season bring your own." },
+        { question: "Is it suitable for small children or a pushchair?", answer: "Not for a pushchair, because of the steps. With small children take care, as there is no lifeguard. Komi, with its sand and shallow water, is easier." },
+        { question: "Is there a bus to Vroulidia?", answer: "No, you need your own transport. It is about 30 kilometres from Voulamandis House, 40 minutes by car." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Vroulidia",
+      paragraphs: [
+        "On se gare en haut, près de la buvette, puis on descend par un sentier et des marches. La plage est petite, avec du sable grossier et de fins galets au pied de falaises blanches. N’emportez que ce que vous voudrez bien remonter.",
+        "C’est un bon choix quand souffle le vent du nord. Par vent de sud ou de sud-ouest, en revanche, les vagues entrent directement. Elle est généralement tranquille, avec plus de monde le week-end.",
+      ],
+      faqTitle: "Vroulidia : questions fréquentes",
+      faq: [
+        { question: "Où se garer et comment descendre ?", answer: "Il y a un parking au-dessus de la plage, près de la buvette. De là, on descend à pied par un sentier et des marches." },
+        { question: "Y a-t-il de l’ombre et des transats ?", answer: "L’ombre naturelle est très rare, et n’attendez pas de transats. Apportez votre parasol." },
+        { question: "Trouve-t-on de l’eau et à manger ?", answer: "En saison, la buvette propose de l’eau, du café et de quoi grignoter. Pour un vrai repas, allez à Emporios, tout près. Hors saison, apportez le nécessaire." },
+        { question: "Convient-elle aux jeunes enfants ou à une poussette ?", answer: "Pas à une poussette, à cause des marches. Avec de jeunes enfants, soyez prudents, car il n’y a pas de maître-nageur. Komi, avec son sable et son eau peu profonde, est plus facile." },
+        { question: "Y a-t-il un bus pour Vroulidia ?", answer: "Non, il faut son propre véhicule. Depuis Voulamandis House, comptez environ 30 kilomètres, soit 40 minutes en voiture." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Vroulidia",
+      paragraphs: [
+        "Man parkt oben neben dem Kiosk und geht über einen Weg und Stufen hinunter. Der Strand ist klein, mit grobem Sand und feinen Kieseln unter weißen Felsen. Nehmen Sie nur mit, was Sie später auch wieder hinauftragen möchten.",
+        "Bei Nordwind gehört er zu den guten Adressen. Bei Süd- oder Südwestwind laufen die Wellen dagegen direkt in die Bucht. Meist ist es ruhig, am Wochenende kommen mehr Leute.",
+      ],
+      faqTitle: "Vroulidia: häufige Fragen",
+      faq: [
+        { question: "Wo parke ich und wie komme ich hinunter?", answer: "Oberhalb des Strandes, neben dem Kiosk, gibt es Parkplätze. Von dort gehen Sie zu Fuß über einen Weg und Stufen hinunter." },
+        { question: "Gibt es Schatten und Liegen?", answer: "Natürlichen Schatten gibt es kaum, und Liegen sollten Sie nicht erwarten. Bringen Sie einen eigenen Schirm mit." },
+        { question: "Bekomme ich Wasser und Essen?", answer: "In der Saison hat der Kiosk Wasser, Kaffee und Snacks. Für eine richtige Mahlzeit fahren Sie ins nahe Emporios. Außerhalb der Saison bringen Sie alles selbst mit." },
+        { question: "Eignet er sich für kleine Kinder oder einen Kinderwagen?", answer: "Für einen Kinderwagen nicht, wegen der Stufen. Mit kleinen Kindern ist Vorsicht geboten, denn es gibt keine Badeaufsicht. Komi mit Sand und flachem Wasser ist einfacher." },
+        { question: "Fährt ein Bus nach Vroulidia?", answer: "Nein, Sie brauchen ein eigenes Fahrzeug. Vom Voulamandis House sind es etwa 30 Kilometer, 40 Minuten mit dem Auto." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Vroulidia",
+      paragraphs: [
+        "Si parcheggia in alto, accanto al chiosco, e si scende per un sentiero e dei gradini. La spiaggia è piccola, con sabbia grossa e ciottoli fini sotto scogliere bianche. Portate solo quello che avrete voglia di riportare su.",
+        "È una delle scelte giuste quando soffia il vento da nord. Con vento da sud o sud-ovest, invece, le onde entrano direttamente. Di solito è tranquilla, con più gente nel fine settimana.",
+      ],
+      faqTitle: "Vroulidia: domande frequenti",
+      faq: [
+        { question: "Dove si parcheggia e come si scende?", answer: "C’è un parcheggio sopra la spiaggia, accanto al chiosco. Da lì si scende a piedi per un sentiero e dei gradini." },
+        { question: "Ci sono ombra e lettini?", answer: "L’ombra naturale è pochissima e non aspettatevi lettini. Portate il vostro ombrellone." },
+        { question: "Si trovano acqua e cibo?", answer: "In stagione il chiosco ha acqua, caffè e spuntini. Per un pasto vero andate alla vicina Emporios. Fuori stagione portate tutto con voi." },
+        { question: "È adatta ai bambini piccoli o a un passeggino?", answer: "Al passeggino no, per via dei gradini. Con i bambini piccoli serve attenzione, perché non c’è il bagnino. Komi, con sabbia e acqua bassa, è più facile." },
+        { question: "C’è un autobus per Vroulidia?", answer: "No, serve un mezzo proprio. Da Voulamandis House sono circa 30 chilometri, 40 minuti in auto." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Vroulidia",
+      paragraphs: [
+        "Se aparca arriba, junto al quiosco, y se baja por un sendero y escalones. La playa es pequeña, con arena gruesa y guijarros finos bajo acantilados blancos. Lleve solo lo que esté dispuesto a subir después.",
+        "Es una de las buenas opciones cuando sopla viento del norte. Con viento del sur o del suroeste, en cambio, las olas entran directamente. Suele ser tranquila, con más gente los fines de semana.",
+      ],
+      faqTitle: "Vroulidia: preguntas frecuentes",
+      faq: [
+        { question: "¿Dónde se aparca y cómo se baja?", answer: "Hay aparcamiento encima de la playa, junto al quiosco. Desde allí se baja a pie por un sendero y escalones." },
+        { question: "¿Hay sombra y tumbonas?", answer: "Hay muy poca sombra natural y no espere tumbonas. Lleve su propia sombrilla." },
+        { question: "¿Se puede comprar agua y comida?", answer: "En temporada el quiosco tiene agua, café y algo de picar. Para una comida completa vaya a la cercana Emporios. Fuera de temporada, lleve lo suyo." },
+        { question: "¿Es adecuada para niños pequeños o para un carrito?", answer: "Para un carrito no, por los escalones. Con niños pequeños hay que tener cuidado, porque no hay socorrista. Komi, con arena y aguas poco profundas, es más fácil." },
+        { question: "¿Hay autobús a Vroulidia?", answer: "No, hace falta vehículo propio. Desde Voulamandis House hay unos 30 kilómetros, 40 minutos en coche." },
+      ],
+    },
+    tr: {
+      title: "Vroulidia’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Aracı yukarıda, büfenin yanına park eder, patika ve basamaklarla aşağı inersiniz. Plaj küçüktür; beyaz kayalıkların altında iri kum ve ince çakıl vardır. Yalnızca geri çıkarmaktan üşenmeyeceğiniz kadar eşya alın.",
+        "Kuzey rüzgârı estiğinde iyi seçeneklerden biridir. Güney veya güneybatı rüzgârında ise dalga doğrudan içeri girer. Genellikle sakindir, hafta sonları daha kalabalık olur.",
+      ],
+      faqTitle: "Vroulidia: sık sorulan sorular",
+      faq: [
+        { question: "Nereye park edilir, aşağıya nasıl inilir?", answer: "Plajın üst tarafında, büfenin yanında park yeri vardır. Oradan patika ve basamaklarla yürüyerek inersiniz." },
+        { question: "Gölge ve şezlong var mı?", answer: "Doğal gölge çok azdır, şezlong da beklemeyin. Kendi şemsiyenizi getirin." },
+        { question: "Su ve yiyecek bulunur mu?", answer: "Sezonda büfede su, kahve ve atıştırmalık vardır. Asıl yemek için yakındaki Emporios’a gidin. Sezon dışında yanınızda getirin." },
+        { question: "Küçük çocuklara veya bebek arabasına uygun mu?", answer: "Basamaklar yüzünden bebek arabasına uygun değildir. Cankurtaran olmadığı için küçük çocuklarla dikkatli olun. Kumlu ve sığ Komi daha kolaydır." },
+        { question: "Vroulidia’ya otobüs var mı?", answer: "Hayır, kendi aracınız gerekir. Voulamandis House’tan yaklaşık 30 kilometre, arabayla 40 dakikadır." },
+      ],
+    },
+  },
+  "agia-dynami": {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στην Αγία Δύναμη",
+      paragraphs: [
+        "Ο τελευταίος δρόμος προς την παραλία είναι χωματόδρομος, οπότε πηγαίνετε αργά. Η παραλία έχει άμμο με ψιλό βότσαλο και λίγα δέντρα, και από πάνω το εκκλησάκι που της έδωσε το όνομα. Οι θέσεις στη σκιά πιάνονται πρώτες.",
+        "Στον ίδιο δρόμο είναι το σπήλαιο των Ολύμπων. Κάντε το σπήλαιο πριν ή μετά το μπάνιο και κλείστε τη μέρα με βόλτα στους Ολύμπους ή στα Μεστά. Δείτε πρώτα αν είναι ανοιχτό, γιατί λειτουργεί εποχικά.",
+      ],
+      faqTitle: "Αγία Δύναμη: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πώς είναι ο δρόμος για την Αγία Δύναμη;", answer: "Πηγαίνετε με αυτοκίνητο μέσω Ολύμπων και ακολουθείτε τον δρόμο μετά το σπήλαιο. Το τελευταίο τμήμα είναι χωματόδρομος. Από το Voulamandis House υπολογίστε 35–40 λεπτά. Λεωφορείο δεν υπάρχει." },
+        { question: "Έχει ξαπλώστρες ή καντίνα;", answer: "Μην υπολογίζετε σε αυτά. Πάρτε νερό, φαγητό και ομπρέλα. Το πιο κοντινό σημείο για καφέ είναι το καφέ του σπηλαίου, όταν λειτουργεί." },
+        { question: "Έχει σκιά;", answer: "Λίγη, από μερικά δέντρα. Πηγαίνετε νωρίς για να τη βρείτε ή φέρτε ομπρέλα." },
+        { question: "Είναι κατάλληλη για παιδιά;", answer: "Έχει άμμο και στην αρχή τα νερά είναι σχετικά ρηχά. Δεν υπάρχει όμως ναυαγοσώστης ούτε τουαλέτα ή ντους, οπότε οργανωθείτε ανάλογα." },
+        { question: "Πόσο απέχει το σπήλαιο των Ολύμπων;", answer: "Λιγότερο από 2 χιλιόμετρα από την παραλία. Είναι επισκέψιμο στη σεζόν. Ελέγξτε τις ώρες πριν ξεκινήσετε." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Agia Dynami",
+      paragraphs: [
+        "The final road to the beach is a dirt road, so take it slowly. The beach has sand with fine pebbles and a few trees, and above it stands the chapel that gave it its name. Places in the shade go first.",
+        "The Olympoi cave is on the same road. See the cave before or after your swim and finish the day with a walk in Olympoi or Mesta. Check first that it is open, as it operates seasonally.",
+      ],
+      faqTitle: "Agia Dynami: common questions",
+      faq: [
+        { question: "What is the road to Agia Dynami like?", answer: "You drive via Olympoi and follow the road past the cave. The last section is a dirt road. Allow 35–40 minutes from Voulamandis House. There is no bus." },
+        { question: "Are there sunbeds or a canteen?", answer: "Do not count on them. Bring water, food and an umbrella. The nearest place for a coffee is the cave café, when it is open." },
+        { question: "Is there shade?", answer: "A little, from a few trees. Go early to find a spot, or bring an umbrella." },
+        { question: "Is it suitable for children?", answer: "It has sand, and the water is fairly shallow at first. There is no lifeguard, though, and no toilet or shower, so plan accordingly." },
+        { question: "How far is the Olympoi cave?", answer: "Less than 2 kilometres from the beach. It can be visited in season. Check the opening hours before you set off." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Agia Dynami",
+      paragraphs: [
+        "La dernière route vers la plage est en terre : roulez doucement. La plage mêle sable et fins galets, avec quelques arbres, et au-dessus se trouve la chapelle qui lui a donné son nom. Les places à l’ombre partent en premier.",
+        "La grotte d’Olympoi est sur la même route. Visitez-la avant ou après la baignade, puis terminez la journée par une promenade à Olympoi ou à Mesta. Vérifiez d’abord qu’elle est ouverte, car elle fonctionne de façon saisonnière.",
+      ],
+      faqTitle: "Agia Dynami : questions fréquentes",
+      faq: [
+        { question: "Comment est la route vers Agia Dynami ?", answer: "On passe en voiture par Olympoi et on suit la route après la grotte. La dernière partie est en terre. Comptez 35 à 40 minutes depuis Voulamandis House. Il n’y a pas de bus." },
+        { question: "Y a-t-il des transats ou une buvette ?", answer: "N’y comptez pas. Apportez de l’eau, de quoi manger et un parasol. Le café le plus proche est celui de la grotte, quand il est ouvert." },
+        { question: "Y a-t-il de l’ombre ?", answer: "Un peu, grâce à quelques arbres. Venez tôt pour en profiter ou apportez un parasol." },
+        { question: "Convient-elle aux enfants ?", answer: "Il y a du sable et l’eau est assez peu profonde au début. En revanche, il n’y a ni maître-nageur, ni toilettes, ni douche : prévoyez en conséquence." },
+        { question: "À quelle distance est la grotte d’Olympoi ?", answer: "À moins de 2 kilomètres de la plage. Elle se visite en saison. Vérifiez les horaires avant de partir." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Agia Dynami",
+      paragraphs: [
+        "Das letzte Stück zum Strand ist unbefestigt, fahren Sie also langsam. Der Strand besteht aus Sand mit feinen Kieseln und hat einige Bäume, darüber steht die Kapelle, die ihm den Namen gab. Die Plätze im Schatten sind zuerst weg.",
+        "An derselben Straße liegt die Höhle von Olympoi. Besuchen Sie sie vor oder nach dem Baden und beenden Sie den Tag mit einem Spaziergang in Olympoi oder Mesta. Prüfen Sie vorher, ob sie geöffnet ist, denn sie ist nur saisonal zugänglich.",
+      ],
+      faqTitle: "Agia Dynami: häufige Fragen",
+      faq: [
+        { question: "Wie ist die Straße nach Agia Dynami?", answer: "Sie fahren über Olympoi und folgen der Straße hinter der Höhle. Das letzte Stück ist unbefestigt. Vom Voulamandis House aus rechnen Sie mit 35–40 Minuten. Einen Bus gibt es nicht." },
+        { question: "Gibt es Liegen oder einen Kiosk?", answer: "Rechnen Sie nicht damit. Nehmen Sie Wasser, Essen und einen Schirm mit. Das nächste Café ist das an der Höhle, wenn es geöffnet hat." },
+        { question: "Gibt es Schatten?", answer: "Ein wenig, von einigen Bäumen. Kommen Sie früh, um einen Platz zu finden, oder bringen Sie einen Schirm mit." },
+        { question: "Eignet sich der Strand für Kinder?", answer: "Es gibt Sand, und das Wasser ist anfangs recht flach. Allerdings gibt es weder Badeaufsicht noch Toilette oder Dusche, planen Sie entsprechend." },
+        { question: "Wie weit ist die Höhle von Olympoi?", answer: "Weniger als 2 Kilometer vom Strand. Sie ist in der Saison zu besichtigen. Prüfen Sie die Öffnungszeiten, bevor Sie losfahren." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare ad Agia Dynami",
+      paragraphs: [
+        "L’ultima strada verso la spiaggia è sterrata, quindi andate piano. La spiaggia è di sabbia con ciottoli fini e ha qualche albero; sopra si trova la cappella che le ha dato il nome. I posti all’ombra sono i primi a finire.",
+        "Sulla stessa strada c’è la grotta di Olympoi. Visitatela prima o dopo il bagno e chiudete la giornata con una passeggiata a Olympoi o a Mesta. Controllate prima che sia aperta, perché l’apertura è stagionale.",
+      ],
+      faqTitle: "Agia Dynami: domande frequenti",
+      faq: [
+        { question: "Com’è la strada per Agia Dynami?", answer: "Si passa in auto da Olympoi e si segue la strada dopo la grotta. L’ultimo tratto è sterrato. Da Voulamandis House calcolate 35–40 minuti. Non c’è autobus." },
+        { question: "Ci sono lettini o un chiosco?", answer: "Non contateci. Portate acqua, cibo e ombrellone. Il caffè più vicino è quello della grotta, quando è aperto." },
+        { question: "C’è ombra?", answer: "Poca, da qualche albero. Andate presto per trovarla o portate un ombrellone." },
+        { question: "È adatta ai bambini?", answer: "Ha sabbia e all’inizio l’acqua è abbastanza bassa. Non ci sono però bagnino, servizi igienici né docce, quindi organizzatevi di conseguenza." },
+        { question: "Quanto dista la grotta di Olympoi?", answer: "Meno di 2 chilometri dalla spiaggia. È visitabile in stagione. Controllate gli orari prima di partire." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Agia Dynami",
+      paragraphs: [
+        "El último camino hasta la playa es de tierra, así que vaya despacio. La playa es de arena con guijarros finos y tiene algunos árboles; encima está la capilla que le dio nombre. Los sitios a la sombra son los primeros en ocuparse.",
+        "En la misma carretera está la cueva de Olympoi. Visítela antes o después del baño y termine el día con un paseo por Olympoi o Mesta. Compruebe antes que esté abierta, porque funciona por temporadas.",
+      ],
+      faqTitle: "Agia Dynami: preguntas frecuentes",
+      faq: [
+        { question: "¿Cómo es la carretera a Agia Dynami?", answer: "Se va en coche por Olympoi y se sigue la carretera pasada la cueva. El último tramo es de tierra. Desde Voulamandis House calcule 35–40 minutos. No hay autobús." },
+        { question: "¿Hay tumbonas o quiosco?", answer: "No cuente con ello. Lleve agua, comida y sombrilla. La cafetería más cercana es la de la cueva, cuando está abierta." },
+        { question: "¿Hay sombra?", answer: "Poca, de algunos árboles. Vaya temprano para encontrarla o lleve sombrilla." },
+        { question: "¿Es adecuada para niños?", answer: "Tiene arena y al principio el agua es bastante poco profunda. Pero no hay socorrista, ni aseo, ni ducha, así que organícese en consecuencia." },
+        { question: "¿A qué distancia está la cueva de Olympoi?", answer: "A menos de 2 kilómetros de la playa. Se puede visitar en temporada. Consulte el horario antes de salir." },
+      ],
+    },
+    tr: {
+      title: "Agia Dynami’ye gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Plaja giden son yol topraktır, yavaş gidin. Plajda ince çakıllı kum ve birkaç ağaç vardır; üst tarafında ise plaja adını veren şapel durur. Önce gölgedeki yerler dolar.",
+        "Olympoi mağarası aynı yol üzerindedir. Mağarayı denizden önce veya sonra gezin, günü Olympoi ya da Mesta’da bir yürüyüşle bitirin. Sezonluk çalıştığı için önce açık olup olmadığına bakın.",
+      ],
+      faqTitle: "Agia Dynami: sık sorulan sorular",
+      faq: [
+        { question: "Agia Dynami yolu nasıl?", answer: "Arabayla Olympoi üzerinden gider, mağaradan sonra yolu takip edersiniz. Son bölüm toprak yoldur. Voulamandis House’tan 35–40 dakika hesaplayın. Otobüs yoktur." },
+        { question: "Şezlong veya büfe var mı?", answer: "Bunlara güvenmeyin. Su, yiyecek ve şemsiye getirin. En yakın kafe, açık olduğunda mağaranın kafesidir." },
+        { question: "Gölge var mı?", answer: "Birkaç ağaçtan az miktarda. Yer bulmak için erken gidin veya şemsiye getirin." },
+        { question: "Çocuklar için uygun mu?", answer: "Kumu vardır ve su başta oldukça sığdır. Ancak cankurtaran, tuvalet ve duş yoktur, buna göre hazırlanın." },
+        { question: "Olympoi mağarası ne kadar uzakta?", answer: "Plaja 2 kilometreden az. Sezonda gezilebilir. Yola çıkmadan önce saatleri kontrol edin." },
+      ],
+    },
+  },
 };
 
 export function getBeachGuide(
