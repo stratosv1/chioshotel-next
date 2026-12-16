@@ -335,6 +335,327 @@ const beachGuides: Record<string, Record<WhyVisitLanguage, BeachGuideEntry>> = {
       ],
     },
   },
+  "agia-fotia": {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στην Αγία Φωτιά",
+      paragraphs: [
+        "Η Αγία Φωτιά είναι η κοντινή παραλία για όσους προτιμούν βότσαλο αντί για άμμο. Έχει beach bars, ξαπλώστρες, ταβέρνες και μίνι μάρκετ, οπότε δεν χρειάζεται να κουβαλήσετε πολλά. Το 2026 πήρε Γαλάζια Σημαία.",
+        "Βλέπει νοτιοανατολικά, γι’ αυτό με βοριά μένει συνήθως ήρεμη, ενώ με ανατολικό ή νοτιοανατολικό αέρα σηκώνει κύμα. Τον Ιούλιο και τον Αύγουστο έχει κόσμο: πηγαίνετε πρωί. Τα παπούτσια θαλάσσης βοηθούν στο βότσαλο.",
+      ],
+      faqTitle: "Αγία Φωτιά: συχνές ερωτήσεις",
+      faq: [
+        { question: "Πόσο απέχει η Αγία Φωτιά από το Voulamandis House;", answer: "Περίπου 10 χιλιόμετρα, δηλαδή 15–20 λεπτά με το αυτοκίνητο. Είναι από τις πιο κοντινές παραλίες στον Κάμπο." },
+        { question: "Υπάρχει πάρκινγκ;", answer: "Ναι, υπάρχει χώρος κοντά στην παραλία. Τον Ιούλιο και τον Αύγουστο οι θέσεις λιγοστεύουν, οπότε είναι καλύτερα να πάτε νωρίς." },
+        { question: "Πάει λεωφορείο στην Αγία Φωτιά;", answer: "Ναι, υπάρχει λεωφορείο από την πόλη της Χίου. Τα δρομολόγια αλλάζουν με την εποχή, γι’ αυτό δείτε πρώτα τις ώρες." },
+        { question: "Είναι κατάλληλη για παιδιά;", answer: "Ναι, αν τα παιδιά είναι άνετα στο βότσαλο. Έχει ναυαγοσώστη στη σεζόν και φαγητό δίπλα. Για πολύ μικρά παιδιά ο Καρφάς, με άμμο και ρηχά νερά, είναι πιο εύκολος." },
+        { question: "Αγία Φωτιά ή Αγία Φωτεινή;", answer: "Είναι το ίδιο μέρος. Το επίσημο όνομα είναι Αγία Φωτεινή, αλλά οι Χιώτες τη λένε Αγία Φωτιά." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Agia Fotia",
+      paragraphs: [
+        "Agia Fotia is the nearby beach for anyone who prefers pebbles to sand. It has beach bars, sunbeds, taverns and a mini-market, so you do not need to carry much. It was awarded a Blue Flag in 2026.",
+        "It faces south-east, so it usually stays calm in a north wind, while an east or south-east wind brings waves. July and August are busy: go in the morning. Water shoes help on the pebbles.",
+      ],
+      faqTitle: "Agia Fotia: common questions",
+      faq: [
+        { question: "How far is Agia Fotia from Voulamandis House?", answer: "About 10 kilometres, or 15–20 minutes by car. It is one of the closest beaches to Kambos." },
+        { question: "Is there parking?", answer: "Yes, there is space close to the beach. Places get scarce in July and August, so it is better to arrive early." },
+        { question: "Is there a bus to Agia Fotia?", answer: "Yes, there is a bus from Chios Town. Timetables change with the season, so check the times first." },
+        { question: "Is it suitable for children?", answer: "Yes, if they are comfortable on pebbles. There is a lifeguard in season and food close by. For very small children Karfas, with its sand and shallow water, is easier." },
+        { question: "Agia Fotia or Agia Fotini?", answer: "They are the same place. The official name is Agia Fotini, but locals call it Agia Fotia." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Agia Fotia",
+      paragraphs: [
+        "Agia Fotia est la plage voisine idéale pour ceux qui préfèrent les galets au sable. On y trouve bars de plage, transats, tavernes et supérette : inutile de trop se charger. Elle a reçu le Pavillon Bleu en 2026.",
+        "Orientée au sud-est, elle reste généralement calme par vent du nord, tandis qu’un vent d’est ou de sud-est y lève des vagues. Il y a du monde en juillet et en août : venez le matin. Des chaussures d’eau sont utiles sur les galets.",
+      ],
+      faqTitle: "Agia Fotia : questions fréquentes",
+      faq: [
+        { question: "À quelle distance de Voulamandis House se trouve Agia Fotia ?", answer: "À environ 10 kilomètres, soit 15 à 20 minutes en voiture. C’est l’une des plages les plus proches de Kambos." },
+        { question: "Y a-t-il un parking ?", answer: "Oui, on peut se garer près de la plage. Les places se font rares en juillet et en août : mieux vaut arriver tôt." },
+        { question: "Y a-t-il un bus pour Agia Fotia ?", answer: "Oui, un bus part de la ville de Chios. Les horaires changent selon la saison : vérifiez-les d’abord." },
+        { question: "Convient-elle aux enfants ?", answer: "Oui, s’ils sont à l’aise sur les galets. Il y a un maître-nageur en saison et de quoi manger tout près. Pour les tout-petits, Karfas, avec son sable et son eau peu profonde, est plus facile." },
+        { question: "Agia Fotia ou Agia Fotini ?", answer: "C’est le même endroit. Le nom officiel est Agia Fotini, mais les habitants disent Agia Fotia." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Agia Fotia",
+      paragraphs: [
+        "Agia Fotia ist der nahe Strand für alle, die Kiesel lieber mögen als Sand. Es gibt Strandbars, Liegen, Tavernen und einen Minimarkt, Sie müssen also nicht viel mitnehmen. 2026 wurde der Strand mit der Blauen Flagge ausgezeichnet.",
+        "Er liegt nach Südosten und bleibt deshalb bei Nordwind meist ruhig, bei Ost- oder Südostwind gibt es Wellen. Im Juli und August ist viel los: Kommen Sie morgens. Badeschuhe sind auf den Kieseln hilfreich.",
+      ],
+      faqTitle: "Agia Fotia: häufige Fragen",
+      faq: [
+        { question: "Wie weit ist Agia Fotia vom Voulamandis House entfernt?", answer: "Etwa 10 Kilometer, also 15–20 Minuten mit dem Auto. Er gehört zu den Stränden, die Kambos am nächsten liegen." },
+        { question: "Gibt es Parkplätze?", answer: "Ja, in Strandnähe gibt es Platz. Im Juli und August wird es knapp, kommen Sie daher besser früh." },
+        { question: "Fährt ein Bus nach Agia Fotia?", answer: "Ja, von Chios-Stadt fährt ein Bus. Die Fahrpläne wechseln je nach Saison, sehen Sie also vorher nach." },
+        { question: "Eignet sich der Strand für Kinder?", answer: "Ja, wenn sie mit Kieseln gut zurechtkommen. In der Saison gibt es eine Badeaufsicht und Essen gleich nebenan. Für sehr kleine Kinder ist Karfas mit Sand und flachem Wasser einfacher." },
+        { question: "Agia Fotia oder Agia Fotini?", answer: "Das ist derselbe Ort. Offiziell heißt er Agia Fotini, die Einheimischen sagen Agia Fotia." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare ad Agia Fotia",
+      paragraphs: [
+        "Agia Fotia è la spiaggia vicina per chi preferisce i ciottoli alla sabbia. Ci sono beach bar, lettini, taverne e un minimarket, quindi non serve portarsi molto. Nel 2026 ha ricevuto la Bandiera Blu.",
+        "È rivolta a sud-est, perciò con il vento da nord resta di solito calma, mentre con vento da est o sud-est ci sono onde. A luglio e agosto è affollata: andateci al mattino. Sui ciottoli sono utili le scarpette da mare.",
+      ],
+      faqTitle: "Agia Fotia: domande frequenti",
+      faq: [
+        { question: "Quanto dista Agia Fotia da Voulamandis House?", answer: "Circa 10 chilometri, cioè 15–20 minuti in auto. È una delle spiagge più vicine a Kambos." },
+        { question: "C’è parcheggio?", answer: "Sì, c’è spazio vicino alla spiaggia. A luglio e agosto i posti scarseggiano, quindi è meglio arrivare presto." },
+        { question: "C’è un autobus per Agia Fotia?", answer: "Sì, c’è un autobus dalla città di Chios. Gli orari cambiano con la stagione, quindi controllateli prima." },
+        { question: "È adatta ai bambini?", answer: "Sì, se si trovano bene sui ciottoli. In stagione c’è il bagnino e si mangia lì accanto. Per i più piccoli è più facile Karfas, con sabbia e acqua bassa." },
+        { question: "Agia Fotia o Agia Fotini?", answer: "È lo stesso posto. Il nome ufficiale è Agia Fotini, ma la gente del posto dice Agia Fotia." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Agia Fotia",
+      paragraphs: [
+        "Agia Fotia es la playa cercana para quienes prefieren los guijarros a la arena. Tiene bares de playa, tumbonas, tabernas y un minimercado, así que no hace falta cargar con mucho. En 2026 recibió la Bandera Azul.",
+        "Está orientada al sureste, por lo que con viento del norte suele estar en calma, mientras que con viento del este o del sureste hay olas. En julio y agosto hay mucha gente: vaya por la mañana. Los escarpines ayudan en los guijarros.",
+      ],
+      faqTitle: "Agia Fotia: preguntas frecuentes",
+      faq: [
+        { question: "¿A qué distancia está Agia Fotia de Voulamandis House?", answer: "A unos 10 kilómetros, es decir, 15–20 minutos en coche. Es una de las playas más cercanas a Kambos." },
+        { question: "¿Hay aparcamiento?", answer: "Sí, hay sitio cerca de la playa. En julio y agosto las plazas escasean, así que es mejor llegar temprano." },
+        { question: "¿Hay autobús a Agia Fotia?", answer: "Sí, hay un autobús desde la ciudad de Quíos. Los horarios cambian según la temporada, así que consúltelos antes." },
+        { question: "¿Es adecuada para niños?", answer: "Sí, si se sienten cómodos en los guijarros. Hay socorrista en temporada y comida al lado. Para los más pequeños es más fácil Karfas, con arena y aguas poco profundas." },
+        { question: "¿Agia Fotia o Agia Fotini?", answer: "Es el mismo lugar. El nombre oficial es Agia Fotini, pero los lugareños la llaman Agia Fotia." },
+      ],
+    },
+    tr: {
+      title: "Agia Fotia’ya gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Agia Fotia, kum yerine çakıl tercih edenler için yakındaki plajdır. Plaj barları, şezlonglar, tavernalar ve bir mini market bulunur, yanınızda çok şey taşımanız gerekmez. 2026’da Mavi Bayrak almıştır.",
+        "Güneydoğuya baktığı için kuzey rüzgârında genellikle sakin kalır, doğu veya güneydoğu rüzgârında ise dalga olur. Temmuz ve ağustosta kalabalıktır: sabah gidin. Çakılda deniz ayakkabısı işe yarar.",
+      ],
+      faqTitle: "Agia Fotia: sık sorulan sorular",
+      faq: [
+        { question: "Agia Fotia, Voulamandis House’a ne kadar uzak?", answer: "Yaklaşık 10 kilometre, yani arabayla 15–20 dakika. Kambos’a en yakın plajlardan biridir." },
+        { question: "Park yeri var mı?", answer: "Evet, plajın yakınında yer vardır. Temmuz ve ağustosta yerler azalır, erken gitmek daha iyidir." },
+        { question: "Agia Fotia’ya otobüs var mı?", answer: "Evet, Sakız şehir merkezinden otobüs vardır. Saatler mevsime göre değişir, önce kontrol edin." },
+        { question: "Çocuklar için uygun mu?", answer: "Çakılda rahat ediyorlarsa evet. Sezonda cankurtaran ve hemen yanında yemek vardır. Çok küçük çocuklar için kumlu ve sığ Karfas daha kolaydır." },
+        { question: "Agia Fotia mı, Agia Fotini mi?", answer: "Aynı yerdir. Resmî adı Agia Fotini’dir, ancak yerliler Agia Fotia der." },
+      ],
+    },
+  },
+  lithi: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στο Λιθί",
+      paragraphs: [
+        "Στο Λιθί πάτε για μπάνιο και μένετε για φαγητό. Η παραλία είναι αμμώδης και ρηχή, με καταφύγιο για τις ψαρόβαρκες δίπλα και πεζόδρομο με ταβέρνες και καφέ. Το 2026 πήρε Γαλάζια Σημαία.",
+        "Η καλύτερη ώρα είναι το απόγευμα: μπάνιο, φρέσκο ψάρι και ηλιοβασίλεμα. Βλέπει βορειοδυτικά, οπότε με βορειοδυτικό αέρα σηκώνει κύμα. Στον δρόμο μπορείτε να σταματήσετε στον Ανάβατο και στα Αυγώνυμα.",
+      ],
+      faqTitle: "Λιθί: συχνές ερωτήσεις",
+      faq: [
+        { question: "Είναι καλό το Λιθί για μικρά παιδιά;", answer: "Ναι. Έχει άμμο, ρηχά νερά και ναυαγοσώστη στη σεζόν. Οι ταβέρνες είναι δίπλα στην παραλία." },
+        { question: "Έχει σκιά και ξαπλώστρες;", answer: "Έχει ομπρέλες και ξαπλώστρες, αλλά και φυσική σκιά σε κάποια σημεία. Αν θέλετε να είστε σίγουροι, πάρτε και δική σας ομπρέλα." },
+        { question: "Πώς πάω στο Λιθί;", answer: "Από το Voulamandis House είναι περίπου 22 χιλιόμετρα, 35–40 λεπτά με το αυτοκίνητο. Ο δρόμος είναι άσφαλτος. Υπάρχει και λεωφορείο, αλλά δείτε πρώτα τα δρομολόγια." },
+        { question: "Τι να φάω στο Λιθί;", answer: "Ψάρι. Το χωριό είναι γνωστό για τους ψαράδες του και οι ταβέρνες της παραλίας σερβίρουν φρέσκα ψάρια και ντόπιους μεζέδες." },
+        { question: "Είναι προσβάσιμη για άτομα με αναπηρία;", answer: "Ο επίσημος τουριστικός οδηγός της Χίου δεν την αναφέρει ως προσβάσιμη. Για αμμουδιά με πιο εύκολη πρόσβαση δείτε τον Καρφά ή την Κώμη." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Lithi",
+      paragraphs: [
+        "You go to Lithi for a swim and stay for dinner. The beach is sandy and shallow, with a small harbour for fishing boats beside it and a promenade of taverns and cafés. It was awarded a Blue Flag in 2026.",
+        "Late afternoon is the best time: a swim, fresh fish and the sunset. It faces north-west, so a north-west wind brings waves. On the way you can stop at Anavatos and Avgonyma.",
+      ],
+      faqTitle: "Lithi: common questions",
+      faq: [
+        { question: "Is Lithi good for small children?", answer: "Yes. It has sand, shallow water and a lifeguard in season. The taverns are right beside the beach." },
+        { question: "Is there shade, and are there sunbeds?", answer: "There are umbrellas and sunbeds, and natural shade in places. To be on the safe side, bring your own umbrella too." },
+        { question: "How do I get to Lithi?", answer: "It is about 22 kilometres from Voulamandis House, 35–40 minutes by car on a paved road. There is also a bus, but check the timetable first." },
+        { question: "What should I eat in Lithi?", answer: "Fish. The village is known for its fishermen, and the beach taverns serve fresh fish and local dishes." },
+        { question: "Is it accessible for people with disabilities?", answer: "The official Chios tourism guide does not list it as accessible. For a sandy beach with easier access, look at Karfas or Komi." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Lithi",
+      paragraphs: [
+        "On va à Lithi pour se baigner et on y reste pour dîner. La plage est sablonneuse et peu profonde, avec un petit port de pêche à côté et une promenade bordée de tavernes et de cafés. Elle a reçu le Pavillon Bleu en 2026.",
+        "La fin d’après-midi est le meilleur moment : baignade, poisson frais et coucher de soleil. Orientée au nord-ouest, elle a des vagues par vent de nord-ouest. En route, vous pouvez vous arrêter à Anavatos et à Avgonyma.",
+      ],
+      faqTitle: "Lithi : questions fréquentes",
+      faq: [
+        { question: "Lithi convient-elle aux jeunes enfants ?", answer: "Oui. Il y a du sable, une eau peu profonde et un maître-nageur en saison. Les tavernes sont juste à côté de la plage." },
+        { question: "Y a-t-il de l’ombre et des transats ?", answer: "Il y a des parasols et des transats, ainsi que de l’ombre naturelle par endroits. Par précaution, apportez aussi votre parasol." },
+        { question: "Comment aller à Lithi ?", answer: "Depuis Voulamandis House, comptez environ 22 kilomètres, soit 35 à 40 minutes en voiture sur route goudronnée. Il existe aussi un bus, mais vérifiez d’abord les horaires." },
+        { question: "Que manger à Lithi ?", answer: "Du poisson. Le village est connu pour ses pêcheurs, et les tavernes de la plage servent du poisson frais et des spécialités locales." },
+        { question: "La plage est-elle accessible aux personnes handicapées ?", answer: "Le guide touristique officiel de Chios ne l’indique pas comme accessible. Pour une plage de sable plus facile d’accès, voyez Karfas ou Komi." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Lithi",
+      paragraphs: [
+        "Nach Lithi fährt man zum Baden und bleibt zum Essen. Der Strand ist sandig und flach, daneben liegt ein kleiner Fischerhafen und an der Promenade reihen sich Tavernen und Cafés. 2026 wurde er mit der Blauen Flagge ausgezeichnet.",
+        "Am schönsten ist der späte Nachmittag: baden, frischer Fisch und Sonnenuntergang. Der Strand liegt nach Nordwesten, bei Nordwestwind gibt es Wellen. Unterwegs können Sie in Anavatos und Avgonyma anhalten.",
+      ],
+      faqTitle: "Lithi: häufige Fragen",
+      faq: [
+        { question: "Ist Lithi gut für kleine Kinder?", answer: "Ja. Es gibt Sand, flaches Wasser und in der Saison eine Badeaufsicht. Die Tavernen liegen direkt am Strand." },
+        { question: "Gibt es Schatten und Liegen?", answer: "Es gibt Schirme und Liegen und stellenweise natürlichen Schatten. Nehmen Sie zur Sicherheit auch einen eigenen Schirm mit." },
+        { question: "Wie komme ich nach Lithi?", answer: "Vom Voulamandis House sind es etwa 22 Kilometer, 35–40 Minuten mit dem Auto auf asphaltierter Straße. Es fährt auch ein Bus, prüfen Sie aber vorher den Fahrplan." },
+        { question: "Was isst man in Lithi?", answer: "Fisch. Das Dorf ist für seine Fischer bekannt, und die Tavernen am Strand servieren frischen Fisch und lokale Gerichte." },
+        { question: "Ist der Strand barrierefrei?", answer: "Der offizielle Tourismusführer von Chios führt ihn nicht als barrierefrei. Einen leichter zugänglichen Sandstrand finden Sie in Karfas oder Komi." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Lithi",
+      paragraphs: [
+        "A Lithi si va per il bagno e si resta per cena. La spiaggia è di sabbia e con acqua bassa, accanto c’è un porticciolo di pescatori e sul lungomare pedonale si trovano taverne e caffè. Nel 2026 ha ricevuto la Bandiera Blu.",
+        "Il momento migliore è il tardo pomeriggio: bagno, pesce fresco e tramonto. È rivolta a nord-ovest, quindi con il vento da nord-ovest ci sono onde. Lungo la strada potete fermarvi ad Anavatos e Avgonyma.",
+      ],
+      faqTitle: "Lithi: domande frequenti",
+      faq: [
+        { question: "Lithi è adatta ai bambini piccoli?", answer: "Sì. Ha sabbia, acqua bassa e bagnino in stagione. Le taverne sono proprio accanto alla spiaggia." },
+        { question: "Ci sono ombra e lettini?", answer: "Ci sono ombrelloni e lettini, e in alcuni punti anche ombra naturale. Per sicurezza portate anche il vostro ombrellone." },
+        { question: "Come si arriva a Lithi?", answer: "Da Voulamandis House sono circa 22 chilometri, 35–40 minuti in auto su strada asfaltata. C’è anche un autobus, ma controllate prima gli orari." },
+        { question: "Cosa si mangia a Lithi?", answer: "Pesce. Il paese è noto per i suoi pescatori e le taverne sulla spiaggia servono pesce fresco e piatti locali." },
+        { question: "È accessibile alle persone con disabilità?", answer: "La guida turistica ufficiale di Chios non la indica come accessibile. Per una spiaggia di sabbia più facile da raggiungere, guardate Karfas o Komi." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Lithi",
+      paragraphs: [
+        "A Lithi se va a nadar y uno se queda a cenar. La playa es de arena y poco profunda, con un pequeño puerto pesquero al lado y un paseo con tabernas y cafés. En 2026 recibió la Bandera Azul.",
+        "El mejor momento es la última hora de la tarde: baño, pescado fresco y puesta de sol. Está orientada al noroeste, así que con viento del noroeste hay olas. De camino puede parar en Anavatos y Avgonyma.",
+      ],
+      faqTitle: "Lithi: preguntas frecuentes",
+      faq: [
+        { question: "¿Es buena Lithi para niños pequeños?", answer: "Sí. Tiene arena, aguas poco profundas y socorrista en temporada. Las tabernas están justo al lado de la playa." },
+        { question: "¿Hay sombra y tumbonas?", answer: "Hay sombrillas y tumbonas, y sombra natural en algunos puntos. Por si acaso, lleve también su propia sombrilla." },
+        { question: "¿Cómo se llega a Lithi?", answer: "Desde Voulamandis House hay unos 22 kilómetros, 35–40 minutos en coche por carretera asfaltada. También hay autobús, pero consulte antes los horarios." },
+        { question: "¿Qué se come en Lithi?", answer: "Pescado. El pueblo es conocido por sus pescadores, y las tabernas de la playa sirven pescado fresco y platos locales." },
+        { question: "¿Es accesible para personas con discapacidad?", answer: "La guía turística oficial de Quíos no la señala como accesible. Para una playa de arena con acceso más fácil, vea Karfas o Komi." },
+      ],
+    },
+    tr: {
+      title: "Lithi’ye gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Lithi’ye yüzmeye gidilir, akşam yemeğine kalınır. Plaj kumlu ve sığdır; yanında küçük bir balıkçı barınağı, yürüyüş yolunda da tavernalar ve kafeler vardır. 2026’da Mavi Bayrak almıştır.",
+        "En güzel zaman öğleden sonradır: deniz, taze balık ve gün batımı. Kuzeybatıya baktığı için kuzeybatı rüzgârında dalga olur. Yol üzerinde Anavatos ve Avgonyma’da durabilirsiniz.",
+      ],
+      faqTitle: "Lithi: sık sorulan sorular",
+      faq: [
+        { question: "Lithi küçük çocuklar için uygun mu?", answer: "Evet. Kumu, sığ denizi ve sezonda cankurtaranı vardır. Tavernalar plajın hemen yanındadır." },
+        { question: "Gölge ve şezlong var mı?", answer: "Şemsiye ve şezlong vardır, bazı yerlerde doğal gölge de bulunur. Emin olmak için kendi şemsiyenizi de getirin." },
+        { question: "Lithi’ye nasıl gidilir?", answer: "Voulamandis House’tan yaklaşık 22 kilometre, asfalt yoldan arabayla 35–40 dakikadır. Otobüs de vardır, ancak önce tarifeye bakın." },
+        { question: "Lithi’de ne yenir?", answer: "Balık. Köy balıkçılarıyla tanınır; plajdaki tavernalar taze balık ve yerel yemekler sunar." },
+        { question: "Engelli erişimine uygun mu?", answer: "Sakız Adası’nın resmî turizm rehberi plajı erişilebilir olarak göstermez. Erişimi daha kolay kumlu bir plaj için Karfas veya Komi’ye bakın." },
+      ],
+    },
+  },
+  nagos: {
+    el: {
+      title: "Τι να ξέρετε πριν πάτε στον Ναγό",
+      paragraphs: [
+        "Ο Ναγός είναι μικρός κόλπος με βότσαλο και πολύ πράσινο γύρω του. Τα νερά είναι βαθιά και πιο κρύα από αλλού, γιατί στη θάλασσα καταλήγουν πηγές. Γι’ αυτό είναι καλή επιλογή για ζεστές μέρες.",
+        "Είναι μακριά από τον Κάμπο, οπότε αφιερώστε του τη μισή μέρα: στάση στα Καρδάμυλα, μπάνιο και φαγητό σε ταβέρνα. Πολύ κοντά είναι και ο Γιόσωνας. Ο Ναγός βλέπει βορειοανατολικά και με τέτοιο αέρα σηκώνει κύμα, γι’ αυτό δείτε πρώτα την πρόγνωση πιο πάνω.",
+      ],
+      faqTitle: "Ναγός: συχνές ερωτήσεις",
+      faq: [
+        { question: "Είναι κρύα τα νερά στον Ναγό;", answer: "Ναι, συνήθως πιο κρύα από άλλες παραλίες της Χίου, γιατί στην περιοχή υπάρχουν πηγές που χύνονται στη θάλασσα." },
+        { question: "Έχει ξαπλώστρες και σκιά;", answer: "Μην υπολογίζετε σε ξαπλώστρες. Σκιά δίνουν τα πλατάνια και τα ψηλά δέντρα κοντά στην παραλία, όχι όμως πάνω στο βότσαλο, οπότε πάρτε ομπρέλα." },
+        { question: "Είναι κατάλληλος για μικρά παιδιά;", answer: "Θέλει προσοχή: τα νερά είναι βαθιά, το έδαφος είναι βότσαλο και δεν υπάρχει ναυαγοσώστης. Για μικρά παιδιά προτιμήστε τον Καρφά, την Κώμη ή το Λιθί." },
+        { question: "Πώς πάω στον Ναγό;", answer: "Με αυτοκίνητο. Από το Voulamandis House είναι περίπου 33 χιλιόμετρα, 50–55 λεπτά. Ο επίσημος τουριστικός οδηγός δεν αναφέρει λεωφορείο μέχρι την παραλία." },
+        { question: "Βρίσκω φαγητό εκεί;", answer: "Το καλοκαίρι ναι, υπάρχουν ταβέρνες με ντόπια φαγητά και φρέσκο ψάρι. Εκτός σεζόν καλύτερα να φάτε στα Καρδάμυλα, 5 χιλιόμετρα μακριά." },
+      ],
+    },
+    en: {
+      title: "What to know before you go to Nagos",
+      paragraphs: [
+        "Nagos is a small pebble cove surrounded by greenery. The water is deep and colder than elsewhere, because springs flow into the sea here. That makes it a good choice for hot days.",
+        "It is a long way from Kambos, so give it half a day: a stop in Kardamyla, a swim and lunch at a tavern. Giosonas beach is very close too. Nagos faces north-east and gets waves when the wind blows from there, so check the forecast above first.",
+      ],
+      faqTitle: "Nagos: common questions",
+      faq: [
+        { question: "Is the water cold at Nagos?", answer: "Yes, usually colder than at other Chios beaches, because springs in the area flow into the sea." },
+        { question: "Are there sunbeds and shade?", answer: "Do not count on sunbeds. The plane trees and tall trees near the beach give shade, but not on the pebbles themselves, so bring an umbrella." },
+        { question: "Is it suitable for small children?", answer: "Take care: the water is deep, the ground is pebbles and there is no lifeguard. For small children choose Karfas, Komi or Lithi." },
+        { question: "How do I get to Nagos?", answer: "By car. It is about 33 kilometres from Voulamandis House, 50–55 minutes. The official tourism guide does not list a bus to the beach." },
+        { question: "Can I eat there?", answer: "In summer yes, there are taverns with local food and fresh fish. Out of season it is better to eat in Kardamyla, 5 kilometres away." },
+      ],
+    },
+    fr: {
+      title: "À savoir avant d’aller à Nagos",
+      paragraphs: [
+        "Nagos est une petite crique de galets entourée de verdure. L’eau est profonde et plus froide qu’ailleurs, car des sources s’y jettent dans la mer. C’est donc un bon choix par forte chaleur.",
+        "Elle est loin de Kambos : prévoyez une demi-journée, avec une halte à Kardamyla, une baignade et un repas dans une taverne. La plage de Giosonas est toute proche. Orientée au nord-est, Nagos a des vagues quand le vent vient de là : consultez d’abord les prévisions ci-dessus.",
+      ],
+      faqTitle: "Nagos : questions fréquentes",
+      faq: [
+        { question: "L’eau est-elle froide à Nagos ?", answer: "Oui, en général plus froide que sur les autres plages de Chios, car des sources de la région se jettent dans la mer." },
+        { question: "Y a-t-il des transats et de l’ombre ?", answer: "Ne comptez pas sur des transats. Les platanes et les grands arbres proches de la plage donnent de l’ombre, mais pas sur les galets : apportez un parasol." },
+        { question: "Convient-elle aux jeunes enfants ?", answer: "Soyez prudents : l’eau est profonde, le sol est en galets et il n’y a pas de maître-nageur. Pour les petits, préférez Karfas, Komi ou Lithi." },
+        { question: "Comment aller à Nagos ?", answer: "En voiture. Depuis Voulamandis House, comptez environ 33 kilomètres, soit 50 à 55 minutes. Le guide touristique officiel n’indique pas de bus jusqu’à la plage." },
+        { question: "Peut-on manger sur place ?", answer: "En été oui, il y a des tavernes avec cuisine locale et poisson frais. Hors saison, mieux vaut manger à Kardamyla, à 5 kilomètres." },
+      ],
+    },
+    de: {
+      title: "Gut zu wissen vor dem Besuch von Nagos",
+      paragraphs: [
+        "Nagos ist eine kleine Kieselbucht mitten im Grünen. Das Wasser ist tief und kälter als anderswo, weil hier Quellen ins Meer fließen. Deshalb ist die Bucht eine gute Wahl für heiße Tage.",
+        "Von Kambos ist es weit, planen Sie also einen halben Tag ein: ein Halt in Kardamyla, baden und in einer Taverne essen. Auch der Strand Giosonas ist ganz nah. Nagos liegt nach Nordosten und hat bei Wind aus dieser Richtung Wellen, sehen Sie daher zuerst oben in die Vorhersage.",
+      ],
+      faqTitle: "Nagos: häufige Fragen",
+      faq: [
+        { question: "Ist das Wasser in Nagos kalt?", answer: "Ja, meist kälter als an anderen Stränden von Chios, weil Quellen aus der Umgebung ins Meer fließen." },
+        { question: "Gibt es Liegen und Schatten?", answer: "Rechnen Sie nicht mit Liegen. Platanen und hohe Bäume nahe am Strand spenden Schatten, aber nicht direkt auf den Kieseln. Bringen Sie einen Schirm mit." },
+        { question: "Eignet sich der Strand für kleine Kinder?", answer: "Vorsicht: Das Wasser ist tief, der Boden besteht aus Kieseln und es gibt keine Badeaufsicht. Für kleine Kinder sind Karfas, Komi oder Lithi besser." },
+        { question: "Wie komme ich nach Nagos?", answer: "Mit dem Auto. Vom Voulamandis House sind es etwa 33 Kilometer, 50–55 Minuten. Der offizielle Tourismusführer nennt keinen Bus bis zum Strand." },
+        { question: "Kann man dort essen?", answer: "Im Sommer ja, es gibt Tavernen mit lokaler Küche und frischem Fisch. Außerhalb der Saison essen Sie besser in Kardamyla, 5 Kilometer entfernt." },
+      ],
+    },
+    it: {
+      title: "Cosa sapere prima di andare a Nagos",
+      paragraphs: [
+        "Nagos è una piccola baia di ciottoli circondata dal verde. L’acqua è profonda e più fredda che altrove, perché qui alcune sorgenti sfociano in mare. Per questo è una buona scelta nelle giornate calde.",
+        "È lontana da Kambos, quindi dedicatele mezza giornata: una sosta a Kardamyla, un bagno e un pranzo in taverna. Vicinissima è anche la spiaggia di Giosonas. Nagos è rivolta a nord-est e con il vento da quella direzione ci sono onde: guardate prima le previsioni qui sopra.",
+      ],
+      faqTitle: "Nagos: domande frequenti",
+      faq: [
+        { question: "L’acqua a Nagos è fredda?", answer: "Sì, di solito più fredda che nelle altre spiagge di Chios, perché le sorgenti della zona sfociano in mare." },
+        { question: "Ci sono lettini e ombra?", answer: "Non contate sui lettini. I platani e gli alberi alti vicino alla spiaggia fanno ombra, ma non sui ciottoli, quindi portate un ombrellone." },
+        { question: "È adatta ai bambini piccoli?", answer: "Serve attenzione: l’acqua è profonda, il fondo è di ciottoli e non c’è il bagnino. Per i piccoli scegliete Karfas, Komi o Lithi." },
+        { question: "Come si arriva a Nagos?", answer: "In auto. Da Voulamandis House sono circa 33 chilometri, 50–55 minuti. La guida turistica ufficiale non indica un autobus fino alla spiaggia." },
+        { question: "Si può mangiare sul posto?", answer: "D’estate sì, ci sono taverne con cucina locale e pesce fresco. Fuori stagione è meglio mangiare a Kardamyla, a 5 chilometri." },
+      ],
+    },
+    es: {
+      title: "Qué saber antes de ir a Nagos",
+      paragraphs: [
+        "Nagos es una pequeña cala de guijarros rodeada de vegetación. El agua es profunda y más fría que en otros sitios, porque aquí varios manantiales desembocan en el mar. Por eso es una buena opción en días de calor.",
+        "Está lejos de Kambos, así que dedíquele medio día: una parada en Kardamyla, un baño y comida en una taberna. Muy cerca está también la playa de Giosonas. Nagos está orientada al nordeste y tiene olas cuando el viento sopla de allí: mire antes el pronóstico de más arriba.",
+      ],
+      faqTitle: "Nagos: preguntas frecuentes",
+      faq: [
+        { question: "¿Está fría el agua en Nagos?", answer: "Sí, normalmente más fría que en otras playas de Quíos, porque los manantiales de la zona desembocan en el mar." },
+        { question: "¿Hay tumbonas y sombra?", answer: "No cuente con tumbonas. Los plátanos de sombra y los árboles altos cercanos dan sombra, pero no sobre los guijarros, así que lleve sombrilla." },
+        { question: "¿Es adecuada para niños pequeños?", answer: "Hay que tener cuidado: el agua es profunda, el suelo es de guijarros y no hay socorrista. Para los pequeños elija Karfas, Komi o Lithi." },
+        { question: "¿Cómo se llega a Nagos?", answer: "En coche. Desde Voulamandis House hay unos 33 kilómetros, 50–55 minutos. La guía turística oficial no indica autobús hasta la playa." },
+        { question: "¿Se puede comer allí?", answer: "En verano sí, hay tabernas con comida local y pescado fresco. Fuera de temporada es mejor comer en Kardamyla, a 5 kilómetros." },
+      ],
+    },
+    tr: {
+      title: "Nagos’a gitmeden önce bilmeniz gerekenler",
+      paragraphs: [
+        "Nagos, yeşillikler içinde küçük bir çakıl koyudur. Su derindir ve başka yerlere göre daha soğuktur, çünkü burada kaynak suları denize karışır. Bu yüzden sıcak günler için iyi bir seçimdir.",
+        "Kambos’a uzaktır, yarım gün ayırın: Kardamyla’da bir mola, deniz ve tavernada yemek. Giosonas plajı da çok yakındadır. Nagos kuzeydoğuya bakar ve rüzgâr oradan estiğinde dalga olur; önce yukarıdaki tahmine bakın.",
+      ],
+      faqTitle: "Nagos: sık sorulan sorular",
+      faq: [
+        { question: "Nagos’ta su soğuk mu?", answer: "Evet, genellikle Sakız’ın diğer plajlarından daha soğuktur, çünkü bölgedeki kaynaklar denize dökülür." },
+        { question: "Şezlong ve gölge var mı?", answer: "Şezlonga güvenmeyin. Plajın yakınındaki çınarlar ve yüksek ağaçlar gölge verir, ancak çakılların üzerinde gölge yoktur; şemsiye getirin." },
+        { question: "Küçük çocuklar için uygun mu?", answer: "Dikkat gerekir: su derindir, zemin çakıldır ve cankurtaran yoktur. Küçük çocuklar için Karfas, Komi veya Lithi’yi tercih edin." },
+        { question: "Nagos’a nasıl gidilir?", answer: "Arabayla. Voulamandis House’tan yaklaşık 33 kilometre, 50–55 dakikadır. Resmî turizm rehberi plaja kadar otobüs belirtmez." },
+        { question: "Orada yemek yenir mi?", answer: "Yazın evet, yerel yemekler ve taze balık sunan tavernalar vardır. Sezon dışında 5 kilometre uzaktaki Kardamyla’da yemek daha iyidir." },
+      ],
+    },
+  },
 };
 
 export function getBeachGuide(
