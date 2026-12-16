@@ -70,7 +70,7 @@ export const seoCtrRefreshOverrides = new Map<string, SeoSnippetOverride>([
   [
     "/el/paralies-xios/",
     {
-      title: "Παραλίες Χίου {{seasonYear}}: Οι 11 καλύτερες + κύμα σήμερα",
+      title: "Παραλίες Χίου {{seasonYear}}: Οι 13 καλύτερες + κύμα σήμερα",
       description:
         "Δες live πού έχει κύμα σήμερα σε 26 παραλίες της Χίου και πού είναι ήρεμα, με πρόγνωση 3 ημερών. Μαύρα Βόλια, Κώμη, Αγία Δύναμη και άλλες.",
     },

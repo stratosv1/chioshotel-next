@@ -33,13 +33,13 @@ export const nearbyBeachAlternates = {
 };
 
 const hrefs = {
-  en: { karfas: "/chios/chios-beaches/#nearby-beaches", glari: "/chios/chios-beaches/#nearby-beaches", agiaFotia: "/chios/chios-beaches/agia-fotia-beach/", daskalopetra: "/chios/chios-beaches/#nearby-beaches", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
-  el: { karfas: "/el/paralies-xios/#nearby-beaches", glari: "/el/paralies-xios/#nearby-beaches", agiaFotia: "/el/paralies-xios/paralia-agia-fotia/", daskalopetra: "/el/paralies-xios/#nearby-beaches", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
-  fr: { karfas: "/fr/plages-de-chios/#nearby-beaches", glari: "/fr/plages-de-chios/#nearby-beaches", agiaFotia: "/fr/plages-de-chios/plage-agia-fotia/", daskalopetra: "/fr/plages-de-chios/#nearby-beaches", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
-  de: { karfas: "/de/straende-chios/#nearby-beaches", glari: "/de/straende-chios/#nearby-beaches", agiaFotia: "/de/straende-chios/agia-fotia-strand/", daskalopetra: "/de/straende-chios/#nearby-beaches", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
-  it: { karfas: "/it/spiagge-chios/#nearby-beaches", glari: "/it/spiagge-chios/#nearby-beaches", agiaFotia: "/it/spiagge-chios/spiaggia-agia-fotia/", daskalopetra: "/it/spiagge-chios/#nearby-beaches", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
-  es: { karfas: "/es/playas-chios/#nearby-beaches", glari: "/es/playas-chios/#nearby-beaches", agiaFotia: "/es/playas-chios/playa-agia-fotia/", daskalopetra: "/es/playas-chios/#nearby-beaches", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
-  tr: { karfas: "/tr/sakiz-adasi-plajlari/#nearby-beaches", glari: "/tr/sakiz-adasi-plajlari/#nearby-beaches", agiaFotia: "/tr/sakiz-adasi-plajlari/agia-fotia-plaji/", daskalopetra: "/tr/sakiz-adasi-plajlari/#nearby-beaches", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
+  en: { karfas: "/chios/chios-beaches/karfas-beach/", glari: "/chios/chios-beaches/#nearby-beaches", agiaFotia: "/chios/chios-beaches/agia-fotia-beach/", daskalopetra: "/chios/chios-beaches/#nearby-beaches", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
+  el: { karfas: "/el/paralies-xios/paralia-karfas/", glari: "/el/paralies-xios/#nearby-beaches", agiaFotia: "/el/paralies-xios/paralia-agia-fotia/", daskalopetra: "/el/paralies-xios/#nearby-beaches", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
+  fr: { karfas: "/fr/plages-de-chios/plage-karfas/", glari: "/fr/plages-de-chios/#nearby-beaches", agiaFotia: "/fr/plages-de-chios/plage-agia-fotia/", daskalopetra: "/fr/plages-de-chios/#nearby-beaches", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
+  de: { karfas: "/de/straende-chios/karfas-strand/", glari: "/de/straende-chios/#nearby-beaches", agiaFotia: "/de/straende-chios/agia-fotia-strand/", daskalopetra: "/de/straende-chios/#nearby-beaches", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
+  it: { karfas: "/it/spiagge-chios/spiaggia-karfas/", glari: "/it/spiagge-chios/#nearby-beaches", agiaFotia: "/it/spiagge-chios/spiaggia-agia-fotia/", daskalopetra: "/it/spiagge-chios/#nearby-beaches", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
+  es: { karfas: "/es/playas-chios/playa-karfas/", glari: "/es/playas-chios/#nearby-beaches", agiaFotia: "/es/playas-chios/playa-agia-fotia/", daskalopetra: "/es/playas-chios/#nearby-beaches", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
+  tr: { karfas: "/tr/sakiz-adasi-plajlari/karfas-plaji/", glari: "/tr/sakiz-adasi-plajlari/#nearby-beaches", agiaFotia: "/tr/sakiz-adasi-plajlari/agia-fotia-plaji/", daskalopetra: "/tr/sakiz-adasi-plajlari/#nearby-beaches", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
 } as const;
 
 const copy = {

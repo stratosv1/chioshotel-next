@@ -88,7 +88,7 @@ export const familyBeachAlternates = {
 const beachHrefs = {
   en: {
     komi: "/chios/chios-beaches/komi-beach/",
-    karfas: "/chios/chios-beaches/agia-fotia-beach/",
+    karfas: "/chios/chios-beaches/karfas-beach/",
     lithi: "/chios/chios-beaches/lithi-beach/",
     agiaDynami: "/chios/chios-beaches/agia-dynami-beach-chios/",
     rooms: "/chios-rooms/",
@@ -96,7 +96,7 @@ const beachHrefs = {
   },
   el: {
     komi: "/el/paralies-xios/paralia-komi/",
-    karfas: "/el/paralies-xios/paralia-agia-fotia/",
+    karfas: "/el/paralies-xios/paralia-karfas/",
     lithi: "/el/paralies-xios/paralia-lithi/",
     agiaDynami: "/el/paralies-xios/paralia-agia-dynami/",
     rooms: "/el/domatia-xios/",
@@ -104,7 +104,7 @@ const beachHrefs = {
   },
   fr: {
     komi: "/fr/plages-de-chios/plage-komi/",
-    karfas: "/fr/plages-de-chios/plage-agia-fotia/",
+    karfas: "/fr/plages-de-chios/plage-karfas/",
     lithi: "/fr/plages-de-chios/plage-lithi/",
     agiaDynami: "/fr/plages-de-chios/plage-agia-dynami/",
     rooms: "/fr/chambres-a-chios/",
@@ -112,7 +112,7 @@ const beachHrefs = {
   },
   de: {
     komi: "/de/straende-chios/komi-strand/",
-    karfas: "/de/straende-chios/agia-fotia-strand/",
+    karfas: "/de/straende-chios/karfas-strand/",
     lithi: "/de/straende-chios/lithi-strand/",
     agiaDynami: "/de/straende-chios/agia-dynami-strand/",
     rooms: "/de/chios-zimmer/",
@@ -120,7 +120,7 @@ const beachHrefs = {
   },
   it: {
     komi: "/it/spiagge-chios/spiaggia-komi/",
-    karfas: "/it/spiagge-chios/spiaggia-agia-fotia/",
+    karfas: "/it/spiagge-chios/spiaggia-karfas/",
     lithi: "/it/spiagge-chios/spiaggia-lithi/",
     agiaDynami: "/it/spiagge-chios/spiaggia-agia-dynami/",
     rooms: "/it/camere-a-chios/",
@@ -128,7 +128,7 @@ const beachHrefs = {
   },
   es: {
     komi: "/es/playas-chios/playa-komi/",
-    karfas: "/es/playas-chios/playa-agia-fotia/",
+    karfas: "/es/playas-chios/playa-karfas/",
     lithi: "/es/playas-chios/playa-lithi/",
     agiaDynami: "/es/playas-chios/playa-agia-dynami/",
     rooms: "/es/habitaciones-en-chios/",
@@ -136,7 +136,7 @@ const beachHrefs = {
   },
   tr: {
     komi: "/tr/sakiz-adasi-plajlari/komi-plaji/",
-    karfas: "/tr/sakiz-adasi-plajlari/agia-fotia-plaji/",
+    karfas: "/tr/sakiz-adasi-plajlari/karfas-plaji/",
     lithi: "/tr/sakiz-adasi-plajlari/lithi-plaji/",
     agiaDynami: "/tr/sakiz-adasi-plajlari/agia-dynami-plaji/",
     rooms: "/tr/sakiz-adasi-odalari/",

@@ -107,10 +107,10 @@ export const elintaBeachTr: BeachDetailData = {
   media: {
     video: {
       title: "Elinta Plajı videoları",
-      embedUrl: "https://www.youtube.com/embed?listType=search&list=Elinta%20Beach%20Chios",
-      creditText: "Sakız Adası Elinta Plajı için mevcut video sonuçları.",
-      creditLabel: "YouTube",
-      creditHref: "https://www.youtube.com/results?search_query=Elinta+Beach+Chios",
+      embedUrl: "https://www.youtube.com/embed/GOENUjIC0s4",
+      creditText: "Video için içerik üreticisine teşekkürler.",
+      creditLabel: "@babis1539",
+      creditHref: "https://www.youtube.com/@babis1539",
     },
     map: {
       title: "Voulamandis House’tan rota",

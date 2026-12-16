@@ -29,17 +29,17 @@ export const seoSnippetOverrides = new Map<string, SeoSnippetOverride>([
   [
     "/es/playas-chios/",
     {
-      title: "Playas de Quíos: las 11 mejores + olas y viento hoy",
+      title: "Playas de Quíos: las 13 mejores + olas y viento hoy",
       description:
-        "El mar en directo en 26 playas de Quíos: dónde está en calma hoy, olas y viento a 3 días y las 11 mejores playas, de Mavra Volia a Komi.",
+        "El mar en directo en 26 playas de Quíos: dónde está en calma hoy, olas y viento a 3 días y las 13 mejores playas, de Mavra Volia a Komi.",
     },
   ],
   [
     "/chios/chios-beaches/",
     {
-      title: "Chios Beaches: 11 Best + Today's Waves & Wind",
+      title: "Chios Beaches: 13 Best + Today's Waves & Wind",
       description:
-        "Live sea check for 26 Chios beaches: where the sea is calm today, waves and wind for 3 days, plus the 11 best beaches from Mavra Volia to Komi.",
+        "Live sea check for 26 Chios beaches: where the sea is calm today, waves and wind for 3 days, plus the 13 best beaches from Mavra Volia to Komi.",
     },
   ],
   [
@@ -281,7 +281,7 @@ export const seoSnippetOverrides = new Map<string, SeoSnippetOverride>([
   [
     "/el/paralies-xios/",
     {
-      title: "Παραλίες Χίου: Οι 11 καλύτερες + κύμα & αέρας σήμερα",
+      title: "Παραλίες Χίου: Οι 13 καλύτερες + κύμα & αέρας σήμερα",
       description:
         "Δείτε live πού έχει κύμα σήμερα σε 26 παραλίες της Χίου και πού είναι ήρεμα, με πρόγνωση 3 ημερών. Μαύρα Βόλια, Κώμη, Αγία Δύναμη και άλλες.",
     },

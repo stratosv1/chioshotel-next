@@ -104,10 +104,10 @@ export const elintaBeachEn: BeachDetailData = {
   "media": {
     "video": {
       "title": "Videos of Elinta Beach",
-      "embedUrl": "https://www.youtube.com/embed?listType=search&list=Elinta%20Beach%20Chios",
-      "creditText": "YouTube search results for Elinta Beach in Chios.",
-      "creditLabel": "YouTube",
-      "creditHref": "https://www.youtube.com/results?search_query=Elinta+Beach+Chios"
+      "embedUrl": "https://www.youtube.com/embed/GOENUjIC0s4",
+      "creditText": "Thanks to the creator for the video.",
+      "creditLabel": "@babis1539",
+      "creditHref": "https://www.youtube.com/@babis1539"
     },
     "map": {
       "title": "Route from Voulamandis House",

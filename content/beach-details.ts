@@ -159,8 +159,8 @@ export const beachDetails: BeachDetailData[] = [
         title: "Get a taste of Lithi",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Special thanks for the wonderful footage.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Route from Voulamandis House",
@@ -703,10 +703,10 @@ export const beachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Vroulidia Beach in South Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "Video search results may vary depending on availability.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Thanks to the creator for the video.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Route from Voulamandis House",
@@ -770,10 +770,10 @@ export const beachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Kato Fana Beach in South Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "Video search results may vary depending on availability.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Route from Voulamandis House",
@@ -1270,8 +1270,8 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Μια γεύση από το Λιθί",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Ευχαριστούμε για το όμορφο υλικό.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Διαδρομή από το Voulamandis House",
@@ -1339,8 +1339,8 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Un aperçu de Lithi",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Merci pour ces belles images.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Itinéraire depuis Voulamandis House",
@@ -1408,8 +1408,8 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Ein Eindruck von Lithi",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Vielen Dank für das schöne Filmmaterial.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Route ab Voulamandis House",
@@ -1477,8 +1477,8 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Un assaggio di Lithi",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Grazie per le splendide immagini.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Percorso da Voulamandis House",
@@ -1546,8 +1546,8 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Un vistazo a Lithi",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Gracias por las bonitas imágenes.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Ruta desde Voulamandis House",
@@ -1615,8 +1615,8 @@ export const localizedBeachDetails: BeachDetailData[] = [
         title: "Lithi’den bir görüntü",
         embedUrl: "https://www.youtube.com/embed/iM7lSt9OdG8",
         creditText: "Güzel görüntüler için teşekkürler.",
-        creditLabel: "chiosphotos.gr",
-        creditHref: "https://chiosphotos.gr",
+        creditLabel: "@antoni7ful",
+        creditHref: "https://www.youtube.com/@antoni7ful",
       },
       map: {
         title: "Voulamandis House’tan rota",
@@ -4590,10 +4590,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Η παραλία Βρουλίδια στη νότια Χίο",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "Τα διαθέσιμα αποτελέσματα βίντεο μπορεί να διαφέρουν.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Ευχαριστούμε τον δημιουργό για το βίντεο.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Διαδρομή από το Voulamandis House",
@@ -4657,10 +4657,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Παραλία Κάτω Φανά στη νότια Χίο",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "Τα διαθέσιμα αποτελέσματα βίντεο μπορεί να διαφέρουν.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Διαδρομή από το Voulamandis House",
@@ -4724,10 +4724,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "La plage de Vroulidia au sud de Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "Les résultats vidéo disponibles peuvent varier.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Merci au créateur pour la vidéo.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Itinéraire depuis Voulamandis House",
@@ -4791,10 +4791,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "La plage de Kato Fana au sud de Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "Les résultats vidéo disponibles peuvent varier.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Itinéraire depuis Voulamandis House",
@@ -4858,10 +4858,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Vroulidia Strand im Süden von Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "Verfügbare Videoergebnisse können variieren.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Vielen Dank an den Ersteller des Videos.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Route von Voulamandis House",
@@ -4925,10 +4925,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Kato Fana Strand im Süden von Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "Verfügbare Videoergebnisse können variieren.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Route von Voulamandis House",
@@ -4992,10 +4992,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Spiaggia di Vroulidia nel sud di Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "I risultati video disponibili possono variare.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Grazie all’autore del video.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Percorso da Voulamandis House",
@@ -5059,10 +5059,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Spiaggia di Kato Fana nel sud di Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "I risultati video disponibili possono variare.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Percorso da Voulamandis House",
@@ -5126,10 +5126,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Playa de Vroulidia en el sur de Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "Los resultados de vídeo disponibles pueden variar.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Gracias al autor del vídeo.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Ruta desde Voulamandis House",
@@ -5193,10 +5193,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Playa de Kato Fana en el sur de Chios",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "Los resultados de vídeo disponibles pueden variar.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Ruta desde Voulamandis House",
@@ -5260,10 +5260,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Güney Sakız’da Vroulidia Plajı",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Vroulidia%20Beach%20Chios",
-        creditText: "Mevcut video sonuçları değişebilir.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Vroulidia+Beach+Chios",
+        embedUrl: "https://www.youtube.com/embed/tZ21JL4-vXk",
+        creditText: "Video için içerik üreticisine teşekkürler.",
+        creditLabel: "@experiencechios",
+        creditHref: "https://www.youtube.com/@experiencechios",
       },
       map: {
         title: "Voulamandis House’tan rota",
@@ -5327,10 +5327,10 @@ export const localizedBeachDetails: BeachDetailData[] = [
     media: {
       video: {
         title: "Güney Sakız’da Kato Fana Plajı",
-        embedUrl: "https://www.youtube.com/embed?listType=search&list=Kato%20Fana%20Beach%20Chios",
-        creditText: "Mevcut video sonuçları değişebilir.",
-        creditLabel: "YouTube",
-        creditHref: "https://www.youtube.com/results?search_query=Kato+Fana+Beach+Chios",
+        embedUrl: "",
+        creditText: "",
+        creditLabel: "",
+        creditHref: "",
       },
       map: {
         title: "Voulamandis House’tan rota",

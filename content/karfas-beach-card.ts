@@ -12,6 +12,8 @@ import {
   elintaBeachByLanguage,
   karfasBeachByLanguage,
 } from "@/content/karfas-elinta-data";
+import { getAllBeachDetails } from "@/content/beach-details";
+import { beachIdFromPath, languageFromPath } from "@/lib/beach-conditions/beach-meta";
 import type { LanguageCode } from "@/lib/languages";
 
 type BeachCard = ChiosBeachesPageData["beaches"][number];
@@ -134,6 +136,62 @@ const labelsByLanguage: Record<
   },
 };
 
+type SouthCardId = "vroulidia" | "kato-fana";
+
+const southLabelsByLanguage: Record<
+  LanguageCode,
+  Record<SouthCardId, BeachCardLabels>
+> = {
+  en: {
+    vroulidia: { name: "Vroulidia", region: "South Chios", mood: "Turquoise cove", badges: ["Small cove", "Turquoise water", "Sheltered from north wind"] },
+    "kato-fana": { name: "Kato Fana", region: "South Chios", mood: "Quiet escape", badges: ["Quiet", "Open horizon", "Unorganized"] },
+  },
+  el: {
+    vroulidia: { name: "Βρουλίδια", region: "Νότια Χίος", mood: "Τιρκουάζ όρμος", badges: ["Μικρός όρμος", "Τιρκουάζ νερά", "Απάνεμη με βοριά"] },
+    "kato-fana": { name: "Κάτω Φανά", region: "Νότια Χίος", mood: "Ήρεμη απόδραση", badges: ["Ήσυχη", "Ανοιχτός ορίζοντας", "Μη οργανωμένη"] },
+  },
+  fr: {
+    vroulidia: { name: "Vroulidia", region: "Sud de Chios", mood: "Crique turquoise", badges: ["Petite crique", "Eaux turquoise", "Abritée du vent du nord"] },
+    "kato-fana": { name: "Kato Fana", region: "Sud de Chios", mood: "Évasion tranquille", badges: ["Calme", "Horizon ouvert", "Non organisée"] },
+  },
+  de: {
+    vroulidia: { name: "Vroulidia", region: "Süd-Chios", mood: "Türkisfarbene Bucht", badges: ["Kleine Bucht", "Türkisfarbenes Wasser", "Bei Nordwind geschützt"] },
+    "kato-fana": { name: "Kato Fana", region: "Süd-Chios", mood: "Ruhige Auszeit", badges: ["Ruhig", "Weiter Horizont", "Nicht organisiert"] },
+  },
+  it: {
+    vroulidia: { name: "Vroulidia", region: "Chios meridionale", mood: "Baia turchese", badges: ["Piccola baia", "Acqua turchese", "Riparata dal vento del nord"] },
+    "kato-fana": { name: "Kato Fana", region: "Chios meridionale", mood: "Fuga tranquilla", badges: ["Tranquilla", "Orizzonte aperto", "Non organizzata"] },
+  },
+  es: {
+    vroulidia: { name: "Vroulidia", region: "Sur de Quíos", mood: "Cala turquesa", badges: ["Cala pequeña", "Aguas turquesa", "Resguardada del viento norte"] },
+    "kato-fana": { name: "Kato Fana", region: "Sur de Quíos", mood: "Escapada tranquila", badges: ["Tranquila", "Horizonte abierto", "No organizada"] },
+  },
+  tr: {
+    vroulidia: { name: "Vroulidia", region: "Güney Sakız", mood: "Turkuaz koy", badges: ["Küçük koy", "Turkuaz su", "Kuzey rüzgarına kapalı"] },
+    "kato-fana": { name: "Kato Fana", region: "Güney Sakız", mood: "Sakin kaçış", badges: ["Sakin", "Açık ufuk", "Organize değil"] },
+  },
+};
+
+function buildSouthCard(id: SouthCardId, language: LanguageCode): BeachCard | null {
+  const beach = getAllBeachDetails().find(
+    (item) =>
+      languageFromPath(item.seo.canonicalPath) === language &&
+      beachIdFromPath(item.seo.canonicalPath) === id,
+  );
+  if (!beach) return null;
+
+  return {
+    id,
+    ...southLabelsByLanguage[language][id],
+    title: beach.hero.title,
+    description: beach.hero.description,
+    image: beach.hero.image,
+    imageAlt: beach.hero.title,
+    href: beach.seo.canonicalPath,
+    size: "normal",
+  };
+}
+
 function buildCard(
   id: "karfas" | "elinta",
   language: LanguageCode,
@@ -162,6 +220,13 @@ function buildCard(
 export function ensureKarfasElintaBeachCards() {
   (Object.keys(pagesByLanguage) as LanguageCode[]).forEach((language) => {
     const page = pagesByLanguage[language];
+
+    (["vroulidia", "kato-fana"] as const).forEach((id) => {
+      if (page.beaches.some((beach) => beach.id === id)) return;
+      const card = buildSouthCard(id, language);
+      if (card) page.beaches.push(card);
+    });
+
     const missingCards = (["karfas", "elinta"] as const)
       .filter((id) => !page.beaches.some((beach) => beach.id === id))
       .map((id) => buildCard(id, language));

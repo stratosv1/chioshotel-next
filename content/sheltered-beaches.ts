@@ -34,13 +34,13 @@ export const shelteredBeachAlternates = {
 };
 
 const hrefs = {
-  en: { salagona: "/chios/chios-beaches/salagona-beach/", agiaDynami: "/chios/chios-beaches/agia-dynami-beach-chios/", category: "/chios/chios-beaches/#sheltered-beaches", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
-  el: { salagona: "/el/paralies-xios/paralia-salagona/", agiaDynami: "/el/paralies-xios/paralia-agia-dynami/", category: "/el/paralies-xios/#sheltered-beaches", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
-  fr: { salagona: "/fr/plages-de-chios/plage-salagona/", agiaDynami: "/fr/plages-de-chios/plage-agia-dynami/", category: "/fr/plages-de-chios/#sheltered-beaches", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
-  de: { salagona: "/de/straende-chios/salagona-strand/", agiaDynami: "/de/straende-chios/agia-dynami-strand/", category: "/de/straende-chios/#sheltered-beaches", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
-  it: { salagona: "/it/spiagge-chios/spiaggia-salagona/", agiaDynami: "/it/spiagge-chios/spiaggia-agia-dynami/", category: "/it/spiagge-chios/#sheltered-beaches", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
-  es: { salagona: "/es/playas-chios/playa-salagona/", agiaDynami: "/es/playas-chios/playa-agia-dynami/", category: "/es/playas-chios/#sheltered-beaches", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
-  tr: { salagona: "/tr/sakiz-adasi-plajlari/salagona-plaji/", agiaDynami: "/tr/sakiz-adasi-plajlari/agia-dynami-plaji/", category: "/tr/sakiz-adasi-plajlari/#sheltered-beaches", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
+  en: { salagona: "/chios/chios-beaches/salagona-beach/", agiaDynami: "/chios/chios-beaches/agia-dynami-beach-chios/", vroulidia: "/chios/chios-beaches/vroulidia-beach/", katoFana: "/chios/chios-beaches/kato-fana-beach/", elinta: "/chios/chios-beaches/elinta-beach/", rooms: "/chios-rooms/", beaches: "/chios/chios-beaches/" },
+  el: { salagona: "/el/paralies-xios/paralia-salagona/", agiaDynami: "/el/paralies-xios/paralia-agia-dynami/", vroulidia: "/el/paralies-xios/paralia-vroulidia/", katoFana: "/el/paralies-xios/paralia-kato-fana/", elinta: "/el/paralies-xios/paralia-elinta/", rooms: "/el/domatia-xios/", beaches: "/el/paralies-xios/" },
+  fr: { salagona: "/fr/plages-de-chios/plage-salagona/", agiaDynami: "/fr/plages-de-chios/plage-agia-dynami/", vroulidia: "/fr/plages-de-chios/plage-vroulidia/", katoFana: "/fr/plages-de-chios/plage-kato-fana/", elinta: "/fr/plages-de-chios/plage-elinta/", rooms: "/fr/chambres-a-chios/", beaches: "/fr/plages-de-chios/" },
+  de: { salagona: "/de/straende-chios/salagona-strand/", agiaDynami: "/de/straende-chios/agia-dynami-strand/", vroulidia: "/de/straende-chios/vroulidia-strand/", katoFana: "/de/straende-chios/kato-fana-strand/", elinta: "/de/straende-chios/elinta-strand/", rooms: "/de/chios-zimmer/", beaches: "/de/straende-chios/" },
+  it: { salagona: "/it/spiagge-chios/spiaggia-salagona/", agiaDynami: "/it/spiagge-chios/spiaggia-agia-dynami/", vroulidia: "/it/spiagge-chios/spiaggia-vroulidia/", katoFana: "/it/spiagge-chios/spiaggia-kato-fana/", elinta: "/it/spiagge-chios/spiaggia-elinta/", rooms: "/it/camere-a-chios/", beaches: "/it/spiagge-chios/" },
+  es: { salagona: "/es/playas-chios/playa-salagona/", agiaDynami: "/es/playas-chios/playa-agia-dynami/", vroulidia: "/es/playas-chios/playa-vroulidia/", katoFana: "/es/playas-chios/playa-kato-fana/", elinta: "/es/playas-chios/playa-elinta/", rooms: "/es/habitaciones-en-chios/", beaches: "/es/playas-chios/" },
+  tr: { salagona: "/tr/sakiz-adasi-plajlari/salagona-plaji/", agiaDynami: "/tr/sakiz-adasi-plajlari/agia-dynami-plaji/", vroulidia: "/tr/sakiz-adasi-plajlari/vroulidia-plaji/", katoFana: "/tr/sakiz-adasi-plajlari/kato-fana-plaji/", elinta: "/tr/sakiz-adasi-plajlari/elinta-plaji/", rooms: "/tr/sakiz-adasi-odalari/", beaches: "/tr/sakiz-adasi-plajlari/" },
 } as const;
 
 const labels = {
@@ -59,9 +59,9 @@ function cards(locale: LanguageCode): OrganizedBeachCard[] {
   return [
     { name: l.names[0], image: images.salagona, href: h.salagona, tag: l.tag, description: l.desc, why: l.why },
     { name: l.names[1], image: images.agiaDynami, href: h.agiaDynami, tag: l.tag, description: l.desc, why: l.why },
-    { name: l.names[2], image: images.vroulidia, href: h.category, tag: l.tag, description: l.desc, why: l.why },
-    { name: l.names[3], image: images.katoFana, href: h.category, tag: l.tag, description: l.desc, why: l.why },
-    { name: l.names[4], image: images.elinta, href: h.category, tag: l.tag, description: l.desc, why: l.why },
+    { name: l.names[2], image: images.vroulidia, href: h.vroulidia, tag: l.tag, description: l.desc, why: l.why },
+    { name: l.names[3], image: images.katoFana, href: h.katoFana, tag: l.tag, description: l.desc, why: l.why },
+    { name: l.names[4], image: images.elinta, href: h.elinta, tag: l.tag, description: l.desc, why: l.why },
   ];
 }
 

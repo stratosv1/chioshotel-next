@@ -107,10 +107,10 @@ export const elintaBeachEs: BeachDetailData = {
   media: {
     video: {
       title: "Vídeos de la playa de Elinta",
-      embedUrl: "https://www.youtube.com/embed?listType=search&list=Elinta%20Beach%20Chios",
-      creditText: "Resultados de vídeo disponibles sobre la playa de Elinta en Quíos.",
-      creditLabel: "YouTube",
-      creditHref: "https://www.youtube.com/results?search_query=Elinta+Beach+Chios",
+      embedUrl: "https://www.youtube.com/embed/GOENUjIC0s4",
+      creditText: "Gracias al autor del vídeo.",
+      creditLabel: "@babis1539",
+      creditHref: "https://www.youtube.com/@babis1539",
     },
     map: {
       title: "Ruta desde Voulamandis House",

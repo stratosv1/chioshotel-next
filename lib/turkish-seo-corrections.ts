@@ -76,7 +76,7 @@ const turkishPageSeoCorrections = new Map<string, SeoCorrection>([
     {
       title: "Sakız Adası Plajları: En İyi 11 + Bugün Dalga ve Rüzgar",
       description:
-        "26 Sakız Adası plajında canlı deniz durumu: bugün deniz nerede sakin, 3 günlük dalga ve rüzgar tahmini ve Mavra Volia'dan Komi'ye en iyi 11 plaj.",
+        "26 Sakız Adası plajında canlı deniz durumu: bugün deniz nerede sakin, 3 günlük dalga ve rüzgar tahmini ve Mavra Volia'dan Komi'ye en iyi 13 plaj.",
     },
   ],
   [

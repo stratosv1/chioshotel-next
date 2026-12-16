@@ -129,7 +129,7 @@ const answerFirstCopy: Record<
       eyebrow: "Quick answer",
       title: "Which beaches should you visit in Chios?",
       answer:
-        "This guide covers 11 Chios beaches. The best known are Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia and Lithi. Choose Mavra Volia for black volcanic pebbles, Karfas for shallow sand minutes from Kambos, Komi and Agia Fotia for an easy organized beach day, Agia Dynami or Salagona for turquoise water, Lithi for families, and Elinta, Avlonia, Nagos or Lefkathia for quieter swims.",
+        "This guide covers 13 Chios beaches. The best known are Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia and Lithi. Choose Mavra Volia for black volcanic pebbles, Karfas for shallow sand minutes from Kambos, Komi and Agia Fotia for an easy organized beach day, Agia Dynami or Salagona for turquoise water, Lithi for families, and Elinta, Avlonia, Nagos or Lefkathia for quieter swims.",
       bullets: [
         "Mavra Volia — volcanic black pebbles and dramatic scenery",
         "Agia Dynami and Salagona — turquoise coves in south Chios",
@@ -145,7 +145,7 @@ const answerFirstCopy: Record<
       eyebrow: "Γρήγορη απάντηση",
       title: "Ποιες παραλίες αξίζει να δείτε στη Χίο;",
       answer:
-        "Ο οδηγός καλύπτει 11 παραλίες της Χίου. Οι πιο γνωστές είναι τα Μαύρα Βόλια, η Αγία Δύναμη, ο Καρφάς, η Κώμη, η Αγία Φωτιά και το Λιθί. Τα Μαύρα Βόλια ξεχωρίζουν για τα ηφαιστειακά βότσαλα, ο Καρφάς για τη ρηχή αμμουδιά λίγα λεπτά από τον Κάμπο, η Κώμη και η Αγία Φωτιά για μια εύκολη οργανωμένη μέρα, η Αγία Δύναμη και η Σαλάγωνα για τα γαλαζοπράσινα νερά, το Λιθί για οικογένειες, ενώ η Ελίντα, η Αυλωνιά, ο Ναγός και η Λευκάθια για πιο ήσυχο μπάνιο.",
+        "Ο οδηγός καλύπτει 13 παραλίες της Χίου. Οι πιο γνωστές είναι τα Μαύρα Βόλια, η Αγία Δύναμη, ο Καρφάς, η Κώμη, η Αγία Φωτιά και το Λιθί. Τα Μαύρα Βόλια ξεχωρίζουν για τα ηφαιστειακά βότσαλα, ο Καρφάς για τη ρηχή αμμουδιά λίγα λεπτά από τον Κάμπο, η Κώμη και η Αγία Φωτιά για μια εύκολη οργανωμένη μέρα, η Αγία Δύναμη και η Σαλάγωνα για τα γαλαζοπράσινα νερά, το Λιθί για οικογένειες, ενώ η Ελίντα, η Αυλωνιά, ο Ναγός και η Λευκάθια για πιο ήσυχο μπάνιο.",
       bullets: [
         "Μαύρα Βόλια — ηφαιστειακά μαύρα βότσαλα και εντυπωσιακό τοπίο",
         "Αγία Δύναμη και Σαλάγωνα — γαλαζοπράσινοι όρμοι στη νότια Χίο",
@@ -161,7 +161,7 @@ const answerFirstCopy: Record<
       eyebrow: "Réponse rapide",
       title: "Quelles plages visiter à Chios ?",
       answer:
-        "Ce guide présente 11 plages de Chios. Les plus connues sont Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia et Lithi. Choisissez Mavra Volia pour les galets volcaniques noirs, Karfas pour le sable peu profond à quelques minutes de Kambos, Komi et Agia Fotia pour une journée organisée facile, Agia Dynami ou Salagona pour l’eau turquoise, Lithi pour les familles, et Elinta, Avlonia, Nagos ou Lefkathia pour une baignade plus calme.",
+        "Ce guide présente 13 plages de Chios. Les plus connues sont Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia et Lithi. Choisissez Mavra Volia pour les galets volcaniques noirs, Karfas pour le sable peu profond à quelques minutes de Kambos, Komi et Agia Fotia pour une journée organisée facile, Agia Dynami ou Salagona pour l’eau turquoise, Lithi pour les familles, et Elinta, Avlonia, Nagos ou Lefkathia pour une baignade plus calme.",
       bullets: [
         "Mavra Volia — galets noirs volcaniques et paysage spectaculaire",
         "Agia Dynami et Salagona — criques turquoise dans le sud de Chios",
@@ -177,7 +177,7 @@ const answerFirstCopy: Record<
       eyebrow: "Kurze Antwort",
       title: "Welche Strände sollte man auf Chios besuchen?",
       answer:
-        "Dieser Guide stellt 11 Strände auf Chios vor. Die bekanntesten sind Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia und Lithi. Mavra Volia steht für schwarze Vulkankiesel, Karfas für flachen Sand wenige Minuten von Kambos, Komi und Agia Fotia für einfache organisierte Strandtage, Agia Dynami und Salagona für türkisfarbenes Wasser, Lithi für Familien und Elinta, Avlonia, Nagos oder Lefkathia für ruhigeres Baden.",
+        "Dieser Guide stellt 13 Strände auf Chios vor. Die bekanntesten sind Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia und Lithi. Mavra Volia steht für schwarze Vulkankiesel, Karfas für flachen Sand wenige Minuten von Kambos, Komi und Agia Fotia für einfache organisierte Strandtage, Agia Dynami und Salagona für türkisfarbenes Wasser, Lithi für Familien und Elinta, Avlonia, Nagos oder Lefkathia für ruhigeres Baden.",
       bullets: [
         "Mavra Volia — schwarze Vulkankiesel und dramatische Landschaft",
         "Agia Dynami und Salagona — türkisfarbene Buchten im Süden",
@@ -193,7 +193,7 @@ const answerFirstCopy: Record<
       eyebrow: "Risposta rapida",
       title: "Quali spiagge visitare a Chios?",
       answer:
-        "Questa guida presenta 11 spiagge di Chios. Le più conosciute sono Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia e Lithi. Scegliete Mavra Volia per i ciottoli vulcanici neri, Karfas per la sabbia e l’acqua bassa a pochi minuti da Kambos, Komi e Agia Fotia per una giornata attrezzata e facile, Agia Dynami o Salagona per l’acqua turchese, Lithi per le famiglie, ed Elinta, Avlonia, Nagos o Lefkathia per nuotare in tranquillità.",
+        "Questa guida presenta 13 spiagge di Chios. Le più conosciute sono Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia e Lithi. Scegliete Mavra Volia per i ciottoli vulcanici neri, Karfas per la sabbia e l’acqua bassa a pochi minuti da Kambos, Komi e Agia Fotia per una giornata attrezzata e facile, Agia Dynami o Salagona per l’acqua turchese, Lithi per le famiglie, ed Elinta, Avlonia, Nagos o Lefkathia per nuotare in tranquillità.",
       bullets: [
         "Mavra Volia — ciottoli neri vulcanici e paesaggio spettacolare",
         "Agia Dynami e Salagona — calette turchesi nel sud di Chios",
@@ -209,7 +209,7 @@ const answerFirstCopy: Record<
       eyebrow: "Respuesta rápida",
       title: "¿Qué playas visitar en Quíos?",
       answer:
-        "Esta guía presenta 11 playas de Quíos. Las más conocidas son Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia y Lithi. Elija Mavra Volia por los guijarros volcánicos negros, Karfas por la arena y el agua poco profunda a pocos minutos de Kambos, Komi y Agia Fotia para un día de playa organizada y fácil, Agia Dynami o Salagona por el agua turquesa, Lithi para familias, y Elinta, Avlonia, Nagos o Lefkathia para un baño más tranquilo.",
+        "Esta guía presenta 13 playas de Quíos. Las más conocidas son Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia y Lithi. Elija Mavra Volia por los guijarros volcánicos negros, Karfas por la arena y el agua poco profunda a pocos minutos de Kambos, Komi y Agia Fotia para un día de playa organizada y fácil, Agia Dynami o Salagona por el agua turquesa, Lithi para familias, y Elinta, Avlonia, Nagos o Lefkathia para un baño más tranquilo.",
       bullets: [
         "Mavra Volia — guijarros negros volcánicos y paisaje espectacular",
         "Agia Dynami y Salagona — calas turquesas en el sur de Quíos",
@@ -225,7 +225,7 @@ const answerFirstCopy: Record<
       eyebrow: "Kısa cevap",
       title: "Sakız Adası’nda hangi plajlar görülmeli?",
       answer:
-        "Bu rehber Sakız Adası’ndaki 11 plajı kapsar. En bilinenleri Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia ve Lithi’dir. Volkanik siyah çakıllar için Mavra Volia, Kambos’a birkaç dakika mesafedeki sığ kum için Karfas, kolay ve düzenli bir plaj günü için Komi ve Agia Fotia, turkuaz su için Agia Dynami veya Salagona, aileler için Lithi, daha sakin bir yüzme için Elinta, Avlonia, Nagos veya Lefkathia iyi seçimdir.",
+        "Bu rehber Sakız Adası’ndaki 13 plajı kapsar. En bilinenleri Mavra Volia, Agia Dynami, Karfas, Komi, Agia Fotia ve Lithi’dir. Volkanik siyah çakıllar için Mavra Volia, Kambos’a birkaç dakika mesafedeki sığ kum için Karfas, kolay ve düzenli bir plaj günü için Komi ve Agia Fotia, turkuaz su için Agia Dynami veya Salagona, aileler için Lithi, daha sakin bir yüzme için Elinta, Avlonia, Nagos veya Lefkathia iyi seçimdir.",
       bullets: [
         "Mavra Volia — volkanik siyah çakıllar ve etkileyici manzara",
         "Agia Dynami ve Salagona — güneyde turkuaz koylar",
