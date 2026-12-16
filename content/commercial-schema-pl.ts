@@ -24,7 +24,7 @@ const exactLabels: Record<string, string> = {
   "Private bathroom": "Prywatna łazienka",
   "Flat-screen TV": "Telewizor z płaskim ekranem",
   "Garden and terrace": "Ogród i taras",
-  "Parking available": "Dostępny parking",
+  "Free private parking": "Bezpłatny prywatny parking",
   "Cleaning service": "Usługa sprzątania",
   Accommodation: "Zakwaterowanie",
 };

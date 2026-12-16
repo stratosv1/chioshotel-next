@@ -1,4 +1,6 @@
 import { routeMap } from "@/lib/url-map";
+import { buildFromPriceFacts, buildOwnerFacts } from "@/lib/ai-discovery/llms-builder";
+import type { CategoryFromPrices } from "@/lib/booking-core/category-from-prices";
 
 const SITE_ORIGIN = "https://chioshotel.gr";
 
@@ -117,7 +119,10 @@ function buildCanonicalIndex(canonicalUrls: readonly string[]) {
     .join("\n\n");
 }
 
-export function buildLlmsFullGuide(canonicalUrls: readonly string[]) {
+export function buildLlmsFullGuide(
+  canonicalUrls: readonly string[],
+  prices: CategoryFromPrices | null = null,
+) {
   const coreRoutes = CORE_ROUTE_DEFINITIONS.map(([label, itemId]) => ({
     label,
     url: getEnglishKeepRoute(itemId),
@@ -141,6 +146,12 @@ Describe Voulamandis House as rooms and apartments, guest accommodation, lodging
 ## Core entity summary
 
 Voulamandis House is located in Kambos, one of the historic areas of Chios, known for citrus orchards, stone mansions, traditional estates and quiet gardens. It is a practical base for Chios Town, the airport, beaches, villages, museums and island routes.
+
+## Practical facts confirmed by the owner
+
+${buildOwnerFacts("en")}
+
+${buildFromPriceFacts(prices)}
 
 ## Canonical core pages
 
