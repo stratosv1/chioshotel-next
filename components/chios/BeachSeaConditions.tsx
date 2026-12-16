@@ -1,3 +1,4 @@
+import { beachThumb } from "@/content/beach-thumbs";
 import type { MarineDirection } from "@/content/trip-planner/marine-exposure";
 import {
   beachName,
@@ -205,6 +206,35 @@ function WindGuide({ language }: { language: SeaLanguage }) {
   );
 }
 
+/** Decorative: the beach name is always right next to it, so alt stays empty. */
+function BeachThumb({ id, className = "" }: { id: string; className?: string }) {
+  const src = beachThumb(id);
+  if (!src) {
+    return (
+      <span
+        aria-hidden="true"
+        className={`grid shrink-0 place-items-center rounded-xl bg-teal-50 text-teal-700/50 ring-1 ring-teal-900/10 ${className}`}
+      >
+        <svg fill="none" height="20" stroke="currentColor" strokeLinecap="round" strokeWidth="2" viewBox="0 0 24 24" width="20">
+          <path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 16c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" />
+        </svg>
+      </span>
+    );
+  }
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      alt=""
+      className={`shrink-0 rounded-xl object-cover ring-1 ring-teal-900/10 ${className}`}
+      decoding="async"
+      height={64}
+      loading="lazy"
+      src={src}
+      width={64}
+    />
+  );
+}
+
 function OutlookRow({
   id,
   language,
@@ -223,17 +253,20 @@ function OutlookRow({
   const region = beachRegionById[id];
   return (
     <li className="grid gap-1.5 border-t border-teal-900/10 py-3 first:border-t-0 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1.5fr)_minmax(0,1fr)] md:items-center md:gap-5 md:py-3.5">
-      <div className="flex min-w-0 items-baseline gap-3">
-        <span className="w-6 shrink-0 text-right text-xs font-black text-slate-400">{rank}</span>
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="w-5 shrink-0 text-right text-xs font-black text-slate-400">{rank}</span>
+        <BeachThumb className="h-12 w-12 md:h-14 md:w-14" id={id} />
         <div className="min-w-0">
           <BeachNameLink id={id} language={language} className="text-base font-black text-[#102b2d]" />
-          {region ? <p className="text-xs font-semibold text-slate-500">{copy.regions[region]}</p> : null}
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+            {region ? <p className="text-xs font-semibold text-slate-500">{copy.regions[region]}</p> : null}
+            <span className="whitespace-nowrap md:hidden">
+              <StateChip language={language} state={today.state} compact />
+            </span>
+          </div>
         </div>
-        <span className="ml-auto shrink-0 self-start md:hidden">
-          <StateChip language={language} state={today.state} compact />
-        </span>
       </div>
-      <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-1.5 pl-9 md:pl-0">
+      <div className="flex flex-wrap items-center gap-x-2 md:gap-x-3 gap-y-1.5 pl-8 md:pl-0">
         <span className="hidden md:inline-flex">
           <StateChip language={language} state={today.state} />
         </span>
@@ -244,7 +277,7 @@ function OutlookRow({
           {windText(language, today.windDirectionDeg, today.beaufort)}
         </span>
       </div>
-      <div className="flex gap-2 pl-9 md:pl-0">
+      <div className="flex gap-2 pl-8 md:pl-0">
         {rest.map((day) => {
           const condition = day.byId[id];
           if (!condition) return null;
@@ -283,12 +316,17 @@ function CalmestCards({
         const region = beachRegionById[id];
         const body = (
           <>
-            <div className="flex items-start justify-between gap-3">
-              <div>
+            <div className="flex items-center gap-3">
+              <BeachThumb className="h-16 w-16" id={id} />
+              <div className="min-w-0">
                 <h4 className="text-lg font-black leading-tight text-[#102b2d]">{beachName(id, language)}</h4>
-                {region ? <p className="mt-0.5 text-xs font-semibold text-slate-500">{copy.regions[region]}</p> : null}
+                <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                  {region ? <p className="text-xs font-semibold text-slate-500">{copy.regions[region]}</p> : null}
+                  <span className="whitespace-nowrap">
+                    <StateChip language={language} state={condition.state} compact />
+                  </span>
+                </div>
               </div>
-              <StateChip language={language} state={condition.state} compact />
             </div>
             <p className="mt-3 text-sm font-semibold text-slate-700">
               {copy.wave} {formatNumber(language, condition.waveHeightM)} {copy.waveUnit} ·{" "}
