@@ -9,11 +9,13 @@ import { Fragment, type ReactNode } from "react";
 const STOP = new Set([" ", "+", "−", "-", "=", "⇒", "≈", "<", ">", "≤", "≥", ",", ";", ":", "(", ")", "[", "]", "«", "»", "∝", "→", "!", "?", "\u00a0", "∕"]);
 const SUP = "²³⁴⁵⁶⁷⁸⁹¹⁰⁻ⁿ";
 
-const UNIT_NUM = /^(J|N|m|km|kg|cm|N·m²|m³|g)$/;
+const UNIT_NUM = /^(J|N|m|km|kg|cm|N·m²|m³|g|kg·m)$/;
 const UNIT_DEN = /^(kg²?|s²?|h|m|m²|mol)$/;
 
 function isDecimalComma(s: string, i: number) {
-  return s[i] === "," && /\d/.test(s[i - 1] ?? "") && /\d/.test(s[i + 1] ?? "");
+  if (s[i] !== ",") return false;
+  // δεκαδικό (0,4) ή δείκτης με κόμμα (g₀,₁)
+  return (/\d/.test(s[i - 1] ?? "") && /\d/.test(s[i + 1] ?? "")) || (/[₀-₉]/.test(s[i - 1] ?? "") && /[₀-₉]/.test(s[i + 1] ?? ""));
 }
 
 function matchBack(s: string, i: number, open: string, close: string): number {

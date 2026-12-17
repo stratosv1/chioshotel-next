@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
-import { rich } from "@/components/mixalis/pedio/AnimCard";
+import { render as rich } from "./MathText";
 import { LEVELS, REVIEW, TESTS, type Review, type Test } from "./tests-data";
 import { describeSrc } from "./source";
 import { similarFor } from "./similar";
