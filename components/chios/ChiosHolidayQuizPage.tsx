@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type QuizLocale = "en" | "el" | "fr" | "de" | "it" | "es" | "tr";
 type QuestType = "main" | "beaches" | "villages" | "sights";
@@ -2489,6 +2489,167 @@ const quizDataByLocale = {
   }
 } satisfies Record<QuizLocale, Record<QuestType, QuizQuestion[]>>;
 
+const extraUiByLocale: Record<
+  QuizLocale,
+  {
+    correct: string;
+    wrong: string;
+    seeResult: string;
+    resultTitleLow: string;
+    copy: string;
+    copied: string;
+    playAgain: string;
+  }
+> = {
+  en: {
+    correct: "Correct!",
+    wrong: "Not quite.",
+    seeResult: "See my result →",
+    resultTitleLow: "A good start! 🌿",
+    copy: "Copy code",
+    copied: "Copied ✓",
+    playAgain: "Play again",
+  },
+  el: {
+    correct: "Σωστά!",
+    wrong: "Όχι ακριβώς.",
+    seeResult: "Δες το αποτέλεσμα →",
+    resultTitleLow: "Καλή αρχή! 🌿",
+    copy: "Αντιγραφή κωδικού",
+    copied: "Αντιγράφηκε ✓",
+    playAgain: "Παίξε ξανά",
+  },
+  fr: {
+    correct: "Bonne réponse !",
+    wrong: "Pas tout à fait.",
+    seeResult: "Voir mon résultat →",
+    resultTitleLow: "Un bon début ! 🌿",
+    copy: "Copier le code",
+    copied: "Copié ✓",
+    playAgain: "Rejouer",
+  },
+  de: {
+    correct: "Richtig!",
+    wrong: "Nicht ganz.",
+    seeResult: "Ergebnis ansehen →",
+    resultTitleLow: "Ein guter Anfang! 🌿",
+    copy: "Code kopieren",
+    copied: "Kopiert ✓",
+    playAgain: "Noch einmal spielen",
+  },
+  it: {
+    correct: "Esatto!",
+    wrong: "Non proprio.",
+    seeResult: "Vedi il risultato →",
+    resultTitleLow: "Un buon inizio! 🌿",
+    copy: "Copia il codice",
+    copied: "Copiato ✓",
+    playAgain: "Gioca di nuovo",
+  },
+  es: {
+    correct: "¡Correcto!",
+    wrong: "No exactamente.",
+    seeResult: "Ver mi resultado →",
+    resultTitleLow: "¡Un buen comienzo! 🌿",
+    copy: "Copiar código",
+    copied: "Copiado ✓",
+    playAgain: "Jugar otra vez",
+  },
+  tr: {
+    correct: "Doğru!",
+    wrong: "Tam olarak değil.",
+    seeResult: "Sonucumu gör →",
+    resultTitleLow: "Güzel bir başlangıç! 🌿",
+    copy: "Kodu kopyala",
+    copied: "Kopyalandı ✓",
+    playAgain: "Tekrar oyna",
+  },
+};
+
+// One small photo per question, shown with the tip after answering.
+// Questions without a matching photo of the place stay text-only (null).
+const tipImages: Record<QuestType, (string | null)[]> = {
+  main: [
+    "/images/quiz/kampos.webp",
+    null,
+    null,
+    "/images/quiz/mastic.webp",
+    "/images/quiz/mavra-volia.webp",
+    null,
+    "/images/quiz/mesta.webp",
+    "/images/quiz/magganos.webp",
+    "/images/quiz/daskalopetra.webp",
+    "/images/quiz/voulamandis.webp",
+  ],
+  beaches: [
+    "/images/beaches/thumbs/karfas.webp",
+    "/images/beaches/thumbs/agia-dynami.webp",
+    "/images/beaches/thumbs/elinta.webp",
+    "/images/beaches/thumbs/managros.webp",
+    "/images/trip-planner/beaches/apothika.webp",
+    "/images/beaches/thumbs/nagos.webp",
+    "/images/trip-planner/beaches/giosonas.webp",
+  ],
+  villages: [
+    "/images/quiz/anavatos.webp",
+    "/images/quiz/mastic.webp",
+    "/images/quiz/armolia.webp",
+    "/images/quiz/volissos.webp",
+    null,
+    null,
+    null,
+  ],
+  sights: [null, null, null, "/images/quiz/korais.webp", null, null, null],
+};
+
+const DISCOUNT_CODE = "WELCOME10";
+const INSIDER_SCORE = 7;
+const STORAGE_KEY = "chios-quiz-v1";
+
+type QuizAnswers = Record<QuestType, (OptionKey | null)[]>;
+
+type QuizState = {
+  questType: QuestType;
+  currentIdx: number;
+  showResult: boolean;
+  answers: QuizAnswers;
+};
+
+const questTypes: QuestType[] = ["main", "beaches", "villages", "sights"];
+
+const initialState: QuizState = {
+  questType: "main",
+  currentIdx: 0,
+  showResult: false,
+  answers: { main: [], beaches: [], villages: [], sights: [] },
+};
+
+function readSavedState(
+  quizData: Record<QuestType, QuizQuestion[]>,
+): QuizState | null {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(STORAGE_KEY) ?? "null");
+
+    if (!saved || !questTypes.includes(saved.questType)) {
+      return null;
+    }
+
+    const questions = quizData[saved.questType as QuestType];
+
+    if (
+      !Number.isInteger(saved.currentIdx) ||
+      !questions[saved.currentIdx] ||
+      !questTypes.every((type) => Array.isArray(saved.answers?.[type]))
+    ) {
+      return null;
+    }
+
+    return saved as QuizState;
+  } catch {
+    return null;
+  }
+}
+
 function normalizeLocale(locale?: string): QuizLocale {
   if (locale && supportedLocales.includes(locale as QuizLocale)) {
     return locale as QuizLocale;
@@ -2500,31 +2661,73 @@ function normalizeLocale(locale?: string): QuizLocale {
 export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProps) {
   const currentLocale = normalizeLocale(locale);
   const ui = uiByLocale[currentLocale];
-  const quizData = quizDataByLocale[currentLocale];
+  const extraUi = extraUiByLocale[currentLocale];
+  const quizData: Record<QuestType, QuizQuestion[]> = quizDataByLocale[currentLocale];
 
-  const [questType, setQuestType] = useState<QuestType>("main");
-  const [currentIdx, setCurrentIdx] = useState(0);
-  const [score, setScore] = useState(0);
-  const [mainQuizScore, setMainQuizScore] = useState(0);
-  const [selectedAnswer, setSelectedAnswer] = useState<OptionKey | null>(null);
-  const [showResult, setShowResult] = useState(false);
+  const [state, setState] = useState<QuizState>(initialState);
+  const [copied, setCopied] = useState(false);
+  const articleRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLHeadingElement>(null);
+  const navRef = useRef<HTMLDivElement>(null);
+  const nextRef = useRef<HTMLButtonElement>(null);
 
+  const { questType, currentIdx, showResult, answers } = state;
   const currentQuestions = quizData[questType];
   const currentQuestion = currentQuestions[currentIdx];
+  const selectedAnswer = answers[questType][currentIdx] ?? null;
+  const isAnswerCorrect = selectedAnswer === currentQuestion.a;
   const isMiniQuest = questType !== "main";
+  const isLastQuestion = currentIdx === currentQuestions.length - 1;
+  const isIntro = !isMiniQuest && currentIdx === 0;
+  const tipImage = tipImages[questType][currentIdx];
+  const progressPercent = Math.round(((currentIdx + 1) / currentQuestions.length) * 100);
 
-  const progressPercent = useMemo(() => {
-    return Math.round(((currentIdx + 1) / currentQuestions.length) * 100);
-  }, [currentIdx, currentQuestions.length]);
+  // The score always comes from the stored answers, so it can never exceed
+  // the number of questions, whatever the visitor does with "Back".
+  const score = currentQuestions.filter(
+    (question, index) => answers[questType][index] === question.a,
+  ).length;
+  const isInsider = score >= INSIDER_SCORE;
 
-  const finalCode = "WELCOME10";
+  useEffect(() => {
+    const saved = readSavedState(quizDataByLocale[currentLocale]);
+
+    if (saved) {
+      setState(saved);
+    }
+  }, [currentLocale]);
+
+  function update(next: Partial<QuizState>) {
+    const nextState = { ...state, ...next };
+    setState(nextState);
+    setCopied(false);
+
+    try {
+      window.sessionStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+    } catch {
+      // Private mode: the quiz still works, it just will not survive a reload.
+    }
+  }
+
+  // Moves to a new screen: bring its start into view and focus its heading.
+  function goTo(next: Partial<QuizState>) {
+    update(next);
+    window.requestAnimationFrame(() => {
+      headingRef.current?.focus({ preventScroll: true });
+
+      if (articleRef.current && articleRef.current.getBoundingClientRect().top < 0) {
+        articleRef.current.scrollIntoView({ block: "start" });
+      }
+    });
+  }
 
   function startQuest(type: QuestType) {
-    setQuestType(type);
-    setCurrentIdx(0);
-    setScore(0);
-    setSelectedAnswer(null);
-    setShowResult(false);
+    goTo({
+      questType: type,
+      currentIdx: 0,
+      showResult: false,
+      answers: { ...answers, [type]: [] },
+    });
   }
 
   function handleAnswer(answer: OptionKey) {
@@ -2532,84 +2735,86 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
       return;
     }
 
-    setSelectedAnswer(answer);
+    const questAnswers = [...answers[questType]];
+    questAnswers[currentIdx] = answer;
+    update({ answers: { ...answers, [questType]: questAnswers } });
 
-    if (answer === currentQuestion.a) {
-      setScore((currentScore) => currentScore + 1);
-    }
+    window.requestAnimationFrame(() => {
+      nextRef.current?.focus({ preventScroll: true });
+      navRef.current?.scrollIntoView({ block: "nearest" });
+    });
   }
 
   function handleNext() {
-    const nextIdx = currentIdx + 1;
-
-    if (nextIdx < currentQuestions.length) {
-      setCurrentIdx(nextIdx);
-      setSelectedAnswer(null);
+    if (isLastQuestion) {
+      goTo({ showResult: true });
       return;
     }
 
-    if (questType === "main") {
-      const finalScore = selectedAnswer === currentQuestion.a ? score + 1 : score;
-      setMainQuizScore(finalScore);
-    }
-
-    setShowResult(true);
+    goTo({ currentIdx: currentIdx + 1 });
   }
 
   function handleBack() {
-    if (currentIdx === 0) {
-      return;
+    if (currentIdx > 0) {
+      goTo({ currentIdx: currentIdx - 1 });
     }
-
-    setCurrentIdx((idx) => idx - 1);
-    setSelectedAnswer(null);
   }
 
   function returnToMainResult() {
-    setQuestType("main");
-    setScore(mainQuizScore);
-    setCurrentIdx(quizData.main.length - 1);
-    setSelectedAnswer(null);
-    setShowResult(true);
+    goTo({
+      questType: "main",
+      currentIdx: quizData.main.length - 1,
+      showResult: true,
+    });
+  }
+
+  async function handleCopy() {
+    try {
+      await navigator.clipboard.writeText(DISCOUNT_CODE);
+      setCopied(true);
+    } catch {
+      setCopied(false);
+    }
   }
 
   return (
     <main className="chq-page">
-      <article className="chq-container" itemScope itemType="https://schema.org/Quiz">
-        {!showResult && (
-          <header className="chq-header">
-            <span className="chq-kicker">{ui.kicker}</span>
-            <h1>{ui.title}</h1>
-            <p>{ui.description}</p>
-
-            <div className="chq-progress-container">
-              <div className="chq-stats">
-                <span>
-                  {ui.question}: {currentIdx + 1}/{currentQuestions.length}
-                </span>
-                <span>{progressPercent}%</span>
-              </div>
-              <div className="chq-bar-bg">
-                <div
-                  className="chq-bar-fill"
-                  style={{ width: `${progressPercent}%` }}
-                />
-              </div>
-            </div>
-          </header>
-        )}
-
+      <article
+        ref={articleRef}
+        className="chq-container"
+        itemScope
+        itemType="https://schema.org/Quiz"
+      >
         {!showResult && (
           <>
-            <section className="chq-question-card">
-              <h2>{currentQuestion.q}</h2>
+            <header className={isIntro ? "chq-header" : "chq-header chq-header--compact"}>
+              {isIntro && <span className="chq-kicker">{ui.kicker}</span>}
+              <h1>{isMiniQuest ? ui[questType as "beaches" | "villages" | "sights"] : ui.title}</h1>
+              {isIntro && <p>{ui.description}</p>}
+
+              <div className="chq-progress-container">
+                <div className="chq-stats">
+                  <span>
+                    {ui.question}: {currentIdx + 1}/{currentQuestions.length}
+                  </span>
+                  <span>{progressPercent}%</span>
+                </div>
+                <div className="chq-bar-bg" aria-hidden="true">
+                  <div className="chq-bar-fill" style={{ width: `${progressPercent}%` }} />
+                </div>
+              </div>
+            </header>
+
+            <section className="chq-question-card" key={`${questType}-${currentIdx}`}>
+              <h2 ref={headingRef} tabIndex={-1}>
+                {currentQuestion.q}
+              </h2>
 
               <div className="chq-options">
                 {(Object.entries(currentQuestion.opts) as [OptionKey, string][]).map(
                   ([key, value]) => {
-                    const isSelected = selectedAnswer === key;
-                    const isCorrect = currentQuestion.a === key;
-                    const isWrong = isSelected && !isCorrect;
+                    const isCorrect = Boolean(selectedAnswer) && currentQuestion.a === key;
+                    const isWrong = selectedAnswer === key && !isCorrect;
 
                     return (
                       <button
@@ -2617,7 +2822,7 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
                         type="button"
                         className={[
                           "chq-option",
-                          selectedAnswer && isCorrect ? "chq-option--correct" : "",
+                          isCorrect ? "chq-option--correct" : "",
                           isWrong ? "chq-option--wrong" : "",
                         ]
                           .filter(Boolean)
@@ -2626,39 +2831,69 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
                         disabled={Boolean(selectedAnswer)}
                       >
                         <span>{value}</span>
+                        {(isCorrect || isWrong) && (
+                          <span className="chq-option-mark" aria-hidden="true">
+                            {isCorrect ? "✓" : "✗"}
+                          </span>
+                        )}
                       </button>
                     );
                   },
                 )}
               </div>
 
-              {selectedAnswer && (
-                <div className="chq-tip">
-                  <strong>{ui.insiderTip}:</strong> {currentQuestion.tip}
-                </div>
-              )}
+              <div aria-live="polite">
+                {selectedAnswer && (
+                  <div className="chq-tip">
+                    {tipImage && (
+                      <img src={tipImage} alt="" width={112} height={84} decoding="async" />
+                    )}
+                    <div>
+                      <strong
+                        className={
+                          isAnswerCorrect
+                            ? "chq-verdict chq-verdict--correct"
+                            : "chq-verdict chq-verdict--wrong"
+                        }
+                      >
+                        {isAnswerCorrect ? extraUi.correct : extraUi.wrong}
+                      </strong>{" "}
+                      {currentQuestion.tip}
+                    </div>
+                  </div>
+                )}
+              </div>
             </section>
 
-            <div className="chq-nav-buttons">
-              {currentIdx > 0 && (
-                <button type="button" className="chq-btn-outline" onClick={handleBack}>
-                  {ui.back}
-                </button>
-              )}
+            {(currentIdx > 0 || selectedAnswer) && (
+              <div className="chq-nav-buttons" ref={navRef}>
+                {currentIdx > 0 && (
+                  <button type="button" className="chq-btn-outline" onClick={handleBack}>
+                    {ui.back}
+                  </button>
+                )}
 
-              {selectedAnswer && (
-                <button type="button" className="chq-btn-bronze" onClick={handleNext}>
-                  {ui.next}
-                </button>
-              )}
-            </div>
+                {selectedAnswer && (
+                  <button
+                    type="button"
+                    ref={nextRef}
+                    className="chq-btn-bronze"
+                    onClick={handleNext}
+                  >
+                    {isLastQuestion ? extraUi.seeResult : ui.next}
+                  </button>
+                )}
+              </div>
+            )}
           </>
         )}
 
         {showResult && isMiniQuest && (
           <section className="chq-result-card">
             <div className="chq-result-header">
-              <h2>{ui.miniComplete}</h2>
+              <h2 ref={headingRef} tabIndex={-1}>
+                {ui.miniComplete}
+              </h2>
               <div className="chq-score-badge">
                 {score}/{currentQuestions.length}
               </div>
@@ -2678,15 +2913,54 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
         {showResult && !isMiniQuest && (
           <section className="chq-result-card">
             <div className="chq-result-header">
-              <h2>{ui.resultTitle}</h2>
+              <h2 ref={headingRef} tabIndex={-1}>
+                {isInsider ? ui.resultTitle : extraUi.resultTitleLow}
+              </h2>
               <div className="chq-score-badge">
-                {mainQuizScore}/{quizData.main.length}
+                {score}/{quizData.main.length}
               </div>
-              <p>{mainQuizScore >= 7 ? ui.resultHigh : ui.resultLow}</p>
+              <p>{isInsider ? ui.resultHigh : ui.resultLow}</p>
             </div>
 
+            <div className="chq-promo-box">
+              <span className="chq-promo-label">{ui.discountLabel}</span>
+              <div className="chq-code">{DISCOUNT_CODE}</div>
+              <div className="chq-promo-actions">
+                <button type="button" className="chq-btn-outline" onClick={handleCopy}>
+                  <span aria-live="polite">{copied ? extraUi.copied : extraUi.copy}</span>
+                </button>
+                <a href={bookingHrefByLocale[currentLocale]} className="chq-btn-bronze-main">
+                  {ui.bookWithDiscount}
+                </a>
+              </div>
+            </div>
+
+            <div className="chq-mini-quests-section">
+              <h3>{ui.miniTitle}</h3>
+              <div className="chq-mini-quest-grid">
+                {(["beaches", "villages", "sights"] as const).map((type) => (
+                  <button
+                    key={type}
+                    type="button"
+                    className="chq-quest-card"
+                    onClick={() => startQuest(type)}
+                  >
+                    {ui[type]}
+                  </button>
+                ))}
+              </div>
+              <button
+                type="button"
+                className="chq-btn-link"
+                onClick={() => startQuest("main")}
+              >
+                {extraUi.playAgain}
+              </button>
+            </div>
+
+            <hr className="chq-divider" />
+
             <div className="chq-house-intro">
-              <hr className="chq-divider" />
               <h3>{ui.whyChoose}</h3>
               <p className="chq-house-bio">{ui.houseBio}</p>
 
@@ -2703,46 +2977,6 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
                   <span className="chq-usp-icon">🌳</span>
                   <span className="chq-usp-text">{ui.uspSerenity}</span>
                 </div>
-              </div>
-            </div>
-
-            <div className="chq-promo-box">
-              <span className="chq-promo-label">{ui.discountLabel}</span>
-              <div className="chq-code">{finalCode}</div>
-              <a
-                href={bookingHrefByLocale[currentLocale]}
-                className="chq-btn-bronze-main"
-              >
-                {ui.bookWithDiscount}
-              </a>
-            </div>
-
-            <hr className="chq-divider" />
-
-            <div className="chq-mini-quests-section">
-              <h3>{ui.miniTitle}</h3>
-              <div className="chq-mini-quest-grid">
-                <button
-                  type="button"
-                  className="chq-quest-card"
-                  onClick={() => startQuest("beaches")}
-                >
-                  {ui.beaches}
-                </button>
-                <button
-                  type="button"
-                  className="chq-quest-card"
-                  onClick={() => startQuest("villages")}
-                >
-                  {ui.villages}
-                </button>
-                <button
-                  type="button"
-                  className="chq-quest-card"
-                  onClick={() => startQuest("sights")}
-                >
-                  {ui.sights}
-                </button>
               </div>
             </div>
           </section>

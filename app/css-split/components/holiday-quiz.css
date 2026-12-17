@@ -13,6 +13,7 @@
   --chq-dark: #2c241e;
   --chq-success: #2f6f4e;
   --chq-error: #a52a2a;
+  scroll-margin-top: 92px;
   max-width: 880px;
   margin: 0 auto;
   padding: 40px;
@@ -42,6 +43,8 @@
   margin: 0 0 10px;
   color: var(--chq-dark);
   font-size: clamp(28px, 4vw, 46px);
+  font-weight: 800;
+  letter-spacing: -0.02em;
   line-height: 1.05;
 }
 
@@ -53,7 +56,17 @@
   line-height: 1.7;
 }
 
+.chq-header--compact h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0;
+}
+
 .chq-progress-container { margin-top: 24px; }
+
+.chq-header--compact .chq-progress-container { margin-top: 12px; }
+
+.chq-container h2:focus { outline: none; }
 
 .chq-stats {
   display: flex;
@@ -88,6 +101,7 @@
   margin: 0 0 18px;
   color: var(--chq-dark);
   font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
   line-height: 1.25;
   text-align: center;
 }
@@ -101,10 +115,11 @@
   display: flex;
   width: 100%;
   align-items: center;
-  justify-content: flex-start;
-  padding: 18px;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
   background: #fff;
-  border: 2px solid #eee;
+  border: 2px solid #d8c7b4;
   border-radius: 15px;
   color: var(--chq-dark);
   cursor: pointer;
@@ -121,6 +136,19 @@
 
 .chq-option:disabled { cursor: default; }
 
+.chq-option-mark {
+  flex: none;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.chq-option--correct .chq-option-mark,
+.chq-verdict--correct { color: var(--chq-success); }
+
+.chq-option--wrong .chq-option-mark,
+.chq-verdict--wrong { color: var(--chq-error); }
+
 .chq-option--correct {
   border-color: var(--chq-success) !important;
   background: #f0f7f3 !important;
@@ -132,8 +160,11 @@
 }
 
 .chq-tip {
-  margin-top: 20px;
-  padding: 18px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 14px;
   background: #fff;
   border-left: 4px solid var(--chq-gold);
   border-radius: 10px;
@@ -143,13 +174,21 @@
   animation: chqFadeIn 0.25s ease;
 }
 
+.chq-tip img {
+  flex: none;
+  width: 112px;
+  height: 84px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
 .chq-nav-buttons {
   display: flex;
-  min-height: 58px;
+  scroll-margin-bottom: 16px;
   align-items: center;
   justify-content: center;
   gap: 12px;
-  margin-top: 25px;
+  margin-top: 20px;
 }
 
 .chq-btn-outline,
@@ -188,12 +227,12 @@
 .chq-btn-bronze:hover,
 .chq-btn-bronze-main:hover {
   transform: translateY(-1px);
-  background: var(--chq-gold);
+  background: #6f4926;
 }
 
 .chq-btn-bronze-main {
   padding: 16px 28px;
-  background: linear-gradient(135deg, var(--chq-bronze), var(--chq-gold));
+  background: var(--chq-bronze);
   color: #fff;
   border: 0;
 }
@@ -208,6 +247,7 @@
   margin: 0;
   color: var(--chq-dark);
   font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
 }
 
 .chq-result-header p {
@@ -240,6 +280,7 @@
   margin: 0 0 10px;
   color: var(--chq-dark);
   font-size: 24px;
+  font-weight: 700;
 }
 
 .chq-house-bio {
@@ -306,6 +347,29 @@
   letter-spacing: 5px;
 }
 
+.chq-promo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.chq-promo-actions .chq-btn-outline { flex: 0 1 auto; }
+
+.chq-btn-link {
+  min-height: 44px;
+  margin-top: 14px;
+  padding: 0 16px;
+  background: none;
+  border: 0;
+  color: var(--chq-bronze);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .chq-mini-quests-section { text-align: center; }
 
 .chq-mini-quest-grid {
@@ -355,15 +419,37 @@
     border-radius: 20px;
   }
 
-  .chq-nav-buttons {
-    flex-direction: column;
+  .chq-question-card { margin-top: 20px; }
+
+  .chq-options { gap: 10px; }
+
+  .chq-option { padding: 13px 16px; }
+
+  .chq-tip {
+    gap: 12px;
+    padding: 12px;
+    font-size: 14px;
+    line-height: 1.5;
   }
 
-  .chq-btn-outline,
-  .chq-btn-bronze {
-    width: 100%;
-    flex: unset;
+  .chq-tip img {
+    width: 80px;
+    height: 80px;
   }
+
+  .chq-nav-buttons { gap: 8px; }
+
+  .chq-nav-buttons .chq-btn-outline,
+  .chq-nav-buttons .chq-btn-bronze {
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  .chq-promo-box { padding: 22px 14px; }
+
+  .chq-promo-actions { flex-direction: column; }
+
+  .chq-usp-item { min-height: 0; }
 
   .chq-usp-grid,
   .chq-mini-quest-grid {
@@ -372,5 +458,13 @@
 
   .chq-code {
     letter-spacing: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chq-question-card,
+  .chq-tip,
+  .chq-result-card {
+    animation: none;
   }
 }
