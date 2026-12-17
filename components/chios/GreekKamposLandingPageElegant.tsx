@@ -322,7 +322,7 @@ export function GreekKamposLandingPageElegant({ data }: Props) {
                   <p className="mt-3 text-sm leading-6 text-[#77675b]">{room.description}</p>
                   <a
                     href={room.href}
-                    className="mt-4 inline-flex text-sm font-extrabold !text-[#6f5949]"
+                    className="mt-2 inline-flex min-h-11 items-center text-sm font-extrabold !text-[#6f5949]"
                   >
                     Δείτε λεπτομέρειες&nbsp; →
                   </a>

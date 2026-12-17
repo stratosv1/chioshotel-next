@@ -94,7 +94,7 @@ function LanguagePills({ pathname, onNavigate }: { pathname: string; onNavigate?
           aria-current={label === "PL" ? "page" : undefined}
           title={label === "PL" ? "Polski" : label}
           onClick={onNavigate}
-          className={`flex h-8 min-w-9 shrink-0 items-center justify-center rounded-full px-2 text-[11px] font-black uppercase tracking-[0.08em] transition ${label === "PL" ? "bg-[#fff4df] text-amber-900 shadow-sm ring-1 ring-amber-800/20" : "text-stone-700 hover:bg-amber-50 hover:text-amber-900"}`}
+          className={`flex h-10 min-w-10 shrink-0 items-center justify-center rounded-full px-2 text-[11px] font-black uppercase tracking-[0.08em] transition ${label === "PL" ? "bg-[#fff4df] text-amber-900 shadow-sm ring-1 ring-amber-800/20" : "text-stone-700 hover:bg-amber-50 hover:text-amber-900"}`}
         >
           {label}
         </Link>

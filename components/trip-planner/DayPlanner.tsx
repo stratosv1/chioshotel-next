@@ -197,7 +197,7 @@ function BrandBar() {
           href={`https://wa.me/${WHATSAPP}`}
           target="_blank"
           rel="noreferrer"
-          className="rounded-full border border-[#cfe0cf] bg-[#f3f9f1] px-3 py-1.5 text-[12px] font-bold text-[#3f6b47]"
+          className="inline-flex min-h-10 items-center rounded-full border border-[#cfe0cf] bg-[#f3f9f1] px-3 py-1.5 text-[12px] font-bold text-[#3f6b47]"
           onClick={() => emit("planner_whatsapp", { place: "header" })}
         >
           WhatsApp

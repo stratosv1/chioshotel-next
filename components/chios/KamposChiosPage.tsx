@@ -413,7 +413,7 @@ function GreekKamposLanding({ data }: KamposChiosPageProps) {
                   </p>
                   <a
                     href={room.href}
-                    className="mt-4 inline-flex !text-amber-300 text-sm font-extrabold"
+                    className="mt-2 inline-flex min-h-11 items-center !text-amber-300 text-sm font-extrabold"
                   >
                     Δείτε λεπτομέρειες&nbsp; →
                   </a>

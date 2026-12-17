@@ -334,9 +334,9 @@ export function WelcomePage({ data }: { data: WelcomePageCopy }) {
           <div className="mt-4 md:mt-5"><GuideButton href={marmaladeHref} variant="green" external>{data.sections.marmalade.button}</GuideButton></div>
           <Highlight>
             <p>{data.sections.marmalade.localProducts}</p>
-            <div className="mt-3 flex flex-col gap-2">
-              <a href="https://myrovoloschios.gr/" target="_blank" rel="noopener noreferrer" className="font-black !text-slate-800 underline">Myrovolos Chios</a>
-              <a href="https://www.myrovolosorganics.gr/" target="_blank" rel="noopener noreferrer" className="font-black !text-slate-800 underline">Myrovolos Organics</a>
+            <div className="mt-1 flex flex-col">
+              <a href="https://myrovoloschios.gr/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-black !text-slate-800 underline">Myrovolos Chios</a>
+              <a href="https://www.myrovolosorganics.gr/" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-black !text-slate-800 underline">Myrovolos Organics</a>
             </div>
           </Highlight>
         </Section>

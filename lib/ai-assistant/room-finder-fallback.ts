@@ -152,8 +152,15 @@ function extractStayDestination(text: string, context: RoomFinderConversationCon
 // JavaScript's \b only treats ASCII letters as word characters, so a \b after
 // a Greek month name ("13 Αυγούστου" at the end of a message) never matches.
 // These Unicode-aware boundaries work for every script.
-const WORD_START = "(?<![\\p{L}\\p{N}])";
+// No lookbehind here: Safari before iOS 16.4 cannot parse it and the whole
+// Room Finder would fail to load. WORD_START therefore consumes the character
+// before the word; wordIndex() gives the position of the word itself.
+const WORD_START = "(?:^|[^\\p{L}\\p{N}])";
 const WORD_END = "(?![\\p{L}\\p{N}])";
+
+function wordIndex(match: RegExpMatchArray) {
+  return (match.index ?? 0) + Math.max(0, match[0].search(/[\p{L}\p{N}]/u));
+}
 
 type FoundDate = { value: string; index: number; explicitYear?: boolean };
 
@@ -174,10 +181,11 @@ function extractNamedDates(text: string, today: string) {
     const checkin = isoFromParts(firstDay, month, year);
     const checkout = isoFromParts(secondDay, month, year);
     if (checkin && checkout) {
-      const index = match.index ?? 0;
+      const index = wordIndex(match);
+      const end = (match.index ?? 0) + match[0].length;
       const explicitYear = Boolean(match[4]);
-      values.push({ value: checkin, index, explicitYear }, { value: checkout, index: index + match[0].length - 1, explicitYear });
-      occupied.push([index, index + match[0].length]);
+      values.push({ value: checkin, index, explicitYear }, { value: checkout, index: end - 1, explicitYear });
+      occupied.push([index, end]);
     }
   }
 
@@ -186,7 +194,7 @@ function extractNamedDates(text: string, today: string) {
     "giu",
   );
   for (const match of normalized.matchAll(singlePattern)) {
-    const index = match.index ?? 0;
+    const index = wordIndex(match);
     if (occupied.some(([start, end]) => index >= start && index < end)) continue;
     const day = Number(match[1]);
     const month = MONTH_ALIASES[match[2]];
@@ -214,7 +222,7 @@ function extractMonthFirstDates(text: string, today: string) {
     const day = Number(match[2]);
     const year = normalizeYear(match[3], day, month, today);
     const value = isoFromParts(day, month, year);
-    if (value) values.push({ value, index: match.index ?? 0, explicitYear: Boolean(match[3]) });
+    if (value) values.push({ value, index: wordIndex(match), explicitYear: Boolean(match[3]) });
   }
   return values;
 }
@@ -500,7 +508,7 @@ export function plainDateAnswerCommand(
   if (!text || text.length > 80) return null;
 
   const leftover = normalizeText(text)
-    .replace(new RegExp(`${WORD_START}(?:${MONTH_PATTERN})${WORD_END}`, "gu"), " ")
+    .replace(new RegExp(`${WORD_START}(?:${MONTH_PATTERN})${WORD_END}`, "gu"), match => `${match.slice(0, match.search(/[\p{L}\p{N}]/u))} `)
     .replace(/[\d\s\/.,\-–—:'’()]+/gu, " ")
     .split(/\s+/)
     .filter(word => word && !DATE_ANSWER_FILLERS.has(word));

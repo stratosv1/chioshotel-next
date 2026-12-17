@@ -485,7 +485,7 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
               type="button"
               key={room.roomNumber}
               onClick={() => showRoom(room.roomNumber)}
-              className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${activeRoom === room.roomNumber ? "border-[#6e5f50] bg-[#6e5f50] text-white" : selectedRooms.includes(room.roomNumber) ? "border-[#8b765f] bg-[#f2ece4] text-[#4f4336]" : "border-[#d4c8ba] bg-white text-[#5d5144]"}`}
+              className={`min-h-10 shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${activeRoom === room.roomNumber ? "border-[#6e5f50] bg-[#6e5f50] text-white" : selectedRooms.includes(room.roomNumber) ? "border-[#8b765f] bg-[#f2ece4] text-[#4f4336]" : "border-[#d4c8ba] bg-white text-[#5d5144]"}`}
             >
               {roomName(room, copy)}
             </button>

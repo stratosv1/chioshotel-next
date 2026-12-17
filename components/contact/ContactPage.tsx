@@ -167,6 +167,12 @@ export function ContactPage({ data }: ContactPageProps) {
   }
 
   function handleCheckin(value: string) {
+    // The iOS date picker has a "Reset" button that sends an empty value.
+    if (!value) {
+      updateLead("checkin", "");
+      return;
+    }
+
     const nextDay = new Date(value);
     nextDay.setDate(nextDay.getDate() + 1);
     const minCheckout = nextDay.toISOString().split("T")[0];

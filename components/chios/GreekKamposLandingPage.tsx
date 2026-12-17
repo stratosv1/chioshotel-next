@@ -303,7 +303,7 @@ export function GreekKamposLandingPage({ data }: Props) {
                     ))}
                   </ul>
                   <p className="mt-3 text-sm leading-6 text-[#eaded3]">{room.description}</p>
-                  <a href={room.href} className="mt-4 inline-flex text-sm font-extrabold !text-[#f2d7be]">
+                  <a href={room.href} className="mt-2 inline-flex min-h-11 items-center text-sm font-extrabold !text-[#f2d7be]">
                     Δείτε λεπτομέρειες&nbsp; →
                   </a>
                 </div>
