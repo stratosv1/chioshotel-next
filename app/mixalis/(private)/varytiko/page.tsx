@@ -7,6 +7,7 @@ import { Note } from "@/components/mixalis/omali/shared";
 import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
 import { BookTheory } from "@/components/mixalis/varytiko/BookTheory";
+import { Stories } from "@/components/mixalis/varytiko/stories/Stories";
 import { VarytikoAnimationsClient } from "@/components/mixalis/varytiko/VarytikoAnimationsClient";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { DrillsClient, PagidesClient, ProblemCasesClient, TestsClient, TheoryCasesClient, VideoNotesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
@@ -232,6 +233,7 @@ const PLAN = [
 ];
 
 const STEPS = [
+  { n: "★", id: "istories", label: "Οι 6 ιστορίες" },
   { n: 1, id: "theoria", label: "Θεωρία" },
   { n: "1α", id: "vivlio", label: "Θεωρία βιβλίου" },
   { n: "↻", id: "typologio", label: "Τυπολόγιο" },
@@ -341,6 +343,20 @@ export default function VarytikoPage() {
             ))}
           </div>
         </nav>
+
+        <section id="istories" data-study-lesson="varytiko" data-study-id="istories" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white px-4 py-6 shadow-sm sm:px-8 sm:py-8">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Ξεκίνα από εδώ</p>
+          <h2 className="mt-1 text-2xl font-semibold tracking-tight sm:text-4xl">Οι 6 ιστορίες του βαρυτικού πεδίου</h2>
+          <p className="mt-2 max-w-3xl text-[16px] leading-7 text-[#5c534c]">
+            Όλο το κεφάλαιο είναι 6 ιστορίες. Σε κάθε ιστορία ένα σώμα κάνει κάτι (απομακρύνεται, εκτοξεύεται, πέφτει, γίνεται δορυφόρος…) και εμείς το
+            παρακολουθούμε στιγμή προς στιγμή: πού είναι, πόσο γρήγορα πάει, πόση κινητική (K), δυναμική (U) και ολική (E) ενέργεια έχει, και <b>γιατί</b>. Όλες οι 45
+            περιπτώσεις ασκήσεων πιο κάτω είναι κομμάτια από αυτές τις ιστορίες.
+          </p>
+          <div className="mt-5">
+            <Stories />
+          </div>
+          <StudyMark lesson="varytiko" id="istories" title="Οι 6 ιστορίες" path="/mixalis/varytiko" className="mt-5" />
+        </section>
 
         <PartTitle n={1} id="theoria" title="Θεωρία" text="Πρώτα η θεωρία του βιβλίου ερώτηση προς ερώτηση, μετά οι διαφάνειες με κίνηση και το τυπολόγιο. Κάθε κουτάκι του τυπολογίου έχει δικό του κινούμενο σχέδιο με λυμένο παράδειγμα." />
 

@@ -121,6 +121,7 @@ const SUBJECTS: Subject[] = [
         study: "varytiko",
         pdf: "/mixalis/varytiko-typologio-A4.pdf",
         links: [
+          { label: "★ Οι 6 ιστορίες", href: "/mixalis/varytiko#istories" },
           { label: "1. Θεωρία", href: "/mixalis/varytiko#theoria" },
           { label: "Θεωρία βιβλίου", href: "/mixalis/varytiko#vivlio" },
           { label: "2. Ασκήσεις", href: "/mixalis/varytiko#askiseis" },
