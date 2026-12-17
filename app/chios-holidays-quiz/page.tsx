@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import { ChiosHolidayQuizPage } from "@/components/chios/ChiosHolidayQuizPage";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { buildChiosQuizSchema } from "@/content/chios-quiz-schema";
+import { buildChiosQuizSchema, getChiosQuizSchemaPage } from "@/content/chios-quiz-schema";
 import { buildPageMetadata } from "@/lib/seo";
 
+const page = getChiosQuizSchemaPage("en");
+
 export const metadata: Metadata = buildPageMetadata({
-  path: "/chios-holidays-quiz/",
-  title: "Chios Holiday Quiz | Voulamandis House",
-  description:
-    "Take the Chios Holiday Quiz by Voulamandis House, discover hidden island secrets and get a special discount code for your stay.",
+  path: page.path,
+  title: page.title,
+  description: page.description,
   image: "/images/voulamandis-house-og.jpg",
 });
 

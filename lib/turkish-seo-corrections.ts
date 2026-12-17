@@ -119,14 +119,6 @@ const turkishPageSeoCorrections = new Map<string, SeoCorrection>([
         "Kambos’ta konaklayın; Mavra Volia, Komi, Agia Fotia, Vroulidia, Salagona ve Kato Fana için yerel bir plaj rotası planlayın.",
     },
   ],
-  [
-    "/tr/sakiz-adasi-tatil-testi/",
-    {
-      title: "Sakız Adası tatil testi | Size uygun rotayı bulun",
-      description:
-        "Sakız Adası tatil testini yapın; size uygun plajları, köyleri ve deneyimleri keşfedin ve konaklamanız için özel indirim kodu alın.",
-    },
-  ],
 ]);
 
 const turkishRoomCorrections = new Map<string, DetailCorrection>([

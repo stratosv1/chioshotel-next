@@ -29,63 +29,63 @@ export const chiosQuizSchemaPages: Record<ChiosQuizLocale, ChiosQuizSchemaPage> 
   en: {
     locale: "en",
     path: "/chios-holidays-quiz/",
-    title: "Chios Holiday Quiz | Voulamandis House",
+    title: "Chios Quiz: How Well Do You Know the Island? Get 10% Off",
     description:
-      "Take the Chios Holiday Quiz by Voulamandis House, discover hidden island secrets and get a special discount code for your stay.",
+      "10 questions on Chios beaches, villages and island secrets. Play for free and get an instant 10% discount code for your stay in Kambos.",
     homeLabel: "Home",
     breadcrumbLabel: "Chios Holiday Quiz",
   },
   el: {
     locale: "el",
     path: "/el/diakopes-sti-chio-quiz/",
-    title: "Quiz Διακοπών στη Χίο 2026",
+    title: "Quiz Χίου: Πόσο καλά ξέρεις το νησί; Κέρδισε 10%",
     description:
-      "Κάντε το quiz διακοπών στη Χίο, ανακαλύψτε ποια εμπειρία σας ταιριάζει και πάρτε ειδικό κωδικό έκπτωσης για τη διαμονή σας.",
+      "10 ερωτήσεις για παραλίες, χωριά και μυστικά της Χίου. Παίξε δωρεάν και πάρε αμέσως κωδικό έκπτωσης 10% για τη διαμονή σου στον Κάμπο.",
     homeLabel: "Αρχική",
     breadcrumbLabel: "Quiz Διακοπών στη Χίο",
   },
   de: {
     locale: "de",
     path: "/de/chios-urlaubsquiz/",
-    title: "Chios Urlaubsquiz 2026",
+    title: "Chios-Quiz: Wie gut kennen Sie die Insel? 10 % Rabatt",
     description:
-      "Machen Sie das Chios Urlaubsquiz, entdecken Sie, welches Erlebnis zu Ihnen passt, und erhalten Sie einen speziellen Rabattcode für Ihren Aufenthalt.",
+      "10 Fragen zu Stränden, Dörfern und Geheimnissen von Chios. Kostenlos spielen und sofort 10 % Rabatt für Ihren Aufenthalt in Kambos erhalten.",
     homeLabel: "Startseite",
     breadcrumbLabel: "Chios Urlaubsquiz",
   },
   fr: {
     locale: "fr",
     path: "/fr/quiz-vacances-a-chios/",
-    title: "Quiz vacances à Chios 2026",
+    title: "Quiz Chios : connaissez-vous vraiment l’île ? −10 %",
     description:
-      "Faites le quiz vacances à Chios, découvrez l’expérience qui vous correspond et obtenez un code de réduction spécial pour votre séjour.",
+      "10 questions sur les plages, les villages et les secrets de Chios. Jouez gratuitement et recevez aussitôt un code de 10 % pour votre séjour à Kambos.",
     homeLabel: "Accueil",
     breadcrumbLabel: "Quiz vacances à Chios",
   },
   it: {
     locale: "it",
     path: "/it/quiz-vacanze-a-chios/",
-    title: "Quiz vacanze a Chios 2026",
+    title: "Quiz su Chios: quanto conosci l’isola? 10% di sconto",
     description:
-      "Fai il quiz vacanze a Chios, scopri quale esperienza fa per te e ottieni un codice sconto speciale per il tuo soggiorno.",
+      "10 domande su spiagge, villaggi e segreti di Chios. Gioca gratis e ricevi subito un codice sconto del 10% per il tuo soggiorno a Kambos.",
     homeLabel: "Home",
     breadcrumbLabel: "Quiz vacanze a Chios",
   },
   es: {
     locale: "es",
     path: "/es/quiz-vacaciones-en-quios/",
-    title: "Quiz de vacaciones en Chios 2026",
+    title: "Quiz de Chios: ¿cuánto conoces la isla? Gana un 10 %",
     description:
-      "Haz el quiz de vacaciones en Chios, descubre qué experiencia encaja contigo y consigue un código de descuento especial para tu estancia.",
+      "10 preguntas sobre playas, pueblos y secretos de Chios. Juega gratis y consigue al instante un código del 10 % para tu estancia en Kambos.",
     homeLabel: "Inicio",
     breadcrumbLabel: "Quiz de vacaciones en Chios",
   },
   tr: {
     locale: "tr",
     path: "/tr/sakiz-adasi-tatil-testi/",
-    title: "Sakız Adası tatil testi 2026",
+    title: "Sakız Adası testi: Adayı ne kadar tanıyorsunuz? %10",
     description:
-      "Sakız Adası tatil testini yapın, size en uygun deneyimi keşfedin ve konaklamanız için özel indirim kodu alın.",
+      "Sakız Adası’nın plajları, köyleri ve sırları hakkında 10 soru. Ücretsiz oynayın, Kambos’taki konaklamanız için hemen %10 indirim kodu alın.",
     homeLabel: "Ana sayfa",
     breadcrumbLabel: "Sakız Adası tatil testi",
   },

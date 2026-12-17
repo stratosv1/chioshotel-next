@@ -475,7 +475,7 @@ const quizDataByLocale = {
           "b": "Lagada.",
           "c": "Pityos."
         },
-        "tip": "Pityos is an old mountain village with a special history."
+        "tip": "The Makelos plane tree, about 800 years old, is considered the largest on Chios."
       },
       {
         "q": "Which village is home to great sailors and shipowners?",
@@ -796,7 +796,7 @@ const quizDataByLocale = {
           "b": "Στη Λαγκάδα.",
           "c": "Στο Πιτυός."
         },
-        "tip": "Το Πιτυός είναι παλιός ορεινός οικισμός με ιδιαίτερη ιστορία."
+        "tip": "Ο πλάτανος του Μάκελου, περίπου 800 ετών, θεωρείται ο μεγαλύτερος της Χίου."
       },
       {
         "q": "Ποιο χωριό είναι πατρίδα σπουδαίων ναυτικών και εφοπλιστών;",
@@ -1117,7 +1117,7 @@ const quizDataByLocale = {
           "b": "Lagada.",
           "c": "Pityos."
         },
-        "tip": "Pityos ist ein altes Bergdorf mit besonderer Geschichte."
+        "tip": "Die Platane von Makelos ist rund 800 Jahre alt und gilt als die größte auf Chios."
       },
       {
         "q": "Welches Dorf ist die Heimat großer Seeleute und Reeder?",
@@ -1438,7 +1438,7 @@ const quizDataByLocale = {
           "b": "Lagada.",
           "c": "Pityos."
         },
-        "tip": "Pityos è un antico villaggio di montagna con una storia particolare."
+        "tip": "Il platano di Makelos, di circa 800 anni, è considerato il più grande di Chios."
       },
       {
         "q": "Quale villaggio è patria di grandi marinai e armatori?",
@@ -1759,7 +1759,7 @@ const quizDataByLocale = {
           "b": "Lagada.",
           "c": "Pityos."
         },
-        "tip": "Pityos es un antiguo pueblo de montaña con una historia especial."
+        "tip": "El plátano de Makelos, de unos 800 años, está considerado el más grande de Chios."
       },
       {
         "q": "¿Qué pueblo es hogar de grandes marineros y armadores?",
@@ -2080,7 +2080,7 @@ const quizDataByLocale = {
           "b": "Lagada.",
           "c": "Pityos."
         },
-        "tip": "Pityos özel bir tarihe sahip eski bir dağ köyüdür."
+        "tip": "Yaklaşık 800 yaşındaki Makelos çınarı, Sakız Adası’nın en büyük çınarı sayılır."
       },
       {
         "q": "Hangi köy büyük denizcilerin ve armatörlerin memleketidir?",
@@ -2401,7 +2401,7 @@ const quizDataByLocale = {
           "b": "Lagada.",
           "c": "Pityos."
         },
-        "tip": "Pityos est un ancien village de montagne avec une histoire particulière."
+        "tip": "Le platane de Makelos, vieux d’environ 800 ans, est considéré comme le plus grand de Chios."
       },
       {
         "q": "Quel village est la patrie de grands marins et armateurs ?",

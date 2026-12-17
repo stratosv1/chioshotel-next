@@ -207,14 +207,6 @@ export const seoSnippetOverrides = new Map<string, SeoSnippetOverride>([
     },
   ],
   [
-    "/el/diakopes-sti-chio-quiz/",
-    {
-      title: "Quiz διακοπών στη Χίο | Βρες την ιδανική εμπειρία",
-      description:
-        "Κάντε το quiz, ανακαλύψτε ποιες παραλίες, χωριά και εμπειρίες της Χίου σας ταιριάζουν και λάβετε κωδικό για τη διαμονή σας.",
-    },
-  ],
-  [
     "/el/geuseis-tis-xiou/",
     {
       title: "Γεύσεις της Χίου | Μαστίχα, προϊόντα & τοπικό φαγητό",

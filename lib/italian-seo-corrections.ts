@@ -30,7 +30,6 @@ const pageSeo = new Map<string, SeoCorrection>([
   ["/it/guerra-dei-razzi-chios/", { title: "Guerra dei razzi di Chios | Pasqua a Vrontados", description: "Scopri il Rouketopolemos, la celebre tradizione pasquale di Vrontados, con informazioni sul significato dell’evento e sulla visita in sicurezza." }],
   ["/it/orchidee-di-chios/", { title: "Orchidee di Chios | Specie, stagione e luoghi", description: "Scopri le orchidee selvatiche e i fiori primaverili di Chios, il periodo migliore e le zone botaniche tra Kato Fana, Amani e Mastichochoria." }],
   ["/it/chios/kampos-chios/", { title: "Kambos di Chios | Dimore storiche e agrumeti", description: "Scopri Kambos, la storica zona di Chios con dimore in pietra, agrumeti e strade tranquille, vicina alla città e all’aeroporto." }],
-  ["/it/quiz-vacanze-a-chios/", { title: "Quiz vacanze a Chios | Trova l’esperienza ideale", description: "Fai il quiz di viaggio, scopri quali spiagge, villaggi ed esperienze di Chios si adattano al tuo stile e ottieni un codice sconto per il soggiorno." }],
   ["/it/esplora-chios/", { title: "Esplora Chios | Spiagge, villaggi e itinerari", description: "Organizza il viaggio a Chios con idee per spiagge, villaggi medievali, musei, gastronomia, natura e itinerari giornalieri da Kambos." }],
   ["/it/alloggio-chios/", { title: "Alloggio a Chios | Camere e appartamenti a Kambos", description: "Scopri camere e appartamenti a gestione familiare nella storica zona di Kambos, una base tranquilla vicino alla città, all’aeroporto e alle spiagge." }],
 ]);
