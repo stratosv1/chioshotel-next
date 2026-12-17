@@ -52,11 +52,11 @@ function ReviewLink({ r }: { r?: Review }) {
 
 const STORAGE_KEY = "mixalis-varytiko-tests-v1";
 const LETTERS = ["α", "β", "γ", "δ"];
-const B_POINTS = 12.5; // κάθε ερώτηση του Θέματος Β (εύκολα τεστ)
+const B_POINTS = [8, 8, 9]; // μονάδες κάθε ερώτησης του Θέματος Β (εύκολα τεστ), σύνολο 25
 const D_POINTS = 25; // όλο το Θέμα Δ
 /** Δομή Τράπεζας Θεμάτων (μέτρια και δύσκολα): 2.x = Α) επιλογή 4 + Β) αιτιολόγηση 8 ή 9, 4.x = 6, 6, 6, 7. */
-const BANK_CHOICE = 4;
-const BANK_JUSTIFY = [8, 9];
+const BANK_CHOICE = 3;
+const BANK_JUSTIFY = [5, 5, 6]; // + 3 της επιλογής = 8 + 8 + 9 = 25
 const bankPartMarks = (n: number) => (n === 4 ? [6, 6, 6, 7] : Array.from({ length: n }, (_, i) => (i === n - 1 ? 25 - Math.floor(25 / n) * (n - 1) : Math.floor(25 / n))));
 const SELF = [
   { v: 1, label: "Πλήρης" },
@@ -115,11 +115,11 @@ function grade(pct: number) {
 function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void; onSaved: (r: Results) => void }) {
   const total = test.minutes * 60;
   const [left, setLeft] = useState(total);
-  const [choices, setChoices] = useState<(number | null)[]>([null, null]);
+  const [choices, setChoices] = useState<(number | null)[]>(() => test.theory.map(() => null));
   const [inputs, setInputs] = useState<string[]>(test.problem.parts.map(() => ""));
   const bank = test.level !== "easy";
-  const [justif, setJustif] = useState<string[]>(["", ""]);
-  const [self, setSelf] = useState<(number | null)[]>([null, null]);
+  const [justif, setJustif] = useState<string[]>(() => test.theory.map(() => ""));
+  const [self, setSelf] = useState<(number | null)[]>(() => test.theory.map(() => null));
   const partMarks = bankPartMarks(test.problem.parts.length);
   const [done, setDone] = useState(false);
   const startRef = useRef(Date.now());
@@ -149,7 +149,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
 
   const bScore = bank
     ? test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? BANK_CHOICE + (self[i] ?? 0) * BANK_JUSTIFY[i] : 0), 0)
-    : test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? B_POINTS : 0), 0);
+    : test.theory.reduce((s, q, i) => s + (choices[i] === q.correct ? B_POINTS[i] ?? 0 : 0), 0);
   const perPart = D_POINTS / test.problem.parts.length;
   const dScore = test.problem.parts.reduce((s, _, i) => s + (partOk(i) ? (bank ? partMarks[i] : perPart) : 0), 0);
   const score = Math.round((bScore + dScore) * 10) / 10;
@@ -334,7 +334,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
         </section>
       ) : (
       <section className="rounded-3xl border border-black/10 bg-white p-4 sm:p-6">
-        <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Β · ερωτήσεις θεωρίας ({B_POINTS} μονάδες η καθεμία)</h3>
+        <h3 className="text-lg font-bold text-[#1c2433]">Θέμα Β · 3 ερωτήσεις θεωρίας (8 + 8 + 9 μονάδες)</h3>
         <ol className="mt-3 space-y-4">
           {test.theory.map((q, qi) => {
             const picked = choices[qi];
@@ -487,8 +487,8 @@ export function Tests() {
     <div className="space-y-4">
       <div className="rounded-2xl border border-black/10 bg-[#fbf8f3] p-4 text-sm leading-6 text-[#3d4452]">
         <p>
-          <b>Πώς δουλεύει:</b> κάθε τεστ είναι σαν μικρό διαγώνισμα: ένα θέμα θεωρίας (2 ερωτήσεις) και ένα πρόβλημα. Τα <b>μέτρια και τα δύσκολα</b> έχουν
-          ακριβώς τη δομή της Τράπεζας Θεμάτων: <b>ΘΕΜΑ 2</b> (2.1 και 2.2: Α) επιλογή, Β) αιτιολόγηση, μονάδες 4 + 8 και 4 + 9) και <b>ΘΕΜΑ 4</b> (4.1–4.4,
+          <b>Πώς δουλεύει:</b> κάθε τεστ είναι σαν μικρό διαγώνισμα: ένα θέμα θεωρίας (3 ερωτήσεις) και ένα πρόβλημα. Τα <b>μέτρια και τα δύσκολα</b> έχουν
+          τη δομή της Τράπεζας Θεμάτων: <b>ΘΕΜΑ 2</b> (2.1, 2.2 και 2.3: Α) επιλογή, Β) αιτιολόγηση, μονάδες 3 + 5, 3 + 5 και 3 + 6) και <b>ΘΕΜΑ 4</b> (4.1–4.4,
           μονάδες 6 + 6 + 6 + 7), σύνολο 50. Μόλις πατήσεις
           «Ξεκίνα», αρχίζει η αντίστροφη μέτρηση. Όταν τελειώσει ο χρόνος, το τεστ παραδίδεται μόνο του. Η βαθμολογία και η λύση βήμα-βήμα εμφανίζονται
           στο τέλος.
