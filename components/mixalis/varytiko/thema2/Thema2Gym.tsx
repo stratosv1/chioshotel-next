@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { makeQuestion, makeRng, type Question, type SkillId } from "./generators";
 import { STORAGE_KEY, applyResult, emptyProgress, nextTask, normalizeProgress, type Graded, type Progress, type Task } from "./engine";
 import { Figure } from "./Figure";
+import { render as renderMath } from "../MathText";
 
 // Θέμα 2 · Βαρυτικό πεδίο: απλή μορφή.
 // Μόνο η ερώτηση, οι επιλογές (Α), ο έλεγχος και η λύση εξηγημένη βήμα βήμα.
@@ -35,21 +36,9 @@ const IDEA: Record<SkillId, string> = {
     "Το σώμα ανεβαίνει ώσπου η ταχύτητά του να γίνει μηδέν. Γράφουμε διατήρηση ενέργειας από την επιφάνεια ως το ψηλότερο σημείο, με U = −G·M·m/r, γιατί σε μεγάλα ύψη το m·g·h δεν ισχύει.",
 };
 
-/** «υ_δ», «W_{Α→Β}», «r^{3/2}» → δείκτες και εκθέτες. */
+/** Κείμενο με τύπους: κλάσματα, ρίζες, δείκτες και εκθέτες (βλ. MathText). */
 export function Rich({ t }: { t: string }) {
-  const out: ReactNode[] = [];
-  const re = /_\{([^}]*)\}|_([^\s{])|\^\{([^}]*)\}/g;
-  let last = 0;
-  let m: RegExpExecArray | null;
-  let i = 0;
-  while ((m = re.exec(t))) {
-    if (m.index > last) out.push(t.slice(last, m.index));
-    if (m[3] !== undefined) out.push(<sup key={i++}>{m[3]}</sup>);
-    else out.push(<sub key={i++}>{m[1] ?? m[2]}</sub>);
-    last = re.lastIndex;
-  }
-  if (last < t.length) out.push(t.slice(last));
-  return <>{out}</>;
+  return <>{renderMath(t)}</>;
 }
 
 function readProgress(): Progress {

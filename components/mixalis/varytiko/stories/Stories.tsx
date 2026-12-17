@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { Rich } from "../thema2/Thema2Gym";
+import { MBlock } from "../MathText";
 import { STORIES, type Path, type Scene, type Story, type Vis } from "./data";
 
 /* ----------------------------- βοηθητικά ----------------------------- */
@@ -668,8 +669,8 @@ function StoryCard({ story }: { story: Story }) {
             </p>
           </div>
           <Block title="Τι γράφω στην άσκηση" color={story.color}>
-            <span className="inline-block rounded-xl bg-[#f6f2ec] px-3 py-1.5 font-semibold">
-              <Rich t={s.write} />
+            <span className="block rounded-xl bg-[#f6f2ec] px-3 py-2 text-[17px] font-semibold">
+              <MBlock t={s.write} />
             </span>
           </Block>
           {s.trap && (
