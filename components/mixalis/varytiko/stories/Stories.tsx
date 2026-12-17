@@ -23,6 +23,14 @@ function frac(x: number): string {
   return sign + a.toFixed(2).replace(".", ",");
 }
 
+/** 1 → «g₀», −1 → «−GM/R», 1/4 → «1/4·g₀». */
+function times(x: number, unit: string): string {
+  const f = frac(x);
+  if (f === "1") return unit;
+  if (f === "−1") return `−${unit}`;
+  return `${f}·${unit}`;
+}
+
 function num(x: number, digits = 2): string {
   return x.toFixed(digits).replace(".", ",").replace(/,?0+$/, "") || "0";
 }
@@ -280,8 +288,8 @@ function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; not
           rows={[
             ["θέση", inf ? "πολύ μακριά (∞)" : `r = ${num(r)}R`],
             ["ταχύτητα", `υ = ${inf ? (E > 0.001 ? `${num(Math.sqrt(E))}·υ_δ` : "0") : K < 0.001 ? "0" : `${num(Math.sqrt(K))}·υ_δ`}`],
-            ["δυναμικό", inf ? "V = 0" : `V = ${frac(-1 / r)}·GM/R`],
-            ["ένταση", inf ? "g = 0" : `g = ${frac(1 / (r * r))}·g₀`],
+            ["δυναμικό", inf ? "V = 0" : `V = ${times(-1 / r, "GM/R")}`],
+            ["ένταση", inf ? "g = 0" : `g = ${times(1 / (r * r), "g₀")}`],
           ]}
         />
         <p className="mt-2 text-xs text-[#857261]">Ενέργειες σε μονάδες G·M·m/R (= m·g₀·R). Η ταχύτητα σε υ_δ: υ/υ_δ = √K.</p>
@@ -294,13 +302,13 @@ function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; not
 
 function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
   const inf = r >= 50;
-  const g = inf ? 0 : r < 1 ? r : 1 / (r * r);
-  const V = inf ? 0 : r < 1 ? null : -1 / r;
+  const g = inf ? 0 : 1 / (r * r);
+  const V = inf ? 0 : -1 / r;
   const X = (rr: number) => 36 + (Math.min(rr, 5) / 5) * 250;
   const gx = inf ? 300 : X(r);
-  const gPath = Array.from({ length: 101 }, (_, i) => {
-    const rr = (5 * i) / 100;
-    const gg = rr < 1 ? rr : 1 / (rr * rr);
+  const gPath = Array.from({ length: 81 }, (_, i) => {
+    const rr = 1 + (4 * i) / 80;
+    const gg = 1 / (rr * rr);
     return `${X(rr).toFixed(1)},${(200 - gg * 160).toFixed(1)}`;
   }).join(" ");
   const vPath = Array.from({ length: 81 }, (_, i) => {
@@ -330,9 +338,9 @@ function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
     <div className="rounded-2xl bg-[#fbf8f3] p-3">
       <div className="grid gap-3 sm:grid-cols-2">
         <svg viewBox="0 0 320 230" className="h-auto w-full" role="img" aria-label="Η ένταση g σε συνάρτηση με την απόσταση από το κέντρο">
-          <rect x={36} y={30} width={X(1) - 36} height={180} fill="#3d7fd6" opacity={0.12} />
-          <text x={40} y={196} fontSize="11" fill="#1f6fd1">
-            μέσα
+          <rect x={36} y={30} width={X(1) - 36} height={170} fill="#3d7fd6" opacity={0.18} />
+          <text x={42} y={190} fontSize="11" fill="#1f6fd1">
+            Γη
           </text>
           <line x1={36} y1={200} x2={306} y2={200} stroke="#2c2825" />
           <line x1={36} y1={200} x2={36} y2={20} stroke="#2c2825" />
@@ -354,7 +362,7 @@ function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
           <g style={{ transform: `translate(${gx}px, ${200 - g * 160}px)`, transition: T }}>
             <circle r={7} fill="#2c2825" />
             <text x={gx > 230 ? -90 : 10} y={-8} fontSize="12" fontWeight="700" fill="#2c2825">
-              g = {frac(g)}·g₀
+              g = {times(g, "g₀")}
             </text>
           </g>
         </svg>
@@ -376,11 +384,12 @@ function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
             </text>
           ))}
           <polyline points={vPath} fill="none" stroke="#6a4c93" strokeWidth={3} />
+          <rect x={36} y={30} width={X(1) - 36} height={180} fill="#3d7fd6" opacity={0.18} />
           {V !== null ? (
             <g style={{ transform: `translate(${gx}px, ${30 - V * 160}px)`, transition: T }}>
               <circle r={7} fill="#2c2825" />
               <text x={gx > 230 ? -120 : 12} y={24} fontSize="12" fontWeight="700" fill="#2c2825">
-                V = {frac(V)}·GM/R
+                V = {times(V, "GM/R")}
               </text>
             </g>
           ) : (
@@ -392,9 +401,9 @@ function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
       </div>
       <Readouts
         rows={[
-          ["θέση", inf ? "πολύ μακριά (∞)" : r < 1 ? `r = ${num(r)}R (μέσα)` : r - 1 < 0.01 ? `h = ${Math.round((r - 1) * 6400 * 10) / 10} km` : `r = ${num(r)}R, h = ${num(r - 1)}R`],
-          ["ένταση", `g = ${frac(g)}·g₀`],
-          ["δυναμικό", V === null ? "—" : `V = ${frac(V)}·GM/R`],
+          ["θέση", inf ? "πολύ μακριά (∞)" : r === 1 ? "επιφάνεια (r = R)" : r - 1 < 0.01 && r > 1 ? `h = ${Math.round((r - 1) * 6400 * 10) / 10} km` : `r = ${num(r)}R, h = ${num(r - 1)}R`],
+          ["ένταση", `g = ${times(g, "g₀")}`],
+          ["δυναμικό", `V = ${times(V, "GM/R")}`],
           ["βάρος 1 kg", `${num(10 * g, 3)} N`],
         ]}
       />
@@ -628,18 +637,51 @@ function StoryCard({ story }: { story: Story }) {
 
       <div className="mt-4">
         <p className="text-lg font-semibold text-[#1c2433]">
-          Στιγμή {i + 1} από {story.scenes.length}: <Rich t={s.when} />
+          <span className="text-[#857261]">({i + 1}/{story.scenes.length})</span> <Rich t={s.when} />
         </p>
         <div className="mt-3">
           <SceneVis vis={s.vis} />
         </div>
         <div className="mt-5 space-y-4">
-          <Block title="Τι συμβαίνει" color={story.color}>
-            <Rich t={s.what} />
+          <Block title="Τι γίνεται" color={story.color}>
+            <Rich t={s.story} />
           </Block>
-          <Block title="Γιατί" color={story.color}>
-            <Rich t={s.why} />
-          </Block>
+          <div>
+            <p className="text-sm font-bold uppercase tracking-wider" style={{ color: story.color }}>
+              Τι αλλάζει
+            </p>
+            <ul className="mt-2 divide-y divide-black/5 rounded-2xl bg-[#fbf8f3]">
+              {s.changes.map((c) => (
+                <li key={c.q} className="flex items-start gap-3 px-3 py-2 text-[16px] leading-6">
+                  <span
+                    className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${
+                      c.d === "up" ? "bg-[#1f8a70]" : c.d === "down" ? "bg-[#d9342b]" : c.d === "zero" ? "bg-[#2c2825]" : "bg-[#857261]"
+                    }`}
+                    aria-label={c.d === "up" ? "μεγαλώνει" : c.d === "down" ? "μικραίνει" : c.d === "zero" ? "γίνεται μηδέν" : "μένει ίδιο"}
+                  >
+                    {c.d === "up" ? "↑" : c.d === "down" ? "↓" : c.d === "zero" ? "0" : "="}
+                  </span>
+                  <span>
+                    <b className="text-[#1c2433]">
+                      <Rich t={c.q} />
+                    </b>
+                    <span className="text-[#4d4138]">
+                      {" "}
+                      · <Rich t={c.t} />
+                    </span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="rounded-2xl border-2 p-4" style={{ borderColor: story.color }}>
+            <p className="text-[17px] font-semibold text-[#1c2433]">
+              <Rich t={s.whyQ} />
+            </p>
+            <p className="mt-1 text-[16px] leading-7 text-[#2c2825] sm:text-[17px] sm:leading-8">
+              <Rich t={s.whyA} />
+            </p>
+          </div>
           <Block title="Τι γράφω στην άσκηση" color={story.color}>
             <span className="inline-block rounded-xl bg-[#f6f2ec] px-3 py-1.5 font-semibold">
               <Rich t={s.write} />
