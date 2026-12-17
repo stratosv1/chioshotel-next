@@ -8,6 +8,13 @@ export default function LrnPage() {
   const questions = LRN_MC_TESTS.reduce((n, t) => n + t.questions.length, 0);
   const sections = [
     {
+      href: "/sideris/agglika/lrn/exetasi",
+      badge: "B2",
+      title: "Η εξέταση",
+      text: "Τα 4 μέρη, πόσες ερωτήσεις έχει το καθένα, πώς βαθμολογείται και τι χρειάζεσαι για να περάσεις. Με Writing και Speaking για εξάσκηση.",
+      count: "Επίσημη ύλη LRN · 80 μονάδες",
+    },
+    {
       href: "/sideris/agglika/lrn/lexilogio",
       badge: "Aa",
       title: "Λεξιλόγιο",
@@ -35,7 +42,7 @@ export default function LrnPage() {
           <p className="mt-2 max-w-2xl text-[#6f665f] sm:text-lg">Ό,τι χρειάζεσαι για το δίπλωμα B2, βήμα βήμα. Διάλεξε τι θα κάνεις σήμερα.</p>
         </header>
 
-        <ul className="grid gap-4 sm:grid-cols-2">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sections.map((s) => (
             <li key={s.href}>
               <Link

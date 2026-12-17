@@ -18,10 +18,23 @@ export default async function LrnMcTestPage({ params }: { params: Promise<{ test
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#857261]">LRN B2 · {test.topic}</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">{test.title}</h1>
           <p className="mt-1 text-sm text-[#857a70]">
-            Choose the best answer. {test.questions.length} ερωτήσεις · {test.source}
+            {test.questions.length} ερωτήσεις · {test.source}
           </p>
         </header>
-        <MultipleChoiceTest questions={test.questions} storageKey={`sideris:lrn:mc:${test.slug}:best`} />
+        {test.instructions ? <p className="mb-4 rounded-2xl bg-white/70 px-4 py-3 text-[15px] font-medium">{test.instructions}</p> : null}
+
+        {test.passages?.map((passage) => (
+          <details key={passage.title} open className="mb-4 rounded-3xl border border-black/10 bg-white p-5 shadow-sm">
+            <summary className="cursor-pointer text-lg font-semibold">{passage.title}</summary>
+            <div className="mt-3 space-y-3 text-[16px] leading-7 text-[#2c2825]">
+              {passage.paragraphs.map((text, i) => (
+                <p key={i}>{text}</p>
+              ))}
+            </div>
+          </details>
+        ))}
+
+        <MultipleChoiceTest questions={test.questions} storageKey={`sideris:lrn:mc:${test.slug}:best`} keepOrder={test.keepOrder} />
       </div>
     </main>
   );

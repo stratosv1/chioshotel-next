@@ -7,25 +7,34 @@ import type { McQuestion } from "@/lib/sideris/lrn-exercises";
 type Item = { q: McQuestion; order: number[] };
 const LETTERS = "ABCD";
 
-function arrange(questions: McQuestion[], mix: boolean): Item[] {
-  const list = mix ? shuffle(questions) : questions;
+function arrange(questions: McQuestion[], mix: boolean, keepOrder: boolean): Item[] {
+  const list = mix && !keepOrder ? shuffle(questions) : questions;
   return list.map((q) => {
     const order = q.options.map((_, i) => i);
     return { q, order: mix ? shuffle(order) : order };
   });
 }
 
-export function MultipleChoiceTest({ questions, storageKey }: { questions: McQuestion[]; storageKey: string }) {
+export function MultipleChoiceTest({
+  questions,
+  storageKey,
+  keepOrder = false,
+}: {
+  questions: McQuestion[];
+  storageKey: string;
+  /** Questions that follow a text keep their order; only the options are shuffled. */
+  keepOrder?: boolean;
+}) {
   // The server renders the book order; the browser shuffles questions and options on every visit.
-  const [items, setItems] = useState<Item[]>(() => arrange(questions, false));
+  const [items, setItems] = useState<Item[]>(() => arrange(questions, false, keepOrder));
   const [picked, setPicked] = useState<Record<string, number>>({});
   const [checked, setChecked] = useState(false);
   const [best, setBest] = useState<number | null>(null);
 
   useEffect(() => {
-    setItems(arrange(questions, true));
+    setItems(arrange(questions, true, keepOrder));
     setBest(readStore<number | null>(storageKey, null));
-  }, [questions, storageKey]);
+  }, [questions, storageKey, keepOrder]);
 
   const total = questions.length;
   const answered = Object.keys(picked).length;
@@ -42,7 +51,7 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
   }
 
   function restart() {
-    setItems(arrange(questions, true));
+    setItems(arrange(questions, true, keepOrder));
     setPicked({});
     setChecked(false);
     window.scrollTo({ top: 0 });
