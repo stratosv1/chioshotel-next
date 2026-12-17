@@ -20,6 +20,9 @@ export default function VarytikoThema2Page() {
             <Link href="/mixalis/varytiko" prefetch={false} className="text-sm font-semibold text-[#857261] hover:text-[#5f5045]">
               Βαρυτικό πεδίο: θεωρία και τυπολόγιο →
             </Link>
+            <Link href="/mixalis/varytiko/quiz" prefetch={false} className="text-sm font-semibold text-[#c9822f] hover:text-[#a96a20]">
+              Quiz Θέματος 2 · 40 ερωτήσεις →
+            </Link>
           </div>
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Φυσική Β΄ Λυκείου · Τράπεζα Θεμάτων</p>
           <h1 className="mt-2 text-3xl font-semibold tracking-tight sm:text-5xl">Θέμα 2 · Βαρυτικό πεδίο</h1>

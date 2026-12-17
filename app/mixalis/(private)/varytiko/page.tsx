@@ -6,6 +6,7 @@ import { StudyMark } from "@/components/mixalis/study/StudyMark";
 import { Note } from "@/components/mixalis/omali/shared";
 import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
+import { BookTheory } from "@/components/mixalis/varytiko/BookTheory";
 import { VarytikoAnimationsClient } from "@/components/mixalis/varytiko/VarytikoAnimationsClient";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { DrillsClient, PagidesClient, ProblemCasesClient, TestsClient, TheoryCasesClient, VideoNotesClient } from "@/components/mixalis/varytiko/VarytikoLessonClient";
@@ -232,6 +233,7 @@ const PLAN = [
 
 const STEPS = [
   { n: 1, id: "theoria", label: "Θεωρία" },
+  { n: "1α", id: "vivlio", label: "Θεωρία βιβλίου" },
   { n: "↻", id: "typologio", label: "Τυπολόγιο" },
   { n: 2, id: "askiseis", label: "Εύκολες ασκήσεις" },
   { n: 3, id: "periptoseis-theorias", label: "Περιπτώσεις θεωρίας" },
@@ -271,6 +273,9 @@ export default function VarytikoPage() {
             </Link>
             <Link href="/mixalis/varytiko/thema2" prefetch={false} className="text-sm font-semibold text-[#c9822f] hover:text-[#a96a20]">
               Θέμα 2 · Προπόνηση που προσαρμόζεται →
+            </Link>
+            <Link href="/mixalis/varytiko/quiz" prefetch={false} className="text-sm font-semibold text-[#c9822f] hover:text-[#a96a20]">
+              Quiz Θέματος 2 · 40 ερωτήσεις →
             </Link>
           </div>
           <p className="mt-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#c9822f]">Φυσική Β΄ Λυκείου</p>
@@ -337,7 +342,9 @@ export default function VarytikoPage() {
           </div>
         </nav>
 
-        <PartTitle n={1} id="theoria" title="Θεωρία" text="Πρώτα οι διαφάνειες με κίνηση, μετά το τυπολόγιο. Κάθε κουτάκι του τυπολογίου έχει δικό του κινούμενο σχέδιο με λυμένο παράδειγμα." />
+        <PartTitle n={1} id="theoria" title="Θεωρία" text="Πρώτα η θεωρία του βιβλίου ερώτηση προς ερώτηση, μετά οι διαφάνειες με κίνηση και το τυπολόγιο. Κάθε κουτάκι του τυπολογίου έχει δικό του κινούμενο σχέδιο με λυμένο παράδειγμα." />
+
+        <BookTheory />
 
         <section id="eisagogi" data-study-lesson="varytiko" data-study-id="eisagogi" className="scroll-mt-20 rounded-3xl border border-black/10 bg-white p-3 shadow-sm sm:p-5">
           <div className="flex flex-wrap items-end justify-between gap-3 px-2 pb-3 pt-1 sm:px-1">
@@ -712,6 +719,13 @@ export default function VarytikoPage() {
           title="Τεστ με χρονόμετρο"
           text="2 εύκολα (15 λεπτά), 2 μέτρια (25 λεπτά) και 2 δύσκολα (40 λεπτά). Κάθε τεστ έχει Θέμα Β και Θέμα Δ, με ασκήσεις που δεν έχεις δει λυμένες πιο πάνω."
         />
+        <p className="px-1 text-[15px] leading-7 text-[#5c534c]">
+          Για το Θέμα 2 μόνο:{" "}
+          <Link href="/mixalis/varytiko/quiz" prefetch={false} className="font-semibold text-[#8a5417] underline underline-offset-4">
+            40 quiz σε μορφή Τράπεζας (εύκολα, μέτρια, δύσκολα)
+          </Link>
+          .
+        </p>
         <section className="rounded-3xl border border-black/10 bg-white p-4 shadow-sm sm:p-6">
           <TestsClient />
         </section>

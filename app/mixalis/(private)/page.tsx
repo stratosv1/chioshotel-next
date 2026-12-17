@@ -122,6 +122,7 @@ const SUBJECTS: Subject[] = [
         pdf: "/mixalis/varytiko-typologio-A4.pdf",
         links: [
           { label: "1. Θεωρία", href: "/mixalis/varytiko#theoria" },
+          { label: "Θεωρία βιβλίου", href: "/mixalis/varytiko#vivlio" },
           { label: "2. Ασκήσεις", href: "/mixalis/varytiko#askiseis" },
           { label: "3. Θεωρία-περιπτώσεις", href: "/mixalis/varytiko#periptoseis-theorias" },
           { label: "4. Προβλήματα", href: "/mixalis/varytiko#periptoseis-provlimaton" },
@@ -133,6 +134,12 @@ const SUBJECTS: Subject[] = [
         title: "Βαρυτικό πεδίο · Θέμα 2: προπόνηση",
         subtitle: "Επιλογή και αιτιολόγηση όπως στην Τράπεζα: από εύκολες σε δύσκολες, βρίσκει τι μπερδεύεις και σου δίνει ασκήσεις ίδιας λογικής μέχρι να το ξεπεράσεις.",
         href: "/mixalis/varytiko/thema2",
+        links: [],
+      },
+      {
+        title: "Βαρυτικό πεδίο · Quiz Θέματος 2",
+        subtitle: "40 ερωτήσεις από όλη την ύλη σε μορφή Τράπεζας Θεμάτων: εύκολες, μέτριες και δύσκολες, με λύση βήμα βήμα.",
+        href: "/mixalis/varytiko/quiz",
         links: [],
       },
     ],
