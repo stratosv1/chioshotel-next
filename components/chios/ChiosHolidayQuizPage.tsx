@@ -39,7 +39,7 @@ const uiByLocale = {
     "next": "Next question →",
     "insiderTip": "Insider Tip 💡",
     "resultTitle": "You're a Chios Insider! 🏆",
-    "resultHigh": "You are a Chios expert! You deserve our maximum discount.",
+    "resultHigh": "You are a Chios expert! Here is your 10% direct booking discount.",
     "resultLow": "Great effort! Chios is waiting for you to discover its secrets.",
     "whyChoose": "Why choose Voulamandis House 🍊",
     "houseBio": "Experience the authentic Kampos lifestyle. Our family estate is the perfect base for your Chian adventures.",
@@ -65,7 +65,7 @@ const uiByLocale = {
     "next": "Επόμενη ερώτηση →",
     "insiderTip": "Συμβουλή Insider 💡",
     "resultTitle": "Είσαι Chios Insider! 🏆",
-    "resultHigh": "Ξέρεις πολύ καλά τη Χίο! Κέρδισες τον μεγαλύτερο εκπτωτικό κωδικό.",
+    "resultHigh": "Ξέρεις πολύ καλά τη Χίο! Κέρδισες έκπτωση 10% για απευθείας κράτηση.",
     "resultLow": "Πολύ καλή προσπάθεια! Η Χίος σε περιμένει να ανακαλύψεις τα μυστικά της.",
     "whyChoose": "Γιατί να επιλέξεις το Voulamandis House 🍊",
     "houseBio": "Ζήσε την αυθεντική ατμόσφαιρα του Κάμπου. Το οικογενειακό μας κτήμα είναι ιδανική βάση για να γνωρίσεις τη Χίο.",
@@ -91,7 +91,7 @@ const uiByLocale = {
     "next": "Question suivante →",
     "insiderTip": "Conseil d’initié 💡",
     "resultTitle": "Vous êtes un Chios Insider ! 🏆",
-    "resultHigh": "Vous connaissez très bien Chios ! Vous méritez notre meilleure réduction.",
+    "resultHigh": "Vous connaissez très bien Chios ! Voici 10 % de réduction pour votre réservation directe.",
     "resultLow": "Très bel effort ! Chios vous attend pour révéler ses secrets.",
     "whyChoose": "Pourquoi choisir Voulamandis House 🍊",
     "houseBio": "Découvrez le style de vie authentique de Kampos. Notre domaine familial est une base idéale pour explorer Chios.",
@@ -117,7 +117,7 @@ const uiByLocale = {
     "next": "Nächste Frage →",
     "insiderTip": "Insider-Tipp 💡",
     "resultTitle": "Sie sind ein Chios Insider! 🏆",
-    "resultHigh": "Sie kennen Chios sehr gut! Sie verdienen unseren besten Rabatt.",
+    "resultHigh": "Sie kennen Chios sehr gut! Hier sind 10 % Rabatt für Ihre Direktbuchung.",
     "resultLow": "Sehr gut gemacht! Chios wartet darauf, von Ihnen entdeckt zu werden.",
     "whyChoose": "Warum Voulamandis House wählen 🍊",
     "houseBio": "Erleben Sie den authentischen Lebensstil von Kampos. Unser Familienanwesen ist der ideale Ausgangspunkt für Chios.",
@@ -143,7 +143,7 @@ const uiByLocale = {
     "next": "Domanda successiva →",
     "insiderTip": "Consiglio da insider 💡",
     "resultTitle": "Sei un Chios Insider! 🏆",
-    "resultHigh": "Conosci molto bene Chios! Ti meriti il nostro sconto migliore.",
+    "resultHigh": "Conosci molto bene Chios! Ecco il 10% di sconto per la tua prenotazione diretta.",
     "resultLow": "Ottimo tentativo! Chios ti aspetta per svelarti i suoi segreti.",
     "whyChoose": "Perché scegliere Voulamandis House 🍊",
     "houseBio": "Vivi l’autentica atmosfera di Kampos. La nostra tenuta familiare è la base ideale per esplorare Chios.",
@@ -169,7 +169,7 @@ const uiByLocale = {
     "next": "Siguiente pregunta →",
     "insiderTip": "Consejo insider 💡",
     "resultTitle": "¡Eres un Chios Insider! 🏆",
-    "resultHigh": "¡Conoces muy bien Quíos! Mereces nuestro mayor descuento.",
+    "resultHigh": "¡Conoces muy bien Quíos! Aquí tienes un 10 % de descuento para tu reserva directa.",
     "resultLow": "¡Muy buen intento! Quíos te espera para descubrir sus secretos.",
     "whyChoose": "Por qué elegir Voulamandis House 🍊",
     "houseBio": "Vive el auténtico ambiente de Kampos. Nuestra finca familiar es una base ideal para explorar Quíos.",
@@ -195,7 +195,7 @@ const uiByLocale = {
     "next": "Sonraki soru →",
     "insiderTip": "Insider ipucu 💡",
     "resultTitle": "Chios Insider oldunuz! 🏆",
-    "resultHigh": "Sakız Adası’nı çok iyi biliyorsunuz! En iyi indirimi hak ettiniz.",
+    "resultHigh": "Sakız Adası’nı çok iyi biliyorsunuz! Doğrudan rezervasyonunuz için %10 indirim kazandınız.",
     "resultLow": "Çok iyi deneme! Sakız Adası sırlarını keşfetmeniz için sizi bekliyor.",
     "whyChoose": "Neden Voulamandis House 🍊",
     "houseBio": "Kampos’un otantik atmosferini yaşayın. Aile işletmemiz, Sakız Adası’nı keşfetmek için ideal bir başlangıç noktasıdır.",
@@ -2517,7 +2517,7 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
     return Math.round(((currentIdx + 1) / currentQuestions.length) * 100);
   }, [currentIdx, currentQuestions.length]);
 
-  const finalCode = mainQuizScore >= 7 ? "INSIDER15" : "CHIOS10";
+  const finalCode = "WELCOME10";
 
   function startQuest(type: QuestType) {
     setQuestType(type);
