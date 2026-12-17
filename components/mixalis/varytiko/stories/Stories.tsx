@@ -140,72 +140,6 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
   );
 }
 
-/** Το «πηγάδι»: καμπύλη U = −1/r, οριζόντια γραμμή E, και η K = η απόσταση ανάμεσά τους. */
-function WellView({ r, K }: { r: number; K: number }) {
-  const inf = r >= 50;
-  const U = inf ? 0 : -1 / r;
-  const E = K + U;
-  const X = (rr: number) => (rr >= 50 ? 296 : 44 + ((Math.min(rr, 6) - 1) / 5) * 228);
-  const vmax = Math.max(0.3, E + 0.3);
-  const Y = (v: number) => 24 + ((vmax - v) / (vmax + 1.1)) * 206;
-  const curve = Array.from({ length: 80 }, (_, i) => {
-    const rr = 1 + (5 * i) / 79;
-    return `${X(rr).toFixed(1)},${Y(-1 / rr).toFixed(1)}`;
-  }).join(" ");
-  const xr = X(r);
-  return (
-    <svg viewBox="0 0 320 270" className="h-auto w-full" role="img" aria-label="Το πηγάδι της ενέργειας: καμπύλη δυναμικής ενέργειας και γραμμή ολικής ενέργειας">
-      <line x1={44} y1={Y(0)} x2={312} y2={Y(0)} stroke="#2c2825" strokeWidth={1.2} />
-      <line x1={44} y1={16} x2={44} y2={236} stroke="#2c2825" strokeWidth={1.2} />
-      <text x={30} y={Y(0) + 4} fontSize="11" fill="#2c2825">
-        0
-      </text>
-      <text x={22} y={Y(-1) + 4} fontSize="11" fill="#2c2825">
-        −1
-      </text>
-      <line x1={40} x2={48} y1={Y(-1)} y2={Y(-1)} stroke="#2c2825" />
-      <text x={40} y={252} fontSize="11" fill="#2c2825">
-        R
-      </text>
-      <text x={X(2) - 6} y={252} fontSize="11" fill="#2c2825">
-        2R
-      </text>
-      <text x={X(4) - 6} y={252} fontSize="11" fill="#2c2825">
-        4R
-      </text>
-      <text x={X(6) - 6} y={252} fontSize="11" fill="#2c2825">
-        6R
-      </text>
-      <text x={292} y={252} fontSize="13" fill="#2c2825" fontWeight="700">
-        ∞
-      </text>
-      <polyline points={curve} fill="none" stroke="#6a4c93" strokeWidth={3} />
-      <line x1={X(6)} y1={Y(-1 / 6)} x2={296} y2={Y(-0.02)} stroke="#6a4c93" strokeWidth={3} strokeDasharray="3 4" />
-      <text x={X(1.25)} y={Y(-1) + 4} fontSize="12" fill="#6a4c93" fontWeight="700">
-        U(r) = −GMm/r
-      </text>
-      <g style={{ transform: `translateY(${Y(E)}px)`, transition: T }}>
-        <line x1={44} x2={312} y1={0} y2={0} stroke="#2c2825" strokeWidth={2} strokeDasharray="7 5" />
-        <text x={52} y={-6} fontSize="12" fontWeight="700" fill="#2c2825">
-          E = {frac(E)}
-        </text>
-      </g>
-      <g style={{ transform: `translate(${xr}px, 0px)`, transition: T }}>
-        {K > 0.004 && <line x1={0} x2={0} y1={Y(U)} y2={Y(E)} stroke="#1f8a70" strokeWidth={5} style={{ transition: "all 0.9s" }} />}
-        {K > 0.004 && (
-          <text x={6} y={(Y(U) + Y(E)) / 2 + 4} fontSize="12" fontWeight="700" fill="#1f8a70">
-            K
-          </text>
-        )}
-        <circle cx={0} cy={Y(U)} r={7} fill="#2c2825" style={{ transition: "cy 0.9s" }} />
-      </g>
-      <text x={50} y={14} fontSize="11" fill="#5c534c">
-        ενέργεια σε G·M·m/R
-      </text>
-    </svg>
-  );
-}
-
 function Bars({ items }: { items: { label: string; v: number; color: string }[] }) {
   const max = Math.max(1, ...items.map((i) => Math.abs(i.v)));
   return (
@@ -252,6 +186,68 @@ function Readouts({ rows }: { rows: [string, string][] }) {
   );
 }
 
+/** Τρεις κάθετες μπάρες με λέξεις: κινητική (πάνω από το 0), δυναμική (κάτω από το 0), ολική. */
+function EnergyColumns({ K, U }: { K: number; U: number }) {
+  const E = K + U;
+  const max = Math.max(1, Math.abs(K), Math.abs(U), Math.abs(E));
+  const cols = [
+    { label: "Κινητική K", sub: "λόγω ταχύτητας", v: K, color: "#1f8a70" },
+    { label: "Δυναμική U", sub: "λόγω θέσης", v: U, color: "#6a4c93" },
+    { label: "Ολική E", sub: "E = K + U", v: E, color: "#2c2825" },
+  ];
+  const H = 90; // px για τιμή = max, πάνω και κάτω από το 0
+  let verdict: string;
+  if (K < 0.004 && E < -0.004) verdict = "Η ταχύτητα είναι μηδέν, άρα όλη η ενέργεια είναι δυναμική: E = U.";
+  else if (E < -0.004) verdict = "Η ολική ενέργεια είναι αρνητική: το σώμα δεν μπορεί να φύγει για πάντα. Ή θα γυρίσει πίσω ή θα μείνει να γυρίζει γύρω από τη Γη.";
+  else if (E <= 0.004) verdict = "Η ολική ενέργεια είναι μηδέν: το σώμα φτάνει στο άπειρο, αλλά εκεί η ταχύτητά του γίνεται μηδέν.";
+  else verdict = "Η ολική ενέργεια είναι θετική: το σώμα φεύγει και φτάνει στο άπειρο με ταχύτητα.";
+  return (
+    <div>
+      <div className="relative flex justify-around" style={{ height: 2 * H + 40 }}>
+        <div className="absolute inset-x-0 border-t-2 border-[#2c2825]" style={{ top: H + 10 }} />
+        <span className="absolute left-0 bg-[#fbf8f3] pr-1 text-xs font-semibold text-[#2c2825]" style={{ top: H + 1 }}>
+          0
+        </span>
+        {cols.map((c) => {
+          const h = (Math.abs(c.v) / max) * H;
+          return (
+            <div key={c.label} className="relative" style={{ width: 64 }}>
+              <div
+                className="absolute rounded-md"
+                style={{
+                  left: 6,
+                  right: 6,
+                  background: c.color,
+                  height: h,
+                  top: c.v >= 0 ? H + 10 - h : H + 10,
+                  transition: "all 0.9s cubic-bezier(.4,.1,.2,1)",
+                }}
+              />
+              <span
+                className="absolute text-center text-[15px] font-bold"
+                style={{ left: -10, right: -10, color: c.color, top: c.v >= 0 ? H + 10 - h - 22 : H + 14 + h, transition: "all 0.9s cubic-bezier(.4,.1,.2,1)" }}
+              >
+                {frac(c.v)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+      <div className="mt-1 flex justify-around text-center">
+        {cols.map((c) => (
+          <div key={c.label} className="w-24">
+            <p className="text-[14px] font-bold leading-5" style={{ color: c.color }}>
+              {c.label}
+            </p>
+            <p className="text-xs text-[#5c534c]">{c.sub}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 rounded-xl bg-white px-3 py-2 text-[15px] font-semibold leading-6 text-[#1c2433]">{verdict}</p>
+    </div>
+  );
+}
+
 function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; note?: string }) {
   const inf = note === "∞";
   const U = -1 / r;
@@ -267,23 +263,12 @@ function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; not
             <b className="text-[#1f8a70]">Πράσινο:</b> ταχύτητα · <b className="text-[#d9342b]">κόκκινο:</b> βάρος, προς το κέντρο (μικραίνει όσο απομακρύνεται)
           </p>
         </figure>
-        <figure className="rounded-2xl bg-[#fbf8f3] p-2">
-          <figcaption className="px-2 pt-1 text-xs font-semibold uppercase tracking-wider text-[#857261]">Το πηγάδι της ενέργειας</figcaption>
-          <WellView r={rr} K={inf ? E : K} />
-          <p className="px-2 pb-1 text-xs text-[#5c534c]">
-            <b className="text-[#6a4c93]">Μωβ:</b> δυναμική U σε κάθε r · <b>διακεκομμένη:</b> ολική E (σταθερή χωρίς τριβές) · <b className="text-[#1f8a70]">πράσινο:</b> K = E − U. Όπου η E
-            ακουμπά την U, η ταχύτητα μηδενίζεται.
-          </p>
+        <figure className="rounded-2xl bg-[#fbf8f3] p-3">
+          <figcaption className="pb-2 text-xs font-semibold uppercase tracking-wider text-[#857261]">Οι ενέργειες τώρα</figcaption>
+          <EnergyColumns K={inf ? E : K} U={inf ? 0 : U} />
         </figure>
       </div>
       <div className="mt-3 rounded-2xl bg-[#fbf8f3] p-3">
-        <Bars
-          items={[
-            { label: "K", v: inf ? E : K, color: "#1f8a70" },
-            { label: "U", v: inf ? 0 : U, color: "#6a4c93" },
-            { label: "E", v: E, color: "#2c2825" },
-          ]}
-        />
         <Readouts
           rows={[
             ["θέση", inf ? "πολύ μακριά (∞)" : `r = ${num(r)}R`],
@@ -292,7 +277,7 @@ function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; not
             ["ένταση", inf ? "g = 0" : `g = ${times(1 / (r * r), "g₀")}`],
           ]}
         />
-        <p className="mt-2 text-xs text-[#857261]">Ενέργειες σε μονάδες G·M·m/R (= m·g₀·R). Η ταχύτητα σε υ_δ: υ/υ_δ = √K.</p>
+        <p className="mt-2 text-xs text-[#857261]">Οι ενέργειες μετριούνται σε «κομμάτια» G·M·m/R (όση είναι η δυναμική στην επιφάνεια, με αρνητικό πρόσημο). Η ταχύτητα σε σχέση με την ταχύτητα διαφυγής υ_δ.</p>
       </div>
     </div>
   );
