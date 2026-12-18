@@ -170,7 +170,7 @@ function TestRunner({ test, onExit, onSaved }: { test: Test; onExit: () => void;
   const used = total - Math.max(0, left);
 
   return (
-    <div ref={topRef} className="scroll-mt-24 space-y-4">
+    <div ref={topRef} data-back-origin="" data-back-label={`στο τεστ «${test.title}»`} className="scroll-mt-24 space-y-4">
       {/* Μπάρα χρόνου */}
       <div className="sticky top-2 z-20 rounded-2xl border border-black/10 bg-white/95 p-3 shadow-sm backdrop-blur" data-freshness="ignore">
         <div className="flex flex-wrap items-center justify-between gap-2">

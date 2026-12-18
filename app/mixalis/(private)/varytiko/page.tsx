@@ -5,6 +5,7 @@ import { StudyBar } from "@/components/mixalis/study/StudyBar";
 import { StudyMark } from "@/components/mixalis/study/StudyMark";
 import { Note } from "@/components/mixalis/omali/shared";
 import { BackToPoster } from "@/components/mixalis/ormi/BackToPoster";
+import { BackToStory } from "@/components/mixalis/varytiko/BackToStory";
 import { VarytikoIntroEmbed } from "@/components/mixalis/varytiko/VarytikoIntroEmbed";
 import { BookTheory } from "@/components/mixalis/varytiko/BookTheory";
 import { Stories } from "@/components/mixalis/varytiko/stories/Stories";
@@ -264,6 +265,7 @@ export default function VarytikoPage() {
   return (
     <main className="min-h-screen bg-[#f3efe8] px-4 py-5 text-[#2c2825] sm:px-8 sm:py-8">
       <BackToPoster posterId="typologio" />
+      <BackToStory />
       <div className="mx-auto max-w-6xl space-y-6">
         <header className="rounded-3xl border border-black/10 bg-white p-6 shadow-sm sm:p-8">
           <div className="flex flex-wrap gap-x-5 gap-y-1">

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
+import { STORY_GOTO_EVENT } from "../BackToStory";
 import { STORIES, type Path, type Scene, type Snap, type Story, type Vis } from "./data";
 
 /* ----------------------------- βοηθητικά ----------------------------- */
@@ -652,6 +653,18 @@ function StoryCard({ story }: { story: Story }) {
     const tab = box?.children[i] as HTMLElement | undefined;
     if (box && tab) box.scrollTo({ left: tab.offsetLeft - box.offsetLeft - 8, behavior: "smooth" });
   }, [i]);
+  // «← Πίσω» από μια λυμένη άσκηση: γυρνάμε σε αυτή την ιστορία και σε αυτό το στάδιο.
+  useEffect(() => {
+    const onGoto = (e: Event) => {
+      const d = (e as CustomEvent<{ id: string; scene: number }>).detail;
+      if (!d || d.id !== story.id) return;
+      setPlay(false);
+      setI(Math.max(0, Math.min(story.scenes.length - 1, d.scene)));
+      requestAnimationFrame(() => headRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    };
+    window.addEventListener(STORY_GOTO_EVENT, onGoto);
+    return () => window.removeEventListener(STORY_GOTO_EVENT, onGoto);
+  }, [story.id, story.scenes.length]);
   const go = (k: number, scroll: boolean) => {
     setPlay(false);
     setI(k);
@@ -698,7 +711,13 @@ function StoryCard({ story }: { story: Story }) {
   );
 
   return (
-    <article id={story.id} className="scroll-mt-20 border-t border-black/10 py-7 first:border-t-0 first:pt-2">
+    <article
+      id={story.id}
+      data-back-origin=""
+      data-back-story={story.id}
+      data-back-scene={i}
+      data-back-label={`Ιστορία ${story.n} · στάδιο ${i + 1}`}
+      className="scroll-mt-20 border-t border-black/10 py-7 first:border-t-0 first:pt-2">
       <div className="flex items-start gap-3">
         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl text-xl font-bold text-white" style={{ background: story.color }}>
           {story.n}
@@ -844,7 +863,7 @@ export function Stories() {
         <StoryCard key={st.id} story={st} />
       ))}
 
-      <details className="mt-2 border-t border-black/10 pt-5">
+      <details data-back-origin="" data-back-label="λίστα των 45 περιπτώσεων" className="mt-2 border-t border-black/10 pt-5">
         <summary className="cursor-pointer text-lg font-semibold text-[#1c2433]">Πού είναι κάθε μία από τις 45 περιπτώσεις;</summary>
         <ul className="mt-3 grid gap-x-6 gap-y-1 text-[15px] leading-6 sm:grid-cols-2">
           {coverage.map((c) => (
