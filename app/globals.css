@@ -3,6 +3,8 @@
 /* Private workspace utilities are compiled only for /mixalis. */
 @source not "../app/mixalis";
 @source not "../components/mixalis";
+/* Οι χώροι μελέτης είναι ξεχωριστή εφαρμογή (study/, mixalis/sideris.chioshotel.gr). */
+@source not "../study";
 
 /* Reserve room under the footer only on pages that show a fixed mobile bottom
  * bar (call/WhatsApp, availability, agent selection), so the bar never covers

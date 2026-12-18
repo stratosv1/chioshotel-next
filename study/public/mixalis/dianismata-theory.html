@@ -1,0 +1,1493 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Διανύσματα με συντεταγμένες</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+Mono:wght@500&display=swap">
+<style>
+/* Immersive deck: the whole screen is the coordinate plane; text floats on the left (desktop) or scrolls under a sticky canvas (phone). */
+:root {
+  --bg: #f4f1ea; --paper: #fffdf8; --ink: #1d2433; --muted: #5d6475; --line: #ddd6c8;
+  --accent: #1f6f5c; --a: #1f6fd1; --b: #d9342b; --r: #1f9d55; --j: #8e44ad; --K: #d9821c; --axis: #7b8190;
+  --bench: #f7f4ec; --grid: #e6dfd0; --ok: #1f9d55; --bad: #c0392b;
+  --glass: color-mix(in srgb, var(--paper) 82%, transparent);
+  --display: "Commissioner", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "Noto Sans Mono", ui-monospace, Menlo, monospace;
+  --panel: min(46vw, 590px);
+  --barH: 64px; --ctrlH: 72px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151d; --paper: #1a1f2a; --ink: #e9ecf3; --muted: #a2a9b8; --line: #2c3343; --accent: #5fd0ae;
+    --a: #6aa6ff; --b: #ff7a6e; --r: #45cf8c; --j: #c58af0; --K: #f3a64a; --axis: #8d95a6;
+    --bench: #151a24; --grid: #232b3a; --ok: #45cf8c; --bad: #ff7a6e; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151d; --paper: #1a1f2a; --ink: #e9ecf3; --muted: #a2a9b8; --line: #2c3343; --accent: #5fd0ae;
+  --a: #6aa6ff; --b: #ff7a6e; --r: #45cf8c; --j: #c58af0; --K: #f3a64a; --axis: #8d95a6;
+  --bench: #151a24; --grid: #232b3a; --ok: #45cf8c; --bad: #ff7a6e; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+body { font-family: var(--body); font-size: 17px; line-height: 1.6; overflow: hidden; height: 100dvh; }
+
+/* ── top bar ── */
+.bar {
+  position: fixed; inset: 0 0 auto 0; height: var(--barH); z-index: 5; display: flex; align-items: center; gap: 18px;
+  padding: 0 max(20px, env(safe-area-inset-right)) 0 max(20px, env(safe-area-inset-left));
+  background: linear-gradient(to bottom, var(--bg) 55%, transparent);
+}
+.back { font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.back:hover { color: var(--ink); }
+.brand { font-family: var(--display); font-weight: 800; font-size: 15px; color: var(--accent); white-space: nowrap; }
+.brand span { color: var(--muted); font-weight: 500; }
+.chapters { flex: 1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.chapters button { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 5px; min-width: 0; font-family: var(--display); font-size: 12px; font-weight: 700; color: var(--muted); }
+.chapters button .bar2 { height: 4px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.chapters button .bar2 i { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 3px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+.chapters button[aria-current="true"] { color: var(--ink); }
+.chapters button .lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.chapters button:focus-visible { outline: 3px solid var(--K); outline-offset: 3px; border-radius: 4px; }
+.counter { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ── the plane fills the screen ── */
+.viz { position: fixed; inset: 0; z-index: 0; }
+.viz canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.caption {
+  position: absolute; z-index: 2; top: calc(var(--barH) + 4px); left: calc(var(--panel) + 28px); right: 24px;
+  font-family: var(--display); font-size: 14px; font-weight: 700; color: var(--muted); text-align: right; pointer-events: none;
+}
+.caption:empty { display: none; }
+.knobs {
+  position: absolute; z-index: 3; left: calc(var(--panel) + 28px); right: 24px; bottom: calc(var(--ctrlH) + 10px);
+  margin-left: auto; max-width: 560px; padding: 12px 16px 14px; display: grid; gap: 10px; font-family: var(--display);
+  background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 10px 30px -18px rgba(0,0,0,.35);
+}
+.knobs[hidden] { display: none; }
+.knob { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: baseline; font-size: 14px; }
+.knob label { font-weight: 700; color: var(--ink); }
+.knob output { font-family: var(--mono); font-size: 14px; color: var(--accent); }
+.knob input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: var(--accent); height: 22px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips span { font-size: 13px; font-weight: 700; color: var(--muted); align-self: center; margin-right: 4px; }
+.chips button, .replay { font-family: var(--display); font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 6px 13px; cursor: pointer; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); transition: background .2s, color .2s; }
+.chips button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.chips button:focus-visible, .replay:focus-visible, .opt:focus-visible { outline: 3px solid var(--K); outline-offset: 2px; }
+
+/* ── text panel floats over the left of the plane ── */
+.text {
+  position: fixed; z-index: 2; left: 0; top: var(--barH); bottom: var(--ctrlH); width: var(--panel);
+  padding: 22px 34px 26px max(28px, env(safe-area-inset-left)); overflow-y: auto; overscroll-behavior: contain;
+  display: flex; flex-direction: column; gap: 13px;
+  background: linear-gradient(to right, var(--bg) 0, var(--bg) 82%, color-mix(in srgb, var(--bg) 0%, transparent) 100%);
+  scrollbar-width: thin;
+}
+.text > * { animation: rise .55s cubic-bezier(.2,.8,.2,1) both; }
+.text > *:nth-child(2) { animation-delay: .05s; } .text > *:nth-child(3) { animation-delay: .1s; } .text > *:nth-child(4) { animation-delay: .15s; }
+.text > *:nth-child(5) { animation-delay: .2s; } .text > *:nth-child(6) { animation-delay: .25s; } .text > *:nth-child(n+7) { animation-delay: .3s; }
+@keyframes rise { from { opacity: 0; transform: translate(var(--dx, 0), 14px); } to { opacity: 1; transform: none; } }
+.watermark {
+  position: fixed; z-index: 1; left: -0.06em; bottom: calc(var(--ctrlH) - 0.18em); font-family: var(--display); font-weight: 800;
+  font-size: min(34vw, 420px); line-height: 1; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--accent) 16%, transparent);
+  pointer-events: none; user-select: none; transition: opacity .4s;
+}
+.kicker { font-family: var(--display); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.08; margin: 0; text-wrap: balance; letter-spacing: -0.015em; }
+h1 { font-size: clamp(36px, 4.6vw, 60px); }
+h2 { font-size: clamp(27px, 3vw, 40px); }
+.text p { margin: 0; max-width: 36em; }
+.text p.lead { font-size: 19px; }
+.formula { align-self: flex-start; font-family: var(--mono); font-size: 17px; padding: 7px 14px; border-radius: 12px; border: 1.5px solid var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 6%, var(--paper)); line-height: 1.9; }
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--K); padding-left: 12px; }
+.trap { font-size: 15px; border-left: 3px solid var(--b); padding-left: 12px; }
+.trap b:first-child { color: var(--b); font-family: var(--display); }
+.q { font-family: var(--display); font-weight: 700; color: var(--K); }
+.vec { position: relative; display: inline-block; }
+.vec::after { content: "→"; position: absolute; left: 0; right: 0; top: -0.78em; font-size: 0.62em; text-align: center; line-height: 1; }
+.formula .vec::after { top: -0.62em; }
+ol.steps, ul.recap { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 7px; }
+.frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; font-size: 0.86em; line-height: 1.15; margin: 0 0.12em; }
+.frac > span:first-child { border-bottom: 1.2px solid currentColor; padding: 0 0.2em 1px; }
+.frac > span:last-child { padding-top: 1px; }
+.det { display: inline-grid; grid-template-columns: auto auto; gap: 0 0.8em; border-left: 1.5px solid currentColor; border-right: 1.5px solid currentColor; padding: 0 0.45em; vertical-align: middle; line-height: 1.2; font-size: 0.9em; text-align: center; }
+details.try { border: 1.5px dashed var(--K); border-radius: 14px; padding: 9px 14px; background: color-mix(in srgb, var(--K) 6%, var(--paper)); }
+details.try > summary, details.sol > summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 15px; color: var(--K); }
+details.try[open] > summary { margin-bottom: 6px; }
+details.try p { margin: 6px 0 0; font-size: 16px; }
+details.sol { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 6px; }
+details.sol > summary { color: var(--ok); }
+details[open] > *:not(summary) { animation: rise .4s cubic-bezier(.2,.8,.2,1) both; }
+summary:focus-visible { outline: 3px solid var(--K); outline-offset: 3px; border-radius: 4px; }
+
+details.proof { border-left: 3px solid var(--line); padding: 2px 0 2px 12px; }
+details.proof > summary { cursor: pointer; font-family: var(--display); font-weight: 700; font-size: 14px; color: var(--muted); }
+details.proof p { margin: 6px 0 0; font-size: 15px; color: var(--muted); }
+ul.gloss { gap: 9px; }
+.autobtn { justify-self: start; font-size: 12.5px; padding: 4px 11px; }
+.autobtn[data-on="1"] { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+.autobtn[data-on="1"]::after { content: " · παίζει"; }
+@media (max-width: 900px) {
+  .viz canvas { transition: height .35s cubic-bezier(.2,.8,.2,1); }
+  body.compact .viz canvas { height: 27dvh; min-height: 180px; }
+  body.compact .knobs { padding: 4px 16px 6px; gap: 4px; }
+  body.compact .knob input[type="range"] { height: 18px; }
+}
+/* quiz */
+.quiz { display: flex; flex-direction: column; gap: 10px; }
+.quiz .qhead { font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--muted); display: flex; justify-content: space-between; }
+.quiz .qtext { font-size: 19px; font-weight: 600; }
+.opt { all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; width: 100%; border: 1.5px solid var(--line); border-radius: 14px; padding: 11px 14px; font-size: 16px; line-height: 1.45; background: var(--paper); transition: border-color .2s, transform .15s; }
+.opt .lt { font-family: var(--display); font-weight: 800; color: var(--muted); min-width: 1.2em; }
+.opt:hover { border-color: var(--accent); transform: translateX(3px); }
+.opt[data-state="right"] { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--paper)); animation: pop .35s; }
+.opt[data-state="wrong"] { border-color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--paper)); animation: shake .35s; }
+.opt[disabled] { cursor: default; transform: none; }
+@keyframes pop { 50% { transform: scale(1.025); } }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.explain { font-size: 15px; border-radius: 12px; padding: 10px 14px; background: var(--bench); border: 1px solid var(--line); animation: rise .4s both; }
+.explain b { font-family: var(--display); }
+.qnav { display: flex; gap: 8px; flex-wrap: wrap; }
+.qnav button { font-family: var(--display); font-weight: 700; font-size: 14px; border-radius: 999px; padding: 7px 16px; cursor: pointer; border: 1.5px solid var(--accent); background: var(--accent); color: var(--paper); }
+.qnav button.ghost { background: transparent; color: var(--accent); }
+
+/* ── bottom controls ── */
+.controls {
+  position: fixed; z-index: 5; inset: auto 0 0 0; height: var(--ctrlH); display: flex; align-items: center; gap: 12px;
+  padding: 0 max(20px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(20px, env(safe-area-inset-left));
+  background: linear-gradient(to top, var(--bg) 60%, transparent);
+}
+.controls > button { font-family: var(--display); font-weight: 700; font-size: 15px; border-radius: 999px; padding: 11px 22px; cursor: pointer; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); transition: transform .15s; }
+.controls > button:hover:not(:disabled) { transform: translateY(-2px); }
+.controls > button.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.controls > button:disabled { opacity: 0.4; cursor: default; }
+.controls > button:focus-visible, .dots button:focus-visible { outline: 3px solid var(--K); outline-offset: 2px; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; }
+.dots button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: none; background: var(--line); cursor: pointer; transition: width .3s, background .3s; }
+.dots button[aria-current="true"] { background: var(--accent); width: 26px; border-radius: 6px; }
+.dots button.quizdot { background: color-mix(in srgb, var(--K) 55%, var(--line)); }
+.dots button.quizdot[aria-current="true"] { background: var(--K); }
+
+/* ── phone: sticky plane on top, text scrolls below ── */
+@media (max-width: 900px) {
+  body { overflow: auto; height: auto; font-size: 16px; }
+  :root { --barH: auto; --ctrlH: 64px; }
+  .bar { position: static; height: auto; flex-wrap: wrap; gap: 6px 12px; padding-top: 12px; padding-bottom: 8px; background: var(--bg); }
+  .chapters { flex-basis: 100%; order: 3; }
+  .chapters button { font-size: 11px; }
+  .counter { margin-left: auto; }
+  .viz { position: sticky; top: 0; height: auto; z-index: 3; background: var(--bg); box-shadow: 0 12px 18px -16px rgba(0,0,0,.35); }
+  .viz canvas { position: relative; height: 44dvh; min-height: 250px; max-height: 420px; }
+  .caption { top: 8px; left: 14px; right: 14px; font-size: 12.5px; }
+  .knobs { position: static; max-width: none; margin: 0; border-radius: 0; border-width: 1px 0 0; box-shadow: none; padding: 8px 16px 10px; gap: 6px; }
+  .text { position: static; width: auto; padding: 22px 20px calc(var(--ctrlH) + 24px); overflow: visible; background: none; }
+  .text p.lead { font-size: 17px; }
+  .watermark { display: none; }
+  .controls > button { padding: 9px 14px; }
+  .dots { display: none; }
+  .controls { justify-content: space-between; }
+  .viz canvas { height: 42dvh; }
+}
+@media (max-width: 480px) { .chapters button .lbl .long { display: none; } .brand span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .text > *, details[open] > *, .explain, .opt { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <a class="back" href="/mixalis/dianismata">← Διανύσματα</a>
+  <div class="brand">Συντεταγμένες <span>· η θεωρία</span></div>
+  <nav class="chapters" id="chapters" aria-label="Κεφάλαια"></nav>
+  <div class="counter" id="counter" aria-live="polite">1 / 1</div>
+</header>
+
+<div class="watermark" id="wm" aria-hidden="true">Α</div>
+
+<div class="viz" id="viz">
+  <canvas id="cv" aria-label="Κινούμενο σχέδιο της διαφάνειας"></canvas>
+  <div class="caption" id="caption"></div>
+  <div class="knobs" id="knobs" hidden></div>
+</div>
+
+<main class="text" id="text"></main>
+
+<nav class="controls" aria-label="Πλοήγηση διαφανειών">
+  <button id="prev" type="button">← Πίσω</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" type="button" class="primary">Επόμενο →</button>
+</nav>
+
+<script>
+/* ═══════════════════════════ CONTENT ═══════════════════════════ */
+const V = (s) => `<span class='vec'>${s}</span>`;
+const FR = (a, b) => `<span class='frac'><span>${a}</span><span>${b}</span></span>`;
+const DET = (a, b, c, d) => `<span class='det'><span>${a}</span><span>${b}</span><span>${c}</span><span>${d}</span></span>`;
+const PROOF = (html) => `<details class="proof"><summary>Δες την απόδειξη (για όποιον θέλει)</summary>${html}</details>`;
+
+/** Keyframe helper for auto-play: cycles through [value, holdSeconds] pairs, easing between them. */
+function kf(t, keys, move = 1.1) {
+  const total = keys.reduce((s, k) => s + k[1] + move, 0);
+  let x = t % total;
+  for (let i = 0; i < keys.length; i++) {
+    const [v, hold] = keys[i], nv = keys[(i + 1) % keys.length][0];
+    if (x < hold) return v;
+    x -= hold;
+    if (x < move) { const k = x / move; return v + (nv - v) * (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2); }
+    x -= move;
+  }
+  return keys[0][0];
+}
+
+const CHAPTERS = [
+  { id: "A", name: "Α. Τα βασικά", long: "Τι είναι διάνυσμα" },
+  { id: "B", name: "Β. Συντεταγμένες", long: "Το διάνυσμα ως (x, y)" },
+  { id: "C", name: "Γ. Σημεία", long: "Μέσο, μέτρο, απόσταση" },
+  { id: "D", name: "Δ. Κατεύθυνση", long: "Γωνία, λ, παραλληλία" },
+];
+
+const SLIDES = [
+  /* ─────────────── Α. ΤΑ ΒΑΣΙΚΑ ─────────────── */
+  { ch: "A", kicker: "Ξεκινάμε", title: "Διανύσματα με αριθμούς", h1: true, scene: "hook", caption: "Το ίδιο βέλος, όπου κι αν το βάλεις: 3 δεξιά, 2 πάνω", html: `
+    <p class="lead">Ένα διάνυσμα είναι ένα <b>βέλος</b>. Σε αυτό το κεφάλαιο θα μάθεις να το γράφεις με <b>δύο αριθμούς</b>.</p>
+    <p>Κοίτα δεξιά: το βέλος αλλάζει θέση, αλλά κάθε φορά κάνει την ίδια διαδρομή, <b>3 βήματα δεξιά και 2 πάνω</b>. Γι' αυτό θα το γράφουμε απλά (3, 2).</p>
+    <p>Με αυτό το κόλπο, όσα κάναμε με σχήματα γίνονται απλοί λογαριασμοί.</p>
+    <p class="note">Πώς προχωράς: «Επόμενο», βελάκια του πληκτρολογίου ή σύρε το δάχτυλο. Όπου βλέπεις μπάρες, τις κουνάει μόνο του· πείραξέ τες κι εσύ. Τα πορτοκαλί κουτιά «Δοκίμασε» είναι οι ασκήσεις του Δημήτρη.</p>` },
+
+  { ch: "A", kicker: "Η ιδέα", title: "Τι είναι ένα διάνυσμα", scene: "whatis", caption: "Τρία πράγματα περιγράφουν ένα βέλος",
+    chips: [{ id: "show", label: "Δείξε:", options: [["parts", "τα 3 στοιχεία"], ["eq", "ίσα"], ["opp", "αντίθετα"], ["par", "παράλληλα"]], value: "parts" }], html: `
+    <p class="lead">Διάνυσμα ${V("AB")} είναι ένα ευθύγραμμο τμήμα με <b>αρχή</b> το A και <b>τέλος</b> το B. Το ζωγραφίζουμε σαν βέλος.</p>
+    <ul class="recap">
+      <li><b>Μέτρο</b> |${V("AB")}|: πόσο μακρύ είναι.</li>
+      <li><b>Διεύθυνση</b>: πάνω σε ποια ευθεία (ή παράλληλή της) βρίσκεται.</li>
+      <li><b>Φορά</b>: προς τα πού δείχνει η μύτη.</li>
+    </ul>
+    <p>Πάτα τα κουμπιά κάτω από το σχέδιο:</p>
+    <ul class="recap">
+      <li><b>Ίσα</b>: ίδιο μέτρο, ίδια διεύθυνση, ίδια φορά. Δεν μας νοιάζει πού είναι ζωγραφισμένα.</li>
+      <li><b>Αντίθετα</b>: ίδιο μέτρο, ίδια διεύθυνση, αντίθετη φορά. Γράφουμε −${V("α")}.</li>
+      <li><b>Παράλληλα</b> (ή συγγραμμικά): ίδια διεύθυνση. Αν δείχνουν ίδια φορά λέγονται <b>ομόρροπα</b> (↑↑), αλλιώς <b>αντίρροπα</b> (↑↓).</li>
+    </ul>
+    <p class="note">Το <b>μηδενικό</b> διάνυσμα ${V("0")} έχει αρχή και τέλος στο ίδιο σημείο: μέτρο 0, χωρίς κατεύθυνση.</p>` },
+
+  { ch: "A", kicker: "Οι δύο πράξεις", title: "Πρόσθεση και πολλαπλασιασμός με αριθμό", scene: "sumscale", caption: "Πάτα τα κουμπιά για να δεις κάθε πράξη",
+    chips: [{ id: "op", label: "Πράξη:", options: [["sum", "α + β"], ["two", "2α"], ["neg", "−α"], ["half", "½α"]], value: "sum" }], html: `
+    <p class="lead"><b>Πρόσθεση:</b> βάζεις το ${V("β")} να ξεκινά εκεί που τελειώνει το ${V("α")}. Το ${V("α")} + ${V("β")} πάει από την αρχή του πρώτου στο τέλος του δεύτερου.</p>
+    <p class="lead"><b>Αριθμός επί διάνυσμα:</b> το 2${V("α")} είναι το ${V("α")} διπλάσιο. Το −${V("α")} γυρίζει ανάποδα. Το ½${V("α")} είναι το μισό.</p>
+    <p>Γενικά, για έναν αριθμό λ, το λ${V("α")} είναι <b>παράλληλο</b> στο ${V("α")}, με μέτρο |λ|·|${V("α")}|. Αν λ > 0 δείχνει ίδια φορά, αν λ < 0 ανάποδα.</p>
+    <div class="formula">${V("α")} // ${V("β")}  ⇔  ${V("α")} = λ${V("β")}   (με ${V("β")} ≠ ${V("0")})</div>
+    <p class="note">Αυτή η τελευταία σχέση είναι το κλειδί για όλη την παραλληλία που θα δούμε στο τέλος.</p>` },
+
+  { ch: "A", kicker: "Λεξικό", title: "Λέξεις που θα ακούς", scene: "quadrants", caption: "Τα 4 τεταρτημόρια και τα πρόσημα των συντεταγμένων", html: `
+    <p class="lead">Μερικές λέξεις ακούγονται δύσκολες, αλλά λένε απλά πράγματα:</p>
+    <ul class="recap gloss">
+      <li><b>Γραμμικός συνδυασμός</b> των ${V("α")}, ${V("β")}: κάτι σαν 2${V("α")} + 3${V("β")}, δηλαδή «λίγο από το ένα συν λίγο από το άλλο».</li>
+      <li><b>Συνιστώσες</b>: τα κομμάτια στα οποία «σπάει» ένα διάνυσμα (ένα οριζόντιο κι ένα κατακόρυφο).</li>
+      <li><b>Ορθοκανονικό</b> σύστημα: άξονες <i>κάθετοι</i> (ορθο-) με <i>ίδια</i> μονάδα μέτρησης (-κανονικό).</li>
+      <li><b>Τετμημένη / τεταγμένη</b>: η πρώτη συντεταγμένη x / η δεύτερη συντεταγμένη y.</li>
+      <li><b>Τεταρτημόρια</b>: τα 4 κομμάτια που χωρίζουν οι άξονες. Δες δεξιά τα πρόσημα σε καθένα.</li>
+      <li><b>Συνευθειακά</b> σημεία: πάνω στην ίδια ευθεία.</li>
+      <li><b>Άτοπο</b>: «καταλήξαμε σε κάτι αδύνατο, άρα η υπόθεσή μας ήταν λάθος».</li>
+    </ul>` },
+
+  /* ─────────────── Β. ΣΥΝΤΕΤΑΓΜΕΝΕΣ ─────────────── */
+  { ch: "B", kicker: "Βήμα 1", title: "Ο άξονας", scene: "axis", caption: "Κάθε σημείο του άξονα αντιστοιχεί σε έναν αριθμό",
+    knobs: [{ id: "x", label: "τετμημένη x", min: -4, max: 4, step: 0.5, value: 2.5, unit: "" }],
+    auto: { x: (t) => kf(t, [[2.5, 1.6], [-3, 1.6], [0, 1.2], [4, 1.6]]) }, html: `
+    <p class="lead">Πάρε μια ευθεία, διάλεξε ένα σημείο O (την αρχή) και ένα βέλος ${V("i")} μήκους 1 προς τα δεξιά. Αυτό είναι ένας <b>άξονας</b> x′x.</p>
+    <p>Κάθε σημείο M του άξονα «φτάνεις» αν πάρεις το ${V("i")} κάποιες φορές:</p>
+    <div class="formula">${V("OM")} = x · ${V("i")}</div>
+    <p>Ο αριθμός x λέγεται <b>τετμημένη</b> του M και γράφουμε M(x). Δεξιά από το O το x είναι θετικό, αριστερά αρνητικό.</p>` },
+
+  { ch: "B", kicker: "Βήμα 2", title: "Το επίπεδο Oxy", scene: "plane", caption: "Το M ταξιδεύει· οι προβολές του δίνουν τα x και y",
+    knobs: [{ id: "x", label: "x", min: -4, max: 4, step: 0.5, value: 3, unit: "" }, { id: "y", label: "y", min: -3, max: 3, step: 0.5, value: 2, unit: "" }],
+    auto: { x: (t) => kf(t, [[3, 1.6], [-2.5, 1.6], [-3.5, 1.6], [2, 1.6]]), y: (t) => kf(t, [[2, 1.6], [2.5, 1.6], [-2, 1.6], [-1.5, 1.6]]) }, html: `
+    <p class="lead">Βάλε δύο άξονες, τον x′x και τον y′y, <b>κάθετους</b> μεταξύ τους, με κοινή αρχή O. Αυτό είναι το σύστημα συντεταγμένων Oxy.</p>
+    <p>Για να βρεις πού είναι ένα σημείο M, ρίξε γραμμές από το M στους άξονες. Πάνω στον x′x διαβάζεις το <b>x</b>, πάνω στον y′y το <b>y</b>. Γράφουμε M(x, y).</p>
+    <p class="trap"><b>Προσοχή:</b> το M(x, y) απέχει <b>|y|</b> από τον άξονα x′x και <b>|x|</b> από τον y′y. Ανάποδα απ' ό,τι περιμένεις! Δες τις χρωματιστές γραμμές.</p>` },
+
+  { ch: "B", kicker: "Η μεγάλη ιδέα", title: "Κάθε διάνυσμα = x βήματα δεξιά + y βήματα πάνω", scene: "components", caption: "Πράσινο: x·i · μωβ: y·j · μπλε: το διάνυσμα",
+    knobs: [{ id: "x", label: "x", min: -4, max: 4, step: 0.5, value: 3, unit: "" }, { id: "y", label: "y", min: -3, max: 4, step: 0.5, value: 2, unit: "" }],
+    auto: { x: (t) => kf(t, [[3, 3], [-2, 2], [-3, 2], [2.5, 2]]), y: (t) => kf(t, [[2, 3], [3, 2], [-2, 2], [-2, 2]]) }, html: `
+    <p class="lead">Πάρε ακόμα ένα βέλος ${V("j")} μήκους 1 προς τα πάνω. Κάθε διάνυσμα ${V("α")} φτιάχνεται από κάποια ${V("i")} και κάποια ${V("j")}:</p>
+    <div class="formula">${V("α")} = x${V("i")} + y${V("j")}   και γράφουμε   ${V("α")} = (x, y)</div>
+    <p>Τα x, y λέγονται <b>συντεταγμένες</b> του ${V("α")}. Τα κομμάτια x${V("i")} και y${V("j")} λέγονται <b>συνιστώσες</b>.</p>
+    <p>Παράδειγμα: ${V("α")} = 3${V("i")} − 2${V("j")} σημαίνει ${V("α")} = (3, −2): 3 δεξιά, 2 κάτω.</p>
+    <p class="note">Ειδικά: ${V("i")} = (1, 0) και ${V("j")} = (0, 1).</p>` },
+
+  { ch: "B", kicker: "Συνέπεια", title: "Ίσα διανύσματα = ίσες συντεταγμένες", scene: "unique", caption: "Όλα τα μπλε βέλη είναι το ίδιο διάνυσμα (2, 1)", html: `
+    <p class="lead">Κάθε διάνυσμα έχει <b>ένα μόνο</b> ζευγάρι συντεταγμένων. Άρα:</p>
+    <div class="formula">(x₁, y₁) = (x₂, y₂)  ⇔  x₁ = x₂ <b>και</b> y₁ = y₂</div>
+    <div class="formula">${V("α")} = ${V("0")}  ⇔  x = 0 <b>και</b> y = 0</div>
+    <p>Στις ασκήσεις αυτό σημαίνει: μια ισότητα διανυσμάτων σου δίνει <b>δύο εξισώσεις</b>, μία για τα x και μία για τα y.</p>
+    ${PROOF(`<p>Αν ${V("α")} = x${V("i")} + y${V("j")} = x′${V("i")} + y′${V("j")} με x ≠ x′, τότε ${V("i")} = ${FR("y′ − y", "x − x′")}${V("j")}, δηλαδή ${V("i")} // ${V("j")}. Αυτό είναι άτοπο, αφού οι άξονες είναι κάθετοι. Άρα x = x′ και μετά y = y′.</p>`)}
+    <details class="try"><summary>Δοκίμασε (Δημήτρης): ίσα και μηδενικό</summary>
+      <p><b>1.</b> Βρες k, m ώστε ${V("α")} = (k² − 1, m − 1) και ${V("β")} = (3, 2k + 1) να είναι ίσα.</p>
+      <p><b>2.</b> Βρες k, m ώστε το ${V("u")} = (k² + k − 2, 3m − 3) να είναι μηδενικό.</p>
+      <p class="note">Στις σημειώσεις το m είναι λ. Το αλλάξαμε για να μη μπερδεύεται με τον συντελεστή διεύθυνσης.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p><b>1.</b> Εξισώνουμε τα x: k² − 1 = 3 ⇒ k = 2 ή k = −2. Εξισώνουμε τα y: m − 1 = 2k + 1 ⇒ m = 2k + 2. Για k = 2: m = 6. Για k = −2: m = −2.</p>
+        <p><b>2.</b> Και τα δύο μηδέν: k² + k − 2 = 0 ⇒ k = 1 ή k = −2, και 3m − 3 = 0 ⇒ m = 1.</p>
+      </details>
+    </details>` },
+
+  { ch: "B", kicker: "Πράξεις", title: "Πράξεις: x με x, y με y", scene: "ops", caption: "α = (1, −1), β = (1, 2): τα βέλη μπαίνουν το ένα μετά το άλλο",
+    chips: [{ id: "op", label: "Δείξε:", options: [["sum", "α + β"], ["diff", "α − β"], ["dbl", "2α"], ["mix", "2α − β"]], value: "sum" }], html: `
+    <p class="lead">Οι πράξεις γίνονται <b>χωριστά</b> στα x και χωριστά στα y:</p>
+    <div class="formula">(x₁, y₁) + (x₂, y₂) = (x₁ + x₂, y₁ + y₂)</div>
+    <div class="formula">λ·(x, y) = (λx, λy)</div>
+    <p>Παράδειγμα σχολικού με ${V("α")} = (1, −1), ${V("β")} = (1, 2):</p>
+    <ul class="recap">
+      <li>${V("α")} + ${V("β")} = (1 + 1, −1 + 2) = (2, 1)</li>
+      <li>${V("α")} − ${V("β")} = (1 − 1, −1 − 2) = (0, −3)</li>
+      <li>2${V("α")} − ${V("β")} = (2, −2) − (1, 2) = (1, −4)</li>
+    </ul>
+    <p class="note">Πάτα τα κουμπιά για να δεις κάθε πράξη ως βέλη. Εδώ τα λ, μ είναι απλώς αριθμοί.</p>` },
+
+  { ch: "B", kicker: "Ειδικές θέσεις", title: "Πότε είναι οριζόντιο ή κατακόρυφο", scene: "axispar", caption: "α = (k² − 4, k − 2): το k αλλάζει μόνο του",
+    knobs: [{ id: "l", label: "k", min: -4, max: 4, step: 0.25, value: 1, unit: "" }],
+    auto: { l: (t) => kf(t, [[1, 1.4], [2, 2.6], [-2, 2.6], [3, 1.4]]) }, html: `
+    <p class="lead">Για ${V("α")} = (x, y) που <b>δεν</b> είναι μηδενικό:</p>
+    <ul class="recap"><li>y = 0 ⇒ οριζόντιο: ${V("α")} // x′x</li><li>x = 0 ⇒ κατακόρυφο: ${V("α")} // y′y</li></ul>
+    <p class="trap"><b>Παγίδα:</b> έλεγχε πάντα ότι δεν είναι μηδενικό. Το ${V("0")} είναι «παράλληλο με όλα», γι' αυτό οι ασκήσεις λένε «μη μηδενικό και παράλληλο».</p>
+    <details class="try"><summary>Δοκίμασε (Δημήτρης): ${V("α")} = (k² − 4, k − 2)</summary>
+      <p>Βρες το k ώστε: (i) ${V("α")} = ${V("0")}, (ii) ${V("α")} ≠ ${V("0")} και ${V("α")} // x′x, (iii) ${V("α")} ≠ ${V("0")} και ${V("α")} // y′y.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p><b>(i)</b> k² − 4 = 0 και k − 2 = 0 ⇒ k = 2.</p>
+        <p><b>(ii)</b> y = 0 ⇒ k = 2, αλλά τότε και x = 0, δηλαδή μηδενικό. <b>Κανένα k.</b> Το βλέπεις στο σχέδιο!</p>
+        <p><b>(iii)</b> x = 0 ⇒ k = ±2. Το k = 2 δίνει μηδενικό, άρα <b>k = −2</b> και ${V("α")} = (0, −4).</p>
+      </details>
+    </details>` },
+
+  { ch: "B", kicker: "Έλεγχος", title: "Quiz 1: συντεταγμένες και πράξεις", scene: "quiz", quiz: "q1", caption: "", html: "" },
+
+  /* ─────────────── Γ. ΣΗΜΕΙΑ ─────────────── */
+  { ch: "C", kicker: "Η γέφυρα", title: "Από σημείο σε διάνυσμα", scene: "position", caption: "Το A κινείται: οι συντεταγμένες του A και του OA είναι πάντα ίδιες", html: `
+    <p class="lead">Αν ένα βέλος ξεκινά από το O(0, 0), οι συντεταγμένες του είναι <b>ίδιες</b> με τις συντεταγμένες της μύτης του:</p>
+    <div class="formula">A(x, y)  ⇔  ${V("OA")} = (x, y)</div>
+    <p>Το ${V("OA")} λέγεται <b>διάνυσμα θέσης</b> του A. Έτσι κάθε σημείο γίνεται διάνυσμα, και μπορούμε να κάνουμε πράξεις με σημεία.</p>` },
+
+  { ch: "C", kicker: "Ο πιο χρήσιμος τύπος", title: "AB = τέλος μείον αρχή", scene: "ab", caption: "Από το A στο B: πόσο δεξιά και πόσο πάνω;",
+    chips: [{ id: "ex", label: "Παράδειγμα:", options: [["d", "Δημήτρης"], ["s", "Σχολικό"], ["v", "Σαββάλας"]], value: "d" }], html: `
+    <p class="lead">Για να πας από το A(x₁, y₁) στο B(x₂, y₂) αφαιρείς <b>τέλος μείον αρχή</b>:</p>
+    <div class="formula">${V("AB")} = (x₂ − x₁, y₂ − y₁)</div>
+    <p>Δημήτρης: A(−2, 3), B(5, −7) ⇒ ${V("AB")} = (5 − (−2), −7 − 3) = (7, −10).</p>
+    <p class="trap"><b>Παγίδα:</b> όχι ανάποδα (το ${V("BA")} = −${V("AB")}), και πρόσεχε τα πρόσημα: 5 − (−2) = 7.</p>
+    ${PROOF(`<p>${V("AB")} = ${V("OB")} − ${V("OA")} = (x₂, y₂) − (x₁, y₁) = (x₂ − x₁, y₂ − y₁).</p>`)}` },
+
+  { ch: "C", kicker: "Δοκίμασε", title: "Βρες σημείο από ισότητα διανυσμάτων", scene: "ak", caption: "A(−1, 1), B(2, −1), Γ(3, 4)", html: `
+    <p class="lead">Δημήτρης: δίνονται A(−1, 1), B(2, −1), Γ(3, 4). Βρες σημεία K, Λ ώστε ${V("AK")} = 2${V("BΓ")} και ${V("AΛ")} = 3${V("BΓ")}.</p>
+    <p><b>Η συνταγή:</b></p>
+    <ol class="steps"><li>Ονόμασε το άγνωστο σημείο K(x, y).</li><li>Γράψε <b>και τα δύο μέλη</b> με συντεταγμένες.</li><li>Εξίσωσε x με x και y με y.</li></ol>
+    <details class="sol"><summary>Λύση</summary>
+      <p>${V("BΓ")} = (3 − 2, 4 − (−1)) = (1, 5).</p>
+      <p>${V("AK")} = (x + 1, y − 1) = 2(1, 5) = (2, 10) ⇒ x = 1, y = 11. Άρα <b>K(1, 11)</b>.</p>
+      <p>${V("AΛ")} = (x + 1, y − 1) = (3, 15) ⇒ <b>Λ(2, 16)</b>.</p>
+    </details>` },
+
+  { ch: "C", kicker: "Μέσο", title: "Το μέσο ενός τμήματος", scene: "mid", caption: "Το M μένει πάντα στη μέση", html: `
+    <p class="lead">Το μέσο M του AB είναι ο <b>μέσος όρος</b> των άκρων: προσθέτεις και διαιρείς με 2.</p>
+    <div class="formula">x<sub>M</sub> = ${FR("x₁ + x₂", "2")}   y<sub>M</sub> = ${FR("y₁ + y₂", "2")}</div>
+    <p>Σαββάλας: A(2, 5), B(1, −3) ⇒ M(${FR("2 + 1", "2")}, ${FR("5 − 3", "2")}) = M(3/2, 1).</p>
+    <p class="note">Ανάποδα: αν ξέρεις το μέσο M και το A, το άλλο άκρο είναι <b>B = 2M − A</b>.</p>
+    ${PROOF(`<p>${V("OM")} = ½(${V("OA")} + ${V("OB")}), άρα (x, y) = ½[(x₁, y₁) + (x₂, y₂)] = (${FR("x₁ + x₂", "2")}, ${FR("y₁ + y₂", "2")}). Στο σχέδιο το διακεκομμένο είναι το ${V("OA")} + ${V("OB")} και το M είναι στη μέση του.</p>`)}` },
+
+  { ch: "C", kicker: "Εφαρμογή", title: "Παραλληλόγραμμο: το κέντρο είναι μέσο", scene: "para", caption: "Το κέντρο K είναι μέσο και της ΑΓ και της ΒΔ",
+    chips: [{ id: "ex", label: "Άσκηση:", options: [["d", "Δημήτρης"], ["s", "Σχολικό"]], value: "d" }], html: `
+    <p class="lead">Σε παραλληλόγραμμο ΑΒΓΔ οι διαγώνιες κόβονται <b>στη μέση</b>. Άρα το κέντρο K είναι μέσο και της ΑΓ και της ΒΔ.</p>
+    <details class="try"><summary>Δοκίμασε (Δημήτρης)</summary>
+      <p>Δίνονται A(2, 3), B(4, −1), Γ(0, 5), κορυφές παραλληλογράμμου ΑΒΓΔ. Βρες το κέντρο K και την κορυφή Δ.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>K μέσο της ΑΓ: K(${FR("2 + 0", "2")}, ${FR("3 + 5", "2")}) = <b>K(1, 4)</b>.</p>
+        <p>K μέσο της ΒΔ, άρα Δ = 2K − B = (2 − 4, 8 + 1) = <b>Δ(−2, 9)</b>.</p>
+        <p>Έλεγχος: ${V("AB")} = (2, −4) = ${V("ΔΓ")}. ✓</p>
+      </details>
+    </details>
+    <p class="note">Σχολικό: A(−2, 1), B(1, 4), κέντρο K(2, −3) ⇒ Γ(6, −7) και Δ(3, −10). Πάτα «Σχολικό».</p>` },
+
+  { ch: "C", kicker: "Εφαρμογή", title: "Κέντρο βάρους τριγώνου", scene: "centroid", caption: "A(−1, 1), B(2, 0), Γ(2, −3)", html: `
+    <p class="lead">Το κέντρο βάρους G είναι ο μέσος όρος των <b>τριών</b> κορυφών: προσθέτεις και διαιρείς με 3.</p>
+    <div class="formula">x<sub>G</sub> = ${FR("x₁ + x₂ + x₃", "3")}   y<sub>G</sub> = ${FR("y₁ + y₂ + y₃", "3")}</div>
+    <details class="try"><summary>Δοκίμασε (Δημήτρης)</summary>
+      <p>Τρίγωνο με A(−1, 1), B(2, 0), Γ(2, −3). Βρες το διάνυσμα της διαμέσου ${V("AM")} και το σημείο Δ με ${V("BΔ")} = ${V("AΓ")}.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>M μέσο της ΒΓ: M(2, −3/2). Άρα ${V("AM")} = (2 + 1, −3/2 − 1) = <b>(3, −5/2)</b>.</p>
+        <p>${V("AΓ")} = (3, −4). Αν Δ(x, y): (x − 2, y − 0) = (3, −4) ⇒ <b>Δ(5, −4)</b>.</p>
+        <p>Μπόνους: G(${FR("−1 + 2 + 2", "3")}, ${FR("1 + 0 − 3", "3")}) = G(1, −2/3).</p>
+      </details>
+    </details>` },
+
+  { ch: "C", kicker: "Μέτρο", title: "Το μήκος ενός διανύσματος", scene: "norm", caption: "Ορθογώνιο τρίγωνο με κάθετες πλευρές |x| και |y|",
+    knobs: [{ id: "x", label: "x", min: -5, max: 5, step: 0.5, value: 3, unit: "" }, { id: "y", label: "y", min: -4, max: 4, step: 0.5, value: 4, unit: "" }],
+    auto: { x: (t) => kf(t, [[3, 2], [-4, 2], [4, 2], [1.5, 2]]), y: (t) => kf(t, [[4, 2], [3, 2], [-3, 2], [2, 2]]) }, html: `
+    <p class="lead">Το βέλος (x, y) είναι η υποτείνουσα ενός ορθογώνιου τριγώνου με κάθετες πλευρές |x| και |y|. Από το <b>Πυθαγόρειο</b>:</p>
+    <div class="formula">|${V("α")}| = √(x² + y²)</div>
+    <p>Σαββάλας: (5, −12) ⇒ √(25 + 144) = √169 = 13. Δημήτρης: (−4, 3) ⇒ √(16 + 9) = 5.</p>
+    <p class="note">Το (−12)² είναι +144. Το μέτρο βγαίνει πάντα θετικό (ή 0).</p>
+    <details class="try"><summary>Δοκίμασε (Δημήτρης): δύσκολο</summary>
+      <p>Βρες το |${V("α")}| αν ${V("α")} = (−3, ${FR("|" + V("α") + "| + 3", "2")}).</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>Βάλε m = |${V("α")}|. Τότε m² = 9 + ${FR("(m + 3)²", "4")} ⇒ 4m² = 36 + m² + 6m + 9 ⇒ m² − 2m − 15 = 0 ⇒ m = 5 ή m = −3.</p>
+        <p>Μέτρο αρνητικό δεν γίνεται, άρα <b>|${V("α")}| = 5</b> και ${V("α")} = (−3, 4).</p>
+      </details>
+    </details>` },
+
+  { ch: "C", kicker: "Απόσταση", title: "Απόσταση δύο σημείων", scene: "dist", caption: "Η απόσταση AB είναι το μήκος του βέλους AB",
+    chips: [{ id: "ex", label: "Παράδειγμα:", options: [["s", "Σχολικό"], ["v", "Σαββάλας"]], value: "s" }], html: `
+    <p class="lead">Βρίσκεις το ${V("AB")} (τέλος μείον αρχή) και μετά το μέτρο του:</p>
+    <div class="formula">(AB) = √((x₂ − x₁)² + (y₂ − y₁)²)</div>
+    <p>Σχολικό: A(2, −7), B(5, −3) ⇒ (AB) = √(3² + 4²) = 5.</p>
+    <p class="note">Τρικ για «σημείο του x′x που ισαπέχει από A και B»: πάρε M(x, 0) και γράψε (MA)² = (MB)². Τα τετράγωνα σε γλιτώνουν από τις ρίζες.</p>` },
+
+  { ch: "C", kicker: "Δοκίμασε", title: "Σχήματα με αποστάσεις", scene: "trap", caption: "",
+    chips: [{ id: "ex", label: "Άσκηση:", options: [["t", "1. Τραπέζιο"], ["e", "2. Ισόπλευρο"]], value: "t" }], html: `
+    <p class="lead">Δύο εργαλεία: με <b>διανύσματα</b> δείχνεις ότι πλευρές είναι παράλληλες, με <b>αποστάσεις</b> ότι είναι ίσες.</p>
+    <details class="try"><summary>1. (Δημήτρης) Ισοσκελές τραπέζιο</summary>
+      <p>Δείξε ότι τα A(−4, −6), B(5, 3), Γ(−4, −1), Δ(0, 3) είναι κορυφές ισοσκελούς τραπεζίου.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>${V("AB")} = (9, 9) και ${V("ΓΔ")} = (4, 4) = ${FR("4", "9")}${V("AB")}: παράλληλα, άρα <b>ΑΒ // ΓΔ</b>.</p>
+        <p>Τα άλλα δύο: (ΑΓ) = 5 και (ΒΔ) = 5, ίσα. Άρα το ΑΒΔΓ είναι <b>ισοσκελές τραπέζιο</b> (σειρά κορυφών Α, Β, Δ, Γ).</p>
+      </details>
+    </details>
+    <details class="try"><summary>2. (Δημήτρης) Ισόπλευρο τρίγωνο</summary>
+      <p>Αν B(4, 0), Γ(0, 6), βρες τα A(x, y) ώστε το ΑΒΓ να είναι ισόπλευρο.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>(ΒΓ)² = 16 + 36 = 52. Θέλουμε (AB)² = (AΓ)² = 52.</p>
+        <p>(AB)² = (AΓ)² ⇒ (x − 4)² + y² = x² + (y − 6)² ⇒ <b>2x = 3y − 5</b>.</p>
+        <p>Με αντικατάσταση στο (x − 4)² + y² = 52: y² − 6y − 3 = 0 ⇒ y = 3 ± 2√3, x = 2 ± 3√3.</p>
+        <p>Δύο λύσεις, μία από κάθε μεριά της ΒΓ.</p>
+      </details>
+    </details>` },
+
+  { ch: "C", kicker: "Έλεγχος", title: "Quiz 2: σημεία, μέσο, μέτρο", scene: "quiz", quiz: "q2", caption: "", html: "" },
+
+  /* ─────────────── Δ. ΚΑΤΕΥΘΥΝΣΗ ─────────────── */
+  { ch: "D", kicker: "Υπενθύμιση", title: "Λίγη τριγωνομετρία πριν", scene: "trig", caption: "Η εφαπτομένη μιας γωνίας: y διά x",
+    knobs: [{ id: "phi", label: "γωνία", min: 0, max: 359, step: 1, value: 45, unit: "°" }],
+    auto: { phi: (t) => kf(t, [[45, 1.6], [135, 1.6], [225, 1.6], [315, 1.6], [60, 1.6]]) }, html: `
+    <p class="lead">Για να μετρήσουμε κλίσεις θα χρειαστούμε την <b>εφαπτομένη</b>. Αν ένα σημείο (x, y) είναι πάνω στην πλευρά μιας γωνίας φ:</p>
+    <div class="formula">εφφ = ${FR("y", "x")}</div>
+    <p>Τιμές που θα χρειαστείς: εφ45° = 1, εφ60° = √3, εφ30° = ${FR("√3", "3")}.</p>
+    <p><b>Πρόσημα:</b> στο 1ο και 3ο τεταρτημόριο η εφαπτομένη είναι θετική, στο 2ο και 4ο αρνητική.</p>
+    <p class="note">Αν ξέρεις τη μικρή γωνία ω (από το τρίγωνο), η γωνία φ είναι: ω στο 1ο, 180° − ω στο 2ο, 180° + ω στο 3ο, 360° − ω στο 4ο τεταρτημόριο.</p>` },
+
+  { ch: "D", kicker: "Γωνία", title: "Η γωνία του διανύσματος με τον x′x", scene: "angle", caption: "Ο ημιάξονας Ox στρίβει αριστερόστροφα μέχρι να πέσει πάνω στο α",
+    knobs: [{ id: "phi", label: "γωνία φ", min: 0, max: 359, step: 1, value: 135, unit: "°" }],
+    auto: { phi: (t) => kf(t, [[45, 1.5], [135, 1.5], [225, 1.5], [315, 1.5]], 1.4) }, html: `
+    <p class="lead">Ξεκίνα από τον θετικό ημιάξονα Ox και <b>στρίψε αριστερόστροφα</b> (ανάποδα από το ρολόι) μέχρι να πέσεις πάνω στο διάνυσμα. Η γωνία που διέγραψες είναι η <b>φ</b>.</p>
+    <div class="formula">0° ≤ φ < 360°</div>
+    <p>Σαββάλας: διάνυσμα προς τα δεξιά-κάτω ⇒ φ = 315°, προς τα αριστερά ⇒ 180°, προς τα κάτω ⇒ 270°.</p>
+    <p class="note">Μην τη μπερδέψεις με τη γωνία <b>δύο</b> διανυσμάτων, που θα δεις στο εσωτερικό γινόμενο. Εκείνη είναι από 0° έως 180°.</p>` },
+
+  { ch: "D", kicker: "Κλίση", title: "Ο συντελεστής διεύθυνσης λ", scene: "slope", caption: "Κλίση: πόσο ανεβαίνει για κάθε 1 προς τα δεξιά",
+    knobs: [{ id: "phi", label: "γωνία φ", min: 0, max: 359, step: 1, value: 60, unit: "°" }],
+    auto: { phi: (t) => kf(t, [[30, 1.6], [60, 1.6], [120, 1.6], [210, 1.6], [90, 2]]) }, html: `
+    <p class="lead">Ο <b>συντελεστής διεύθυνσης</b> λέει πόσο «ανηφορικό» είναι ένα διάνυσμα ${V("α")} = (x, y):</p>
+    <div class="formula">λ = ${FR("y", "x")} = εφφ   (όταν x ≠ 0)</div>
+    <ul class="recap"><li>Οριζόντιο (y = 0): λ = 0.</li><li>Κατακόρυφο (x = 0): <b>δεν υπάρχει</b> λ.</li></ul>
+    <p class="trap"><b>Προσοχή στο γράμμα λ:</b> το βιβλίο το χρησιμοποιεί για δύο πράγματα. Στο λ${V("α")} είναι ένας αριθμός που πολλαπλασιάζει. Εδώ είναι η κλίση y/x. Κοίτα πάντα τι γράφει δίπλα του.</p>
+    <p class="note">Το λ δεν φτάνει για να βρεις τη φ: το διακεκομμένο βέλος έχει ίδιο λ αλλά άλλη γωνία. Το τεταρτημόριο το αποφασίζει.</p>` },
+
+  { ch: "D", kicker: "Δοκίμασε", title: "Βρες τις γωνίες με τον x′x", scene: "angles8", caption: "Πρώτα το τεταρτημόριο, μετά η εφαπτομένη", html: `
+    <p class="lead"><b>Η συνταγή:</b> (1) δες τα πρόσημα των x, y για να βρεις το τεταρτημόριο, (2) βρες τη μικρή γωνία από το |y/x|, (3) μετάφερέ τη στο σωστό τεταρτημόριο.</p>
+    <details class="try"><summary>1. (Δημήτρης) Οκτώ διανύσματα</summary>
+      <p>${V("α")} = (1, √3), ${V("β")} = (1, 1), ${V("γ")} = (−√3, −3), ${V("δ")} = (2, −2), ${V("u")} = (0, 2), ${V("v")} = (2, 0), ${V("w")} = (0, −2), ${V("t")} = (−2, 0).</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>${V("α")}: 1ο, εφ = √3 ⇒ 60°. ${V("β")}: 1ο, εφ = 1 ⇒ 45°. ${V("γ")}: 3ο, εφ = √3 ⇒ 180° + 60° = <b>240°</b>. ${V("δ")}: 4ο, |εφ| = 1 ⇒ 360° − 45° = <b>315°</b>.</p>
+        <p>Πάνω στους άξονες: ${V("u")} ⇒ 90°, ${V("v")} ⇒ 0°, ${V("w")} ⇒ 270°, ${V("t")} ⇒ 180°.</p>
+      </details>
+    </details>
+    <details class="try"><summary>2. (Δημήτρης) ${V("v")} = (μ − 1, 2μ)</summary>
+      <p>α) Για ποια μ υπάρχει συντελεστής διεύθυνσης; β, γ, δ) Βρες τη γωνία με τον x′x για μ = −1, μ = 1/3, μ = 1.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>α) Θέλουμε x ≠ 0, δηλαδή μ ≠ 1.</p>
+        <p>β) μ = −1: (−2, −2), 3ο ⇒ <b>225°</b>. γ) μ = 1/3: (−2/3, 2/3), 2ο ⇒ <b>135°</b>. δ) μ = 1: (0, 2), κατακόρυφο ⇒ <b>90°</b>.</p>
+      </details>
+    </details>` },
+
+  { ch: "D", kicker: "Νέο εργαλείο", title: "Η ορίζουσα: ένας αριθμός για δύο διανύσματα", scene: "det", caption: "Το β γυρίζει: όταν πέσει στη διεύθυνση του α, det = 0",
+    knobs: [{ id: "th", label: "γωνία του β", min: 0, max: 180, step: 1, value: 70, unit: "°" }],
+    auto: { th: (t) => kf(t, [[70, 1.6], [18.435, 2.4], [120, 1.6], [160, 1.4]], 1.6) }, html: `
+    <p class="lead">Γράψε τα δύο διανύσματα το ένα κάτω από το άλλο και πολλαπλασίασε <b>χιαστί</b>:</p>
+    <div class="formula">det(${V("α")}, ${V("β")}) = ${DET("x₁", "y₁", "x₂", "y₂")} = x₁y₂ − x₂y₁</div>
+    <p>Παράδειγμα: για (2, 3) και (−1, 2): ${DET("2", "3", "−1", "2")} = 2·2 − (−1)·3 = 7.</p>
+    <p class="note"><b>Τι σημαίνει:</b> είναι (με πρόσημο) το εμβαδόν του παραλληλογράμμου που φτιάχνουν τα δύο βέλη. Όταν τα βέλη είναι παράλληλα, το παραλληλόγραμμο «πλακώνει» και το εμβαδόν γίνεται 0.</p>
+    <p class="trap"><b>Παγίδα:</b> η σειρά μετράει: det(${V("β")}, ${V("α")}) = −det(${V("α")}, ${V("β")}).</p>` },
+
+  { ch: "D", kicker: "Το θεώρημα", title: "Παράλληλα ⇔ ορίζουσα μηδέν", scene: "parallel", caption: "α = (1, 2), β = (k, 3): ψάχνουμε το k που τα κάνει παράλληλα",
+    knobs: [{ id: "l", label: "k", min: -3, max: 4, step: 0.25, value: 0.5, unit: "" }],
+    auto: { l: (t) => kf(t, [[0.5, 1.4], [1.5, 2.8], [3, 1.4], [-1, 1.4]]) }, html: `
+    <div class="formula">${V("α")} // ${V("β")}  ⇔  det(${V("α")}, ${V("β")}) = 0</div>
+    <p class="lead">Ο πιο εύκολος τρόπος να ελέγξεις αν δύο διανύσματα είναι παράλληλα: υπολόγισε την ορίζουσα.</p>
+    <p>Σαββάλας: ${V("α")} = (1, 2), ${V("β")} = (k, 3). Είναι det = 1·3 − k·2 = 3 − 2k = 0 ⇒ <b>k = 3/2</b>. Κοίτα το σχέδιο στο 1,5.</p>
+    <p class="note">Γιατί η ορίζουσα κι όχι το ${V("α")} = λ${V("β")}; Γιατί δουλεύει <b>και</b> όταν το ${V("β")} είναι μηδενικό (Σ.Σ. Δημήτρη).</p>
+    ${PROOF(`<p><b>(⇒)</b> Αν ${V("β")} ≠ ${V("0")}, τότε ${V("α")} = λ${V("β")}: x₁ = λx₂, y₁ = λy₂, οπότε det = λx₂y₂ − x₂λy₂ = 0. Αν ${V("β")} = ${V("0")}, det = x₁·0 − 0·y₁ = 0.</p><p><b>(⇐)</b> Από x₁y₂ = x₂y₁: αν x₂ ≠ 0, με λ = x₁/x₂ βγαίνει x₁ = λx₂ και y₁ = λy₂, άρα ${V("α")} = λ${V("β")}. Αν x₂ = 0, τα δύο είναι κατακόρυφα ή το ${V("β")} είναι μηδενικό.</p>`)}` },
+
+  { ch: "D", kicker: "Σύνοψη Δημήτρη", title: "Τρεις τρόποι να γράψεις α // β", scene: "sumpar", caption: "",
+    chips: [{ id: "dir", label: "Τα α, β είναι:", options: [["same", "ομόρροπα (k > 0)"], ["opp", "αντίρροπα (k < 0)"]], value: "same" }], html: `
+    <p class="lead">Όταν μια άσκηση λέει «παράλληλα», διάλεξε τη μορφή που σε βολεύει:</p>
+    <ol class="steps">
+      <li><b>${V("α")} = k${V("β")}</b>: k > 0 ομόρροπα, k < 0 αντίρροπα. <i>Μόνο αυτή λέει και τη φορά.</i></li>
+      <li><b>det(${V("α")}, ${V("β")}) = 0</b>: δουλεύει πάντα.</li>
+      <li><b>ίδιος συντελεστής διεύθυνσης</b>: μόνο αν κανένα δεν είναι κατακόρυφο.</li>
+    </ol>
+    <p>Για τα μέτρα: ομόρροπα ⇒ |${V("α")} + ${V("β")}| = |${V("α")}| + |${V("β")}|, αντίρροπα ⇒ |${V("α")} + ${V("β")}| = ||${V("α")}| − |${V("β")}||.</p>
+    <details class="try"><summary>Δοκίμασε (Δημήτρης)</summary>
+      <p>${V("α")} = (2, −6), ${V("β")} = (1, −3). Δείξε ότι ${V("α")} ↑↑ ${V("β")}.</p>
+      <details class="sol"><summary>Λύση</summary><p>(2, −6) = 2·(1, −3), δηλαδή ${V("α")} = 2${V("β")} με 2 > 0, άρα ομόρροπα. Η det = 0 θα έλεγε μόνο «παράλληλα», όχι τη φορά.</p></details>
+    </details>` },
+
+  { ch: "D", kicker: "Εφαρμογή", title: "Συνευθειακά σημεία", scene: "collinear", caption: "A(1, 0), B(−μ², 3), Γ(−5μ, 9): το μ αλλάζει μόνο του",
+    knobs: [{ id: "m", label: "μ", min: -1, max: 2, step: 1 / 6, value: 0, unit: "" }],
+    auto: { m: (t) => kf(t, [[0, 1.4], [2 / 3, 2.6], [1, 2.6], [1.6, 1.2], [-0.6, 1.2]]) }, html: `
+    <p class="lead">Τρία σημεία είναι στην ίδια ευθεία όταν τα βέλη ${V("AB")} και ${V("AΓ")} είναι παράλληλα:</p>
+    <div class="formula">A, B, Γ συνευθειακά  ⇔  det(${V("AB")}, ${V("AΓ")}) = 0</div>
+    <p>Σχολικό: ${V("AB")} = (−μ² − 1, 3), ${V("AΓ")} = (−5μ − 1, 9). Η ορίζουσα μηδέν δίνει 3μ² − 5μ + 2 = 0, δηλαδή <b>μ = 1 ή μ = 2/3</b>. Δες στο σχέδιο πότε ευθυγραμμίζονται.</p>
+    <p class="note">Αν det ≠ 0, τα A, B, Γ είναι κορυφές τριγώνου.</p>
+    <details class="try"><summary>Δοκίμασε (Δημήτρης)</summary>
+      <p>A(1, −2), B(−2, 3). α) Αν ${V("AK")} = −2${V("KB")}, βρες το K. β) Σχηματίζουν τρίγωνο τα A, B, K; γ) Βρες τη γωνία του ${V("AK")} με τον x′x.</p>
+      <details class="sol"><summary>Λύση</summary>
+        <p>α) (x − 1, y + 2) = −2(−2 − x, 3 − y) ⇒ x = −5, y = 8. <b>K(−5, 8)</b>.</p>
+        <p>β) Όχι: ${V("AK")} // ${V("KB")} με κοινό σημείο το K, άρα είναι στην ίδια ευθεία.</p>
+        <p>γ) ${V("AK")} = (−6, 10): 2ο τεταρτημόριο, εφφ = −5/3, άρα φ ≈ 121°.</p>
+      </details>
+    </details>` },
+
+  { ch: "D", kicker: "Έλεγχος", title: "Quiz 3: γωνία, λ και παραλληλία", scene: "quiz", quiz: "q3", caption: "", html: "" },
+
+  { ch: "D", kicker: "Τέλος", title: "Όλα σε μία σελίδα", scene: "recap", caption: "Ένα σχήμα, όλοι οι τύποι", html: `
+    <ul class="recap">
+      <li>${V("α")} = x${V("i")} + y${V("j")} = (x, y) · A(x, y) ⇔ ${V("OA")} = (x, y)</li>
+      <li>Πράξεις: x με x, y με y</li>
+      <li>${V("AB")} = τέλος − αρχή = (x₂ − x₁, y₂ − y₁)</li>
+      <li>Μέσο: άθροισμα / 2 · Κέντρο βάρους: άθροισμα / 3</li>
+      <li>|${V("α")}| = √(x² + y²) · (AB) = |${V("AB")}|</li>
+      <li>λ = y/x = εφφ (αν x ≠ 0)</li>
+      <li>${V("α")} // ${V("β")} ⇔ det(${V("α")}, ${V("β")}) = 0</li>
+    </ul>
+    <p class="note">Επόμενο βήμα: η Τράπεζα Θεμάτων στη σελίδα των διανυσμάτων. Ξεκίνα από τα θέματα χωρίς το σήμα «§1.5».</p>` },
+];
+
+/* ═══════════════════════════ QUIZZES ═══════════════════════════ */
+// fig: optional drawing for the quiz scene. v: [x1, y1, x2, y2, label, colorKey, afterAnswer?], p: [x, y, label, afterAnswer?]
+const QUIZZES = {
+  q1: [
+    { q: `Αν ${V("α")} = 3${V("i")} − 2${V("j")}, τότε:`, o: ["α = (3, 2)", "α = (3, −2)", "α = (−2, 3)"], a: 1,
+      e: "Ο αριθμός μπροστά από το i είναι το x, μπροστά από το j το y, μαζί με το πρόσημο.", fig: { v: [[0, 0, 3, 0, "3i", "r"], [3, 0, 3, -2, "−2j", "j"], [0, 0, 3, -2, "α", "a", true]] } },
+    { q: `Αν ${V("α")} = (1, −1) και ${V("β")} = (1, 2), το 2${V("α")} − ${V("β")} είναι:`, o: ["(1, −4)", "(3, 0)", "(1, 0)", "(2, −4)"], a: 0,
+      e: "2α = (2, −2) και −β = (−1, −2). Άθροισμα: (1, −4).", fig: { v: [[0, 0, 1, -1, "α", "a"], [0, 0, 1, 2, "β", "b"], [0, 0, 1, -4, "2α − β", "r", true]] } },
+    { q: `Το ${V("α")} = (0, −5) είναι:`, o: ["οριζόντιο (// x′x)", "κατακόρυφο (// y′y)", "μηδενικό"], a: 1,
+      e: "x = 0 και δεν είναι μηδενικό, άρα κατακόρυφο. Δείχνει προς τα κάτω.", fig: { v: [[0, 0, 0, -5, "α", "a", true]] } },
+    { q: `Για ποιο k το ${V("α")} = (k² − 4, k − 2) είναι μη μηδενικό και οριζόντιο;`, o: ["k = 2", "k = ±2", "για κανένα k"], a: 2,
+      e: "Οριζόντιο θέλει y = 0 ⇒ k = 2, αλλά τότε και x = 0, δηλαδή μηδενικό. Κανένα k." },
+    { q: "Αν (x − 1, 4) = (3, y + 1), τότε:", o: ["x = 4, y = 3", "x = 2, y = 5", "x = 4, y = 5"], a: 0,
+      e: "Ίσα διανύσματα ⇒ ίσα x και ίσα y: x − 1 = 3 και 4 = y + 1.", fig: { v: [[0, 0, 3, 4, "(3, 4)", "a", true]] } },
+  ],
+  q2: [
+    { q: "A(3, −2), B(−1, 5). Το AB είναι:", o: ["(4, −7)", "(−4, 7)", "(2, 3)"], a: 1,
+      e: "Τέλος μείον αρχή: (−1 − 3, 5 − (−2)) = (−4, 7).", fig: { p: [[3, -2, "A"], [-1, 5, "B"]], v: [[3, -2, -1, 5, "AB", "ok", true]] } },
+    { q: "Το μέσο του AB με A(2, 5) και B(1, −3) είναι:", o: ["(3/2, 1)", "(1/2, 4)", "(3, 2)"], a: 0,
+      e: "((2 + 1)/2, (5 − 3)/2) = (3/2, 1).", fig: { p: [[2, 5, "A"], [1, -3, "B"], [1.5, 1, "M", true]], seg: [[2, 5, 1, -3]] } },
+    { q: `Αν ${V("α")} = (5, −12), τότε |${V("α")}| =`, o: ["7", "13", "√119"], a: 1,
+      e: "√(25 + 144) = √169 = 13. Το (−12)² είναι +144.", fig: { v: [[0, 0, 5, -12, "α", "a"]] } },
+    { q: "Η απόσταση του M(−3, 4) από τον άξονα x′x είναι:", o: ["3", "4", "5"], a: 1,
+      e: "Από τον x′x μετράς κατακόρυφα, δηλαδή |y| = 4. Το 5 είναι η απόσταση από το O.", fig: { p: [[-3, 4, "M"]], seg: [[-3, 4, -3, 0, true]] } },
+    { q: "K(−3, 3) είναι το κέντρο κύκλου και A(1, 2) σημείο του. Το αντιδιαμετρικό του A είναι:", o: ["(−7, 4)", "(−1, 5/2)", "(4, −1)"], a: 0,
+      e: "Το K είναι μέσο του AA′: A′ = 2K − A = (−7, 4).", fig: { p: [[-3, 3, "K"], [1, 2, "A"], [-7, 4, "A′", true]], seg: [[1, 2, -7, 4, true]] } },
+  ],
+  q3: [
+    { q: `Η γωνία του ${V("α")} = (−1, −1) με τον x′x είναι:`, o: ["45°", "135°", "225°", "315°"], a: 2,
+      e: "εφφ = 1 δίνει 45° ή 225°. Και τα δύο αρνητικά ⇒ 3ο τεταρτημόριο ⇒ 225°.", fig: { v: [[0, 0, -1, -1, "α", "a"]], s: 3 } },
+    { q: `Ο συντελεστής διεύθυνσης του ${V("α")} = (0, 3) είναι:`, o: ["0", "3", "δεν υπάρχει"], a: 2,
+      e: "x = 0: κατακόρυφο, και το y/x δεν ορίζεται. Λ = 0 έχουν τα οριζόντια.", fig: { v: [[0, 0, 0, 3, "α", "a"]] } },
+    { q: `det(${V("α")}, ${V("β")}) για ${V("α")} = (2, 3), ${V("β")} = (−1, 2):`, o: ["1", "7", "−7"], a: 1,
+      e: "2·2 − (−1)·3 = 4 + 3 = 7 ≠ 0, άρα δεν είναι παράλληλα.", fig: { v: [[0, 0, 2, 3, "α", "a"], [0, 0, -1, 2, "β", "b"]], area: true } },
+    { q: `${V("α")} = (1, 2), ${V("β")} = (k, 3). Είναι παράλληλα όταν:`, o: ["k = 3/2", "k = 2/3", "k = 6"], a: 0,
+      e: "det = 1·3 − k·2 = 0 ⇒ k = 3/2.", fig: { v: [[0, 0, 1, 2, "α", "a"], [0, 0, 1.5, 3, "β", "ok", true]] } },
+    { q: "Αν det(α, β) = 0, τότε σίγουρα:", o: ["α = λβ για κάποιο λ", "α // β (μπορεί και β = 0)", "α = β"], a: 1,
+      e: "Αν β = 0 και α ≠ 0, δεν υπάρχει λ με α = λβ, αλλά det = 0. Γι' αυτό η ορίζουσα είναι πιο γενική." },
+    { q: `${V("α")} = (2, −6), ${V("β")} = (1, −3). Ισχύει:`, o: ["α ↑↓ β", "α ↑↑ β", "δεν είναι παράλληλα"], a: 1,
+      e: "α = 2β με 2 > 0, άρα ομόρροπα.", fig: { v: [[0, 0, 2, -6, "α", "a"], [0.25, 0, 1.25, -3, "β", "b"]] } },
+  ],
+};
+
+/* ═══════════════════════════ DRAWING KIT ═══════════════════════════ */
+let COL = {};
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ["ink", "muted", "line", "accent", "a", "b", "r", "j", "K", "bench", "grid", "paper", "ok", "bad", "axis"]) COL[k] = cs.getPropertyValue("--" + k).trim();
+}
+readColors();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", readColors);
+new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+// W, H: the drawing region (right of the text panel on desktop); CW, CH: the whole canvas. RX, RY: region offset.
+let W = 0, H = 0, CW = 0, CH = 0, RX = 0, RY = 0, DPR = 1;
+function resize() {
+  const r = cv.getBoundingClientRect();
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  CW = r.width; CH = r.height;
+  cv.width = Math.round(CW * DPR); cv.height = Math.round(CH * DPR);
+}
+new ResizeObserver(resize).observe(cv);
+
+const FONT = (s, w = 700) => `${w} ${s}px Commissioner, "Segoe UI", system-ui, sans-serif`;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const num = (v, d = 2) => (Math.abs(v) < 0.005 ? 0 : v).toLocaleString("el-GR", { maximumFractionDigits: d });
+const deg = Math.PI / 180;
+
+function text(s, x, y, color = COL.muted, size = 14, align = "center", w = 700) { ctx.fillStyle = color; ctx.font = FONT(size, w); ctx.textAlign = align; ctx.fillText(s, x, y); }
+function rrect(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+/** Text with a small arrow above it (vector name). */
+function vtext(s, x, y, color, size = 15, align = "center") {
+  ctx.font = FONT(size, 800); const w = ctx.measureText(s).width;
+  text(s, x, y, color, size, align, 800);
+  const x0 = align === "center" ? x - w / 2 : align === "left" ? x : x - w;
+  const yy = y - size * 0.95;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = 1.3;
+  ctx.beginPath(); ctx.moveTo(x0 + 1, yy); ctx.lineTo(x0 + w - 1, yy); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x0 + w + 1, yy); ctx.lineTo(x0 + w - 4, yy - 2.6); ctx.lineTo(x0 + w - 4, yy + 2.6); ctx.closePath(); ctx.fill();
+}
+/** Rounded label box for formulas. */
+function tag(s, x, y, color, align = "left") {
+  ctx.font = FONT(13); const w = ctx.measureText(s).width + 16;
+  const x0 = align === "center" ? x - w / 2 : align === "right" ? x - w : x;
+  ctx.strokeStyle = color; ctx.lineWidth = 1.3; ctx.fillStyle = COL.paper; rrect(x0, y - 14, w, 21, 10.5); ctx.fill(); ctx.stroke();
+  text(s, x0 + 8, y + 1.5, color, 13, "left");
+  return w;
+}
+function arrowPx(x1, y1, x2, y2, color, width = 3, head = 11, opts = {}) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 2) return;
+  const ux = dx / L, uy = dy / L, h = Math.min(head, L * 0.55);
+  ctx.save();
+  if (opts.alpha != null) ctx.globalAlpha = opts.alpha;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+  if (opts.dash) ctx.setLineDash([6, 5]);
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h * 0.8, y2 - uy * h * 0.8); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * 0.5, y2 - uy * h + ux * h * 0.5); ctx.lineTo(x2 - ux * h + uy * h * 0.5, y2 - uy * h - ux * h * 0.5); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+
+/** Coordinate plane fitted into the canvas. Returns {X, Y, u}. */
+function plane(xmin, xmax, ymin, ymax, opts = {}) {
+  const padX = opts.padX ?? 26, top = opts.top ?? 18, bottom = opts.bottom ?? 18;
+  const u = Math.min((W - 2 * padX) / (xmax - xmin), (H - top - bottom) / (ymax - ymin));
+  const ox = W / 2 - u * (xmin + xmax) / 2;
+  const oy = top + (H - top - bottom) / 2 + u * (ymin + ymax) / 2;
+  const P = { u, X: (x) => ox + x * u, Y: (y) => oy - y * u, xmin, xmax, ymin, ymax };
+  if (opts.bg !== false && u >= 8) {
+    // faint graph paper over the whole screen, aligned with this plane
+    const step = u >= 18 ? 1 : u >= 8 ? 2 : 5, d = u * step;
+    ctx.save(); ctx.strokeStyle = COL.grid; ctx.lineWidth = 1; ctx.globalAlpha = 0.6; ctx.beginPath();
+    for (let x = ox - Math.ceil((ox + RX) / d) * d; x < CW - RX; x += d) { ctx.moveTo(x, -RY); ctx.lineTo(x, CH - RY); }
+    for (let y = oy - Math.ceil((oy + RY) / d) * d; y < CH - RY; y += d) { ctx.moveTo(-RX, y); ctx.lineTo(CW - RX, y); }
+    ctx.stroke(); ctx.restore();
+  }
+  if (opts.grid !== false) {
+    const step = u >= 18 ? 1 : u >= 8 ? 2 : 5;
+    ctx.strokeStyle = COL.grid; ctx.lineWidth = 1;
+    for (let x = Math.ceil(xmin / step) * step; x <= xmax; x += step) { ctx.beginPath(); ctx.moveTo(P.X(x), P.Y(ymin)); ctx.lineTo(P.X(x), P.Y(ymax)); ctx.stroke(); }
+    for (let y = Math.ceil(ymin / step) * step; y <= ymax; y += step) { ctx.beginPath(); ctx.moveTo(P.X(xmin), P.Y(y)); ctx.lineTo(P.X(xmax), P.Y(y)); ctx.stroke(); }
+    // axes
+    if (ymin <= 0 && ymax >= 0) { arrowPx(P.X(xmin), P.Y(0), P.X(xmax) + 6, P.Y(0), COL.axis, 1.5, 8); text("x", P.X(xmax) + 6, P.Y(0) + 17, COL.muted, 13); }
+    if (xmin <= 0 && xmax >= 0) { arrowPx(P.X(0), P.Y(ymin), P.X(0), P.Y(ymax) - 6, COL.axis, 1.5, 8); text("y", P.X(0) - 11, P.Y(ymax) + 2, COL.muted, 13); }
+    if (xmin <= 0 && xmax >= 0 && ymin <= 0 && ymax >= 0) text("O", P.X(0) - 9, P.Y(0) + 15, COL.muted, 12.5);
+    if (opts.ticks !== false && u >= 16) {
+      const ts = u >= 30 ? step : step * 2;
+      for (let x = Math.ceil(xmin / ts) * ts; x <= xmax - 0.5; x += ts) if (x !== 0) text(String(x).replace("-", "−"), P.X(x), P.Y(0) + 14, COL.muted, 10.5, "center", 500);
+      for (let y = Math.ceil(ymin / ts) * ts; y <= ymax - 0.5; y += ts) if (y !== 0) text(String(y).replace("-", "−"), P.X(0) - 6, P.Y(y) + 4, COL.muted, 10.5, "right", 500);
+    }
+  }
+  return P;
+}
+/** Plane that fits a list of points (plus the origin when asked). */
+function fitPlane(pts, opts = {}) {
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  if (opts.origin !== false) { xs.push(0); ys.push(0); }
+  const m = opts.margin ?? 1.2;
+  return plane(Math.floor(Math.min(...xs) - m), Math.ceil(Math.max(...xs) + m), Math.floor(Math.min(...ys) - m), Math.ceil(Math.max(...ys) + m), opts);
+}
+function vec(P, x1, y1, x2, y2, color, width = 3, opts = {}) { arrowPx(P.X(x1), P.Y(y1), P.X(x2), P.Y(y2), color, width, opts.head ?? 11, opts); }
+function dot(P, x, y, color, label, pos = "ne", opts = {}) {
+  const px = P.X(x), py = P.Y(y);
+  ctx.fillStyle = color; ctx.strokeStyle = COL.paper; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(px, py, opts.r ?? 4.5, 0, 7); ctx.fill(); ctx.stroke();
+  if (!label) return;
+  const off = { ne: [8, -8, "left"], nw: [-8, -8, "right"], se: [8, 18, "left"], sw: [-8, 18, "right"], n: [0, -11, "center"], s: [0, 21, "center"], e: [10, 5, "left"], w: [-10, 5, "right"] }[pos];
+  text(label, px + off[0], py + off[1], opts.labelColor || color, opts.size ?? 13.5, off[2], 800);
+}
+function dashed(P, x1, y1, x2, y2, color = COL.muted, w = 1.3) {
+  ctx.save(); ctx.setLineDash([5, 5]); ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(P.X(x1), P.Y(y1)); ctx.lineTo(P.X(x2), P.Y(y2)); ctx.stroke(); ctx.restore();
+}
+function line(P, x1, y1, x2, y2, color, w = 2) { ctx.strokeStyle = color; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(P.X(x1), P.Y(y1)); ctx.lineTo(P.X(x2), P.Y(y2)); ctx.stroke(); }
+function poly(P, pts, fill, stroke, alpha = 0.14) {
+  ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(P.X(x), P.Y(y)) : ctx.moveTo(P.X(x), P.Y(y)))); ctx.closePath();
+  if (fill) { ctx.globalAlpha = alpha; ctx.fillStyle = fill; ctx.fill(); ctx.globalAlpha = 1; }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 2; ctx.stroke(); }
+}
+/** Arc for an angle at (cx, cy) from a0 to a1 (radians, math orientation), with arrow head at the end. */
+function angleArc(P, cx, cy, rPx, a0, a1, color, label) {
+  if (Math.abs(a1 - a0) < 0.01) return;
+  ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(P.X(cx), P.Y(cy), rPx, -a0, -a1, true); ctx.stroke();
+  const ex = P.X(cx) + rPx * Math.cos(a1), ey = P.Y(cy) - rPx * Math.sin(a1);
+  const tx = -Math.sin(a1), ty = -Math.cos(a1); // tangent (screen), direction of increasing angle
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(ex + tx * 2, ey + ty * 2); ctx.lineTo(ex - tx * 8 + Math.cos(a1) * 4, ey - ty * 8 - Math.sin(a1) * 4); ctx.lineTo(ex - tx * 8 - Math.cos(a1) * 4, ey - ty * 8 + Math.sin(a1) * 4); ctx.closePath(); ctx.fill();
+  if (label) { const am = (a0 + a1) / 2; text(label, P.X(cx) + (rPx + 14) * Math.cos(am), P.Y(cy) - (rPx + 14) * Math.sin(am) + 5, color, 14, "center", 800); }
+}
+const fmt = (v) => {
+  if (Math.abs(v - Math.round(v)) < 1e-9) return String(Math.round(v)).replace("-", "−");
+  const h = v * 2, t = v * 3;
+  if (Math.abs(h - Math.round(h)) < 1e-9) return `${Math.round(h)}/2`.replace("-", "−");
+  if (Math.abs(t - Math.round(t)) < 1e-9) return `${Math.round(t)}/3`.replace("-", "−");
+  return num(v, 2).replace("-", "−");
+};
+const pt = (x, y) => `(${fmt(x)}, ${fmt(y)})`;
+/** Info lines in the top-left corner. */
+function info(lines, x = 12, y = 22) {
+  lines.forEach((l, i) => { if (l) tag(l[0], x, y + i * 26, l[1] || COL.ink); });
+}
+
+/* ═══════════════════════════ SCENES ═══════════════════════════ */
+const UI = {};
+const SCENES = {
+  hook(t) {
+    const P = plane(-1, 9, -1, 6);
+    const spots = [[0, 0], [4, 1], [1, 3], [5, 3]];
+    const T = 3.2, n = Math.floor(t / T), k = (t % T) / T;
+    const a = spots[n % 4], b = spots[(n + 1) % 4];
+    const mv = ease(seg(k, 0.72, 1));
+    const sx = lerp(a[0], b[0], mv), sy = lerp(a[1], b[1], mv);
+    // ghosts of earlier positions
+    spots.forEach((s) => vec(P, s[0], s[1], s[0] + 3, s[1] + 2, COL.a, 2, { alpha: 0.13 }));
+    const st = seg(k, 0.05, 0.35), up = seg(k, 0.35, 0.6);
+    if (k < 0.72) {
+      vec(P, sx, sy, sx + 3 * st, sy, COL.r, 2.6, { dash: true, head: 8 });
+      if (st >= 1) vec(P, sx + 3, sy, sx + 3, sy + 2 * up, COL.j, 2.6, { dash: true, head: 8 });
+      if (st > 0.5) text("3 δεξιά", P.X(sx + 1.5), P.Y(sy) + 18, COL.r, 13);
+      if (up > 0.5) text("2 πάνω", P.X(sx + 3) + 8, P.Y(sy + 1) + 4, COL.j, 13, "left");
+    }
+    vec(P, sx, sy, sx + 3, sy + 2, COL.a, 3.4);
+    vtext("α", P.X(sx + 1.3) - 8, P.Y(sy + 1.3) - 4, COL.a, 17);
+    tag("α = (3, 2)", 12, 22, COL.a);
+  },
+  axis(t) {
+    const x = UI.axis.x;
+    const P = plane(-5, 5, -2.4, 2.4, { grid: false });
+    const y0 = P.Y(0);
+    arrowPx(P.X(-5), y0, P.X(5) + 6, y0, COL.axis, 1.6, 9);
+    text("x′", P.X(-5) - 2, y0 - 10, COL.muted, 14); text("x", P.X(5) + 4, y0 - 10, COL.muted, 14);
+    for (let i = -4; i <= 4; i++) { ctx.strokeStyle = COL.axis; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(P.X(i), y0 - 5); ctx.lineTo(P.X(i), y0 + 5); ctx.stroke(); text(String(i).replace("-", "−"), P.X(i), y0 + 22, COL.muted, 12, "center", 500); }
+    // negative / positive half-axes
+    ctx.globalAlpha = 0.16; ctx.fillStyle = COL.b; ctx.fillRect(P.X(-5), y0 - 3, P.X(0) - P.X(-5), 6); ctx.fillStyle = COL.r; ctx.fillRect(P.X(0), y0 - 3, P.X(5) - P.X(0), 6); ctx.globalAlpha = 1;
+    text("αρνητικός ημιάξονας Ox′", P.X(-2.5), y0 + 46, COL.b, 12.5); text("θετικός ημιάξονας Ox", P.X(2.5), y0 + 46, COL.r, 12.5);
+    // OM = x i
+    const grow = ease(seg(t, 0.2, 1.2));
+    if (Math.abs(x) > 0.01) arrowPx(P.X(0), y0 - 28, P.X(x * grow), y0 - 28, COL.a, 3, 10);
+    if (grow > 0.9) vtext("OM", P.X(x / 2), y0 - 40, COL.a, 14);
+    arrowPx(P.X(0), y0, P.X(1), y0, COL.K, 4, 10);
+    vtext("i", P.X(0.5), y0 - 9, COL.K, 15);
+    dot(P, 0, 0, COL.ink, "O", "s", { labelColor: COL.ink }); dot(P, 1, 0, COL.K);
+    text("I", P.X(1) + 9, y0 + 36, COL.K, 13);
+    dot(P, x, 0, COL.a, null);
+    text(`M(${fmt(x)})`, P.X(x), y0 - 60, COL.a, 15, "center", 800);
+    tag(`OM = ${fmt(x)}·i`, 12, 22, COL.a);
+    tag("|OI| = 1", 12, 48, COL.K);
+  },
+  plane(t) {
+    const { x, y } = UI.plane;
+    const P = plane(-5, 5, -3.8, 3.8);
+    dashed(P, x, y, x, 0); dashed(P, x, y, 0, y);
+    // distances from axes
+    if (Math.abs(y) > 0.01) { ctx.save(); ctx.strokeStyle = COL.r; ctx.lineWidth = 3; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(P.X(x), P.Y(0)); ctx.lineTo(P.X(x), P.Y(y)); ctx.stroke(); ctx.restore(); text(`|y| = ${fmt(Math.abs(y))}`, P.X(x) + (x >= 0 ? 8 : -8), P.Y(y / 2) + 4, COL.r, 12.5, x >= 0 ? "left" : "right"); }
+    if (Math.abs(x) > 0.01) { ctx.save(); ctx.strokeStyle = COL.j; ctx.lineWidth = 3; ctx.globalAlpha = 0.55; ctx.beginPath(); ctx.moveTo(P.X(0), P.Y(y)); ctx.lineTo(P.X(x), P.Y(y)); ctx.stroke(); ctx.restore(); text(`|x| = ${fmt(Math.abs(x))}`, P.X(x / 2), P.Y(y) + (y >= 0 ? -9 : 19), COL.j, 12.5); }
+    vec(P, 0, 0, 1, 0, COL.K, 3.4, { head: 9 }); vec(P, 0, 0, 0, 1, COL.K, 3.4, { head: 9 });
+    vtext("i", P.X(0.5), P.Y(0) + 18, COL.K, 14); vtext("j", P.X(0) - 12, P.Y(0.55), COL.K, 14);
+    dot(P, x, 0, COL.muted, "M₁", y >= 0 ? "s" : "n", { labelColor: COL.muted, size: 12 });
+    dot(P, 0, y, COL.muted, "M₂", x >= 0 ? "w" : "e", { labelColor: COL.muted, size: 12 });
+    dot(P, x, y, COL.a, `M${pt(x, y)}`, x >= 0 ? (y >= 0 ? "ne" : "se") : (y >= 0 ? "nw" : "sw"), { r: 5.5 });
+    const q = x > 0 && y > 0 ? "1ο" : x < 0 && y > 0 ? "2ο" : x < 0 && y < 0 ? "3ο" : x > 0 && y < 0 ? "4ο" : null;
+    tag(`τετμημένη x = ${fmt(x)}`, 12, 22, COL.j); tag(`τεταγμένη y = ${fmt(y)}`, 12, 48, COL.r);
+    if (q) tag(`${q} τεταρτημόριο`, 12, 74, COL.muted); else tag("πάνω σε άξονα", 12, 74, COL.muted);
+  },
+  components(t) {
+    const { x, y } = UI.components;
+    const P = plane(-5, 5, -3.6, 4.6);
+    const k1 = ease(seg(t, 0.1, 0.9)), k2 = ease(seg(t, 0.9, 1.7)), k3 = ease(seg(t, 1.7, 2.4));
+    dashed(P, x, y, x, 0); dashed(P, x, y, 0, y);
+    if (Math.abs(x) > 0.01) vec(P, 0, 0, x * k1, 0, COL.r, 3.4);
+    if (Math.abs(y) > 0.01 && k1 >= 1) vec(P, x, 0, x, y * k2, COL.j, 3.4);
+    if (Math.abs(y) > 0.01) vec(P, 0, 0, 0, y * k2, COL.j, 2, { alpha: 0.35 });
+    if (k3 > 0) vec(P, 0, 0, x * k3, y * k3, COL.a, 3.6);
+    if (Math.abs(x) > 0.01) text(`${fmt(x)}·i`, P.X(x / 2), P.Y(0) + (y >= 0 ? 20 : -10), COL.r, 13.5);
+    if (Math.abs(y) > 0.01 && k2 > 0.5) text(`${fmt(y)}·j`, P.X(x) + (x >= 0 ? 9 : -9), P.Y(y / 2) + 5, COL.j, 13.5, x >= 0 ? "left" : "right");
+    dot(P, x, 0, COL.muted, "A₁", y >= 0 ? "se" : "ne", { labelColor: COL.muted, size: 12 });
+    dot(P, 0, y, COL.muted, "A₂", x >= 0 ? "nw" : "ne", { labelColor: COL.muted, size: 12 });
+    dot(P, x, y, COL.a, "A", "ne");
+    if (k3 > 0.6) vtext("α", P.X(x * 0.45) + (y >= 0 ? -12 : 12), P.Y(y * 0.45) - 6, COL.a, 17);
+    tag(`α = ${fmt(x)}i + ${fmt(y)}j`.replace("+ −", "− "), 12, 22, COL.a); tag(`α = ${pt(x, y)}`, 12, 48, COL.a);
+  },
+  unique(t) {
+    const P = plane(-1, 9, -1, 6);
+    const spots = [[0, 0], [5, 0.5], [1, 3], [5.5, 3.5], [3, 1.5]];
+    spots.forEach((s, i) => {
+      const k = ease(seg(t, 0.3 * i, 0.3 * i + 0.6));
+      if (k <= 0) return;
+      vec(P, s[0], s[1], s[0] + 2 * k, s[1] + k, COL.a, 3);
+      if (k >= 1) text("(2, 1)", P.X(s[0] + 1), P.Y(s[1] + 0.5) + 18, COL.a, 12.5);
+    });
+    const k = ease(seg(t, 1.9, 2.5));
+    if (k > 0) { vec(P, 3, 5, 3 + 2 * k, 5 - k, COL.b, 3); if (k >= 1) text("(2, −1): άλλο διάνυσμα", P.X(3), P.Y(5) - 10, COL.b, 12.5, "left"); }
+    tag("ίσα ⇔ ίδιες συντεταγμένες", 12, 22, COL.a);
+  },
+  ops(t) {
+    const op = UI.ops.op;
+    const A = [1, -1], B = [1, 2];
+    const plans = {
+      sum: { steps: [[A, "α", COL.a], [B, "β", COL.b]], res: "α + β" },
+      diff: { steps: [[A, "α", COL.a], [[-1, -2], "−β", COL.b]], res: "α − β" },
+      dbl: { steps: [[A, "α", COL.a], [A, "α", COL.a]], res: "2α" },
+      mix: { steps: [[A, "α", COL.a], [A, "α", COL.a], [[-1, -2], "−β", COL.b]], res: "2α − β" },
+    }[op];
+    const pts = [[0, 0], A, B]; let px = 0, py = 0;
+    plans.steps.forEach(([d]) => { px += d[0]; py += d[1]; pts.push([px, py]); });
+    const P = fitPlane(pts, { margin: 0.8 });
+    // originals faded
+    vec(P, 0, 0, A[0], A[1], COL.a, 2, { alpha: 0.25 }); vec(P, 0, 0, B[0], B[1], COL.b, 2, { alpha: 0.25 });
+    let cx = 0, cy = 0;
+    plans.steps.forEach(([d, name, col], i) => {
+      const k = ease(seg(t, 0.2 + i * 0.9, 1.0 + i * 0.9));
+      if (k <= 0) return;
+      vec(P, cx, cy, cx + d[0] * k, cy + d[1] * k, col, 3.2);
+      if (k > 0.6) vtext(name.replace("−", "−"), P.X(cx + d[0] / 2) + (d[0] >= 0 && d[1] < 0 ? 16 : -14), P.Y(cy + d[1] / 2) + 4, col, 14);
+      cx += d[0]; cy += d[1];
+    });
+    const kr = ease(seg(t, 0.4 + plans.steps.length * 0.9, 1.2 + plans.steps.length * 0.9));
+    if (kr > 0) {
+      vec(P, 0, 0, cx * kr, cy * kr, COL.r, 3.6);
+      if (kr >= 1) { dot(P, cx, cy, COL.r, null); tag(`${plans.res} = ${pt(cx, cy)}`, 12, 74, COL.r); }
+    }
+    tag("α = (1, −1)", 12, 22, COL.a); tag("β = (1, 2)", 12, 48, COL.b);
+  },
+  axispar(t) {
+    const l = UI.axispar.l;
+    const x = l * l - 4, y = l - 2;
+    const P = plane(-5, 13, -6.5, 2.5);
+    const zero = Math.abs(x) < 1e-9 && Math.abs(y) < 1e-9;
+    if (zero) { ctx.strokeStyle = COL.bad; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(P.X(0), P.Y(0), 9 + 3 * Math.sin(t * 4), 0, 7); ctx.stroke(); }
+    else vec(P, 0, 0, x, y, Math.abs(x) < 1e-9 ? COL.ok : COL.a, 3.4);
+    tag(`k = ${fmt(l)}`, 12, 22, COL.ink);
+    tag(`α = (${fmt(x)}, ${fmt(y)})`, 12, 48, COL.a);
+    let msg, c;
+    if (zero) { msg = "α = 0: μηδενικό!"; c = COL.bad; }
+    else if (Math.abs(x) < 1e-9) { msg = "x = 0 ⇒ α // y′y"; c = COL.ok; }
+    else if (Math.abs(y) < 1e-9) { msg = "y = 0 ⇒ α // x′x"; c = COL.ok; }
+    else { msg = "κανένας άξονας"; c = COL.muted; }
+    tag(msg, 12, 74, c);
+    text("Το y = 0 θέλει k = 2, που μηδενίζει και το x", W / 2, H - 10, COL.muted, 12, "center", 500);
+  },
+  position(t) {
+    const P = plane(-5, 5, -3.6, 3.6);
+    const x = Math.round(3.6 * Math.cos(t * 0.45) * 2) / 2, y = Math.round(2.8 * Math.sin(t * 0.9) * 2) / 2;
+    dashed(P, x, y, x, 0); dashed(P, x, y, 0, y);
+    vec(P, 0, 0, x, y, COL.a, 3.4);
+    dot(P, x, y, COL.a, `A${pt(x, y)}`, x >= 0 ? (y >= 0 ? "ne" : "se") : (y >= 0 ? "nw" : "sw"));
+    tag(`OA = ${pt(x, y)}`, 12, 22, COL.a);
+    tag(`A${pt(x, y)}`, 12, 48, COL.ink);
+  },
+  ab(t) {
+    const ex = { d: [[-2, 3], [5, -7]], s: [[1, 2], [3, 7]], v: [[3, -2], [-1, 5]] }[UI.ab.ex];
+    const [A, B] = ex, dx = B[0] - A[0], dy = B[1] - A[1];
+    const P = fitPlane([A, B], { margin: 1, top: 70 });
+    vec(P, 0, 0, A[0], A[1], COL.muted, 2, { alpha: 0.45 }); vec(P, 0, 0, B[0], B[1], COL.muted, 2, { alpha: 0.45 });
+    const k1 = ease(seg(t, 0.3, 1.2)), k2 = ease(seg(t, 1.2, 2.1)), k3 = ease(seg(t, 2.1, 2.8));
+    vec(P, A[0], A[1], A[0] + dx * k1, A[1], COL.r, 2.6, { dash: true, head: 8 });
+    if (k1 >= 1) vec(P, B[0], A[1], B[0], A[1] + dy * k2, COL.j, 2.6, { dash: true, head: 8 });
+    if (k1 > 0.6) text(`${fmt(B[0])} − (${fmt(A[0])}) = ${fmt(dx)}`, P.X(A[0] + dx / 2), P.Y(A[1]) + (dy > 0 ? 18 : -8), COL.r, 12.5);
+    if (k2 > 0.6) text(`${fmt(dy)}`, P.X(B[0]) + (dx > 0 ? 8 : -8), P.Y(A[1] + dy / 2) + 4, COL.j, 13, dx > 0 ? "left" : "right");
+    if (k3 > 0) vec(P, A[0], A[1], A[0] + dx * k3, A[1] + dy * k3, COL.ok, 3.6);
+    dot(P, A[0], A[1], COL.ink, `A${pt(A[0], A[1])}`, dx > 0 ? "nw" : "ne", { labelColor: COL.ink });
+    dot(P, B[0], B[1], COL.ink, `B${pt(B[0], B[1])}`, dx > 0 ? (dy > 0 ? "ne" : "se") : "nw", { labelColor: COL.ink });
+    tag(`AB = (x₂ − x₁, y₂ − y₁) = ${pt(dx, dy)}`, 12, 22, COL.ok);
+  },
+  ak(t) {
+    const A = [-1, 1], B = [2, -1], G = [3, 4], d = [1, 5];
+    const P = plane(-2.5, 4.5, -2, 16.5, { top: 12, bottom: 12 });
+    poly(P, [A, B, G], COL.a, COL.muted, 0.08);
+    const k0 = ease(seg(t, 0.2, 0.9));
+    vec(P, B[0], B[1], B[0] + d[0] * k0, B[1] + d[1] * k0, COL.b, 3);
+    dot(P, A[0], A[1], COL.ink, "A", "w", { labelColor: COL.ink }); dot(P, B[0], B[1], COL.ink, "B", "e", { labelColor: COL.ink }); dot(P, G[0], G[1], COL.ink, "Γ", "e", { labelColor: COL.ink });
+    if (k0 >= 1) dashed(P, A[0] - 0.1, A[1] - 0.5, A[0] + 3.3, A[1] + 16.5, COL.line);
+    for (let i = 0; i < 3; i++) {
+      const k = ease(seg(t, 1.1 + i * 0.7, 1.7 + i * 0.7));
+      if (k <= 0) continue;
+      const sx = A[0] + d[0] * i, sy = A[1] + d[1] * i;
+      vec(P, sx, sy, sx + d[0] * k, sy + d[1] * k, i < 2 ? COL.r : COL.j, 3);
+    }
+    if (t > 2.4) dot(P, 1, 11, COL.r, "K(1, 11)", "w");
+    if (t > 3.1) dot(P, 2, 16, COL.j, "Λ(2, 16)", "w");
+    tag("BΓ = (1, 5)", W - 12, 22, COL.b, "right");
+    if (t > 2.4) tag("AK = 2BΓ = (2, 10)", W - 12, 48, COL.r, "right");
+    if (t > 3.1) tag("AΛ = 3BΓ = (3, 15)", W - 12, 74, COL.j, "right");
+  },
+  mid(t) {
+    const A = [-3, 1.5];
+    const B = [3.2 + 0.8 * Math.cos(t * 0.6), 2.2 * Math.sin(t * 0.6) + 0.6];
+    const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2], S = [A[0] + B[0], A[1] + B[1]];
+    const P = plane(-4.5, 5, -2.5, 4.5);
+    poly(P, [[0, 0], A, S, B], COL.a, null, 0.06);
+    dashed(P, A[0], A[1], S[0], S[1], COL.line); dashed(P, B[0], B[1], S[0], S[1], COL.line);
+    vec(P, 0, 0, S[0], S[1], COL.muted, 2, { dash: true, head: 8 });
+    vec(P, 0, 0, A[0], A[1], COL.a, 2.6); vec(P, 0, 0, B[0], B[1], COL.b, 2.6); vec(P, 0, 0, M[0], M[1], COL.r, 3.4);
+    line(P, A[0], A[1], B[0], B[1], COL.ink, 2);
+    dot(P, A[0], A[1], COL.a, "A", "nw"); dot(P, B[0], B[1], COL.b, "B", "ne"); dot(P, M[0], M[1], COL.r, "M", "n");
+    text("OA + OB", P.X(S[0]) - 4, P.Y(S[1]) - 8, COL.muted, 12, "right");
+    tag(`A${pt(A[0], A[1])}  B(${num(B[0], 1)}, ${num(B[1], 1)})`, 12, 22, COL.ink);
+    tag(`M(${num(M[0], 2)}, ${num(M[1], 2)})`, 12, 48, COL.r);
+  },
+  para(t) {
+    const d = UI.para.ex === "d";
+    const A = d ? [2, 3] : [-2, 1], B = d ? [4, -1] : [1, 4];
+    const Kp = d ? [1, 4] : [2, -3];
+    const G = d ? [0, 5] : [2 * Kp[0] - A[0], 2 * Kp[1] - A[1]];
+    const D = [2 * Kp[0] - B[0], 2 * Kp[1] - B[1]];
+    const P = fitPlane([A, B, G, D], { margin: 1, origin: false });
+    const k1 = ease(seg(t, 0.3, 1.1)), k2 = ease(seg(t, 1.4, 2.3)), k3 = ease(seg(t, 2.5, 3.1));
+    line(P, A[0], A[1], lerp(A[0], G[0], k1), lerp(A[1], G[1], k1), COL.a, 2.4);
+    if (k2 > 0) line(P, B[0], B[1], lerp(B[0], D[0], k2), lerp(B[1], D[1], k2), COL.b, 2.4);
+    if (k3 > 0) { ctx.globalAlpha = k3; poly(P, [A, B, G, D], COL.r, COL.ink, 0.1); ctx.globalAlpha = 1; }
+    dot(P, A[0], A[1], COL.ink, `A${pt(A[0], A[1])}`, "w", { labelColor: COL.ink });
+    dot(P, B[0], B[1], COL.ink, `B${pt(B[0], B[1])}`, "e", { labelColor: COL.ink });
+    if (d || k1 >= 1) dot(P, G[0], G[1], COL.ink, `Γ${pt(G[0], G[1])}`, "e", { labelColor: d ? COL.ink : COL.r });
+    if (!d || k1 >= 1) dot(P, Kp[0], Kp[1], COL.r, `K${pt(Kp[0], Kp[1])}`, "e");
+    if (k2 >= 1) dot(P, D[0], D[1], COL.r, `Δ${pt(D[0], D[1])}`, "w");
+    tag(d ? "K = μέσο ΑΓ → μέσο ΒΔ → Δ" : "K = μέσο ΑΓ → Γ,  μέσο ΒΔ → Δ", 12, H - 16, COL.muted);
+  },
+  centroid(t) {
+    const A = [-1, 1], B = [2, 0], G = [2, -3], M = [2, -1.5], Gc = [1, -2 / 3], D = [5, -4];
+    const P = plane(-2.2, 6.2, -4.8, 2.2);
+    poly(P, [A, B, G], COL.a, COL.ink, 0.1);
+    const k1 = ease(seg(t, 0.3, 1.1)), k2 = ease(seg(t, 1.3, 2.0)), k3 = ease(seg(t, 2.2, 3.0));
+    if (k1 > 0) vec(P, A[0], A[1], lerp(A[0], M[0], k1), lerp(A[1], M[1], k1), COL.r, 3.2);
+    if (k1 >= 1) dot(P, M[0], M[1], COL.r, "M(2, −3/2)", "e");
+    if (k2 > 0) { ctx.globalAlpha = k2; dot(P, Gc[0], Gc[1], COL.j, "G(1, −2/3)", "sw"); ctx.globalAlpha = 1; }
+    if (k3 > 0) { vec(P, A[0], A[1], G[0], G[1], COL.b, 2.4, { alpha: 0.7 }); vec(P, B[0], B[1], lerp(B[0], D[0], k3), lerp(B[1], D[1], k3), COL.b, 3); }
+    if (k3 >= 1) { dot(P, D[0], D[1], COL.b, "Δ(5, −4)", "w"); dashed(P, G[0], G[1], D[0], D[1], COL.line); }
+    dot(P, A[0], A[1], COL.ink, "A", "nw", { labelColor: COL.ink }); dot(P, B[0], B[1], COL.ink, "B", "ne", { labelColor: COL.ink }); dot(P, G[0], G[1], COL.ink, "Γ", "sw", { labelColor: COL.ink });
+    if (k1 >= 1) tag("AM = (3, −5/2)", W - 12, 22, COL.r, "right");
+    if (k3 >= 1) tag("BΔ = AΓ = (3, −4)", W - 12, 48, COL.b, "right");
+  },
+  norm(t) {
+    const { x, y } = UI.norm;
+    const P = plane(-5.5, 5.5, -4.4, 4.4);
+    const L = Math.hypot(x, y);
+    if (Math.abs(x) > 0.01 && Math.abs(y) > 0.01) {
+      poly(P, [[0, 0], [x, 0], [x, y]], COL.a, null, 0.1);
+      const s = 0.35 * Math.sign(x), s2 = 0.35 * Math.sign(y);
+      ctx.strokeStyle = COL.muted; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(P.X(x - s), P.Y(0)); ctx.lineTo(P.X(x - s), P.Y(s2)); ctx.lineTo(P.X(x), P.Y(s2)); ctx.stroke();
+    }
+    line(P, 0, 0, x, 0, COL.r, 3.4); line(P, x, 0, x, y, COL.j, 3.4);
+    vec(P, 0, 0, x, y, COL.a, 3.4);
+    if (Math.abs(x) > 0.01) text(`|x| = ${fmt(Math.abs(x))}`, P.X(x / 2), P.Y(0) + (y >= 0 ? 19 : -9), COL.r, 13);
+    if (Math.abs(y) > 0.01) text(`|y| = ${fmt(Math.abs(y))}`, P.X(x) + (x >= 0 ? 8 : -8), P.Y(y / 2) + 4, COL.j, 13, x >= 0 ? "left" : "right");
+    dot(P, x, y, COL.a, "A", "n");
+    tag(`|α|² = ${fmt(x * x)} + ${fmt(y * y)} = ${fmt(x * x + y * y)}`, 12, 22, COL.a);
+    const sq = Math.abs(L - Math.round(L)) < 1e-9 ? fmt(L) : `√${fmt(x * x + y * y)} ≈ ${num(L, 2)}`;
+    tag(`|α| = ${sq}`, 12, 48, COL.a);
+  },
+  dist(t) {
+    const [A, B] = UI.dist.ex === "s" ? [[2, -7], [5, -3]] : [[8, 3], [2, -5]];
+    const P = fitPlane([A, B], { margin: 1 });
+    const dx = B[0] - A[0], dy = B[1] - A[1];
+    poly(P, [A, [B[0], A[1]], B], COL.a, null, 0.1);
+    const k = ease(seg(t, 0.3, 1.3));
+    line(P, A[0], A[1], lerp(A[0], B[0], k), A[1], COL.r, 3); if (k >= 1) line(P, B[0], A[1], B[0], lerp(A[1], B[1], ease(seg(t, 1.3, 2.1))), COL.j, 3);
+    if (t > 2.1) line(P, A[0], A[1], B[0], B[1], COL.a, 3.6);
+    text(`${fmt(Math.abs(dx))}`, P.X(A[0] + dx / 2), P.Y(A[1]) + (dy > 0 ? 18 : -8), COL.r, 14);
+    if (t > 1.6) text(`${fmt(Math.abs(dy))}`, P.X(B[0]) + (dx > 0 ? 9 : -9), P.Y(A[1] + dy / 2) + 5, COL.j, 14, dx > 0 ? "left" : "right");
+    dot(P, A[0], A[1], COL.ink, `A${pt(A[0], A[1])}`, dx > 0 ? "w" : "e", { labelColor: COL.ink });
+    dot(P, B[0], B[1], COL.ink, `B${pt(B[0], B[1])}`, dx > 0 ? "n" : "w", { labelColor: COL.ink });
+    const d = Math.hypot(dx, dy);
+    if (t > 2.1) tag(`(AB) = √(${fmt(dx * dx)} + ${fmt(dy * dy)}) = ${fmt(d)}`, 12, 22, COL.a);
+  },
+  trap(t) {
+    if (UI.trap.ex === "t") {
+      const A = [-4, -6], B = [5, 3], G = [-4, -1], D = [0, 3];
+      const P = plane(-6, 7, -7.2, 4.6);
+      poly(P, [A, B, D, G], COL.a, COL.ink, 0.1);
+      const k = ease(seg(t, 0.4, 1.2));
+      line(P, A[0], A[1], lerp(A[0], B[0], k), lerp(A[1], B[1], k), COL.r, 4); line(P, G[0], G[1], lerp(G[0], D[0], k), lerp(G[1], D[1], k), COL.r, 4);
+      const k2 = ease(seg(t, 1.5, 2.3));
+      line(P, A[0], A[1], A[0], lerp(A[1], G[1], k2), COL.j, 4); line(P, B[0], B[1], lerp(B[0], D[0], k2), B[1], COL.j, 4);
+      if (k2 >= 1) { text("5", P.X(-4) - 9, P.Y(-3.5) + 5, COL.j, 14, "right"); text("5", P.X(2.5), P.Y(3) - 8, COL.j, 14); }
+      dot(P, A[0], A[1], COL.ink, "A(−4, −6)", "e", { labelColor: COL.ink }); dot(P, B[0], B[1], COL.ink, "B(5, 3)", "e", { labelColor: COL.ink });
+      dot(P, G[0], G[1], COL.ink, "Γ(−4, −1)", "w", { labelColor: COL.ink }); dot(P, D[0], D[1], COL.ink, "Δ(0, 3)", "nw", { labelColor: COL.ink });
+      tag("ΑΒ // ΓΔ (βάσεις)", 12, 22, COL.r); if (k2 >= 1) tag("(ΑΓ) = (ΒΔ) = 5", 12, 48, COL.j);
+    } else {
+      const B = [4, 0], G = [0, 6], s = Math.sqrt(3), A1 = [2 + 3 * s, 3 + 2 * s], A2 = [2 - 3 * s, 3 - 2 * s];
+      const P = plane(-4.4, 8.4, -1.6, 7.6);
+      dashed(P, A2[0], A2[1], A1[0], A1[1], COL.line);
+      const k = ease(seg(t, 0.4, 1.4));
+      ctx.globalAlpha = k; poly(P, [B, G, A1], COL.a, COL.a, 0.12); poly(P, [B, G, A2], COL.b, COL.b, 0.12); ctx.globalAlpha = 1;
+      line(P, B[0], B[1], G[0], G[1], COL.ink, 3);
+      dot(P, B[0], B[1], COL.ink, "B(4, 0)", "se", { labelColor: COL.ink }); dot(P, G[0], G[1], COL.ink, "Γ(0, 6)", "nw", { labelColor: COL.ink });
+      if (k > 0.5) { dot(P, A1[0], A1[1], COL.a, "A₁", "e"); dot(P, A2[0], A2[1], COL.b, "A₂", "w"); }
+      tag("A₁(2 + 3√3, 3 + 2√3)", 12, 22, COL.a); tag("A₂(2 − 3√3, 3 − 2√3)", 12, 48, COL.b);
+      text("Τα A₁, A₂ είναι πάνω στη μεσοκάθετο της ΒΓ: 2x = 3y − 5", W / 2, H - 10, COL.muted, 12, "center", 500);
+    }
+  },
+  angle(t) {
+    const phi = UI.angle.phi * deg;
+    const P = plane(-3.6, 3.6, -3.1, 3.1, { ticks: false });
+    const R = 2.6;
+    const k = ease(seg(t, 0.1, 1.2));
+    const cur = phi * k;
+    angleArc(P, 0, 0, P.u * 0.9, 0, Math.max(cur, 0.02), COL.K, k >= 1 ? "φ" : null);
+    arrowPx(P.X(0), P.Y(0), P.X(R * Math.cos(cur)), P.Y(R * Math.sin(cur)), COL.muted, 1.5, 7, { alpha: k < 1 ? 0.8 : 0 });
+    vec(P, 0, 0, R * Math.cos(phi), R * Math.sin(phi), COL.a, 3.6);
+    vtext("α", P.X(R * 1.1 * Math.cos(phi)), P.Y(R * 1.1 * Math.sin(phi)) + 5, COL.a, 16);
+    const q = UI.angle.phi % 90 === 0 ? "πάνω σε άξονα" : `${Math.floor(UI.angle.phi / 90) + 1}ο τεταρτημόριο`;
+    tag(`φ = ${UI.angle.phi}°`, 12, 22, COL.K); tag(q, 12, 48, COL.muted);
+    text("↺ θετική φορά", W - 14, 24, COL.K, 13, "right");
+  },
+  slope(t) {
+    const d = UI.slope.phi;
+    const phi = d * deg;
+    const P = plane(-4.2, 4.2, -3.4, 3.4, { ticks: false });
+    const R = 3, x = R * Math.cos(phi), y = R * Math.sin(phi);
+    vec(P, 0, 0, -x, -y, COL.a, 2, { dash: true, alpha: 0.45 });
+    const vert = d % 180 === 90;
+    if (!vert) {
+      poly(P, [[0, 0], [x, 0], [x, y]], COL.a, null, 0.08);
+      line(P, 0, 0, x, 0, COL.r, 3); line(P, x, 0, x, y, COL.j, 3);
+      text(`x = ${num(x, 2)}`, P.X(x / 2), P.Y(0) + (y >= 0 ? 19 : -9), COL.r, 12.5);
+      if (Math.abs(y) > 0.15) text(`y = ${num(y, 2)}`, P.X(x) + (x >= 0 ? 8 : -8), P.Y(y / 2) + 4, COL.j, 12.5, x >= 0 ? "left" : "right");
+    }
+    angleArc(P, 0, 0, P.u * 0.7, 0, Math.max(phi, 0.02), COL.K, "φ");
+    vec(P, 0, 0, x, y, COL.a, 3.6);
+    tag(`φ = ${d}°`, 12, 22, COL.K);
+    if (vert) tag("x = 0: δεν ορίζεται λ", 12, 48, COL.bad);
+    else tag(`λ = y/x = εφ${d}° = ${num(Math.tan(phi), 3)}`, 12, 48, COL.a);
+    text(`το διακεκομμένο (φ = ${(d + 180) % 360}°) έχει το ίδιο λ`, W / 2, H - 10, COL.muted, 12, "center", 500);
+  },
+  angles8(t) {
+    const s = Math.sqrt(3);
+    const list = [["α", [1, s], 60, "(1, √3)"], ["β", [1, 1], 45, "(1, 1)"], ["γ", [-s, -3], 240, "(−√3, −3)"], ["δ", [2, -2], 315, "(2, −2)"], ["u", [0, 2], 90, "(0, 2)"], ["v", [2, 0], 0, "(2, 0)"], ["w", [0, -2], 270, "(0, −2)"], ["t", [-2, 0], 180, "(−2, 0)"]];
+    const P = plane(-3.8, 3.8, -3.6, 3.6, { ticks: false });
+    const T = 1.6, cur = Math.floor(t / T) % (list.length + 2);
+    list.forEach(([n, v, a, lab], i) => {
+      if (i > cur) return;
+      const on = i === cur;
+      vec(P, 0, 0, v[0], v[1], on ? COL.a : COL.muted, on ? 3.6 : 2, { alpha: on ? 1 : 0.5 });
+      vtext(n, P.X(v[0] * 1.13), P.Y(v[1] * 1.13) + 5, on ? COL.a : COL.muted, 14);
+      if (on) {
+        angleArc(P, 0, 0, P.u * 0.6, 0, Math.max(a * deg, 0.02), COL.K);
+        tag(`${n} = ${lab}`, 12, 22, COL.a);
+        tag(`φ = ${a}°`, 12, 48, COL.K);
+      }
+    });
+    if (cur >= list.length) tag("όλα μαζί", 12, 22, COL.muted);
+  },
+  det(t) {
+    const th = UI.det.th * deg;
+    const a = [3, 1], b = [2.6 * Math.cos(th), 2.6 * Math.sin(th)];
+    const D = a[0] * b[1] - b[0] * a[1];
+    const P = plane(-3, 6, -1, 3.6);
+    const flat = Math.abs(D) < 0.06;
+    poly(P, [[0, 0], a, [a[0] + b[0], a[1] + b[1]], b], flat ? COL.ok : D > 0 ? COL.a : COL.b, null, 0.2);
+    dashed(P, a[0], a[1], a[0] + b[0], a[1] + b[1], COL.line); dashed(P, b[0], b[1], a[0] + b[0], a[1] + b[1], COL.line);
+    vec(P, 0, 0, a[0], a[1], COL.a, 3.4); vec(P, 0, 0, b[0], b[1], COL.b, 3.4);
+    vtext("α", P.X(a[0]) + 12, P.Y(a[1]) + 5, COL.a, 15, "left"); vtext("β", P.X(b[0]) + (b[0] >= 0 ? 10 : -10), P.Y(b[1]) - 4, COL.b, 15, b[0] >= 0 ? "left" : "right");
+    tag(`α = (3, 1)   β = (${num(b[0], 2)}, ${num(b[1], 2)})`, 12, 22, COL.ink);
+    tag(`det = 3·${num(b[1], 2)} − ${num(b[0], 2)}·1 = ${num(D, 2)}`, 12, 48, flat ? COL.ok : COL.ink);
+    tag(flat ? "det = 0: α // β, εμβαδόν 0" : `εμβαδόν = |det| = ${num(Math.abs(D), 2)}`, 12, 74, flat ? COL.ok : COL.muted);
+  },
+  parallel(t) {
+    const l = UI.parallel.l;
+    const a = [1, 2], b = [l, 3];
+    const D = a[0] * b[1] - b[0] * a[1];
+    const P = plane(-3.6, 4.6, -1.2, 3.8);
+    const ok = Math.abs(D) < 1e-9;
+    if (ok) { const k = 4; dashed(P, -k * 0.5, -k, k * 0.5 * 1.8, k * 1.8, COL.ok); }
+    vec(P, 0, 0, a[0], a[1], COL.a, 3.4); vec(P, 0, 0, b[0], b[1], ok ? COL.ok : COL.b, 3.4);
+    vtext("α", P.X(a[0]) + 10, P.Y(a[1]) + 12, COL.a, 15, "left"); vtext("β", P.X(b[0]) + (l >= 0 ? 10 : -10), P.Y(b[1]) + 2, ok ? COL.ok : COL.b, 15, l >= 0 ? "left" : "right");
+    tag(`k = ${fmt(l)}:  β = (${fmt(l)}, 3)`, 12, 22, COL.b);
+    tag(`det(α, β) = 1·3 − ${fmt(l)}·2 = ${fmt(D)}`, 12, 48, ok ? COL.ok : COL.ink);
+    tag(ok ? "det = 0 ⇒ α // β (ίδιος συντ. διεύθυνσης 2)" : `συντ. διεύθυνσης: 2 και ${Math.abs(l) < 1e-9 ? "—" : fmt(3 / l)}`, 12, 74, ok ? COL.ok : COL.muted);
+  },
+  sumpar(t) {
+    const same = UI.sumpar.dir === "same";
+    const a = [2, 1], b = same ? [3, 1.5] : [-3, -1.5];
+    const s = [a[0] + b[0], a[1] + b[1]];
+    const P = plane(-2.5, 6, -1.6, 3.4);
+    const k = ease(seg(t, 0.3, 1.1)), k2 = ease(seg(t, 1.3, 2.0));
+    vec(P, 0, 0, a[0], a[1], COL.a, 3.4);
+    vec(P, a[0], a[1], a[0] + b[0] * k, a[1] + b[1] * k, COL.b, 3.4, { alpha: 0.9 });
+    if (k2 > 0) { ctx.save(); ctx.translate(0, 18); vec(P, 0, 0, s[0] * k2, s[1] * k2, COL.r, 3.4); ctx.restore(); }
+    vtext("α", P.X(1) - 4, P.Y(0.5) - 8, COL.a, 15); vtext("β", P.X(a[0] + b[0] / 2) + 8, P.Y(a[1] + b[1] / 2) - 10, COL.b, 15);
+    const na = Math.hypot(...a), nb = Math.hypot(...b), ns = Math.hypot(...s);
+    tag(same ? "β = 1,5·α  (k > 0, ↑↑)" : "β = −1,5·α  (k < 0, ↑↓)", 12, 22, COL.ink);
+    tag(`|α| = ${num(na, 2)}   |β| = ${num(nb, 2)}`, 12, 48, COL.muted);
+    if (k2 >= 1) tag(same ? `|α + β| = ${num(ns, 2)} = |α| + |β|` : `|α + β| = ${num(ns, 2)} = ||α| − |β||`, 12, 74, COL.r);
+  },
+  collinear(t) {
+    const m = UI.collinear.m;
+    const A = [1, 0], B = [-m * m, 3], G = [-5 * m, 9];
+    const D = (B[0] - A[0]) * (G[1] - A[1]) - (G[0] - A[0]) * (B[1] - A[1]);
+    const P = plane(-11, 6.5, -1, 10);
+    const ok = Math.abs(D) < 1e-6;
+    if (ok) { const dx = G[0] - A[0], dy = G[1] - A[1]; line(P, A[0] - dx * 0.12, A[1] - dy * 0.12, G[0] + dx * 0.08, G[1] + dy * 0.08, COL.ok, 2.4); }
+    else poly(P, [A, B, G], COL.a, COL.muted, 0.12);
+    vec(P, A[0], A[1], B[0], B[1], COL.a, 2.6); vec(P, A[0], A[1], G[0], G[1], COL.b, 2.6);
+    dot(P, A[0], A[1], COL.ink, "A(1, 0)", "e", { labelColor: COL.ink });
+    dot(P, B[0], B[1], COL.a, `B${pt(B[0], B[1])}`, "w"); dot(P, G[0], G[1], COL.b, `Γ${pt(G[0], G[1])}`, G[0] < -3 ? "e" : "w");
+    tag(`μ = ${fmt(m)}`, 12, 22, COL.ink);
+    tag(`det(AB, AΓ) = ${num(D, 2).replace("-", "−")}`, 12, 48, ok ? COL.ok : COL.ink);
+    tag(ok ? "συνευθειακά!" : "τρίγωνο", 12, 74, ok ? COL.ok : COL.muted);
+  },
+  recap(t) {
+    const A = [-2, 1], B = [3, 3], M = [0.5, 2];
+    const P = plane(-4, 5, -1.6, 4.4);
+    const k = (a, b) => ease(seg(t, a, b));
+    vec(P, 0, 0, A[0], A[1], COL.muted, 2, { alpha: 0.5 * k(0, 0.6) }); vec(P, 0, 0, B[0], B[1], COL.muted, 2, { alpha: 0.5 * k(0, 0.6) });
+    dot(P, A[0], A[1], COL.ink, "A(−2, 1)", "w", { labelColor: COL.ink }); dot(P, B[0], B[1], COL.ink, "B(3, 3)", "n", { labelColor: COL.ink });
+    const k1 = k(0.6, 1.5);
+    if (k1 > 0) vec(P, A[0], A[1], lerp(A[0], B[0], k1), lerp(A[1], B[1], k1), COL.ok, 3.4);
+    if (k1 >= 1) tag("AB = (5, 2)", 12, 22, COL.ok);
+    const k2 = k(1.8, 2.6);
+    if (k2 > 0) { ctx.globalAlpha = k2; poly(P, [A, [B[0], A[1]], B], COL.a, null, 0.1); dashed(P, A[0], A[1], B[0], A[1], COL.r); dashed(P, B[0], A[1], B[0], B[1], COL.j); ctx.globalAlpha = 1; }
+    if (k2 >= 1) tag("(AB) = √(25 + 4) = √29", 12, 48, COL.a);
+    const k3 = k(2.9, 3.6);
+    if (k3 > 0) { ctx.globalAlpha = k3; dot(P, M[0], M[1], COL.r, "M(1/2, 2)", "nw"); ctx.globalAlpha = 1; }
+    if (k3 >= 1) tag("μέσο M(1/2, 2)", 12, 74, COL.r);
+    const k4 = k(3.9, 4.8);
+    if (k4 > 0) angleArc(P, A[0], A[1], 30, 0, Math.max(0.02, Math.atan2(2, 5) * k4), COL.K, k4 >= 1 ? "φ" : null);
+    if (k4 >= 1) tag("λ = 2/5 = εφφ", 12, 100, COL.K);
+  },
+  quiz(t) {
+    const s = SLIDES[idx], st = QUIZ_STATE[s.quiz], q = QUIZZES[s.quiz][st.i], answered = st.answers[st.i] != null;
+    const f = q.fig;
+    if (!f) {
+      // no figure: a gentle "thinking" plane
+      const P = plane(-3, 3, -2.6, 2.6, { ticks: false });
+      const a = t * 0.6;
+      vec(P, 0, 0, 2 * Math.cos(a), 2 * Math.sin(a), COL.a, 3, { alpha: 0.5 });
+      vec(P, 0, 0, 1.4 * Math.cos(-a * 0.7), 1.4 * Math.sin(-a * 0.7), COL.b, 3, { alpha: 0.5 });
+      ctx.fillStyle = COL.paper; ctx.beginPath(); ctx.arc(W / 2, H / 2, 30, 0, 7); ctx.fill();
+      text("?", W / 2, H / 2 + 19, COL.ink, 52, "center", 800);
+      return;
+    }
+    const pts = [];
+    (f.v || []).forEach((v) => { pts.push([v[0], v[1]], [v[2], v[3]]); });
+    (f.p || []).forEach((p) => pts.push([p[0], p[1]]));
+    (f.seg || []).forEach((v) => { pts.push([v[0], v[1]], [v[2], v[3]]); });
+    const P = fitPlane(pts, { margin: f.s ? f.s - 1 : 1 });
+    const show = (after) => !after || answered;
+    if (f.area && f.v.length >= 2) { const [a, b] = f.v; poly(P, [[0, 0], [a[2], a[3]], [a[2] + b[2], a[3] + b[3]], [b[2], b[3]]], COL.a, null, 0.15); }
+    (f.seg || []).forEach((v) => { if (show(v[4])) line(P, v[0], v[1], v[2], v[3], answered ? COL.ok : COL.muted, 2.4); });
+    (f.v || []).forEach((v, i) => {
+      if (!show(v[6])) return;
+      const k = ease(seg(t, 0.2 + i * 0.5, 0.9 + i * 0.5));
+      if (k <= 0) return;
+      const col = COL[v[5]] || COL.a;
+      vec(P, v[0], v[1], lerp(v[0], v[2], k), lerp(v[1], v[3], k), col, 3.2);
+      if (k >= 1 && v[4]) { const mx = (v[0] + v[2]) / 2, my = (v[1] + v[3]) / 2; text(v[4], P.X(mx) + 10, P.Y(my) - 6, col, 14, "left", 800); }
+    });
+    (f.p || []).forEach((p) => { if (show(p[3])) dot(P, p[0], p[1], p[3] ? COL.ok : COL.ink, `${p[2]}${pt(p[0], p[1])}`, "e", { labelColor: p[3] ? COL.ok : COL.ink }); });
+    if (!answered) text("απάντησε για να δεις τη λύση στο σχήμα", W / 2, H - 10, COL.muted, 12, "center", 500);
+  },
+  whatis(t) {
+    const mode = UI.whatis.show;
+    const P = plane(-1, 9, -1, 6, { grid: false });
+    const A = [1, 1.2], B = [5, 3.4];
+    const k = ease(seg(t, 0.1, 0.9));
+    if (mode === "parts") {
+      // line of direction
+      const dx = B[0] - A[0], dy = B[1] - A[1];
+      if (t > 1.0) { ctx.globalAlpha = ease(seg(t, 1.0, 1.6)); dashed(P, A[0] - dx * 0.25, A[1] - dy * 0.25, B[0] + dx * 0.35, B[1] + dy * 0.35, COL.j, 1.6); text("διεύθυνση", P.X(B[0] + dx * 0.3), P.Y(B[1] + dy * 0.3) - 10, COL.j, 13); ctx.globalAlpha = 1; }
+      vec(P, A[0], A[1], lerp(A[0], B[0], k), lerp(A[1], B[1], k), COL.a, 4);
+      dot(P, A[0], A[1], COL.ink, "A (αρχή)", "sw", { labelColor: COL.ink });
+      if (k >= 1) dot(P, B[0], B[1], COL.ink, "B (τέλος)", "se", { labelColor: COL.ink });
+      if (t > 1.8) { // length brace
+        const a = ease(seg(t, 1.8, 2.4)); const nx = -dy / Math.hypot(dx, dy) * 0.45, ny = dx / Math.hypot(dx, dy) * 0.45;
+        ctx.globalAlpha = a; line(P, A[0] + nx, A[1] + ny, B[0] + nx, B[1] + ny, COL.r, 2); text("μέτρο |AB|", P.X((A[0] + B[0]) / 2 + nx * 2), P.Y((A[1] + B[1]) / 2 + ny * 2), COL.r, 13); ctx.globalAlpha = 1;
+      }
+      if (t > 2.6) { const pulse = 1 + 0.25 * Math.sin(t * 5); ctx.strokeStyle = COL.K; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(P.X(B[0]), P.Y(B[1]), 14 * pulse, 0, 7); ctx.stroke(); text("φορά", P.X(B[0]) + 20, P.Y(B[1]) - 14, COL.K, 13, "left"); }
+      return;
+    }
+    const d = [3, 1.5];
+    const base = [[0.5, 0.6], [4.5, 3.6]];
+    vec(P, base[0][0], base[0][1], base[0][0] + d[0] * k, base[0][1] + d[1] * k, COL.a, 3.6);
+    text("α", P.X(base[0][0] + d[0] / 2) - 6, P.Y(base[0][1] + d[1] / 2) - 10, COL.a, 15);
+    const k2 = ease(seg(t, 0.9, 1.7));
+    if (mode === "eq") { const s = base[1]; vec(P, s[0], s[1], s[0] + d[0] * k2, s[1] + d[1] * k2, COL.a, 3.6); if (k2 >= 1) text("ίσο με α: ίδιο μήκος, ίδια κατεύθυνση", P.X(4.5), P.Y(3.6) - 16, COL.a, 13); }
+    if (mode === "opp") { const s = [7.5, 5.1]; vec(P, s[0], s[1], s[0] - d[0] * k2, s[1] - d[1] * k2, COL.b, 3.6); if (k2 >= 1) text("−α: ίδιο μήκος, ανάποδη φορά", P.X(6), P.Y(5.1) - 4, COL.b, 13); }
+    if (mode === "par") {
+      const s1 = [1, 3.2], s2 = [8, 2];
+      vec(P, s1[0], s1[1], s1[0] + d[0] * 0.6 * k2, s1[1] + d[1] * 0.6 * k2, COL.r, 3.2);
+      vec(P, s2[0], s2[1], s2[0] - d[0] * 0.8 * k2, s2[1] - d[1] * 0.8 * k2, COL.j, 3.2);
+      if (k2 >= 1) { text("ομόρροπο ↑↑", P.X(1.9), P.Y(4.1) - 6, COL.r, 13); text("αντίρροπο ↑↓", P.X(6.8), P.Y(1.4) + 18, COL.j, 13); }
+    }
+  },
+  sumscale(t) {
+    const op = UI.sumscale.op;
+    const a = [3, 1], b = [1, 2.5];
+    const P = plane(-4, 7, -2.5, 4.5);
+    const k = ease(seg(t, 0.2, 1.0)), k2 = ease(seg(t, 1.1, 1.9)), k3 = ease(seg(t, 2.1, 2.9));
+    if (op === "sum") {
+      vec(P, 0, 0, a[0] * k, a[1] * k, COL.a, 3.4);
+      if (k >= 1) text("α", P.X(1.5), P.Y(0.5) + 20, COL.a, 15);
+      vec(P, 0, 0, b[0], b[1], COL.b, 2, { alpha: 0.3 });
+      if (k2 > 0) vec(P, a[0], a[1], a[0] + b[0] * k2, a[1] + b[1] * k2, COL.b, 3.4);
+      if (k2 >= 1) text("β", P.X(a[0] + 0.5) + 12, P.Y(a[1] + 1.25), COL.b, 15, "left");
+      if (k3 > 0) vec(P, 0, 0, (a[0] + b[0]) * k3, (a[1] + b[1]) * k3, COL.r, 3.6);
+      if (k3 >= 1) { text("α + β", P.X(2) - 14, P.Y(1.75) - 6, COL.r, 15, "right"); tag("μύτη με ουρά: πρώτα α, μετά β", 12, 22, COL.ink); }
+      return;
+    }
+    const f = { two: 2, neg: -1, half: 0.5 }[op];
+    vec(P, 0, 0, a[0], a[1], COL.a, 3.4, { alpha: op === "two" ? 1 : 0.9 });
+    text("α", P.X(1.5), P.Y(0.5) + 20, COL.a, 15);
+    const s = lerp(1, f, k2);
+    ctx.save(); ctx.translate(0, op === "two" ? -16 : 16); vec(P, 0, 0, a[0] * s, a[1] * s, COL.r, 3.6); ctx.restore();
+    const lab = { two: "2α: διπλάσιο, ίδια φορά", neg: "−α: ίδιο μήκος, ανάποδα", half: "½α: το μισό" }[op];
+    if (k2 >= 1) tag(lab, 12, 22, COL.r);
+  },
+  quadrants(t) {
+    const P = plane(-4, 4, -3.2, 3.2, { ticks: false });
+    const q = [[2, 1.6, "1ο", "(+, +)"], [-2, 1.6, "2ο", "(−, +)"], [-2, -1.6, "3ο", "(−, −)"], [2, -1.6, "4ο", "(+, −)"]];
+    const cur = Math.floor(t / 1.3) % 4;
+    q.forEach(([x, y, n, sg], i) => {
+      const on = i === cur;
+      if (on) { ctx.fillStyle = COL.a; ctx.globalAlpha = 0.1; const x0 = x > 0 ? P.X(0) : P.X(-4), y0 = y > 0 ? P.Y(3.2) : P.Y(0); ctx.fillRect(x0, y0, P.X(4) - P.X(0), P.Y(0) - P.Y(3.2)); ctx.globalAlpha = 1; }
+      text(`${n} τεταρτημόριο`, P.X(x), P.Y(y) - 8, on ? COL.ink : COL.muted, on ? 15 : 13);
+      text(sg, P.X(x), P.Y(y) + 16, on ? COL.a : COL.muted, on ? 20 : 15, "center", 800);
+    });
+    const a = (cur * Math.PI) / 2 + Math.PI / 4, k = ease(seg(t % 1.3, 0, 0.6));
+    vec(P, 0, 0, 2.6 * Math.cos(a) * k, 2.2 * Math.sin(a) * k, COL.a, 3);
+  },
+  trig(t) {
+    const d = UI.trig.phi, phi = d * deg;
+    const P = plane(-3.6, 3.6, -2.9, 2.9, { ticks: false });
+    const R = 2.4, x = R * Math.cos(phi), y = R * Math.sin(phi);
+    ctx.strokeStyle = COL.line; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(P.X(0), P.Y(0), R * P.u, 0, 7); ctx.stroke();
+    const q = d % 90 === 0 ? 0 : Math.floor(d / 90) + 1;
+    const pos = q === 1 || q === 3;
+    if (q) { poly(P, [[0, 0], [x, 0], [x, y]], pos ? COL.ok : COL.b, null, 0.14); line(P, 0, 0, x, 0, COL.r, 3); line(P, x, 0, x, y, COL.j, 3); }
+    angleArc(P, 0, 0, P.u * 0.55, 0, Math.max(phi, 0.02), COL.K, "φ");
+    vec(P, 0, 0, x, y, COL.a, 3.4);
+    dot(P, x, y, COL.a, `(${num(Math.cos(phi), 2)}, ${num(Math.sin(phi), 2)})`.replace(/-/g, "−"), x >= 0 ? "ne" : "nw");
+    tag(`φ = ${Math.round(d)}°`, 12, 22, COL.K);
+    if (d % 180 === 90) tag("x = 0: δεν ορίζεται εφφ", 12, 48, COL.bad);
+    else tag(`εφφ = y/x = ${num(Math.tan(phi), 3).replace("-", "−")}`, 12, 48, pos || d % 180 === 0 ? COL.ok : COL.b);
+    if (q) tag(`${q}ο τεταρτημόριο: εφφ ${pos ? "> 0" : "< 0"}`, 12, 74, pos ? COL.ok : COL.b);
+    if (q) { const w = q === 1 ? d : q === 2 ? 180 - d : q === 3 ? d - 180 : 360 - d; tag(`μικρή γωνία ω = ${Math.round(w)}°`, 12, 100, COL.muted); }
+  },
+};
+
+/* ═══════════════════════════ SLIDE ENGINE ═══════════════════════════ */
+const textEl = document.getElementById("text"), capEl = document.getElementById("caption"), counter = document.getElementById("counter");
+const knobsEl = document.getElementById("knobs");
+const prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots"), chaptersEl = document.getElementById("chapters");
+let idx = 0, t0 = performance.now();
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const QUIZ_STATE = {};
+for (const id in QUIZZES) QUIZ_STATE[id] = { i: 0, answers: QUIZZES[id].map(() => null) };
+try { const saved = JSON.parse(localStorage.getItem("dianismata-theory-quiz") || "{}"); for (const id in saved) if (QUIZ_STATE[id] && saved[id].answers?.length === QUIZZES[id].length) QUIZ_STATE[id] = saved[id]; } catch (e) {}
+function saveQuiz() { try { localStorage.setItem("dianismata-theory-quiz", JSON.stringify(QUIZ_STATE)); } catch (e) {} }
+
+// default knob/chip values
+SLIDES.forEach((s) => {
+  UI[s.scene] = UI[s.scene] || {};
+  (s.knobs || []).forEach((k) => (UI[s.scene][k.id] = k.value));
+  (s.chips || []).forEach((c) => (UI[s.scene][c.id] = c.value));
+});
+
+CHAPTERS.forEach((c) => {
+  const b = document.createElement("button"); b.type = "button"; b.dataset.ch = c.id;
+  b.innerHTML = `<span class="lbl">${c.name}<span class="long"> · ${c.long}</span></span><span class="bar2"><i></i></span>`;
+  b.addEventListener("click", () => go(SLIDES.findIndex((s) => s.ch === c.id)));
+  chaptersEl.appendChild(b);
+});
+SLIDES.forEach((s, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Διαφάνεια ${i + 1}: ${s.title}`);
+  if (s.quiz) b.classList.add("quizdot");
+  b.addEventListener("click", () => go(i)); dots.appendChild(b);
+});
+
+const fmtKnob = (k, v) => `${num(v, k.step < 0.01 ? 3 : k.step < 0.5 ? 2 : 1)} ${k.unit}`;
+function renderKnobs(s) {
+  knobsEl.innerHTML = "";
+  const has = (s.knobs && s.knobs.length) || (s.chips && s.chips.length) || s.replay;
+  knobsEl.hidden = !has;
+  if (!has) return;
+  (s.chips || []).forEach((c) => {
+    const row = document.createElement("div"); row.className = "chips";
+    row.innerHTML = `<span>${c.label}</span>`;
+    c.options.forEach(([val, lbl]) => {
+      const b = document.createElement("button"); b.type = "button"; b.textContent = lbl; b.setAttribute("aria-pressed", UI[s.scene][c.id] === val ? "true" : "false");
+      b.addEventListener("click", () => { UI[s.scene][c.id] = val; [...row.querySelectorAll("button")].forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); if (s.scene === "lab") UI.lab.t0 = (performance.now() - t0) / 1000; });
+      row.appendChild(b);
+    });
+    if (s.replay) { const r = document.createElement("button"); r.type = "button"; r.className = "replay"; r.textContent = "↺ Ξανά"; r.addEventListener("click", () => (UI.lab.t0 = (performance.now() - t0) / 1000)); row.appendChild(r); }
+    knobsEl.appendChild(row);
+  });
+  const grid = document.createElement("div"); grid.style.display = "grid"; grid.style.gap = "8px 18px";
+  grid.style.gridTemplateColumns = (s.knobs || []).length > 2 ? "repeat(auto-fit, minmax(150px, 1fr))" : "1fr";
+  (s.knobs || []).forEach((k) => {
+    const id = `k-${s.scene}-${k.id}`;
+    const row = document.createElement("div"); row.className = "knob";
+    row.innerHTML = `<label for="${id}">${k.label}</label><output id="${id}-o">${fmtKnob(k, UI[s.scene][k.id])}</output><input id="${id}" type="range" min="${k.min}" max="${k.max}" step="${k.step}" value="${UI[s.scene][k.id]}">`;
+    const inp = row.querySelector("input"), out = row.querySelector("output");
+    inp.addEventListener("input", () => { UI[s.scene].__touched = true; UI[s.scene][k.id] = Number(inp.value); out.textContent = fmtKnob(k, UI[s.scene][k.id]); if (s.scene === "lab") UI.lab.t0 = (performance.now() - t0) / 1000; });
+    grid.appendChild(row);
+  });
+  knobsEl.appendChild(grid);
+  if (s.auto) {
+    const b = document.createElement("button"); b.type = "button"; b.className = "replay autobtn"; b.textContent = "▶ Αυτόματα";
+    b.addEventListener("click", () => { UI[s.scene].__touched = false; t0 = performance.now(); });
+    knobsEl.appendChild(b);
+  }
+}
+function applyAuto(s, t) {
+  if (!s.auto || UI[s.scene].__touched) return;
+  for (const id in s.auto) {
+    const k = s.knobs.find((x) => x.id === id);
+    let v = s.auto[id](t);
+    // while moving, step through the slider's values so the numbers stay readable; on a hold keep the exact key value
+    if (k && Math.abs(v - s.auto[id](t + 0.05)) > 1e-9) v = Math.round(v / k.step) * k.step;
+    UI[s.scene][id] = v;
+    const inp = document.getElementById(`k-${s.scene}-${id}`), out = document.getElementById(`k-${s.scene}-${id}-o`);
+    if (inp) inp.value = v;
+    if (out && k) out.textContent = fmtKnob(k, Math.round(v / k.step) * k.step);
+  }
+  const ab = knobsEl.querySelector(".autobtn"); if (ab) ab.dataset.on = "1";
+}
+
+const LETTERS = ["Α", "Β", "Γ", "Δ"];
+function renderQuiz(s) {
+  const id = s.quiz, qs = QUIZZES[id], st = QUIZ_STATE[id], q = qs[st.i], ans = st.answers[st.i];
+  const wrap = document.createElement("div"); wrap.className = "quiz";
+  wrap.innerHTML = `<div class="qhead"><span>Ερώτηση ${st.i + 1} από ${qs.length}</span><span>${st.answers.filter((a, i) => a === qs[i].a).length} σωστές</span></div><div class="qtext">${q.q}</div>`;
+  q.o.forEach((o, j) => {
+    const b = document.createElement("button"); b.type = "button"; b.className = "opt";
+    b.innerHTML = `<span class="lt">${LETTERS[j]}</span><span>${o}</span>`;
+    if (ans != null) { b.disabled = true; if (j === q.a) b.dataset.state = "right"; else if (j === ans) b.dataset.state = "wrong"; }
+    b.addEventListener("click", () => { st.answers[st.i] = j; saveQuiz(); renderQuizInto(s); });
+    wrap.appendChild(b);
+  });
+  if (ans != null) {
+    const ex = document.createElement("div"); ex.className = "explain";
+    ex.innerHTML = `<b style="color:var(${ans === q.a ? "--ok" : "--bad"})">${ans === q.a ? "Σωστά!" : "Όχι ακριβώς."}</b> ${q.e}`;
+    wrap.appendChild(ex);
+  }
+  const nav = document.createElement("div"); nav.className = "qnav";
+  if (st.i > 0) { const b = document.createElement("button"); b.type = "button"; b.className = "ghost"; b.textContent = "← Προηγούμενη"; b.onclick = () => { st.i--; saveQuiz(); renderQuizInto(s); }; nav.appendChild(b); }
+  if (st.i < qs.length - 1) { const b = document.createElement("button"); b.type = "button"; b.textContent = "Επόμενη ερώτηση →"; b.disabled = ans == null; b.style.opacity = ans == null ? 0.45 : 1; b.onclick = () => { st.i++; saveQuiz(); renderQuizInto(s); }; nav.appendChild(b); }
+  else if (st.answers.every((a) => a != null)) { const b = document.createElement("button"); b.type = "button"; b.className = "ghost"; b.textContent = "↺ Ξανά από την αρχή"; b.onclick = () => { st.i = 0; st.answers = qs.map(() => null); saveQuiz(); renderQuizInto(s); }; nav.appendChild(b); }
+  wrap.appendChild(nav);
+  return wrap;
+}
+function renderQuizInto(s) {
+  const old = textEl.querySelector(".quiz"); const fresh = renderQuiz(s);
+  if (old) old.replaceWith(fresh); else textEl.appendChild(fresh);
+  reportHeight();
+}
+
+let lastIdx = -1;
+const wm = document.getElementById("wm"), viz = document.getElementById("viz"), barEl = document.querySelector(".bar"), ctrlEl = document.querySelector(".controls");
+const desktop = matchMedia("(min-width: 901px)");
+function render() {
+  const s = SLIDES[idx];
+  const dir = lastIdx < 0 ? 0 : Math.sign(idx - lastIdx);
+  textEl.style.setProperty("--dx", `${dir * 26}px`);
+  if (lastIdx >= 0 && lastIdx !== idx) {
+    if (!reduce) cv.animate([{ opacity: 0, transform: `translateX(${dir * 30}px) scale(0.985)` }, { opacity: 1, transform: "none" }], { duration: 520, easing: "cubic-bezier(.2,.8,.2,1)" });
+    textEl.scrollTop = 0;
+    if (!desktop.matches && window.scrollY > 0) window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  }
+  lastIdx = idx;
+  const letter = { A: "Α", B: "Β", C: "Γ", D: "Δ" }[s.ch];
+  if (wm.textContent !== letter) { wm.textContent = letter; if (!reduce) wm.animate([{ opacity: 0, transform: "translateY(40px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(.2,.8,.2,1)" }); }
+  textEl.innerHTML = `<div class="kicker">${s.kicker}</div>${s.h1 ? `<h1>${s.title}</h1>` : `<h2>${s.title}</h2>`}${s.html}`;
+  if (s.quiz) textEl.appendChild(renderQuiz(s));
+  capEl.textContent = s.caption || "";
+  counter.textContent = `${idx + 1} / ${SLIDES.length}`;
+  prev.disabled = idx === 0; next.disabled = idx === SLIDES.length - 1;
+  next.textContent = idx === SLIDES.length - 1 ? "Τέλος" : "Επόμενο →";
+  [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === idx ? "true" : "false"));
+  [...chaptersEl.children].forEach((b) => {
+    const ch = b.dataset.ch, list = SLIDES.map((x, i) => [x, i]).filter(([x]) => x.ch === ch);
+    const first = list[0][1], last = list[list.length - 1][1];
+    const frac = idx > last ? 1 : idx < first ? 0 : (idx - first + 1) / list.length;
+    b.querySelector("i").style.width = `${frac * 100}%`;
+    b.setAttribute("aria-current", s.ch === ch ? "true" : "false");
+  });
+  if (UI[s.scene]) UI[s.scene].__touched = false;
+  renderKnobs(s);
+  t0 = performance.now();
+  if (s.scene === "lab") UI.lab.t0 = 0;
+  try { localStorage.setItem("dianismata-theory-slide", String(idx)); } catch (e) {}
+  requestAnimationFrame(reportHeight);
+}
+function go(i) { idx = Math.max(0, Math.min(SLIDES.length - 1, i)); render(); }
+prev.addEventListener("click", () => go(idx - 1));
+next.addEventListener("click", () => go(idx + 1));
+addEventListener("keydown", (e) => {
+  if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(idx + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(idx - 1);
+});
+let sx = null, sy = null;
+const stageEl = document.body;
+stageEl.addEventListener("touchstart", (e) => { if (e.target.closest("input, .knobs")) { sx = null; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+stageEl.addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
+try { const saved = Number(new URLSearchParams(location.search).get("s") || localStorage.getItem("dianismata-theory-slide")); if (saved > 0 && saved < SLIDES.length) idx = saved; } catch (e) {}
+render(); resize();
+
+/* Where the scene may draw: right of the text panel and between the bars (desktop), or the whole sticky canvas (phone). */
+function computeRegion() {
+  const capH = capEl.textContent ? 26 : 4;
+  if (!desktop.matches) { RX = 4; RY = capH + 4; W = CW - 8; H = CH - RY - 6; return; }
+  const cr = cv.getBoundingClientRect();
+  RX = textEl.getBoundingClientRect().right - cr.left + 6;
+  RY = barEl.getBoundingClientRect().bottom - cr.top + capH;
+  const bottom = (knobsEl.hidden ? ctrlEl.getBoundingClientRect().top - 8 : knobsEl.getBoundingClientRect().top - 12) - cr.top;
+  W = CW - RX - 22; H = bottom - RY;
+}
+function frame(now) {
+  const t = reduce ? 6 : Math.max(0, (now - t0) / 1000);
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.clearRect(0, 0, CW, CH);
+  computeRegion();
+  { const s = SLIDES[idx]; applyAuto(s, t); const ab = knobsEl.querySelector(".autobtn"); if (ab) ab.dataset.on = s.auto && !UI[s.scene].__touched ? "1" : "0"; }
+  if (W > 40 && H > 40) { ctx.save(); ctx.translate(RX, RY); try { SCENES[SLIDES[idx].scene](t); } catch (err) { console.error(err); } ctx.restore(); }
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* Phone: shrink the sticky drawing while the text is scrolled, so more text fits. */
+addEventListener("scroll", () => { document.body.classList.toggle("compact", !desktop.matches && window.scrollY > 80); }, { passive: true });
+
+/* Report height to the embedding page so the iframe never scrolls internally. */
+let lastH = 0;
+function reportHeight() {
+  const h = Math.ceil(document.querySelector(".controls").getBoundingClientRect().bottom + window.scrollY + 18);
+  if (h !== lastH && window.parent !== window) { lastH = h; window.parent.postMessage({ type: "dianismata-theory-height", height: h }, "*"); }
+}
+new ResizeObserver(reportHeight).observe(document.body);
+addEventListener("load", reportHeight);
+document.fonts && document.fonts.ready.then(reportHeight);
+addEventListener("message", (e) => { if (e.data === "dianismata-theory-ping") { lastH = 0; reportHeight(); } });
+</script>
+</body>
+</html>
