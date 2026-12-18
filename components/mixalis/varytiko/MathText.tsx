@@ -237,12 +237,20 @@ export function M({ t }: { t: string }) {
 
 /** Μεγάλος τύπος σε ξεχωριστή γραμμή: σπάει μόνο στα « = », « ⇒ », « · », ποτέ μέσα σε κλάσμα. */
 export function MBlock({ t }: { t: string }) {
-  const parts = t.split(/(?= = | ⇒ | · )/);
+  // « · » ανάμεσα σε δύο τύπους = νέος τύπος σε νέα γραμμή (όχι πολλαπλασιασμός)
+  const formulas = t.split(" · ");
+  const one = (f: string, k: number) =>
+    f.split(/(?= = | ⇒ )/).map((p, i) => (
+      <span key={`${k}-${i}`} className="inline-block whitespace-nowrap py-1">
+        {render(p.replace(/^ /, "\u00a0"), `b${k}-${i}`)}
+      </span>
+    ));
+  if (formulas.length === 1) return <>{one(t, 0)}</>;
   return (
     <>
-      {parts.map((p, i) => (
-        <span key={i} className="inline-block whitespace-nowrap py-1">
-          {render(p.replace(/^ /, "\u00a0"), `b${i}`)}
+      {formulas.map((f, k) => (
+        <span key={k} className="block">
+          {one(f, k)}
         </span>
       ))}
     </>
