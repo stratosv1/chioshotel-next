@@ -14,3 +14,5 @@
 - Έχει δικό του `package.json`, `tsconfig.json` και `next.config.ts`· δεν εισάγει τίποτα από τον γονικό φάκελο.
 
 Έλεγχος: `npm run typecheck` και `npm run build` μέσα στο `study/` (εδώ το build είναι σκέτο `next build`).
+
+Μεταβλητές περιβάλλοντος: φτιάχνονται με `node study/scripts/make-env.mjs` και μπαίνουν στο project «mathimata» στο Vercel. Βάση (Neon) και αρχεία (Blob) είναι τα ίδια με του ξενοδοχείου, συνδεδεμένα από το Storage.
