@@ -919,6 +919,14 @@ export async function proxy(request: NextRequest, event: NextFetchEvent) {
   const { pathname } = request.nextUrl;
   const normalizedPathname = normalizeLegacyPathname(pathname);
 
+  // Private study spaces moved to their own Vercel project (study/ in this repo):
+  // /mixalis/... → mixalis.chioshotel.gr/mixalis/..., /sideris/... → sideris.chioshotel.gr/sideris/...
+  const studySpace = /^\/(mixalis|sideris)(?:\/|$)/.exec(pathname)?.[1];
+  if (studySpace) {
+    const target = new URL(`${pathname}${request.nextUrl.search}`, `https://${studySpace}.chioshotel.gr`);
+    return NextResponse.redirect(target, 308);
+  }
+
   // These historical URLs have exact, verified final destinations. Resolve them
   // before route handlers so Google never has to traverse an intermediate alias.
   const directLegacyTarget: Record<string, string> = {

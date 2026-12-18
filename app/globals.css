@@ -1,8 +1,5 @@
 @import "tailwindcss";
 
-/* Private workspace utilities are compiled only for /mixalis. */
-@source not "../app/mixalis";
-@source not "../components/mixalis";
 /* Οι χώροι μελέτης είναι ξεχωριστή εφαρμογή (study/, mixalis/sideris.chioshotel.gr). */
 @source not "../study";
 
