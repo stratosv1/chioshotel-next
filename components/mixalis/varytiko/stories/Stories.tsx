@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
-import { STORIES, type Path, type Scene, type Story, type Vis } from "./data";
+import { STORIES, type Path, type Scene, type Snap, type Story, type Vis } from "./data";
 
 /* ----------------------------- βοηθητικά ----------------------------- */
 
@@ -21,15 +21,23 @@ function frac(x: number): string {
     const n = Math.round(a * d);
     if (n > 0 && Math.abs(n / d - a) < 1e-6) return d === 1 ? `${sign}${n}` : `${sign}${n}/${d}`;
   }
-  return sign + a.toFixed(2).replace(".", ",");
+  return sign + a.toFixed(a > 0.95 && a < 1 ? 3 : 2).replace(".", ",");
 }
 
 /** 1 → «g₀», −1 → «−GM/R», 1/4 → «1/4·g₀». */
 function times(x: number, unit: string): string {
   const f = frac(x);
+  if (f === "0") return "0";
   if (f === "1") return unit;
   if (f === "−1") return `−${unit}`;
   return `${f}·${unit}`;
+}
+
+/** Ταχύτητα σε σχέση με την υ_δ: 1 → «υ_δ», 0 → «0». */
+function speed(v: number): string {
+  if (v < 0.005) return "0";
+  if (Math.abs(v - 1) < 0.005) return "υ_δ";
+  return `${num(v)}·υ_δ`;
 }
 
 function num(x: number, digits = 2): string {
@@ -76,6 +84,32 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
       </svg>
     );
   }
+  if (path === "escape") {
+    const cx = 110;
+    const cy = 150;
+    const rho = 62;
+    return (
+      <svg viewBox="0 0 320 250" className="h-auto w-full" role="img" aria-label="Ο δορυφόρος παίρνει ώθηση και φεύγει από την τροχιά">
+        <circle cx={cx} cy={cy} r={24} fill="#3d7fd6" />
+        <circle cx={cx} cy={cy} r={rho} fill="none" stroke="#6a4c93" strokeDasharray="5 5" />
+        <text x={cx - 30} y={cy + rho + 16} fontSize="12" fill="#6a4c93" fontWeight="700">
+          κύκλος r = 2R
+        </text>
+        <path d={`M ${cx + rho} ${cy} C ${cx + rho} ${cy - 90}, ${cx + rho + 70} ${cy - 130}, 312 ${cy - 140}`} fill="none" stroke="#1f8a70" strokeDasharray="6 5" strokeWidth={2} />
+        <text x={246} y={50} fontSize="12" fill="#1f8a70" fontWeight="700">
+          προς το ∞
+        </text>
+        <Arrow x1={cx + rho} y1={cy} x2={cx + rho} y2={cy - 50} color="#6a4c93" w={2.5} />
+        <Arrow x1={cx + rho + 8} y1={cy} x2={cx + rho + 8} y2={cy - 72} color="#1f8a70" />
+        <Arrow x1={cx + rho - 4} y1={cy + 8} x2={cx + rho - 22} y2={cy + 8} color="#d9342b" w={2.5} />
+        <circle cx={cx + rho} cy={cy} r={7} fill="#2c2825" />
+        <text x={196} y={206} fontSize="11" fill="#2c2825">
+          <tspan x={196} fill="#6a4c93" fontWeight="700">μωβ: υ στον κύκλο</tspan>
+          <tspan x={196} dy="15" fill="#1f8a70" fontWeight="700">πράσινο: υ·√2 (ώθηση)</tspan>
+        </text>
+      </svg>
+    );
+  }
   if (path === "orbit") {
     const cx = 160;
     const cy = 135;
@@ -86,6 +120,9 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
         <circle cx={cx} cy={cy} r={30} fill="#3d7fd6" />
         <circle cx={cx - 8} cy={cy - 9} r={10} fill="#7fb36a" opacity={0.8} />
         <circle cx={cx} cy={cy} r={rho} fill="none" stroke="#6a4c93" strokeDasharray="5 5" style={{ transition: "r 0.9s" }} />
+        <text x={8} y={18} fontSize="13" fill="#6a4c93" fontWeight="700">
+          κύκλος r = {num(r, 1)}R
+        </text>
         <g style={{ transformOrigin: `${cx}px ${cy}px`, animation: `vary-orbit ${dur}s linear infinite` }}>
           <g style={{ transform: `translate(${cx + rho}px, ${cy}px)`, transition: T }}>
             <Arrow x1={0} y1={0} x2={0} y2={-(14 + 70 * v)} color="#1f8a70" />
@@ -99,7 +136,8 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
   // κατακόρυφη κίνηση
   const ground = 222;
   const top = 26;
-  const y = ground - reach(r) * (ground - top);
+  const atInf = r >= 50;
+  const y = atInf ? top + 16 : ground - reach(r) * (ground - top);
   const dir = path === "up" ? -1 : path === "down" ? 1 : 0;
   return (
     <svg viewBox="0 0 320 250" className="h-auto w-full" role="img" aria-label="Το σώμα πάνω από τη Γη">
@@ -124,12 +162,12 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
       <text x={176} y={ground + 4} fontSize="11" fill="#857261">
         r = R
       </text>
-      <text x={152} y={top - 10} fontSize="16" fill="#857261" fontWeight="700">
-        ∞
+      <text x={atInf ? 176 : 152} y={atInf ? top + 22 : top - 10} fontSize="16" fill="#857261" fontWeight="700">
+        ∞{atInf ? "  (g = 0: δεν το τραβάει)" : ""}
       </text>
       <g style={{ transform: `translate(160px, ${y}px)`, transition: T }}>
         {dir !== 0 && v > 0.01 && <Arrow x1={0} y1={0} x2={0} y2={dir * (12 + 70 * v)} color="#1f8a70" />}
-        <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />
+        {!atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
         <circle r={8} fill="#2c2825" />
         {v < 0.01 && (
           <text x={-70} y={4} fontSize="13" fontWeight="700" fill="#2c2825">
@@ -155,8 +193,10 @@ function Bars({ items }: { items: { label: string; v: number; color: string }[] 
             <div className="relative h-5 flex-1 rounded bg-[#f3efe8]">
               <div className="absolute inset-y-0 left-1/2 w-px bg-[#2c2825]" />
               <div
-                className="absolute inset-y-0.5 rounded"
+                className="absolute rounded"
                 style={{
+                  top: 2,
+                  bottom: 2,
                   background: it.color,
                   width: `${w}%`,
                   left: it.v >= 0 ? "50%" : `${50 - w}%`,
@@ -188,20 +228,20 @@ function Readouts({ rows }: { rows: [string, string][] }) {
 }
 
 /** Τρεις κάθετες μπάρες με λέξεις: κινητική (πάνω από το 0), δυναμική (κάτω από το 0), ολική. */
-function EnergyColumns({ K, U }: { K: number; U: number }) {
+function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say }: { K: number; U: number; showVerdict?: boolean; H?: number; scale?: number; say?: string }) {
   const E = K + U;
-  const max = Math.max(1, Math.abs(K), Math.abs(U), Math.abs(E));
+  const max = scale ?? Math.max(1, Math.abs(K), Math.abs(U), Math.abs(E));
   const cols = [
     { label: "Κινητική K", sub: "λόγω ταχύτητας", v: K, color: "#1f8a70" },
     { label: "Δυναμική U", sub: "λόγω θέσης", v: U, color: "#6a4c93" },
     { label: "Ολική E", sub: "E = K + U", v: E, color: "#2c2825" },
   ];
-  const H = 90; // px για τιμή = max, πάνω και κάτω από το 0
   let verdict: string;
   if (K < 0.004 && E < -0.004) verdict = "Η ταχύτητα είναι μηδέν, άρα όλη η ενέργεια είναι δυναμική: E = U.";
   else if (E < -0.004) verdict = "Η ολική ενέργεια είναι αρνητική: το σώμα δεν μπορεί να φύγει για πάντα. Ή θα γυρίσει πίσω ή θα μείνει να γυρίζει γύρω από τη Γη.";
   else if (E <= 0.004) verdict = "Η ολική ενέργεια είναι μηδέν: το σώμα φτάνει στο άπειρο, αλλά εκεί η ταχύτητά του γίνεται μηδέν.";
   else verdict = "Η ολική ενέργεια είναι θετική: το σώμα φεύγει και φτάνει στο άπειρο με ταχύτητα.";
+  if (say) verdict = say;
   return (
     <div>
       <div className="relative flex justify-around" style={{ height: 2 * H + 40 }}>
@@ -244,12 +284,13 @@ function EnergyColumns({ K, U }: { K: number; U: number }) {
           </div>
         ))}
       </div>
-      <p className="mt-3 rounded-xl bg-white px-3 py-2 text-[15px] font-semibold leading-6 text-[#1c2433]">{verdict}</p>
+      {showVerdict && <p className="mt-3 rounded-xl bg-white px-3 py-2 text-[15px] font-semibold leading-6 text-[#1c2433]">{verdict}</p>}
     </div>
   );
 }
 
-function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; note?: string }) {
+function EnergyVis({ r, K, path, note, snaps, say }: { r: number; K: number; path: Path; note?: string; snaps?: Snap[]; say?: string }) {
+  const snapMax = snaps ? Math.max(1, ...snaps.flatMap((sn) => { const u = sn.r >= 50 ? 0 : -1 / sn.r; return [Math.abs(sn.K), Math.abs(u), Math.abs(sn.K + u)]; })) : 1;
   const inf = note === "∞";
   const U = -1 / r;
   const E = K + U;
@@ -266,14 +307,28 @@ function EnergyVis({ r, K, path, note }: { r: number; K: number; path: Path; not
         </figure>
         <figure className="rounded-2xl bg-[#fbf8f3] p-3">
           <figcaption className="pb-2 text-xs font-semibold uppercase tracking-wider text-[#857261]">Οι ενέργειες τώρα</figcaption>
-          <EnergyColumns K={inf ? E : K} U={inf ? 0 : U} />
+          {snaps && snaps.length > 0 ? (
+            <div className="space-y-3">
+              {snaps.map((sn, k) => (
+                <div key={sn.label} className="rounded-xl border border-black/5 bg-white/60 p-2">
+                  <p className="mb-1 text-[14px] font-bold text-[#1c2433]">
+                    {k + 1}. {sn.label}
+                    <span className="font-normal text-[#857261]"> · υ = <Rich t={speed(Math.sqrt(Math.max(sn.K, 0)))} /></span>
+                  </p>
+                  <EnergyColumns K={sn.K} U={sn.r >= 50 ? 0 : -1 / sn.r} showVerdict={k === snaps.length - 1} H={55} scale={snapMax} say={say} />
+                </div>
+              ))}
+            </div>
+          ) : (
+            <EnergyColumns K={inf ? E : K} U={inf ? 0 : U} say={say} />
+          )}
         </figure>
       </div>
       <div className="mt-3 rounded-2xl bg-[#fbf8f3] p-3">
         <Readouts
           rows={[
             ["θέση", inf ? "πολύ μακριά (∞)" : `r = ${num(r)}R`],
-            ["ταχύτητα", `υ = ${inf ? (E > 0.001 ? `${num(Math.sqrt(E))}·υ_δ` : "0") : K < 0.001 ? "0" : `${num(Math.sqrt(K))}·υ_δ`}`],
+            ["ταχύτητα", `υ = ${speed(Math.sqrt(Math.max(inf ? E : K, 0)))}`],
             ["δυναμικό", inf ? "V = 0" : `V = ${times(-1 / r, "GM/R")}`],
             ["ένταση", inf ? "g = 0" : `g = ${times(1 / (r * r), "g₀")}`],
           ]}
@@ -536,7 +591,7 @@ function ScaleVis({ mode, N }: { mode: string; N: number }) {
         <rect x={130} y={170} width={60} height={14} rx={3} fill="#c9822f" />
         {N > 0.01 && <Arrow x1={140} y1={170} x2={140} y2={170 - 50 * N} color="#1f8a70" />}
         <text x={198} y={196} fontSize="13" fontWeight="700" fill="#1f8a70">
-          N = {num(N)}·mg
+          N = {N === 0 ? "0" : N === 1 ? "mg" : `${num(N)}·mg`}
         </text>
         {mode === "up" && <Arrow x1={250} y1={150} x2={250} y2={100} color="#2c2825" />}
         {mode === "down" && <Arrow x1={250} y1={100} x2={250} y2={150} color="#2c2825" />}
@@ -554,7 +609,7 @@ function ScaleVis({ mode, N }: { mode: string; N: number }) {
 }
 
 function SceneVis({ vis }: { vis: Vis }) {
-  if (vis.k === "energy") return <EnergyVis r={vis.r} K={vis.K} path={vis.path} note={vis.note} />;
+  if (vis.k === "energy") return <EnergyVis r={vis.r} K={vis.K} path={vis.path} note={vis.note} snaps={vis.snaps} say={vis.say} />;
   if (vis.k === "field") return <FieldVis r={vis.r} planet={vis.planet} />;
   if (vis.k === "two") return <TwoVis d={vis.d} mode={vis.mode} K1={vis.K1} K2={vis.K2} U={vis.U} />;
   return <ScaleVis mode={vis.mode} N={vis.N} />;
