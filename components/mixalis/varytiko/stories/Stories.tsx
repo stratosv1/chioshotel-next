@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
@@ -587,6 +587,58 @@ function StoryCard({ story }: { story: Story }) {
     return () => window.clearTimeout(t);
   }, [play, i, story.scenes.length]);
 
+  const headRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const box = tabsRef.current;
+    const tab = box?.children[i] as HTMLElement | undefined;
+    if (box && tab) box.scrollTo({ left: tab.offsetLeft - box.offsetLeft - 8, behavior: "smooth" });
+  }, [i]);
+  const go = (k: number, scroll: boolean) => {
+    setPlay(false);
+    setI(k);
+    if (scroll) headRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  const Nav = ({ bottom = false }: { bottom?: boolean }) => (
+  <div className={`flex flex-wrap gap-1.5 ${bottom ? "mt-6" : "mt-3"}`}>
+    <button
+      type="button"
+      disabled={i === 0}
+      onClick={() => {
+        setPlay(false);
+        go(i - 1, bottom);
+      }}
+      className="rounded-xl border-2 border-[#2c2825] px-3 py-2 text-[15px] font-semibold disabled:opacity-30"
+    >
+      ← Πίσω
+    </button>
+    <button
+      type="button"
+      disabled={i + 1 >= story.scenes.length}
+      onClick={() => {
+        setPlay(false);
+        go(i + 1, bottom);
+      }}
+      className="rounded-xl px-3 py-2 text-[15px] font-semibold text-white disabled:opacity-30"
+      style={{ background: story.color }}
+    >
+      Επόμενο στάδιο →
+    </button>
+    <button
+      type="button"
+      onClick={() => {
+        if (!play && i + 1 >= story.scenes.length) setI(0);
+        setPlay((p) => !p);
+        if (bottom) headRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }}
+      className="rounded-xl border-2 px-3 py-2 text-[15px] font-semibold"
+      style={{ borderColor: story.color, color: story.color }}
+    >
+      {play ? "❚❚ Παύση" : "▶ Παίξε όλα"}
+    </button>
+  </div>
+  );
+
   return (
     <article id={story.id} className="scroll-mt-20 border-t border-black/10 py-7 first:border-t-0 first:pt-2">
       <div className="flex items-start gap-3">
@@ -602,7 +654,7 @@ function StoryCard({ story }: { story: Story }) {
         Το κλειδί: <Rich t={story.key} />
       </p>
 
-      <div className="mt-4 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Οι στιγμές της ιστορίας">
+      <div ref={tabsRef} className="mt-4 flex gap-1.5 overflow-x-auto pb-1" role="tablist" aria-label="Οι στιγμές της ιστορίας">
         {story.scenes.map((sc, k) => (
           <button
             key={k}
@@ -621,17 +673,23 @@ function StoryCard({ story }: { story: Story }) {
         ))}
       </div>
 
+      <div ref={headRef} className="scroll-mt-20">
+        <Nav />
+      </div>
+
       <div className="mt-4">
         <p className="text-lg font-semibold text-[#1c2433]">
           <span className="text-[#857261]">({i + 1}/{story.scenes.length})</span> <Rich t={s.when} />
         </p>
         <div className="mt-3">
-          <SceneVis vis={s.vis} />
-        </div>
-        <div className="mt-5 space-y-4">
           <Block title="Τι γίνεται" color={story.color}>
             <Rich t={s.story} />
           </Block>
+        </div>
+        <div className="mt-4">
+          <SceneVis vis={s.vis} />
+        </div>
+        <div className="mt-5 space-y-4">
           <div>
             <p className="text-sm font-bold uppercase tracking-wider" style={{ color: story.color }}>
               Τι αλλάζει
@@ -695,42 +753,7 @@ function StoryCard({ story }: { story: Story }) {
         </div>
       </div>
 
-      <div className="mt-5 flex flex-wrap gap-2">
-        <button
-          type="button"
-          disabled={i === 0}
-          onClick={() => {
-            setPlay(false);
-            setI(i - 1);
-          }}
-          className="rounded-2xl border-2 border-[#2c2825] px-4 py-2.5 font-semibold disabled:opacity-30"
-        >
-          ← Προηγούμενη στιγμή
-        </button>
-        <button
-          type="button"
-          disabled={i + 1 >= story.scenes.length}
-          onClick={() => {
-            setPlay(false);
-            setI(i + 1);
-          }}
-          className="rounded-2xl px-4 py-2.5 font-semibold text-white disabled:opacity-30"
-          style={{ background: story.color }}
-        >
-          Επόμενη στιγμή →
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            if (!play && i + 1 >= story.scenes.length) setI(0);
-            setPlay((p) => !p);
-          }}
-          className="rounded-2xl border-2 px-4 py-2.5 font-semibold"
-          style={{ borderColor: story.color, color: story.color }}
-        >
-          {play ? "❚❚ Παύση" : "▶ Παίξε όλη την ιστορία"}
-        </button>
-      </div>
+      <Nav bottom />
     </article>
   );
 }
