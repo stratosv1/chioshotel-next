@@ -69,18 +69,21 @@ function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number; x2: n
 function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {
-    const ex = 110;
-    const cy = 135;
+    // Γη στην εστία: r_Π = 2R (50 px), r_Α = 6R (150 px), R = 25 px
+    const ex = 120;
+    const cy = 125;
     return (
       <svg viewBox="0 0 320 250" className="h-auto w-full" role="img" aria-label="Ελλειπτική τροχιά γύρω από τη Γη">
-        <ellipse cx={ex + 60} cy={cy} rx={100} ry={80} fill="none" stroke="#6a4c93" strokeDasharray="5 5" />
-        <circle cx={ex} cy={cy} r={28} fill="#3d7fd6" />
+        <ellipse cx={ex + 50} cy={cy} rx={100} ry={87} fill="none" stroke="#6a4c93" strokeDasharray="5 5" />
+        <circle cx={ex} cy={cy} r={25} fill="#3d7fd6" />
         <circle cx={70} cy={cy} r={6} fill="#2c2825" />
-        <Arrow x1={70} y1={cy} x2={70} y2={cy + 72} color="#1f8a70" />
-        <text x={8} y={cy - 12} fontSize="13" fill="#2c2825" fontWeight="700">Π: γρήγορα</text>
+        <Arrow x1={70} y1={cy} x2={70} y2={cy + 66} color="#1f8a70" />
+        <text x={4} y={cy - 12} fontSize="13" fill="#2c2825" fontWeight="700">Π: γρήγορα</text>
+        <text x={4} y={cy + 4} fontSize="11" fill="#857261">r = 2R</text>
         <circle cx={270} cy={cy} r={6} fill="#2c2825" />
-        <Arrow x1={270} y1={cy} x2={270} y2={cy - 30} color="#1f8a70" />
-        <text x={222} y={cy + 30} fontSize="13" fill="#2c2825" fontWeight="700">Α: αργά</text>
+        <Arrow x1={270} y1={cy} x2={270} y2={cy - 22} color="#1f8a70" />
+        <text x={200} y={22} fontSize="13" fill="#2c2825" fontWeight="700">Α: αργά</text>
+        <text x={200} y={36} fontSize="11" fill="#857261">r = 6R (δεξιά άκρη)</text>
       </svg>
     );
   }
@@ -783,7 +786,11 @@ function StoryCard({ story }: { story: Story }) {
           </div>
           <Block title="Τι γράφω στην άσκηση" color={story.color}>
             <span className="block rounded-xl bg-[#f6f2ec] px-3 py-2 text-[17px] font-semibold">
-              <MBlock t={s.write} />
+              {s.write.split(" · ").map((w, k) => (
+                <span key={k} className="block py-0.5">
+                  <MBlock t={w} />
+                </span>
+              ))}
             </span>
           </Block>
           {s.trap && (
