@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
+import { BurstVis } from "./BurstVis";
 import { STORY_GOTO_EVENT } from "../BackToStory";
 import { STORIES, type Path, type Scene, type Snap, type Story, type Vis } from "./data";
 
@@ -614,6 +615,7 @@ function ScaleVis({ mode, N }: { mode: string; N: number }) {
 
 function SceneVis({ vis }: { vis: Vis }) {
   if (vis.k === "energy") return <EnergyVis r={vis.r} K={vis.K} path={vis.path} note={vis.note} snaps={vis.snaps} say={vis.say} />;
+  if (vis.k === "burst") return <BurstVis />;
   if (vis.k === "field") return <FieldVis r={vis.r} planet={vis.planet} />;
   if (vis.k === "two") return <TwoVis d={vis.d} mode={vis.mode} K1={vis.K1} K2={vis.K2} U={vis.U} />;
   return <ScaleVis mode={vis.mode} N={vis.N} />;
@@ -642,9 +644,9 @@ function StoryCard({ story }: { story: Story }) {
     const t = window.setTimeout(() => {
       if (i + 1 < story.scenes.length) setI(i + 1);
       else setPlay(false);
-    }, 7000);
+    }, story.scenes[i].vis.k === "burst" ? 13000 : 7000);
     return () => window.clearTimeout(t);
-  }, [play, i, story.scenes.length]);
+  }, [play, i, story.scenes]);
 
   const headRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);

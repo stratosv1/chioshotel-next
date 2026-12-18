@@ -12,6 +12,7 @@ export type Snap = { label: string; r: number; K: number };
 
 export type Vis =
   | { k: "energy"; r: number; K: number; path: Path; note?: string; snaps?: Snap[]; say?: string }
+  | { k: "burst" }
   | { k: "field"; r: number; planet?: boolean }
   | { k: "two"; d: number; v: number; mode: "rest" | "mid" | "apart" | "fall" | "binary" | "three"; K1?: number; K2?: number; U: number }
   | { k: "scale"; mode: "rest" | "up" | "down" | "free" | "orbit" | "equator"; N: number };
@@ -516,7 +517,7 @@ export const STORIES: Story[] = [
       },
       {
         when: "Έκρηξη ή σύγκρουση πάνω στην τροχιά",
-        vis: { k: "energy", r: 2, K: 0.25, path: "orbit" },
+        vis: { k: "burst" },
         story:
           "Ο δορυφόρος σπάει στα δύο: ένα κομμάτι μπορεί να φύγει στο άπειρο, ενώ το άλλο να μείνει σε τροχιά ή να πέσει. Ή δύο ίσοι δορυφόροι στην ίδια τροχιά, που κινούνται αντίθετα, συγκρούονται μετωπικά και κολλάνε: σταματούν και πέφτουν μαζί στη Γη.",
         changes: [
