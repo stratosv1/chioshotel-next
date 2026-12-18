@@ -438,7 +438,7 @@ function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
             </g>
           ) : (
             <text x={60} y={120} fontSize="12" fill="#857261">
-              (μέσα στη Γη: εκτός ύλης)
+              (μέσα στη Γη: δεν το εξετάζουμε εδώ)
             </text>
           )}
         </svg>
