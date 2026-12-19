@@ -47,7 +47,7 @@ function menu() {
   if (todo.length < all.length) big.append(B("Από την αρχή", "", () => { PQ.reset(all); menu(); }));
   PQ.CATS.forEach((c) => {
     const ids = PQ.QS.filter((q) => q.c === c.k).map((q) => q.id), g = ids.filter((i) => m[i] === 1).length, b = B("", g === ids.length ? "full" : "", () => run(ids, c.t));
-    b.innerHTML = `<span>${c.t}</span><small>${g === ids.length ? "✓ " : ""}${g}/${ids.length}</small>`; grid.append(b);
+    b.innerHTML = `<span>${PQ.fmt(c.t)}</span><small>${g === ids.length ? "✓ " : ""}${g}/${ids.length}</small>`; grid.append(b);
   });
 }
 function run(ids, label) {
