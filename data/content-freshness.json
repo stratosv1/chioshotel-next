@@ -123,7 +123,7 @@
       "modified": "2026-11-08"
     },
     "/chios/chios-beaches/": {
-      "hash": "317a755f5fe45ade0e47",
+      "hash": "b3725df8620775612b82",
       "modified": "2026-12-19"
     },
     "/chios/chios-beaches/agia-dynami-beach-chios/": {
@@ -290,6 +290,10 @@
       "hash": "369d697d5f2158c4824e",
       "modified": "2026-11-09"
     },
+    "/de/chios-karte/": {
+      "hash": "f4c93d5e8d62ee70ce7a",
+      "modified": "2026-12-19"
+    },
     "/de/chios-straende-fuer-kinder/": {
       "hash": "a32aca67973bc921d10b",
       "modified": "2026-11-08"
@@ -447,8 +451,8 @@
       "modified": "2026-11-08"
     },
     "/de/straende-chios/": {
-      "hash": "c3344ae542432381cef6",
-      "modified": "2026-12-16"
+      "hash": "af034a9b5749b8a7f66f",
+      "modified": "2026-12-19"
     },
     "/de/straende-chios/agia-dynami-strand/": {
       "hash": "7a4086892fea4f633be9",
@@ -894,6 +898,10 @@
       "hash": "885d30e5d7e5c8d1a73c",
       "modified": "2026-11-08"
     },
+    "/es/mapa-quios/": {
+      "hash": "f247a2d8f4bd9515e929",
+      "modified": "2026-12-19"
+    },
     "/es/mejores-ofertas-de-viaje-a-quios-para-hoteles-en-quios/": {
       "hash": "85cb9c1cfd0779a64e30",
       "modified": "2026-12-15"
@@ -935,8 +943,8 @@
       "modified": "2026-11-08"
     },
     "/es/playas-chios/": {
-      "hash": "f9e5a54222a350d5bf86",
-      "modified": "2026-12-16"
+      "hash": "3eb6d4731fe57923539e",
+      "modified": "2026-12-19"
     },
     "/es/playas-chios/playa-agia-dynami/": {
       "hash": "8a40c7ce62448223ece1",
@@ -1106,6 +1114,10 @@
       "hash": "fe8acce553327baa97b9",
       "modified": "2026-11-11"
     },
+    "/fr/carte-chios/": {
+      "hash": "29a438527d3e72c53dd6",
+      "modified": "2026-12-19"
+    },
     "/fr/chambres-a-chios/": {
       "hash": "19669e012e42ec49cb47",
       "modified": "2026-12-16"
@@ -1215,8 +1227,8 @@
       "modified": "2026-11-08"
     },
     "/fr/plages-de-chios/": {
-      "hash": "2a7dab38ef6b81be832b",
-      "modified": "2026-12-16"
+      "hash": "18808f04e10349369ec7",
+      "modified": "2026-12-19"
     },
     "/fr/plages-de-chios/plage-agia-dynami/": {
       "hash": "7a0caef2cb9dcc024d59",
@@ -1438,6 +1450,10 @@
       "hash": "ea24f69a2d0943b3d084",
       "modified": "2026-11-08"
     },
+    "/it/mappa-chios/": {
+      "hash": "0968ef1c108714194dd2",
+      "modified": "2026-12-19"
+    },
     "/it/musei-chios/": {
       "hash": "cf335919cc7dbd36b146",
       "modified": "2026-11-08"
@@ -1499,8 +1515,8 @@
       "modified": "2026-11-08"
     },
     "/it/spiagge-chios/": {
-      "hash": "cb3b138929a96830a7a6",
-      "modified": "2026-12-16"
+      "hash": "652295e25e138dde9102",
+      "modified": "2026-12-19"
     },
     "/it/spiagge-chios/spiaggia-agia-dynami/": {
       "hash": "a3e65f267b5925686bb5",
@@ -1750,6 +1766,10 @@
       "hash": "87c39ca7b6293bdc4811",
       "modified": "2026-11-08"
     },
+    "/tr/sakiz-adasi-haritasi/": {
+      "hash": "a811e5bd87f975b193df",
+      "modified": "2026-12-19"
+    },
     "/tr/sakiz-adasi-kesif/": {
       "hash": "d245a2da13e3b5406220",
       "modified": "2026-11-08"
@@ -1871,8 +1891,8 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-plajlari/": {
-      "hash": "a93856ba041e0ac09463",
-      "modified": "2026-12-16"
+      "hash": "c9616e74bab1969ce705",
+      "modified": "2026-12-19"
     },
     "/tr/sakiz-adasi-plajlari/agia-dynami-plaji/": {
       "hash": "11d1a90c933cdc748e98",
