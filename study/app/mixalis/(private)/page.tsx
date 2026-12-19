@@ -108,6 +108,16 @@ const SUBJECTS: Subject[] = [
         pdf: "/mixalis/pedio-typologio-A4.pdf",
       },
       {
+        title: "Πυκνωτές",
+        subtitle: "Η θεωρία με κίνηση σε 24 διαφάνειες και quiz με όλες τις ερωτήσεις θεωρίας του Σαββάλα και του Καρατζίκου.",
+        href: "/mixalis/pyknotis",
+        study: "pyknotis",
+        links: [
+          { label: "1. Θεωρία", href: "/mixalis/pyknotis#theoria" },
+          { label: "2. Quiz", href: "/mixalis/pyknotis#quiz" },
+        ],
+      },
+      {
         title: "Φυλλάδιο Καρδάμυλα",
         subtitle: "Ηλεκτρικό πεδίο · 1.3 Δυναμικό: οι 22 ασκήσεις του φυλλαδίου για να τις ξαναλύσεις.",
         href: "/mixalis/pedio/kardamyla",

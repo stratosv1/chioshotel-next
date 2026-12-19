@@ -13,6 +13,7 @@ export const STUDY_EVENT = "mixalis-study";
 export const STUDY_LESSONS: Record<string, string> = {
   ormi: "Ορμή και κρούσεις",
   pedio: "Ηλεκτρικό πεδίο",
+  pyknotis: "Πυκνωτές",
   kardamyla: "Φυλλάδιο Καρδάμυλα",
   ergo: "Έργο, ενέργεια, ισχύς",
   organiki: "Οργανική χημεία",

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Πυκνωτές: quiz θεωρίας</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&display=swap">
+<style>
+:root { --bg: #f4f1ea; --paper: #fffdf8; --ink: #1d2433; --muted: #5d6475; --line: #ddd6c8; --accent: #2257a6; --energy: #d9821c; --display: "Commissioner", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; background: var(--bg); color: var(--ink); font-family: var(--display); line-height: 1.5; }
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--energy); outline-offset: 2px; }
+.sum { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.sum p { margin: 0; font-weight: 700; }
+.track { height: 9px; border-radius: 9px; background: var(--line); overflow: hidden; margin: 0 0 16px; display: flex; }
+.track i { display: block; height: 100%; } .track .g { background: #148a52; } .track .r { background: var(--energy); }
+.big { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.big button, .back { font-weight: 700; font-size: 15px; border-radius: 999px; padding: 11px 20px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+.big .primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 10px; }
+.grid button { text-align: left; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); border-radius: 14px; padding: 13px 15px; font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; gap: 10px; align-items: center; min-height: 60px; }
+.grid button:hover { border-color: var(--accent); }
+.grid small { font-size: 13px; color: var(--muted); white-space: nowrap; } .grid .full { border-color: #148a52; } .grid .full small { color: #148a52; }
+.back { margin-bottom: 12px; padding: 8px 16px; font-size: 14px; }
+.end { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 22px; } .end h2 { margin: 0 0 6px; font-size: 24px; } .end p { margin: 0 0 16px; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script src="pyknotis-q.js"></script>
+<script>
+const app = document.getElementById("app"), all = PQ.QS.map((q) => q.id);
+const B = (t, c, fn) => { const b = document.createElement("button"); b.type = "button"; b.className = c; b.textContent = t; b.onclick = fn; return b; };
+/* Άνοιγμα της θεωρίας στη σωστή διαφάνεια: μέσα στη σελίδα με μήνυμα, αλλιώς σε νέα καρτέλα. */
+function theory(scene) { if (parent !== window) parent.postMessage({ type: "pyknotis-theory", scene }, "*"); else open("pyknotis-intro.html#" + scene, "_blank"); }
+function top_() { if (parent !== window) parent.postMessage({ type: "pyknotis-quiz-top" }, "*"); else scrollTo(0, 0); }
+function menu() {
+  const m = PQ.load(), ok = all.filter((i) => m[i] === 1), no = all.filter((i) => m[i] === 0), todo = all.filter((i) => !(i in m));
+  app.innerHTML = `<div class="sum"><p>${ok.length} σωστές από ${all.length}</p><p style="color:#a55f10">${no.length ? no.length + " για ξανά" : ""}</p></div><div class="track"><i class="g" style="width:${(ok.length / all.length) * 100}%"></i><i class="r" style="width:${(no.length / all.length) * 100}%"></i></div><div class="big"></div><div class="grid"></div>`;
+  const big = app.querySelector(".big"), grid = app.querySelector(".grid");
+  if (todo.length) big.append(B(todo.length === all.length ? "Ξεκίνα το quiz" : "Συνέχισε από εκεί που έμεινες", "primary", () => run(todo, "Όλες")));
+  if (no.length) big.append(B(`Ξανά όσες είχα λάθος (${no.length})`, todo.length ? "" : "primary", () => run(no, "Ξανά τα λάθη")));
+  if (todo.length < all.length) big.append(B("Από την αρχή", "", () => { PQ.reset(all); menu(); }));
+  PQ.CATS.forEach((c) => {
+    const ids = PQ.QS.filter((q) => q.c === c.k).map((q) => q.id), g = ids.filter((i) => m[i] === 1).length, b = B("", g === ids.length ? "full" : "", () => run(ids, c.t));
+    b.innerHTML = `<span>${c.t}</span><small>${g === ids.length ? "✓ " : ""}${g}/${ids.length}</small>`; grid.append(b);
+  });
+}
+function run(ids, label) {
+  app.innerHTML = ""; const box = document.createElement("div"); app.append(B("← Όλες οι ενότητες", "back", () => { menu(); top_(); }), box); top_();
+  PQ.play(box, ids, { label, theory, endText: "Δες το αποτέλεσμα", onEnd(r) {
+    const bad = r.filter((x) => !x.ok).map((x) => x.id), g = r.length - bad.length;
+    box.innerHTML = `<div class="end"><h2>${g} στις ${r.length}</h2><p>${bad.length ? "Όσες έκανες λάθος τις κράτησα. Κάν' τες ξανά τώρα που θυμάσαι την εξήγηση." : "Όλες σωστές! Πάμε στην επόμενη ενότητα."}</p><div class="big" style="margin:0"></div></div>`;
+    const w = box.querySelector(".big"); if (bad.length) w.append(B(`Ξανά τις ${bad.length} λάθος`, "primary", () => run(bad, "Ξανά τα λάθη"))); w.append(B("Όλες οι ενότητες", bad.length ? "" : "primary", () => { menu(); top_(); })); top_();
+  } });
+}
+menu();
+addEventListener("storage", () => { if (app.querySelector(".grid")) menu(); });
+let lastH = 0;
+function rep() { const h = Math.ceil(app.getBoundingClientRect().bottom + scrollY + 14); if (h !== lastH && parent !== window) { lastH = h; parent.postMessage({ type: "pyknotis-quiz-height", height: h }, "*"); } }
+new ResizeObserver(rep).observe(app); addEventListener("load", rep);
+addEventListener("message", (e) => { if (e.data === "pyknotis-quiz-ping") { lastH = 0; rep(); } });
+</script>
+</body>
+</html>

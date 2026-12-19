@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="el" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Πυκνωτές: η θεωρία με κίνηση</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@500;700;800&family=Literata:opsz,wght@7..72,400;7..72,600&family=Noto+Sans+Mono:wght@500&display=swap">
+<style>
+/* Layout: one slide at a time — text column beside a live canvas "bench"; stacks on phones. */
+:root {
+  --bg: #f4f1ea;
+  --paper: #fffdf8;
+  --ink: #1d2433;
+  --muted: #5d6475;
+  --line: #ddd6c8;
+  --accent: #2257a6;
+  --pos: #d6453b;
+  --neg: #2f6fcf;
+  --field: #148a52;
+  --energy: #d9821c;
+  --bench: #f7f4ec;
+  --grid: #e7e1d4;
+  --display: "Commissioner", "Segoe UI", system-ui, sans-serif;
+  --body: "Literata", Georgia, "Times New Roman", serif;
+  --mono: "Noto Sans Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151d; --paper: #1a1f2a; --ink: #e9ecf3; --muted: #a2a9b8; --line: #2c3343;
+    --accent: #7fa8ee; --pos: #ff7a6e; --neg: #6aa6ff; --field: #45cf8c; --energy: #f3a64a;
+    --bench: #151a24; --grid: #222a38; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12151d; --paper: #1a1f2a; --ink: #e9ecf3; --muted: #a2a9b8; --line: #2c3343;
+  --accent: #7fa8ee; --pos: #ff7a6e; --neg: #6aa6ff; --field: #45cf8c; --energy: #f3a64a;
+  --bench: #151a24; --grid: #222a38; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6;
+  padding: 12px 0; display: flex; flex-direction: column; align-items: center; gap: 14px;
+}
+.top { width: 100%; max-width: none; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--display); font-weight: 800; letter-spacing: 0.02em; font-size: 15px; color: var(--accent); }
+.brand span { color: var(--muted); font-weight: 500; }
+.counter { font-family: var(--mono); font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stage {
+  width: 100%; max-width: none;
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); min-height: 620px; overflow: hidden;
+}
+.text { padding: 8px 40px 8px 0; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.kicker { font-family: var(--display); font-size: 12.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--accent); }
+h1, h2 { font-family: var(--display); font-weight: 800; line-height: 1.12; margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 4.2vw, 46px); }
+h2 { font-size: clamp(24px, 3vw, 34px); }
+.text p { margin: 0; max-width: 34em; }
+.text p.lead { font-size: 19px; }
+.formula {
+  align-self: flex-start; font-family: var(--mono); font-size: 18px; padding: 8px 14px; border-radius: 10px;
+  border: 1.5px solid var(--accent); color: var(--accent); background: transparent;
+}
+.note { font-size: 15px; color: var(--muted); border-left: 3px solid var(--energy); padding-left: 12px; }
+.q { font-family: var(--display); font-weight: 700; color: var(--energy); }
+.bench { border-left: 1px solid var(--line); position: relative; min-width: 0; display: flex; flex-direction: column; }
+.cwrap { position: relative; flex: 1; min-height: 480px; }
+.cwrap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.caption {
+  font-family: var(--display); font-size: 13px; font-weight: 700; color: var(--muted); padding: 2px 0 8px 24px;
+}
+.controls { width: 100%; max-width: none; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.controls button {
+  font-family: var(--display); font-weight: 700; font-size: 15px; border-radius: 999px; padding: 10px 20px; cursor: pointer;
+  border: 1.5px solid var(--line); background: var(--paper); color: var(--ink);
+}
+.controls button.primary { background: var(--accent); border-color: var(--accent); color: var(--paper); }
+.controls button:disabled { opacity: 0.4; cursor: default; }
+.controls button:focus-visible, .dots button:focus-visible { outline: 3px solid var(--energy); outline-offset: 2px; }
+.dots { display: flex; gap: 6px; flex-wrap: wrap; flex: 1; justify-content: center; }
+.controls .dots button { width: 11px; min-width: 0; font-size: 0; height: 11px; padding: 0; border-radius: 50%; border: none; background: var(--line); cursor: pointer; }
+.controls .dots button[aria-current="true"] { background: var(--accent); width: 26px; border-radius: 6px; }
+ul.recap { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 8px; }
+a { color: var(--accent); }
+.vec { position: relative; display: inline-block; }
+.vec::after { content: "→"; position: absolute; left: 0; right: 0; top: -0.62em; font-size: 0.62em; text-align: center; line-height: 1; }
+.mbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 0 0 24px; font-family: var(--display); }
+.mbar span { font-size: 13px; font-weight: 700; color: var(--muted); margin-left: 6px; }
+.mbar button { font-family: var(--display); font-weight: 700; font-size: 13.5px; border-radius: 999px; padding: 6px 13px; cursor: pointer; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); }
+.mbar button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.mbar button.pause { border-color: var(--accent); color: var(--accent); min-width: 108px; }
+.mbar button.pause[aria-pressed="true"] { background: var(--accent); color: var(--paper); }
+.slide[hidden] { display: none !important; }
+@media (max-width: 820px) {
+  .dots { order: 3; flex-basis: 100%; }
+  .controls { justify-content: space-between; }
+  .stage { grid-template-columns: 1fr; min-height: 0; }
+  .text { padding: 12px 0; }
+  .bench { border-left: none; }
+  .cwrap { flex: none; height: 62vw; min-height: 260px; max-height: 420px; }
+  body { font-size: 16px; }
+  .text p.lead { font-size: 17px; }
+  .controls button { padding: 9px 14px; }
+}
+
+/* πυκνωτές */
+.formula .fr { vertical-align: middle; }
+#ask { width: 100%; }
+#ask h3 { font-family: var(--display); font-size: 20px; margin: 4px 0 10px; color: var(--energy); }
+.tb { border-collapse: collapse; width: 100%; font-family: var(--display); font-size: 15px; }
+.tb th, .tb td { border: 1px solid var(--line); padding: 8px 6px; text-align: center; }
+.tb tbody th { text-align: left; font-size: 14px; } .tb thead th { background: var(--ink); color: var(--paper); }
+.tb td.s { background: var(--energy); color: #fff; font-weight: 800; }
+@media (max-width: 820px) { .cwrap { height: auto; aspect-ratio: 1 / 1.02; min-height: 340px; max-height: 480px; } .formula { font-size: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="brand">Πυκνωτές <span>· η θεωρία με κίνηση</span></div>
+  <div class="counter" id="counter" aria-live="polite">1 / 24</div>
+</div>
+
+<main class="stage" id="stage">
+  <section class="text" id="text"></section>
+  <div class="bench"><div class="caption" id="caption"></div><div class="cwrap"><canvas id="cv" aria-label="Κινούμενο σχέδιο της διαφάνειας"></canvas></div><div class="mbar" id="mbar"><button type="button" class="pause" id="mpause" aria-pressed="false">❚❚ Παύση</button><span>Ταχύτητα:</span><button type="button" data-sp="1" aria-pressed="true">1×</button><button type="button" data-sp="0.5" aria-pressed="false">½×</button><button type="button" data-sp="0.25" aria-pressed="false">¼×</button></div></div>
+</main>
+
+<nav class="controls" aria-label="Πλοήγηση διαφανειών">
+  <button id="prev" type="button">← Πίσω</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" type="button" class="primary">Επόμενο →</button>
+</nav>
+
+<section id="ask" aria-label="Ερωτήσεις για τη διαφάνεια"></section>
+
+<script src="pyknotis-q.js"></script>
+<script>
+const SLIDES = [
+  { kicker: "Ξεκινάμε", title: "Ο πυκνωτής", h1: true, html: `
+      <p class="lead">Πατάς το κουμπί και το φλας ανάβει για μια στιγμή, πολύ δυνατά. Μια μπαταρία δύσκολα δίνει τόση ενέργεια τόσο γρήγορα. Ο πυκνωτής μπορεί.</p>
+      <p>Μαζεύει ηλεκτρικό φορτίο και ενέργεια, τα κρατάει, και τα δίνει πίσω όταν τα χρειαστούμε. Θα τον βρεις στο φλας, στο ραδιόφωνο, στο κινητό και στον υπολογιστή.</p>
+      <p class="note">Διάβασε τη διαφάνεια και δες το σχέδιο. Όπου υπάρχει, απάντησε και στην ερώτηση που εμφανίζεται από κάτω: είναι αυτό που μπορεί να σε ρωτήσει κάποιος για όσα μόλις διάβασες.</p>`, caption: "Φορτίζεται από τη μπαταρία και μετά ανάβει το λαμπάκι", scene: "flash" },
+  { kicker: "1 · Γνωριμία", title: "Δύο αγωγοί και ένας μονωτής", q: ["s20", "k9"], html: `
+      <p class="lead">Πυκνωτής είναι ένα σύστημα <b>δύο αγωγών</b> που βρίσκονται κοντά και χωρίζονται από έναν <b>μονωτή</b>. Όταν φορτιστεί, οι αγωγοί έχουν <b>αντίθετα φορτία</b>, +Q και −Q.</p>
+      <p>Οι δύο αγωγοί λέγονται <b>οπλισμοί</b>. Ο μονωτής λέγεται και <b>διηλεκτρικό</b>: αέρας, χαρτί, γυαλί, πλαστικό.</p>
+      <p>Ο πιο απλός είναι ο <b>επίπεδος πυκνωτής</b>: δύο ίδιες μεταλλικές πλάκες, παράλληλες, σε μικρή απόσταση.</p>
+      <p class="note"><span class="q">Γιατί χρειάζεται μονωτής;</span> Αν οι οπλισμοί ακουμπούσαν, τα ηλεκτρόνια θα περνούσαν απέναντι και τα φορτία θα εξουδετερώνονταν.</p>`, caption: "Ο επίπεδος πυκνωτής και το σύμβολό του στα κυκλώματα", scene: "parts" },
+  { kicker: "1 · Γνωριμία", title: "Πώς φορτίζεται;", q: ["k37"], html: `
+      <p class="lead">Συνδέουμε τους οπλισμούς με τους πόλους μιας πηγής. Η πηγή <b>παίρνει ηλεκτρόνια από τον έναν οπλισμό και τα πάει στον άλλον</b>.</p>
+      <p>Ο οπλισμός που χάνει ηλεκτρόνια γίνεται θετικός. Αυτός που τα παίρνει γίνεται αρνητικός. Κάθε ηλεκτρόνιο που φεύγει από τον έναν φτάνει στον άλλον, γι' αυτό τα δύο φορτία είναι πάντα <b>ίσα και αντίθετα</b>.</p>
+      <p>Η μετακίνηση σταματά όταν η τάση του πυκνωτή γίνει <b>ίση με την τάση της πηγής</b>.</p>
+      <p class="note">Τα ηλεκτρόνια δεν περνούν ανάμεσα από τις πλάκες, γιατί εκεί υπάρχει μονωτής. Πηγαίνουν από τα σύρματα.</p>`, caption: "Τα ηλεκτρόνια κινούνται στα σύρματα, μέσα από την πηγή", scene: "charging" },
+  { kicker: "1 · Γνωριμία", title: "Φορτίο Q και τάση V", q: ["s17", "s25"], html: `
+      <p class="lead"><b>Φορτίο του πυκνωτή</b> λέμε το φορτίο του <b>θετικού</b> οπλισμού. <b>Τάση του πυκνωτή</b> λέμε τη διαφορά δυναμικού των οπλισμών του.</p>
+      <div class="formula">V = V<sub>(+)</sub> − V<sub>(−)</sub></div>
+      <p>Και τα δύο είναι <b>πάντα θετικά</b>. Συχνά ο αρνητικός οπλισμός είναι γειωμένος, δηλαδή έχει δυναμικό 0. Τότε η τάση είναι ίση με το δυναμικό του θετικού.</p>
+      <p class="note"><span class="q">Παγίδα:</span> το συνολικό φορτίο των δύο οπλισμών είναι +Q − Q = 0. Όταν όμως λέμε «φορτίο του πυκνωτή», εννοούμε Q.</p>`, caption: "Αλλάζουν τα δυναμικά, αλλά η διαφορά τους μένει 100 V", scene: "qv" },
+  { kicker: "2 · Χωρητικότητα", title: "Πόσο φορτίο χωράει για κάθε volt;", q: ["k6", "k18"], html: `
+      <p class="lead">Δύο πυκνωτές με την ίδια τάση μπορεί να έχουν πολύ διαφορετικό φορτίο. Το μέγεθος που τους ξεχωρίζει είναι η <b>χωρητικότητα C</b>.</p>
+      <div class="formula">C = {Q|V}</div>
+      <p><b>Ορισμός:</b> χωρητικότητα ενός πυκνωτή είναι το μονόμετρο μέγεθος που ισούται με το <b>σταθερό πηλίκο</b> του φορτίου Q προς την τάση V του πυκνωτή.</p>
+      <p class="note"><span class="q">Σκέψου δύο δοχεία</span> με νερό στο ίδιο ύψος. Το φαρδύ έχει περισσότερο νερό. Το ύψος είναι η τάση, το νερό είναι το φορτίο και το φάρδος είναι η χωρητικότητα.</p>`, caption: "Ίδιο ύψος (V), διαφορετικό φάρδος (C), διαφορετικό νερό (Q)", scene: "tank" },
+  { kicker: "2 · Χωρητικότητα", title: "Το C δεν αλλάζει όταν αλλάζει το φορτίο", q: ["k21", "s22"], html: `
+      <p class="lead">Βάζουμε διπλάσιο φορτίο και η τάση διπλασιάζεται. Τριπλάσιο φορτίο, τριπλάσια τάση. Το πηλίκο τους βγαίνει <b>πάντα το ίδιο</b>.</p>
+      <div class="formula">{Q|V} = {2Q|2V} = {3Q|3V} = C</div>
+      <p>Ένα ποτήρι των 300 mL χωράει 300 mL, είτε είναι γεμάτο είτε άδειο. Έτσι και ο πυκνωτής έχει την ίδια χωρητικότητα, <b>φορτισμένος ή αφόρτιστος</b>.</p>
+      <p class="note"><span class="q">Παγίδα:</span> ο τύπος C = {Q|V} σου λέει πώς να <b>υπολογίσεις</b> τη C. Δεν λέει ότι η C εξαρτάται από το Q ή την V.</p>`, caption: "Το σημείο ανεβαίνει στην ευθεία, το πηλίκο μένει 0,5 μF", scene: "ratio" },
+  { kicker: "2 · Χωρητικότητα", title: "Η μονάδα: farad", q: ["k8", "k14"], html: `
+      <p class="lead">Η χωρητικότητα μετριέται σε <b>farad (F)</b>: <span style="white-space:nowrap">1 F = {1 C|1 V}</span>.</p>
+      <p>Το 1 F είναι τεράστιο. Στην πράξη χρησιμοποιούμε τα μικρότερα, και κάθε σκαλί είναι <b>1000 φορές μικρότερο</b>:</p>
+      <ul class="recap"><li>1 mF = 10⁻³ F</li><li>1 μF = 10⁻⁶ F</li><li>1 nF = 10⁻⁹ F</li><li>1 pF = 10⁻¹² F</li></ul>
+      <p class="note"><span class="q">Παγίδα:</span> το C σημαίνει δύο πράγματα. Στους τύπους είναι η χωρητικότητα. Δίπλα σε αριθμό, όπως 5 C, είναι coulomb.</p>`, caption: "Κάθε σκαλί κατεβαίνει 1000 φορές", scene: "units" },
+  { kicker: "2 · Χωρητικότητα", title: "Μεγαλύτερες πλάκες, μεγαλύτερο C", q: ["k11"], html: `
+      <p class="lead">Στον επίπεδο πυκνωτή με αέρα ή κενό, η χωρητικότητα βγαίνει από τις διαστάσεις του:</p>
+      <div class="formula">C = ε₀ · {A|d}</div>
+      <p><b>A</b> είναι το εμβαδόν του ενός οπλισμού σε m², <b>d</b> η απόσταση των οπλισμών σε m, και ε₀ = 8,85·10⁻¹² C²/(N·m²) μια σταθερά.</p>
+      <p>Διπλάσιο εμβαδόν δίνει διπλάσιο χώρο για φορτίο, άρα <b>διπλάσιο C</b>. Η C είναι <b>ανάλογη</b> του A.</p>
+      <p class="note">Στο σχολικό βιβλίο θα δεις άλλα γράμματα: <b>S</b> αντί για A και <b>ℓ</b> αντί για d. Είναι ακριβώς ο ίδιος τύπος.</p>`, caption: "Μεγαλώνει το εμβαδόν A, μεγαλώνει το C", scene: "area" },
+  { kicker: "2 · Χωρητικότητα", title: "Πιο κοντά, μεγαλύτερο C", q: ["k16", "k23"], html: `
+      <p class="lead">Όταν οι πλάκες πλησιάζουν, η χωρητικότητα <b>μεγαλώνει</b>. Όταν απομακρύνονται, <b>μικραίνει</b>.</p>
+      <div class="formula">C = ε₀ · {A|d}</div>
+      <p>Το d είναι στον παρονομαστή: διπλάσια απόσταση δίνει το μισό C. Η C είναι <b>αντιστρόφως ανάλογη</b> της d.</p>
+      <p><b>Γιατί;</b> Τα + και τα − έλκονται. Όσο πιο κοντά είναι οι πλάκες, τόσο πιο εύκολα το ένα φορτίο συγκρατεί το άλλο. Έτσι χωράει περισσότερο φορτίο με την ίδια τάση.</p>`, caption: "Αλλάζει η απόσταση d, αλλάζει το C ανάποδα", scene: "dist" },
+  { kicker: "2 · Χωρητικότητα", title: "Ο μονωτής μεγαλώνει το C", q: ["s19", "s15"], html: `
+      <p class="lead">Αν γεμίσουμε τον χώρο ανάμεσα στις πλάκες με έναν μονωτή, η χωρητικότητα μεγαλώνει <b>ε φορές</b>.</p>
+      <div class="formula">C = ε · ε₀ · {A|d} = ε · C₀</div>
+      <p>Το <b>ε</b> λέγεται σχετική διηλεκτρική σταθερά και είναι σκέτος αριθμός, χωρίς μονάδα: αέρας και κενό 1, χαρτί 3,5, γυαλί 4,5, νερό 80.</p>
+      <p class="note"><span class="q">Άρα η C εξαρτάται μόνο από:</span> το A, το d και τον μονωτή. <b>Δεν</b> εξαρτάται από το φορτίο, από την τάση, ούτε από το μέταλλο των πλακών.</p>`, caption: "Μονωτής με ε = 3 μπαίνει ανάμεσα στις πλάκες", scene: "diel" },
+  { kicker: "3 · Πεδίο και ενέργεια", title: "Ανάμεσα στις πλάκες το πεδίο είναι ομογενές", q: ["s27"], html: `
+      <p class="lead">Οι δυναμικές γραμμές είναι ευθείες, παράλληλες και ισαπέχουν. Πάνε <b>από τον θετικό στον αρνητικό</b> οπλισμό.</p>
+      <div class="formula">E = {V|d}</div>
+      <p>Η ένταση είναι ίδια σε κάθε σημείο ανάμεσα στις πλάκες. Άρα ένα φορτίο q δέχεται <b>την ίδια δύναμη</b> F = |q|·E όπου κι αν βρίσκεται.</p>
+      <p class="note">Στον τύπο το d μπαίνει σε m. Η E μετριέται σε V/m, που είναι το ίδιο με το N/C.</p>`, caption: "Το θετικό φορτίο δέχεται παντού την ίδια δύναμη", scene: "field" },
+  { kicker: "3 · Πεδίο και ενέργεια", title: "Η απόδειξη του E = V/d", q: ["s11"], html: `
+      <p class="lead">Την απόδειξη μπορεί να στη ζητήσουν. Η ιδέα είναι μία: υπολογίζω <b>το ίδιο έργο με δύο τρόπους</b>.</p>
+      <p>Ένα φορτίο q πάει από τον θετικό οπλισμό στον αρνητικό.</p>
+      <ul class="recap"><li>Από τη δύναμη, που είναι σταθερή: <b>W = F·d = E·q·d</b></li><li>Από τη διαφορά δυναμικού: <b>W = q·V</b></li><li>Είναι το ίδιο έργο: <b>E·q·d = q·V</b></li></ul>
+      <div class="formula">E = {V|d}</div>
+      <p class="note">Το q φεύγει, γιατί υπάρχει και στα δύο μέλη. Λογικό: το πεδίο υπάρχει είτε βάλουμε φορτίο μέσα είτε όχι.</p>`, caption: "Η απόδειξη, βήμα βήμα", scene: "proof" },
+  { kicker: "3 · Πεδίο και ενέργεια", title: "Η ενέργεια του πυκνωτή", q: ["k13", "k45"], html: `
+      <p class="lead">Για να φορτιστεί ο πυκνωτής χρειάζεται ενέργεια. Αυτή μένει αποθηκευμένη μέσα του, όπως σε ένα τεντωμένο ελατήριο.</p>
+      <div class="formula">U = {1|2}·Q·V = {1|2}·C·V² = {1|2}·{Q²|C}</div>
+      <p>Είναι ο ίδιος τύπος, γραμμένος με τρεις τρόπους. Διαλέγω αυτόν που έχει μέσα <b>το μέγεθος που μένει σταθερό</b>:</p>
+      <ul class="recap"><li>V σταθερή: U = {1|2}·C·V²</li><li>Q σταθερό: U = {1|2}·{Q²|C}</li></ul>
+      <p class="note"><span class="q">Παγίδα:</span> διπλάσια τάση δίνει διπλάσιο φορτίο αλλά <b>τετραπλάσια</b> ενέργεια, γιατί η V είναι στο τετράγωνο.</p>`, caption: "Η τάση διπλασιάζεται: δες τι παθαίνουν το Q και η U", scene: "energy" },
+  { kicker: "3 · Πεδίο και ενέργεια", title: "Εκφόρτιση", q: ["s24", "s14"], html: `
+      <p class="lead">Αφαιρούμε την πηγή και ενώνουμε τους οπλισμούς με αγωγό, για παράδειγμα μέσα από ένα λαμπάκι. Τα ηλεκτρόνια γυρίζουν από τον αρνητικό στον θετικό οπλισμό.</p>
+      <p>Το φορτίο, η τάση και η ενέργεια μικραίνουν μέχρι να μηδενιστούν. Η <b>χωρητικότητα μένει ίδια</b>, γιατί δεν αλλάξαμε την κατασκευή.</p>
+      <p>Η ενέργεια του πυκνωτή γίνεται φως και θερμότητα. Αν γίνει σε χρόνο Δt, η μέση ισχύς είναι P = {U|Δt}.</p>
+      <p class="note">Σταματά όταν οι δύο οπλισμοί αποκτήσουν το <b>ίδιο δυναμικό</b>. Τότε V = 0, άρα και Q = 0.</p>`, caption: "Όταν η V γίνει μισή, η U έχει ήδη πέσει στο ένα τέταρτο", scene: "discharge" },
+  { kicker: "4 · Η καρδιά του κεφαλαίου", title: "Είναι ακόμα συνδεδεμένη η πηγή;", q: ["k19", "k20"], html: `
+      <p class="lead">Πολλές ασκήσεις αλλάζουν κάτι στον πυκνωτή και ρωτούν τι παθαίνουν τα μεγέθη. Η <b>πρώτη</b> σου ερώτηση είναι πάντα αυτή.</p>
+      <p><b>Ναι, συνδεδεμένη → V σταθερή.</b> Η πηγή κρατάει την τάση ίδια και δίνει ή παίρνει φορτίο όσο χρειάζεται.</p>
+      <p><b>Όχι, αποσυνδεδεμένη → Q σταθερό.</b> Δεν υπάρχει δρόμος για να φύγουν ή να έρθουν φορτία.</p>
+      <p class="note"><span class="q">Μετά, πάντα με αυτή τη σειρά:</span> βρίσκω τη νέα C, μετά το Q ή την V, μετά την E = {V|d}, και τέλος την U.</p>`, caption: "Αριστερά με πηγή, δεξιά χωρίς. Απομακρύνονται και στους δύο οι πλάκες", scene: "switch2" },
+  { kicker: "4 · Περίπτωση 1", title: "Απομακρύνω τις πλάκες, με πηγή", q: ["k24", "k34"], html: `
+      <p class="lead">Διπλασιάζω το d και η πηγή μένει συνδεδεμένη, άρα <b>V σταθερή</b>.</p>
+      <ul class="recap"><li>C = ε₀·{A|d}: <b>μισή</b></li><li>Q = C·V: <b>μισό</b>. Το υπόλοιπο γυρίζει στην πηγή</li><li>E = {V|d}: <b>μισή</b>, ίδια τάση σε διπλάσιο δρόμο</li><li>U = {1|2}·C·V²: <b>μισή</b></li></ul>
+      <p class="note"><span class="q">Μα εγώ τραβάω τις πλάκες, πώς πέφτει η U;</span> Μαζί με το φορτίο γυρίζει και ενέργεια στην πηγή, περισσότερη από αυτή που έδωσα εγώ.</p>`, caption: "Η πηγή κρατάει την V σταθερή και παίρνει πίσω φορτίο", scene: "case1" },
+  { kicker: "4 · Περίπτωση 2", title: "Απομακρύνω τις πλάκες, χωρίς πηγή", q: ["s13", "k39"], html: `
+      <p class="lead">Αποσυνδέω πρώτα την πηγή και μετά διπλασιάζω το d. Τώρα <b>Q σταθερό</b>.</p>
+      <ul class="recap"><li>C = ε₀·{A|d}: <b>μισή</b></li><li>V = {Q|C}: <b>διπλάσια</b></li><li>E = {V|d}: <b>ίδια</b>, γιατί διπλασιάστηκαν και τα δύο</li><li>U = {1|2}·{Q²|C}: <b>διπλάσια</b></li></ul>
+      <p class="note"><span class="q">Από πού ήρθε η ενέργεια;</span> Οι πλάκες έλκονται, γιατί έχουν αντίθετα φορτία. Για να τις απομακρύνω δίνω ενέργεια, και αυτή αποθηκεύεται στον πυκνωτή.</p>`, caption: "Το φορτίο μένει κλεισμένο στις πλάκες", scene: "case2" },
+  { kicker: "4 · Περίπτωση 3", title: "Βάζω μονωτή, με πηγή", q: ["d1"], html: `
+      <p class="lead">Γεμίζω τον χώρο με μονωτή ε και η πηγή μένει συνδεδεμένη, άρα <b>V σταθερή</b>.</p>
+      <ul class="recap"><li>C = ε·C₀: <b>ε φορές μεγαλύτερη</b></li><li>Q = C·V: <b>ε φορές μεγαλύτερο</b>. Έρχεται κι άλλο φορτίο από την πηγή</li><li>E = {V|d}: <b>ίδια</b>, δεν άλλαξε ούτε η V ούτε το d</li><li>U = {1|2}·C·V²: <b>ε φορές μεγαλύτερη</b></li></ul>
+      <p class="note">Την επιπλέον ενέργεια την έδωσε η πηγή.</p>`, caption: "Μονωτής με ε = 3, πηγή συνδεδεμένη", scene: "case3" },
+  { kicker: "4 · Περίπτωση 4", title: "Βάζω μονωτή, χωρίς πηγή", q: ["d2"], html: `
+      <p class="lead">Αποσυνδέω πρώτα την πηγή και μετά βάζω τον μονωτή. Τώρα <b>Q σταθερό</b>.</p>
+      <ul class="recap"><li>C = ε·C₀: <b>ε φορές μεγαλύτερη</b></li><li>V = {Q|C}: <b>ε φορές μικρότερη</b></li><li>E = {V|d}: <b>ε φορές μικρότερη</b></li><li>U = {1|2}·{Q²|C}: <b>ε φορές μικρότερη</b></li></ul>
+      <p class="note"><span class="q">Πού πήγε η ενέργεια;</span> Το πεδίο πολώνει τον μονωτή και τον τραβάει μέσα στον πυκνωτή. Για αυτό ξοδεύει ενέργεια.</p>`, caption: "Μονωτής με ε = 3, πηγή αποσυνδεδεμένη", scene: "case4" },
+  { kicker: "4 · Όλα μαζί", title: "Οι 4 περιπτώσεις σε έναν πίνακα", q: ["s26", "k25"], html: `
+      <table class="tb"><thead><tr><th></th><th>C</th><th>Q</th><th>V</th><th>E</th><th>U</th></tr></thead><tbody>
+      <tr><th>2d, με πηγή</th><td>÷2</td><td>÷2</td><td class="s">ίδια</td><td>÷2</td><td>÷2</td></tr>
+      <tr><th>2d, χωρίς</th><td>÷2</td><td class="s">ίδιο</td><td>×2</td><td>ίδια</td><td>×2</td></tr>
+      <tr><th>ε, με πηγή</th><td>×ε</td><td>×ε</td><td class="s">ίδια</td><td>ίδια</td><td>×ε</td></tr>
+      <tr><th>ε, χωρίς</th><td>×ε</td><td class="s">ίδιο</td><td>÷ε</td><td>÷ε</td><td>÷ε</td></tr></tbody></table>
+      <p><b>Μην τον μάθεις απ' έξω.</b> Κάλυψέ τον με το χέρι και βγάλ' τον μόνος σου: πρώτα τι μένει σταθερό (το έντονο κελί), μετά η C, μετά τα υπόλοιπα.</p>
+      <p class="note">Αν οι πλάκες <b>πλησιάζουν</b>, όλα γίνονται ανάποδα: όπου ÷2 βάζεις ×2, και όπου ×2 βάζεις ÷2.</p>`, caption: "Οι 4 περιπτώσεις, η μία μετά την άλλη", scene: "table" },
+  { kicker: "5 · Για να λύνεις", title: "Οι γραφικές παραστάσεις", q: ["k26"], html: `
+      <p class="lead">Κοίτα τον τύπο και θα βρεις το σχήμα της γραμμής.</p>
+      <ul class="recap"><li><b>C με Q</b> ή <b>C με V</b>: η C δεν αλλάζει, άρα <b>οριζόντια ευθεία</b></li><li><b>Q με V</b>: Q = C·V, άρα <b>πλάγια ευθεία</b> από το 0</li><li><b>U με V</b> ή <b>U με Q</b>: έχουν τετράγωνο, άρα <b>καμπύλη (παραβολή)</b> από το 0</li></ul>`, caption: "Η τάση μεγαλώνει: δες πώς κινείται κάθε σημείο", scene: "graphs" },
+  { kicker: "5 · Για να λύνεις", title: "Η κλίση: C ή 1/C;", q: ["k30", "k42"], html: `
+      <p class="lead">Εδώ γίνονται πολλά λάθη. Πριν απαντήσεις, κοίτα <b>τι γράφει ο κατακόρυφος άξονας</b>.</p>
+      <ul class="recap"><li>Πάνω το <b>Q</b>: κλίση = {Q|V} = <b>C</b>. Πιο απότομη ευθεία, μεγαλύτερη C.</li><li>Πάνω η <b>V</b>: κλίση = {V|Q} = <b>{1|C}</b>. Πιο απότομη ευθεία, <b>μικρότερη</b> C.</li></ul>
+      <p class="note">Αν μπερδευτείς, διάλεξε ένα σημείο στην κάθε ευθεία και υπολόγισε το {Q|V}.</p>`, caption: "Οι ίδιοι δύο πυκνωτές, με τους άξονες αλλαγμένους", scene: "slopes" },
+  { kicker: "5 · Για να λύνεις", title: "Πώς γράφω την αιτιολόγηση", q: ["k31", "s32"], html: `
+      <p class="lead">Στο Θέμα 2 οι περισσότερες μονάδες είναι στο «γιατί». Γράψε πάντα αυτά τα 4 βήματα:</p>
+      <ul class="recap"><li><b>1.</b> Λέω αν η πηγή είναι συνδεδεμένη και <b>τι μένει σταθερό</b>.</li><li><b>2.</b> Γράφω τη C <b>πριν</b> και <b>μετά</b>, από το C = ε₀·{A|d}.</li><li><b>3.</b> Γράφω τον τύπο για αυτό που ζητάει, με το <b>σταθερό</b> μέγεθος μέσα.</li><li><b>4.</b> Βάζω τη νέα C και συγκρίνω με το αρχικό.</li></ul>
+      <p class="note">Όταν συγκρίνεις δύο πυκνωτές, γράψε τον τύπο μία φορά για τον καθένα και διαίρεσέ τους.</p>`, caption: "Παράδειγμα: χωρίς πηγή, 2d. Πόση γίνεται η U;", scene: "howto" },
+  { kicker: "Να θυμάσαι", title: "Όλο το κεφάλαιο σε 6 φράσεις", html: `
+      <ul class="recap">
+        <li>Δύο αγωγοί, +Q και −Q, με μονωτή ανάμεσα. <b>Φορτίο του πυκνωτή είναι το Q.</b></li>
+        <li><b>C = {Q|V}</b>, αλλά η C δεν εξαρτάται από το Q και την V.</li>
+        <li>Επίπεδος: <b>C = ε·ε₀·{A|d}</b>. Πεδίο ομογενές: <b>E = {V|d}</b>.</li>
+        <li><b>U = {1|2}QV = {1|2}CV² = {1|2}{Q²|C}</b></li>
+        <li>Πηγή συνδεδεμένη: <b>V σταθερή</b>. Πηγή αποσυνδεδεμένη: <b>Q σταθερό</b>.</li>
+        <li>Σειρά: τι μένει σταθερό → C → Q ή V → E → U.</li>
+      </ul>
+      <p class="note">Επόμενο βήμα: το quiz, ακριβώς από κάτω σε αυτή τη σελίδα.</p>`, caption: "Φόρτιση, αποθήκευση, εκφόρτιση", scene: "recap" },
+];
+
+/* ---------- theme colours from CSS tokens ---------- */
+let COL = {};
+function readColors() {
+  const cs = getComputedStyle(document.documentElement);
+  for (const k of ["ink", "muted", "line", "accent", "pos", "neg", "field", "energy", "bench", "grid", "paper"]) COL[k] = cs.getPropertyValue("--" + k).trim();
+}
+readColors();
+matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change", readColors);
+new MutationObserver(readColors).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+/* ---------- canvas ---------- */
+const cv = document.getElementById("cv");
+const ctx = cv.getContext("2d");
+let W = 0, H = 0;
+function resize() {
+  const r = cv.getBoundingClientRect();
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  W = r.width; H = r.height;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+new ResizeObserver(resize).observe(cv);
+
+const FONT = (s, w = 700) => `${w} ${s}px Commissioner, "Segoe UI", system-ui, sans-serif`;
+function arrow(x1, y1, x2, y2, color, width = 3, label, head = 10) {
+  const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy);
+  if (L < 2) return;
+  const ux = dx / L, uy = dy / L, h = Math.min(head, L * 0.6);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = "round";
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - ux * h, y2 - uy * h); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - ux * h - uy * h * 0.55, y2 - uy * h + ux * h * 0.55); ctx.lineTo(x2 - ux * h + uy * h * 0.55, y2 - uy * h - ux * h * 0.55); ctx.closePath(); ctx.fill();
+  if (label) { ctx.font = FONT(15); ctx.textAlign = "center"; ctx.fillText(label, (x1 + x2) / 2 - uy * 16, (y1 + y2) / 2 + ux * 16 + 5); }
+}
+function charge(x, y, sign, r = 18, glow = 0) {
+  const c = sign > 0 ? COL.pos : COL.neg;
+  if (glow > 0) {
+    const g = ctx.createRadialGradient(x, y, r * 0.5, x, y, r * (2.4 + glow));
+    g.addColorStop(0, c + "55"); g.addColorStop(1, c + "00");
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * (2.4 + glow), 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = "#ffffff"; ctx.font = FONT(r * 1.35, 800); ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.fillText(sign > 0 ? "+" : "−", x, y + 1); ctx.textBaseline = "alphabetic";
+}
+function text(s, x, y, color = COL.muted, size = 14, align = "center", w = 700) { ctx.fillStyle = color; ctx.font = FONT(size, w); ctx.textAlign = align; ctx.fillText(s, x, y); }
+function plates(x1, x2, y1, y2) {
+  ctx.fillStyle = COL.pos; ctx.fillRect(x1 - 5, y1, 10, y2 - y1);
+  ctx.fillStyle = COL.neg; ctx.fillRect(x2 - 5, y1, 10, y2 - y1);
+  text("+", x1, y1 - 10, COL.pos, 20, "center", 800); text("−", x2, y1 - 10, COL.neg, 20, "center", 800);
+}
+const ease = (k) => (k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+
+/* ---------- helpers for the theory slides ---------- */
+function dot(x, y, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill(); }
+function pill(s, x, y, color = COL.accent, size = 15) {
+  if (W < 480) size = Math.max(11, size - 3);
+  ctx.font = FONT(size, 800);
+  let w = ctx.measureText(s).width + 24;
+  if (w > W - 16) { size = Math.max(9, Math.floor((size * (W - 40)) / (w - 24))); ctx.font = FONT(size, 800); w = ctx.measureText(s).width + 24; }
+  const h = size + 14;
+  x = Math.max(w / 2 + 8, Math.min(W - w / 2 - 8, x));
+  ctx.fillStyle = COL.paper; ctx.strokeStyle = color; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(x - w / 2, y - h / 2, w, h, h / 2); else ctx.rect(x - w / 2, y - h / 2, w, h);
+  ctx.fill(); ctx.stroke();
+  ctx.fillStyle = color; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(s, x, y + 1); ctx.textBaseline = "alphabetic";
+}
+function dash(x1, y1, x2, y2, color = COL.muted, w = 1.2) {
+  ctx.setLineDash([5, 5]); ctx.strokeStyle = color; ctx.lineWidth = w;
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.setLineDash([]);
+}
+function hplates(x1, x2, yTop, yBot, topPositive) {
+  const a = topPositive ? COL.pos : COL.neg, b = topPositive ? COL.neg : COL.pos;
+  ctx.fillStyle = a; ctx.fillRect(x1, yTop - 5, x2 - x1, 10);
+  ctx.fillStyle = b; ctx.fillRect(x1, yBot - 5, x2 - x1, 10);
+  text(topPositive ? "+" : "−", x1 - 14, yTop + 7, a, 20, "center", 800);
+  text(topPositive ? "−" : "+", x1 - 14, yBot + 7, b, 20, "center", 800);
+}
+/* Signed bar: v in [−1, 1], zero line at x0. */
+function sbar(x0, y, half, v, color, label) {
+  ctx.fillStyle = COL.grid; ctx.fillRect(x0 - half, y, 2 * half, 10);
+  const w = half * clamp(Math.abs(v));
+  ctx.fillStyle = color; ctx.fillRect(v >= 0 ? x0 : x0 - w, y, w, 10);
+  ctx.fillStyle = COL.ink; ctx.fillRect(x0 - 1, y - 3, 2, 16);
+  if (label) text(label, x0 - half - 6, y + 10, color, 13, "right");
+}
+
+/* ---------- scenes ---------- */
+/* ---------- πυκνωτής: κοινά κομμάτια ---------- */
+const INK = "#1d2433";
+function electron(x, y, r = 6) { dot(x, y, r, COL.neg); text("−", x, y + r * 0.62, "#fff", r * 1.9, "center", 800); }
+function along(pts, f) { // σημείο σε τεθλασμένη, f 0..1
+  const seg = []; let L = 0;
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(l); L += l; }
+  let s = f * L;
+  for (let i = 0; i < seg.length; i++) { if (s <= seg[i]) { const k = s / (seg[i] || 1); return [pts[i][0] + (pts[i + 1][0] - pts[i][0]) * k, pts[i][1] + (pts[i + 1][1] - pts[i][1]) * k]; } s -= seg[i]; }
+  return pts[pts.length - 1];
+}
+/* o: x0,x1 όρια · y1,y2 πλάκες · gap απόσταση πλακών · q φορτίο (1 = 4 σύμβολα) · E ένταση (1 = 5 γραμμές) · diel 0..1 · src on/off/lamp/none · flow +1 φόρτιση, −1 εκφόρτιση */
+function cap(o, t) {
+  const cx = (o.x0 + o.x1) / 2, xl = cx - o.gap / 2, xr = cx + o.gap / 2, h = o.y2 - o.y1;
+  if (o.diel > 0) {
+    const top = o.y1 - (1 - o.diel) * h;
+    ctx.globalAlpha = 0.3; ctx.fillStyle = COL.energy; ctx.fillRect(xl + 6, top, o.gap - 12, h); ctx.globalAlpha = 1;
+    ctx.strokeStyle = COL.energy; ctx.lineWidth = 1.5; ctx.strokeRect(xl + 6, top, o.gap - 12, h);
+    if (o.diel > 0.9) text("ε", cx, o.y1 + h / 2 + 6, COL.energy, 20, "center", 800);
+  }
+  const nl = Math.max(0, Math.round((o.E ?? 1) * 5));
+  for (let i = 0; i < nl; i++) { const y = o.y1 + (h * (i + 0.5)) / nl; ctx.globalAlpha = 0.75; arrow(xl + 9, y, xr - 9, y, COL.field, 1.7, null, 7); ctx.globalAlpha = 1; }
+  ctx.fillStyle = COL.pos; ctx.fillRect(xl - 5, o.y1, 10, h); ctx.fillStyle = COL.neg; ctx.fillRect(xr - 5, o.y1, 10, h);
+  const n = Math.round(o.q * 4), fs = n > 8 ? 12 : 15;
+  for (let i = 0; i < n; i++) { const y = o.y1 + (h * (i + 0.5)) / n + 5; text("+", xl - 14, y, COL.pos, fs, "center", 800); text("−", xr + 14, y, COL.neg, fs, "center", 800); }
+  if (o.src === "none") return { xl, xr };
+  const wy = o.wy, bx = cx, ex = Math.min(o.x1 - 8, xr + 30), sx = Math.max(o.x0 + 8, xl - 30);
+  const path = [[xl, o.y2], [xl, o.y2 + 12], [sx, o.y2 + 12], [sx, wy], [ex, wy], [ex, o.y2 + 12], [xr, o.y2 + 12], [xr, o.y2]];
+  ctx.strokeStyle = COL.muted; ctx.lineWidth = 2; ctx.lineJoin = "round";
+  const gp = o.src === "lamp" ? 13 : 7;
+  ctx.beginPath(); ctx.moveTo(...path[0]); ctx.lineTo(...path[1]); ctx.lineTo(...path[2]);
+  if (o.src === "off") { ctx.lineTo(sx, wy - 12); } else { ctx.lineTo(sx, wy); ctx.lineTo(bx - gp, wy); ctx.moveTo(bx + gp, wy); ctx.lineTo(ex, wy); }
+  if (o.src === "off") { ctx.moveTo(ex, wy - 12); ctx.lineTo(...path[5]); } else ctx.lineTo(...path[5]);
+  ctx.lineTo(...path[6]); ctx.lineTo(...path[7]); ctx.stroke();
+  if (o.src === "on") {
+    ctx.lineWidth = 3; ctx.strokeStyle = COL.ink; ctx.beginPath(); ctx.moveTo(bx - 7, wy - 15); ctx.lineTo(bx - 7, wy + 15); ctx.moveTo(bx + 7, wy - 8); ctx.lineTo(bx + 7, wy + 8); ctx.stroke();
+    text("+", bx - 17, wy - 6, COL.pos, 14, "center", 800); text("−", bx + 17, wy - 6, COL.neg, 14, "center", 800);
+  } else if (o.src === "off") {
+    dot(sx, wy - 12, 3.5, COL.muted); dot(ex, wy - 12, 3.5, COL.muted); text("χωρίς πηγή", bx, wy + 4, COL.muted, 12);
+  } else if (o.src === "lamp") {
+    ctx.globalAlpha = 0.15 + 0.85 * (o.lamp || 0); dot(bx, wy, 13, COL.energy); ctx.globalAlpha = 0.25 * (o.lamp || 0); dot(bx, wy, 26, COL.energy); ctx.globalAlpha = 1;
+    ctx.strokeStyle = COL.muted; ctx.beginPath(); ctx.arc(bx, wy, 13, 0, 7); ctx.moveTo(bx - 8, wy - 8); ctx.lineTo(bx + 8, wy + 8); ctx.moveTo(bx + 8, wy - 8); ctx.lineTo(bx - 8, wy + 8); ctx.stroke();
+  }
+  if (o.flow) for (let i = 0; i < 5; i++) { let f = (t * 0.28 + i / 5) % 1; if (o.flow < 0) f = 1 - f; const [x, y] = along(path, f); electron(x, y, 5.5); }
+  return { xl, xr };
+}
+/* ράβδοι: [όνομα, τιμή, ετικέτα, χρώμα, σταθερό;] με την αρχική τιμή σημειωμένη */
+function bars(x, y, w, h, rows, max, base = 1) {
+  const rh = h / rows.length, lw = 26, vw = W < 480 ? 42 : 58, bw = w - lw - vw;
+  rows.forEach(([nm, v, lab, col, fix], i) => {
+    const yy = y + i * rh + rh / 2, bh = Math.min(18, rh * 0.5);
+    text(nm, x + 8, yy + 6, COL.ink, 16, "center", 800);
+    ctx.fillStyle = COL.grid; ctx.fillRect(x + lw, yy - bh / 2, bw, bh);
+    ctx.fillStyle = col; ctx.fillRect(x + lw, yy - bh / 2, bw * clamp(v / max), bh);
+    if (base) { const bx = x + lw + (bw * base) / max; ctx.strokeStyle = COL.ink; ctx.lineWidth = 1.4; ctx.setLineDash([3, 3]); ctx.beginPath(); ctx.moveTo(bx, yy - bh / 2 - 4); ctx.lineTo(bx, yy + bh / 2 + 4); ctx.stroke(); ctx.setLineDash([]); }
+    if (lab === "ίδιο" && nm !== "Q") lab = "ίδια";
+    text(lab, x + lw + bw + 7, yy + 5, fix ? COL.ink : col, W < 480 ? 12 : 15, "left", 800);
+  });
+}
+const halves = () => { const m = W < 480 ? 0.5 : 0.52; return { xm: W * m, y1: 46, y2: H * 0.62, wy: H * 0.62 + (W < 480 ? 40 : 56) }; };
+const gap0 = () => Math.min(W * 0.13, 84);
+const fac = (v) => { const r = (n) => Math.abs(v - n) < 0.02; return r(1) ? "ίδιο" : r(0.5) ? "÷ 2" : r(2) ? "× 2" : r(3) ? "× 3" : r(1 / 3) ? "÷ 3" : r(4) ? "× 4" : r(0.25) ? "÷ 4" : ""; };
+/* Οι 4 περιπτώσεις. k: 1 2d με πηγή · 2 2d χωρίς · 3 ε με πηγή · 4 ε χωρίς */
+function caseScene(k, tc, t) {
+  const src = k === 1 || k === 3, dist = k <= 2, s = ease(clamp((tc - 1.6) / 3));
+  const C = dist ? 1 / (1 + s) : 1 + 2 * s, V = src ? 1 : 1 / C, Q = C * V, E = dist ? V / (1 + s) : V, U = Q * V;
+  const g = halves(), moving = s > 0.01 && s < 0.99;
+  cap({ x0: 4, x1: g.xm, y1: g.y1, y2: g.y2, wy: g.wy, gap: gap0() * (dist ? 1 + s : 1.35), q: Q, E, diel: dist ? 0 : s, src: src ? "on" : "off", flow: src && moving ? (dist ? -1 : 1) : 0 }, t);
+  const done = s > 0.99, l = (v, f) => (done || f ? fac(v).replace("ίδιο", f && !done ? "σταθ." : "ίδιο") : "");
+  bars(g.xm + 8, 34, W - g.xm - 14, g.wy - 20, [["C", C, l(C), COL.accent], ["Q", Q, l(Q, !src), COL.pos, !src], ["V", V, l(V, src), COL.energy, src], ["E", E, l(E), COL.field], ["U", U, l(U), "#8a5bb5"]], dist ? 2.05 : 3.05);
+  const what = dist ? "d → 2d" : "μονωτής ε = 3";
+  pill(s < 0.01 ? (src ? "πηγή συνδεδεμένη ⇒ V σταθερή" : "πηγή αποσυνδεδεμένη ⇒ Q σταθερό") : moving ? (src ? (dist ? "φορτίο γυρίζει στην πηγή" : "έρχεται κι άλλο φορτίο") : "το φορτίο δεν έχει πού να πάει") : what + (src ? ", με πηγή" : ", χωρίς πηγή"), W / 2, H - 22, src ? COL.energy : COL.pos, 15);
+}
+function axes(x, y, w, h, yl, xl) { ctx.strokeStyle = COL.muted; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + h); ctx.lineTo(x + w, y + h); ctx.stroke(); text(yl, x - 9, y + 10, COL.ink, 14, "right", 800); text(xl, x + w, y + h + 17, COL.ink, 14, "right", 800); }
+function persp(cx, cy, w, h, dd, diel) { // δύο πλάκες σε προοπτική
+  const k = 0.35, pl = (x, col, sg) => { ctx.beginPath(); ctx.moveTo(x - w * k, cy - h / 2 + w * k * 0.6); ctx.lineTo(x + w * k, cy - h / 2 - w * k * 0.6); ctx.lineTo(x + w * k, cy + h / 2 - w * k * 0.6); ctx.lineTo(x - w * k, cy + h / 2 + w * k * 0.6); ctx.closePath(); ctx.globalAlpha = 0.82; ctx.fillStyle = col; ctx.fill(); ctx.globalAlpha = 1; ctx.strokeStyle = INK; ctx.lineWidth = 1.2; ctx.stroke(); text(sg, x, cy + 7, "#fff", 22, "center", 800); };
+  pl(cx + dd / 2, COL.neg, "−"); pl(cx - dd / 2, COL.pos, "+");
+}
+function dim(x1, x2, y, label) { arrow((x1 + x2) / 2, y, x1, y, COL.ink, 1.5, null, 7); arrow((x1 + x2) / 2, y, x2, y, COL.ink, 1.5, null, 7); text(label, (x1 + x2) / 2, y + 19, COL.ink, 15, "center", 800); }
+const cyc3 = (t) => { // 1 → 2 → 1 με στάσεις
+  const c = t % 8; return c < 1.5 ? 1 : c < 3.5 ? 1 + ease((c - 1.5) / 2) : c < 6 ? 2 : 2 - ease((c - 6) / 2);
+};
+const cbar = (C, max) => bars(W * 0.14, H - 92, W * 0.72, 34, [["C", C, fac(C) === "ίδιο" ? "C" : fac(C), COL.accent]], max);
+
+const SCENES = {
+  flash(t) {
+    const c = t % 8, q = c < 3 ? ease(c / 3) : c < 4.4 ? 1 : Math.exp(-(c - 4.4) * 1.7), lamp = c > 4.4;
+    const y2 = H * 0.6;
+    cap({ x0: 10, x1: W - 10, y1: 44, y2, wy: y2 + 62, gap: Math.min(W * 0.3, 150), q: q * 1.5, E: q, src: lamp ? "lamp" : "on", lamp: lamp ? q * q : 0, flow: c < 2.9 ? 1 : lamp && q > 0.08 ? -1 : 0 }, t);
+    pill(c < 3 ? "φορτίζεται" : c < 4.4 ? "κρατάει φορτίο και ενέργεια" : "τα δίνει πίσω: φως!", W / 2, H - 22, c < 4.4 ? COL.accent : COL.energy, 16);
+  },
+  parts(t) {
+    const c = t % 10, d = W < 480 ? W * 0.46 : Math.min(W * 0.34, 170), h = Math.min(H * 0.42, 210), cy = H * 0.36;
+    persp(W / 2, cy, Math.min(W * 0.2, 90), h, d);
+    const on = (a) => clamp((c - a) / 0.5);
+    ctx.globalAlpha = on(0.5); text("οπλισμός +Q", W / 2 - d / 2, cy - h / 2 - 28, COL.pos, 15, "center", 800);
+    ctx.globalAlpha = on(1.5); text("οπλισμός −Q", W / 2 + d / 2, cy - h / 2 - 28, COL.neg, 15, "center", 800);
+    ctx.globalAlpha = on(2.5); text("μονωτής", W / 2, cy - 4, COL.energy, 15, "center", 800); text("ανάμεσα", W / 2, cy + 14, COL.energy, 13);
+    ctx.globalAlpha = on(3.8); const y = H - 62; ctx.strokeStyle = COL.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(W / 2 - 70, y); ctx.lineTo(W / 2 - 7, y); ctx.moveTo(W / 2 - 7, y - 22); ctx.lineTo(W / 2 - 7, y + 22); ctx.moveTo(W / 2 + 7, y - 22); ctx.lineTo(W / 2 + 7, y + 22); ctx.moveTo(W / 2 + 7, y); ctx.lineTo(W / 2 + 70, y); ctx.stroke();
+    text("το σύμβολο του πυκνωτή", W / 2, y + 46, COL.muted, 14); ctx.globalAlpha = 1;
+  },
+  charging(t) {
+    const c = t % 9, q = ease(clamp((c - 0.6) / 5)), g = halves();
+    cap({ x0: 4, x1: W * 0.6, y1: g.y1, y2: g.y2, wy: g.wy, gap: Math.min(W * 0.2, 110), q: q * 1.75, E: q, src: "on", flow: q > 0 && q < 0.985 ? 1 : 0 }, t);
+    const x = W * 0.7, bw = Math.min(34, W * 0.08), top = 70, bot = g.wy, step = W * 0.15;
+    [["πηγή", 1, COL.ink], ["πυκνωτής", q, COL.energy]].forEach(([n, v, col], i) => { const xx = x + i * step; ctx.fillStyle = COL.grid; ctx.fillRect(xx, top, bw, bot - top); ctx.fillStyle = col; ctx.fillRect(xx, bot - (bot - top) * v, bw, (bot - top) * v); text(n, xx + bw / 2, bot + 18, col, W < 480 ? 11 : 13); });
+    text("τάση", x + (step + bw) / 2, top - 14, COL.ink, 15, "center", 800);
+    pill(q < 0.985 ? "V πυκνωτή < V πηγής ⇒ φορτίζεται" : "ίσες τάσεις ⇒ σταματά", W / 2, H - 22, q < 0.985 ? COL.accent : COL.energy, 15);
+  },
+  qv(t) {
+    const g = Math.floor(t / 4.5) % 2, a = g ? 70 : 100, b = g ? "−30" : "0", y2 = H * 0.56;
+    const p = cap({ x0: 0, x1: W, y1: 70, y2, gap: Math.min(W * 0.32, 170), q: 1.5, E: 1, src: "none" }, t);
+    text("+Q", p.xl, 48, COL.pos, 20, "center", 800); text("−Q", p.xr, 48, COL.neg, 20, "center", 800);
+    text(`V(+) = ${a} V`, p.xl - 8, y2 + 26, COL.pos, 15, "center", 800); text(`V(−) = ${b} V`, p.xr + 8, y2 + 26, COL.neg, 15, "center", 800);
+    if (!g) { ctx.strokeStyle = COL.ink; ctx.lineWidth = 2; const x = p.xr + 8, y = y2 + 38; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 10); for (let i = 0; i < 3; i++) { ctx.moveTo(x - 14 + i * 5, y + 10 + i * 5); ctx.lineTo(x + 14 - i * 5, y + 10 + i * 5); } ctx.stroke(); text("γείωση", x + 24, y + 18, COL.muted, 12, "left"); }
+    pill(g ? "V = 70 − (−30) = 100 V" : "V = 100 − 0 = 100 V", W / 2, H - 66, COL.energy, 18);
+    pill("φορτίο του πυκνωτή = Q", W / 2, H - 24, COL.pos, 15);
+  },
+  tank(t) {
+    const v = 0.5 + 0.4 * Math.sin(t * 0.7), base = H * 0.72, hh = H * 0.52;
+    [[W * 0.25, Math.min(W * 0.13, 80), "C"], [W * 0.66, Math.min(W * 0.39, 240), "3C"]].forEach(([x, w, n], i) => {
+      const lv = hh * v; ctx.globalAlpha = 0.35; ctx.fillStyle = COL.neg; ctx.fillRect(x - w / 2, base - lv, w, lv); ctx.globalAlpha = 1;
+      ctx.strokeStyle = COL.ink; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x - w / 2, base - hh - 10); ctx.lineTo(x - w / 2, base); ctx.lineTo(x + w / 2, base); ctx.lineTo(x + w / 2, base - hh - 10); ctx.stroke();
+      text(i ? "3Q" : "Q", x, base - lv / 2 + 7, COL.neg, 20, "center", 800); text(`φάρδος ${n}`, x, base + 24, COL.accent, 15, "center", 800);
+    });
+    dash(8, base - hh * v, W - 8, base - hh * v, COL.energy, 1.8); text("ίδια V", 10, base - hh * v - 8, COL.energy, 15, "left", 800);
+    pill("Q = C · V : τριπλάσια C, τριπλάσιο φορτίο", W / 2, H - 22, COL.accent, 15);
+  },
+  ratio(t) {
+    const st = Math.floor(t / 2.6) % 3, f = ease(clamp((t % 2.6) / 0.8)), n = st + (st ? f : 1), k = st ? st + f : 1;
+    const x = W * 0.16, y = 24, w = W * 0.72, h = H * 0.56; axes(x, y, w, h, "Q", "V");
+    const X = (i) => x + (w * i * 0.9) / 3, Y = (i) => y + h - (h * i * 0.88) / 3;
+    ctx.strokeStyle = COL.accent; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y + h); ctx.lineTo(X(3.15), Y(3.15)); ctx.stroke();
+    for (let i = 1; i <= 3; i++) { text(`${2 * i} V`, X(i), y + h + 18, COL.energy, 13); text(`${i} μC`, x - 6, Y(i) + 5, COL.pos, 13, "right"); dot(X(i), Y(i), 4, COL.line); }
+    dash(X(k), Y(k), X(k), y + h); dash(x, Y(k), X(k), Y(k)); dot(X(k), Y(k), 8, COL.energy);
+    const i = st + 1; pill(`C = ${i} μC / ${2 * i} V = 0,5 μF`, W / 2, H - 62, COL.accent, 18); pill("πάντα το ίδιο", W / 2, H - 22, COL.energy, 14);
+  },
+  units(t) {
+    const L = [["1 F", "τεράστιο"], ["1 mF", "10⁻³ F"], ["1 μF", "10⁻⁶ F"], ["1 nF", "10⁻⁹ F"], ["1 pF", "10⁻¹² F"]], on = Math.floor(t / 1.5) % 5, sh = (H - 40) / 5, sw = Math.min(W * 0.5, 260), dx = (W - sw - 30) / 4;
+    L.forEach(([a, b], i) => { const x = 12 + i * dx, y = 14 + i * sh, hot = i === on; ctx.fillStyle = hot ? COL.accent : COL.paper; ctx.strokeStyle = hot ? COL.accent : COL.line; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.roundRect(x, y, sw, sh - 22, 12); ctx.fill(); ctx.stroke(); const my = y + (sh - 22) / 2 + 6; text(a, x + 16, my, hot ? "#fff" : COL.ink, 18, "left", 800); text(b, x + sw - 16, my, hot ? "#fff" : COL.muted, 16, "right"); if (i < 4) text("÷ 1000 ↓", x + sw * 0.72, y + sh - 6, COL.energy, 12); });
+  },
+  area(t) {
+    const a = cyc3(t), h = Math.min(H * 0.28, 130) * (0.6 + 0.4 * a) * 1.0, s = Math.sqrt(a), b = Math.min(W * 0.2, 92);
+    persp(W / 2, H * 0.38, b * s, Math.min(H * 0.3, 140) * s, Math.min(W * 0.28, 140));
+    text(a > 1.98 ? "εμβαδόν 2A" : a < 1.02 ? "εμβαδόν A" : "", W / 2, 22, COL.ink, 17, "center", 800);
+    cbar(a, 2.1); pill("C ανάλογη του A", W / 2, H - 24, COL.accent, 16);
+  },
+  dist(t) {
+    const d = cyc3(t), D = Math.min(W * 0.2, 110) * d, cy = H * 0.35, h = Math.min(H * 0.42, 200);
+    persp(W / 2, cy, Math.min(W * 0.16, 76), h, D); dim(W / 2 - D / 2, W / 2 + D / 2, cy + h / 2 + 30, d > 1.98 ? "2d" : d < 1.02 ? "d" : "");
+    cbar(1 / d, 1.1); pill("C αντιστρόφως ανάλογη της d", W / 2, H - 24, COL.accent, 16);
+  },
+  diel(t) {
+    const c = t % 8, s = c < 1.4 ? 0 : c < 4 ? ease((c - 1.4) / 2.6) : c < 7 ? 1 : 1 - ease(c - 7), y2 = H * 0.62;
+    cap({ x0: 0, x1: W, y1: 56, y2, gap: Math.min(W * 0.34, 190), q: 1, E: 0, diel: s, src: "none" }, t);
+    cbar(1 + 2 * s, 3.15); pill(s > 0.99 ? "μονωτής ε = 3 ⇒ C = 3·C₀" : s < 0.01 ? "αέρας: ε = 1, C = C₀" : "μπαίνει ο μονωτής…", W / 2, H - 24, COL.energy, 15);
+  },
+  field(t) {
+    const p = cap({ x0: 0, x1: W, y1: 40, y2: H - 78, gap: Math.min(W * 0.62, 400), q: 1.75, E: 1, src: "none" }, t);
+    const w = p.xr - p.xl, f = (t % 4) / 4, row = Math.floor(t / 4) % 3, x = p.xl + 26 + (w - 110) * f * f, y = 40 + (H - 118) * [0.2, 0.5, 0.8][row] ;
+    charge(x, y, 1, 12); arrow(x + 15, y, x + 62, y, COL.pos, 4, "F");
+    pill("ίδια E παντού ⇒ ίδια F παντού", W / 2, H - 24, COL.field, 16);
+  },
+  proof(t) {
+    const c = t % 13, y2 = H * 0.4, p = cap({ x0: 0, x1: W, y1: 34, y2, gap: Math.min(W * 0.56, 340), q: 1.25, E: 0.8, src: "none" }, t);
+    const f = ease(clamp(c / 2.4)), x = p.xl + 22 + (p.xr - p.xl - 44) * f, y = (34 + y2) / 2; charge(x, y, 1, 11); if (f < 0.98) arrow(x + 13, y, x + 48, y, COL.pos, 3.4, "F");
+    dim(p.xl, p.xr, y2 + 16, "d");
+    const L = [["1ος τρόπος:  W = F·d = E·q·d", COL.pos], ["2ος τρόπος:  W = q·V", COL.energy], ["ίδιο έργο:  E·q·d = q·V", COL.ink], ["άρα  E = V / d", COL.accent]], y0 = y2 + 62, st = (H - 16 - y0) / 3.5;
+    L.forEach(([s, col], i) => { const a = clamp((c - 2.4 - i * 1.9) / 0.5); if (a > 0) { ctx.globalAlpha = a; pill(s, W / 2, y0 + i * st, col, i === 3 ? 18 : 15); ctx.globalAlpha = 1; } });
+  },
+  energy(t) {
+    const v = cyc3(t), g = halves();
+    cap({ x0: 4, x1: g.xm, y1: g.y1, y2: g.y2, wy: g.wy, gap: gap0() * 1.4, q: v, E: v * 0.6, src: "on", flow: 0 }, t);
+    const d = v > 1.98, l = (x) => (d ? fac(x) : "");
+    bars(g.xm + 8, 34, W - g.xm - 14, g.wy - 20, [["C", 1, "ίδιο", COL.accent, 1], ["V", v, l(2), COL.energy], ["Q", v, l(2), COL.pos], ["U", v * v, l(4), "#8a5bb5"]], 4.1);
+    pill("διπλάσια V ⇒ διπλάσιο Q, τετραπλάσια U", W / 2, H - 22, "#8a5bb5", 15);
+  },
+  discharge(t) {
+    const c = t % 9, q = c < 1.2 ? 1 : Math.exp(-(c - 1.2) * 0.62), hold = Math.abs(q - 0.5) < 0.09, g = halves();
+    cap({ x0: 4, x1: g.xm, y1: g.y1, y2: g.y2, wy: g.wy, gap: gap0() * 1.4, q: q * 1.5, E: q, src: "lamp", lamp: c < 1.2 ? 0 : q * q, flow: c > 1.2 && q > 0.05 ? -1 : 0 }, t);
+    const l = (a) => (hold ? a : "");
+    bars(g.xm + 8, 34, W - g.xm - 14, g.wy - 20, [["C", 1, "ίδιο", COL.accent, 1], ["Q", q, l("μισό"), COL.pos], ["V", q, l("μισή"), COL.energy], ["U", q * q, l("το ¼"), "#8a5bb5"]], 1.05);
+    pill(c < 1.2 ? "φορτισμένος" : q > 0.06 ? "ηλεκτρόνια: από τον − στον + οπλισμό" : "V = 0, Q = 0: εκφορτίστηκε", W / 2, H - 22, COL.energy, 15);
+  },
+  switch2(t) {
+    const d = cyc3(t), y1 = 74, y2 = H * 0.58, wy = y2 + 46, g = Math.min(W * 0.1, 62);
+    cap({ x0: 2, x1: W / 2 - 4, y1, y2, wy, gap: g * d, q: 1.5 / d, E: 1 / d, src: "on", flow: d > 1.02 && d < 1.98 ? (t % 8 < 4 ? -1 : 1) : 0 }, t);
+    cap({ x0: W / 2 + 4, x1: W - 2, y1, y2, wy, gap: g * d, q: 1.5, E: 1, src: "off" }, t);
+    dash(W / 2, 14, W / 2, wy + 20, COL.line, 2);
+    text("ΜΕ ΠΗΓΗ", W / 4, 26, COL.energy, 15, "center", 800); text("ΧΩΡΙΣ ΠΗΓΗ", (3 * W) / 4, 26, COL.pos, 15, "center", 800);
+    const s = W < 480 ? 13 : 17; text("V σταθερή", W / 4, H - 46, COL.energy, s + 3, "center", 800); text("Q σταθερό", (3 * W) / 4, H - 46, COL.pos, s + 3, "center", 800);
+    text("αλλάζει το Q", W / 4, H - 22, COL.muted, s); text("αλλάζει η V", (3 * W) / 4, H - 22, COL.muted, s);
+  },
+  case1(t) { caseScene(1, t % 9, t); }, case2(t) { caseScene(2, t % 9, t); }, case3(t) { caseScene(3, t % 9, t); }, case4(t) { caseScene(4, t % 9, t); },
+  table(t) { caseScene((Math.floor(t / 7.5) % 4) + 1, t % 7.5, t); },
+  graphs(t) {
+    const f = 0.5 - 0.5 * Math.cos(t * 0.7), G = [["C", "Q", () => 0.6, COL.accent], ["Q", "V", (x) => x * 0.9, COL.pos], ["U", "V", (x) => x * x * 0.9, "#8a5bb5"], ["U", "Q", (x) => x * x * 0.9, "#8a5bb5"]], w = W / 2, h = (H - 8) / 2;
+    G.forEach(([yl, xl, fn, col], i) => { const x = (i % 2) * w + 40, y = Math.floor(i / 2) * h + 22, gw = w - 62, gh = h - 62; axes(x, y, gw, gh, yl, xl); ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); for (let k = 0; k <= 40; k++) ctx[k ? "lineTo" : "moveTo"](x + (gw * 0.95 * k) / 40, y + gh - gh * fn(k / 40)); ctx.stroke(); dot(x + gw * 0.95 * f, y + gh - gh * fn(f), 7, COL.energy); text(["οριζόντια", "πλάγια ευθεία", "παραβολή", "παραβολή"][i], x + gw * 0.42, y + gh + 18, col, W < 480 ? 11 : 13); });
+  },
+  slopes(t) {
+    const f = 0.5 - 0.5 * Math.cos(t * 0.8), st = W < 520, w = st ? W : W / 2, h = st ? (H - 30) / 2 : H - 60;
+    [["Q", "V", 0.9, 0.45, "πάνω το Q: κλίση = C"], ["V", "Q", 0.45, 0.9, "πάνω η V: κλίση = 1/C"]].forEach(([yl, xl, big, small, cap2], i) => {
+      const x = (st ? 0 : i * w) + 40, y = (st ? i * h : 0) + 30, gw = w - 90, gh = h - 66; axes(x, y, gw, gh, yl, xl);
+      [[big, COL.pos, "2C"], [small, COL.accent, "C"]].forEach(([m, col, n]) => { ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, y + gh); ctx.lineTo(x + gw, y + gh - gh * m); ctx.stroke(); dot(x + gw * f, y + gh - gh * m * f, 6, col); text(n, x + gw + 8, y + gh - gh * m + 5, col, 16, "left", 800); });
+      text(cap2, x + gw / 2, y - 10, COL.ink, 14, "center", 800);
+    });
+    pill("κόκκινος 2C, μπλε C: οι ίδιοι πυκνωτές", W / 2, H - 18, COL.ink, 13);
+  },
+  howto(t) {
+    const c = t % 13, L = [["1", "Πηγή αποσυνδεδεμένη", "άρα Q σταθερό", COL.pos], ["2", "C′ = ε₀·A/(2d)", "= C/2", COL.accent], ["3", "Έχω Q σταθερό, παίρνω", "U = Q²/(2C)", "#8a5bb5"], ["4", "U′ = Q²/(2·C/2) = 2·Q²/(2C)", "= 2U", COL.energy]], h = (H - 20) / 4;
+    L.forEach(([n, a, b, col], i) => { const al = clamp((c - i * 2) / 0.5); if (!al) return; ctx.globalAlpha = al; const y = 8 + i * h; ctx.fillStyle = COL.paper; ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(10, y, W - 20, h - 12, 14); ctx.fill(); ctx.stroke(); dot(38, y + (h - 12) / 2, 16, col); text(n, 38, y + (h - 12) / 2 + 6, "#fff", 18, "center", 800); const s = W < 480 ? 14 : 17; text(a, 66, y + (h - 12) / 2 - 4, COL.ink, s, "left"); text(b, 66, y + (h - 12) / 2 + s + 2, col, s + 2, "left", 800); ctx.globalAlpha = 1; });
+  },
+  recap(t) { SCENES.flash(t); },
+};
+
+/* ---------- slide engine ---------- */
+const askEl = document.getElementById("ask");
+const textEl = document.getElementById("text"), capEl = document.getElementById("caption"), counter = document.getElementById("counter");
+const prev = document.getElementById("prev"), next = document.getElementById("next"), dots = document.getElementById("dots");
+/* Virtual clock: stands still while paused, runs slower at ½× / ¼×. */
+let vnow = 0, lastReal = performance.now();
+const MOTION = { paused: false, speed: 1 };
+let idx = 0, t0 = 0;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+SLIDES.forEach((s, i) => {
+  const b = document.createElement("button"); b.type = "button"; b.setAttribute("aria-label", `Διαφάνεια ${i + 1}: ${s.title}`);
+  b.addEventListener("click", () => go(i)); dots.appendChild(b);
+});
+function render() {
+  const s = SLIDES[idx];
+  textEl.innerHTML = `<div class="kicker">${s.kicker}</div>${s.h1 ? `<h1>${s.title}</h1>` : `<h2>${s.title}</h2>`}${PQ.fmt(s.html)}`;
+  capEl.textContent = s.caption;
+  counter.textContent = `${idx + 1} / ${SLIDES.length}`;
+  prev.disabled = idx === 0; next.disabled = idx === SLIDES.length - 1;
+  next.textContent = idx === SLIDES.length - 1 ? "Τέλος" : "Επόμενο →";
+  [...dots.children].forEach((d, i) => d.setAttribute("aria-current", i === idx ? "true" : "false"));
+  askEl.innerHTML = "";
+  if (s.q) { const h = document.createElement("h3"); h.textContent = "Τι μπορεί να σε ρωτήσουν εδώ"; const box = document.createElement("div"); askEl.append(h, box);
+    PQ.play(box, s.q, { afterText: "Πάτα «Επόμενο» για να συνεχίσεις τη θεωρία." }); }
+  t0 = vnow; MOTION.paused = false; syncMotion();
+  try { localStorage.setItem("pyknotis-intro-slide", String(idx)); } catch (e) {}
+}
+function go(i) { idx = Math.max(0, Math.min(SLIDES.length - 1, i)); render(); }
+function slideIndex(key) { return /^\d+$/.test(key) ? Number(key) - 1 : SLIDES.findIndex((s) => s.scene === key); }
+prev.addEventListener("click", () => go(idx - 1));
+next.addEventListener("click", () => go(idx + 1));
+addEventListener("keydown", (e) => {
+  if (e.target && e.target.closest && e.target.closest("#ask")) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(idx + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(idx - 1);
+  if (e.key === " " && !(e.target && e.target.tagName === "BUTTON")) { e.preventDefault(); MOTION.paused = !MOTION.paused; syncMotion(); }
+});
+const mbar = document.getElementById("mbar"), mpause = document.getElementById("mpause");
+function syncMotion() {
+  mpause.textContent = MOTION.paused ? "▶ Συνέχεια" : "❚❚ Παύση";
+  mpause.setAttribute("aria-pressed", MOTION.paused ? "true" : "false");
+  mbar.querySelectorAll("[data-sp]").forEach((b) => b.setAttribute("aria-pressed", Number(b.dataset.sp) === MOTION.speed ? "true" : "false"));
+}
+mpause.addEventListener("click", () => { MOTION.paused = !MOTION.paused; syncMotion(); });
+mbar.querySelectorAll("[data-sp]").forEach((b) => b.addEventListener("click", () => { MOTION.speed = Number(b.dataset.sp); syncMotion(); }));
+let sx = null;
+document.getElementById("stage").addEventListener("touchstart", (e) => { sx = e.touches[0].clientX; }, { passive: true });
+document.getElementById("stage").addEventListener("touchend", (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60) go(idx + (dx < 0 ? 1 : -1)); sx = null; });
+try { const saved = Number(localStorage.getItem("pyknotis-intro-slide")); if (saved > 0 && saved < SLIDES.length) idx = saved; } catch (e) {}
+if (location.hash.length > 1) { const i = slideIndex(decodeURIComponent(location.hash.slice(1))); if (i >= 0 && i < SLIDES.length) idx = i; }
+render(); resize();
+function frame(now) {
+  const dtReal = Math.max(0, Math.min(100, now - lastReal)); lastReal = Math.max(lastReal, now);
+  if (!MOTION.paused) vnow += dtReal * MOTION.speed;
+  const t = reduce ? 3.2 : (vnow - t0) / 1000;
+  ctx.clearRect(0, 0, W, H);
+  if (W > 0 && H > 0) SCENES[SLIDES[idx].scene](t);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+/* Report height to the embedding page so the iframe never scrolls internally. */
+let lastH = 0;
+function reportHeight() {
+  const h = Math.ceil(askEl.getBoundingClientRect().bottom + window.scrollY + 18);
+  if (h !== lastH && window.parent !== window) { lastH = h; window.parent.postMessage({ type: "pyknotis-intro-height", height: h }, "*"); }
+}
+new ResizeObserver(reportHeight).observe(document.body);
+addEventListener("load", reportHeight);
+document.fonts && document.fonts.ready.then(reportHeight);
+addEventListener("message", (e) => {
+  if (e.data === "pyknotis-intro-ping") { lastH = 0; reportHeight(); }
+  if (e.data && e.data.type === "pyknotis-intro-go") { const i = slideIndex(String(e.data.id)); if (i >= 0) go(i); }
+});
+</script>
+</body>
+</html>
