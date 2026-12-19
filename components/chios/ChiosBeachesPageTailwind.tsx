@@ -1,3 +1,4 @@
+import { chiosMapIsPublic, chiosMapPath } from "@/content/chios-map/launch";
 import Image from "next/image";
 import type { ChiosBeachesPageData } from "@/content/chios-beaches";
 import { ChiosCollectionImageGallery } from "@/components/chios/ChiosCollectionImageGallery";
@@ -70,6 +71,7 @@ const beachCategoryGuideCopy = {
       { label: "Sandy beaches", href: "/chios-sandy-beaches/", icon: "🏖️" },
       { label: "Quiet beaches", href: "/chios-quiet-beaches/", icon: "🧘" },
       { label: "Near Voulamandis House", href: "/beaches-near-voulamandis-house/", icon: "📍" },
+      ...(chiosMapIsPublic ? [{ label: "Chios beaches map", href: chiosMapPath, icon: "🗺️" }] : []),
     ],
   },
   el: {
