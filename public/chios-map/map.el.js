@@ -104,7 +104,7 @@ function render(){
   const wps=plan.map(b=>b.lat+','+b.lng).join('|');
   const gm=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent('Voulamandis House, Chios')}&destination=${encodeURIComponent('Voulamandis House, Chios')}&waypoints=${encodeURIComponent(wps)}&travelmode=driving`;
   const rough=plan.filter(b=>SEA.beaches[b.id]&&SEA.beaches[b.id].f[fday].s==='wavy').map(b=>b.name);
-  const warn=rough.length?`<div class="warn">Κύμα (${esc(SEA.days[fday])}): ${esc(rough.join(', '))}. Δοκίμασε άλλη μέρα ή διάλεξε παραλία με το φίλτρο «Ήρεμη θάλασσα».</div>`:n>3?`<div class="warn">Είναι πολλά για μία μέρα. Προτείνουμε δύο ή τρεις στάσεις, για να προλάβεις μπάνιο, βόλτα και καλό φαγητό.</div>`:drive>200?`<div class="warn">Πάνω από τρεις ώρες στο αυτοκίνητο. Μήπως να αφήσεις τα μακρινά για άλλη μέρα;</div>`:'';
+  const warn=rough.length?`<div class="warn">Κύμα (${esc(SEA.days[fday])}): ${esc(rough.join(', '))}. Δοκίμασε άλλη μέρα ή διάλεξε παραλία με το φίλτρο «Ήρεμα νερά».</div>`:n>3?`<div class="warn">Είναι πολλά για μία μέρα. Προτείνουμε δύο ή τρεις στάσεις, για να προλάβεις μπάνιο, βόλτα και καλό φαγητό.</div>`:drive>200?`<div class="warn">Πάνω από τρεις ώρες στο αυτοκίνητο. Μήπως να αφήσεις τα μακρινά για άλλη μέρα;</div>`:'';
   P.innerHTML=`<label class="start">Ξεκινάμε στις <select id="start">${['08:30','09:00','09:30','10:00','10:30','11:00','11:30','12:00'].map(v=>`<option${v===start?' selected':''}>${v}</option>`).join('')}</select></label>
   <ol class="plan">${rows.join('')}</ol>
   <div class="sum"><div><b>${n}</b><span>${n===1?'στάση':'στάσεις'}</span></div><div><b>${dur(drive)}</b><span>οδήγηση</span></div><div><b>${Math.round(km)} χλμ.</b><span>συνολικά</span></div></div>
