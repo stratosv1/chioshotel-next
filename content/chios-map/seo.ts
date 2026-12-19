@@ -1,5 +1,10 @@
 import "server-only";
 import { chiosMapPaths, type ChiosMapLocale } from "@/content/chios-map/launch";
+import de from "@/content/chios-map/i18n/de.json";
+import es from "@/content/chios-map/i18n/es.json";
+import fr from "@/content/chios-map/i18n/fr.json";
+import it from "@/content/chios-map/i18n/it.json";
+import tr from "@/content/chios-map/i18n/tr.json";
 import elText from "@/content/chios-map/places-el.json";
 import data from "@/public/chios-map/places.json";
 
@@ -53,11 +58,17 @@ export type ChiosMapList = {
 
 const ownSite = "https://chioshotel.gr";
 
-const placesEl = elText.places as Record<string, Partial<MapPlace>>;
+const translated = { de, es, fr, it, tr };
+type TranslatedLocale = keyof typeof translated;
+
+const placeTexts: Partial<Record<ChiosMapLocale, Record<string, Partial<MapPlace>>>> = {
+  el: elText.places as Record<string, Partial<MapPlace>>,
+  ...Object.fromEntries(Object.entries(translated).map(([locale, text]) => [locale, text.places])),
+};
 
 function listOf(kind: string, locale: ChiosMapLocale = "en"): ChiosMapListItem[] {
   return (data.beaches as MapPlace[])
-    .map((place) => (locale === "el" ? { ...place, ...placesEl[place.id] } : place))
+    .map((place) => ({ ...place, ...placeTexts[locale]?.[place.id] }))
     .filter((place) => place.kind === kind)
     .map((place) => ({
       id: place.id,
@@ -243,6 +254,27 @@ const faqEl: typeof faqEn = [
   },
 ];
 
+/** Page content of the languages kept in content/chios-map/i18n/<lang>.json. */
+function contentFrom(locale: TranslatedLocale) {
+  const { page } = translated[locale];
+
+  return {
+    path: chiosMapPaths[locale],
+    seo: { ...page.seo, image: seoEn.image },
+    lists: page.lists.map(({ kind, ...list }) => ({ ...list, items: listOf(kind, locale) })),
+    faq: page.faq,
+    breadcrumbs: page.breadcrumbs,
+    imageAlt: page.imageAlt,
+    photoAlt: page.photoAlt,
+    listName: page.listName,
+    ui: {
+      ...page.ui,
+      distance: (min: number, km: number) =>
+        page.ui.distance.replace("{min}", String(min)).replace("{km}", String(km).replace(".", ",")),
+    },
+  };
+}
+
 /** Everything the page and the list under the map need, per language. */
 export const chiosMapContent = {
   en: {
@@ -293,4 +325,9 @@ export const chiosMapContent = {
       faqTitle: "Συχνές ερωτήσεις για τον χάρτη της Χίου",
     },
   },
+  fr: contentFrom("fr"),
+  de: contentFrom("de"),
+  it: contentFrom("it"),
+  es: contentFrom("es"),
+  tr: contentFrom("tr"),
 } satisfies Record<ChiosMapLocale, unknown>;

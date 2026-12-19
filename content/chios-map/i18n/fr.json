@@ -1,0 +1,885 @@
+{
+ "places": {
+  "karfas": {
+   "region": "À côté de Kambos",
+   "blurb": "Longue plage de sable à l’eau chaude et peu profonde, avec bars de plage et de quoi manger. La baignade la plus simple depuis chez nous.",
+   "tip": "Très fréquentée les week-ends de juillet et d’août. Venez tôt ou en semaine pour plus de calme.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-karfas/"
+  },
+  "agia-fotia": {
+   "region": "Côte est",
+   "blurb": "Eau claire et fraîche sur des galets, avec cafés, tavernes et supérette au bord de la mer, et vue sur la côte turque.",
+   "tip": "Les jeunes de l’île l’adorent. On y mange bien et il y a de la vie du matin au soir.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-agia-fotia/"
+  },
+  "komi": {
+   "region": "Sud-est",
+   "blurb": "Large plage de sable doré à l’eau peu profonde, transats, pédalos et promenade bordée de tavernes de poisson et de cafés-bars.",
+   "tip": "Suivez la rue piétonne derrière la plage pour du poisson frais et des mezzés locaux.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-komi/"
+  },
+  "mavra-volia": {
+   "region": "Emporios, sud",
+   "blurb": "Trois baies de galets volcaniques noirs et une eau profonde, sombre et fraîche sous des falaises sauvages. La plage la plus saisissante de Chios.",
+   "tip": "Arrêtez-vous au musée du Mastic en chemin et mangez dans les tavernes de poisson du port d’Emporios.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-mavra-volia/"
+  },
+  "vroulidia": {
+   "region": "Extrême sud",
+   "blurb": "Petite crique à l’eau turquoise, ouverte sur le large, à la pointe sud de l’île.",
+   "tip": "À combiner avec Mavra Volia et Komi pour une journée entière au sud. Prenez de l’eau.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-vroulidia/"
+  },
+  "kato-fana": {
+   "region": "Sud-ouest",
+   "blurb": "Plage calme et ouverte, à l’horizon large et à l’ambiance locale, près du site historique de Fana.",
+   "tip": "Aucun service : prévoyez eau, ombre et tout ce qu’il faut pour une baignade tranquille.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-kato-fana/"
+  },
+  "agia-dynami": {
+   "region": "Près d’Olympoi",
+   "blurb": "Petite baie de rêve à l’eau émeraude, sable fin et petits galets, quelques arbres pour l’ombre et une petite chapelle blanche.",
+   "tip": "Elle est devenue très populaire et la baie est petite. Arrivez tôt pour une place à l’ombre.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-agia-dynami/"
+  },
+  "salagona": {
+   "region": "Sud-ouest",
+   "blurb": "Baie calme et à l’écart, à l’eau turquoise, sur sable grossier et fins galets.",
+   "tip": "Idéale pour le masque et le tuba. Souvent non aménagée : prenez parasol, eau et de quoi grignoter.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-salagona/"
+  },
+  "avlonia": {
+   "region": "Près de Mesta",
+   "blurb": "Baie abritée à l’eau calme et claire, petits galets et rochers percés de petites grottes des deux côtés.",
+   "tip": "Une buvette avec transats ouvre en saison. Terminez par une promenade à Mesta en fin d’après-midi.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-avlonia/"
+  },
+  "lithi": {
+   "region": "Côte ouest",
+   "blurb": "Port naturel avec une plage de sable aménagée, peu profonde, et des tavernes de poisson au bord de l’eau.",
+   "tip": "Plus calme en semaine. À combiner avec Anavatos et Avgonyma sur la route.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-lithi/"
+  },
+  "elinta": {
+   "region": "Côte ouest",
+   "blurb": "Grande baie fermée aux galets blancs, à l’eau fraîche bleu-vert, entourée de montagnes couvertes de pins.",
+   "tip": "Ni repas ni services à proximité, et la fin de la route n’est pas goudronnée. Apportez eau et nourriture.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-elinta/"
+  },
+  "lefkathia": {
+   "region": "Volissos, nord-ouest",
+   "blurb": "Baie en demi-lune à l’eau cristalline, avec transats et grands tamaris pour l’ombre, à côté du port de Limnia.",
+   "tip": "Restez tard : elle regarde vers l’ouest et offre l’un des plus beaux couchers de soleil de Chios.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-lefkathia/"
+  },
+  "nagos": {
+   "region": "Kardamyla, nord",
+   "blurb": "Galets colorés, là où l’eau des sources et de vieux platanes rejoignent la mer. Fraîche même les jours les plus chauds.",
+   "tip": "Plus calme en semaine. La route le long de la côte nord-est est magnifique.",
+   "url": "https://chioshotel.gr/fr/plages-de-chios/plage-nagos/"
+  },
+  "pyrgi": {
+   "region": "Villages du mastic, sud",
+   "blurb": "Le village peint : façades couvertes de motifs géométriques noirs et blancs, les xysta, et ruelles médiévales étroites.",
+   "tip": "Marchez lentement et levez les yeux vers les façades. Le plus beau dans la douce lumière de l’après-midi.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-pyrgi/"
+  },
+  "mesta": {
+   "region": "Villages du mastic, sud-ouest",
+   "blurb": "Village médiéval très bien conservé, bâti comme une forteresse, avec maisons de pierre mitoyennes, arches et labyrinthe de ruelles.",
+   "tip": "Ne vous arrêtez pas à la place : perdez-vous sous les arches, c’est là que le village se dévoile.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-mesta/"
+  },
+  "olympoi": {
+   "region": "Villages du mastic, sud",
+   "blurb": "Village du mastic fortifié dont les maisons extérieures formaient autrefois les remparts, près de la grotte d’Olympoi.",
+   "tip": "Si vous aimez marcher, prenez le sentier facile vers Mesta, entre lentisques et oliviers.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-olympoi/"
+  },
+  "armolia": {
+   "region": "Sur la route du sud",
+   "blurb": "Le village des potiers : ateliers, céramiques et maisons de pierre sur la route des villages du mastic.",
+   "tip": "Une bonne halte pour acheter des céramiques locales avant Pyrgi, Mesta ou Mavra Volia.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-armolia/"
+  },
+  "vessa": {
+   "region": "Centre-sud",
+   "blurb": "Paisible village médiéval du mastic, aux maisons en forme de tours et au rythme lent.",
+   "tip": "À combiner avec la plage de Lithi et un long déjeuner au bord de la mer.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-vessa/"
+  },
+  "anavatos": {
+   "region": "Centre de Chios",
+   "blurb": "Village médiéval abandonné sur un rocher de 450 m entre deux gorges, le « Mystras de l’Égée ».",
+   "tip": "Venez le matin ou en fin d’après-midi. La montée est raide et peu ombragée : bonnes chaussures et eau.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-anavatos/"
+  },
+  "avgonyma": {
+   "region": "Centre de Chios",
+   "blurb": "Village de montagne aux maisons de pierre cubiques autour d’une place pavée, avec coucher de soleil vers Psara.",
+   "tip": "Venez en fin d’après-midi, flânez dans les ruelles et restez pour le coucher de soleil et le dîner. Réservez les week-ends d’été.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-avgonyma/"
+  },
+  "volissos": {
+   "region": "Nord-ouest, Amani",
+   "blurb": "Le grand village du nord-ouest, avec un château byzantin au-dessus de vieilles ruelles en pente et d’oliveraies.",
+   "tip": "Consacrez-lui une journée entière : château, repas, Agia Markella et baignade à Lefkathia.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-volissos/"
+  },
+  "lagada": {
+   "region": "Côte nord-est",
+   "blurb": "Village côtier dans une petite vallée, avec un petit port, des tavernes de poisson au bord de l’eau et vue sur Oinousses.",
+   "tip": "Venez déjeuner ou dîner tôt sur le port : fruits de mer avec ouzo ou tsipouro.",
+   "url": "https://chioshotel.gr/fr/villages-de-chios/village-lagada/"
+  },
+  "mastic-museum": {
+   "region": "Près de Pyrgi, sud",
+   "blurb": "Un incontournable, consacré à l’histoire, à la culture et à la valeur du mastic, le produit le plus singulier de l’île.",
+   "tip": "Visitez-le avant les villages du mastic. On comprend mieux ensuite pourquoi le sud est si particulier.",
+   "name": "Musée du Mastic de Chios",
+   "short": "L’histoire du mastic, de l’arbre à aujourd’hui.",
+   "url": "https://chioshotel.gr/fr/musees-de-chios/musee-du-mastic-chios/"
+  },
+  "kallimasia-museum": {
+   "region": "Kallimasia, sud-est",
+   "blurb": "Le quotidien des villages de Chios à travers objets traditionnels, outils, costumes et mémoire locale.",
+   "tip": "Pour découvrir l’île par sa vraie vie quotidienne, et pas seulement par ses monuments.",
+   "name": "Musée folklorique de Kallimasia",
+   "short": "Vie de village, outils, coutumes et souvenirs.",
+   "url": "https://chioshotel.gr/fr/musees-de-chios/musee-folklorique-kallimasia/"
+  },
+  "archaeological-museum": {
+   "region": "Chios-ville",
+   "blurb": "Le musée clé pour comprendre la Chios antique, avec des pièces qui relient l’île à l’histoire de l’Égée.",
+   "tip": "À inclure dans une journée culturelle en ville, avec le musée byzantin, la bibliothèque Koraïs et le musée maritime.",
+   "name": "Musée archéologique",
+   "short": "Objets antiques et premiers temps de l’île.",
+   "url": "https://chioshotel.gr/fr/musees-de-chios/musee-archeologique-chios/"
+  },
+  "byzantine-museum": {
+   "region": "Chios-ville, dans l’ancienne mosquée Mecidiye",
+   "blurb": "Art byzantin et post-byzantin, patrimoine religieux et couches historiques de l’île.",
+   "tip": "Avec le musée archéologique et la bibliothèque Koraïs, vous voyez plusieurs époques de Chios en un jour.",
+   "name": "Musée byzantin",
+   "short": "Icônes, art religieux et héritage byzantin.",
+   "url": "https://chioshotel.gr/fr/musees-de-chios/musee-byzantin-chios/"
+  },
+  "koraes-library": {
+   "region": "Chios-ville",
+   "blurb": "Grande institution culturelle : livres rares, manuscrits, archives et héritage d’Adamantios Koraïs.",
+   "tip": "Pour une journée culturelle plus calme en ville, surtout si vous aimez l’histoire.",
+   "name": "Bibliothèque Koraïs",
+   "short": "Livres rares, manuscrits et culture grecque.",
+   "url": "https://chioshotel.gr/fr/musees-de-chios/bibliotheque-korais-chios/"
+  },
+  "maritime-museum": {
+   "region": "Chios-ville",
+   "blurb": "L’histoire maritime de l’île : construction navale, navigation et longue relation entre Chios et la mer.",
+   "tip": "Choisissez-le pour comprendre pourquoi la mer est au cœur des familles et de l’économie de Chios.",
+   "name": "Musée maritime",
+   "short": "Navigation, maquettes de bateaux et patrimoine maritime.",
+   "url": "https://chioshotel.gr/fr/musees-de-chios/musee-maritime-chios/"
+  },
+  "nea-moni": {
+   "region": "Centre de Chios, près de Karyes",
+   "blurb": "Monastère du XIe siècle dans des collines couvertes de pins, classé à l’UNESCO et célèbre pour ses mosaïques dorées.",
+   "tip": "Venez le matin, épaules et genoux couverts. À combiner avec Anavatos et Avgonyma.",
+   "name": "Monastère de Nea Moni"
+  },
+  "chios-castle": {
+   "region": "Chios-ville, près du port",
+   "blurb": "La forteresse byzantine et génoise de Chios-ville. Dans ses murs vit encore un vieux quartier aux ruelles étroites, aux maisons anciennes et aux bains ottomans restaurés.",
+   "tip": "Entrez par la Porta Maggiora, près du port, et flânez dans les ruelles en fin d’après-midi.",
+   "name": "Château de Chios"
+  },
+  "windmills": {
+   "region": "Vrontados, 15 min au nord de chez nous",
+   "blurb": "Une rangée de moulins restaurés sur les rochers au bord de la mer, à Vrontados : la photo classique de Chios.",
+   "tip": "Les plus beaux au coucher du soleil. L’ouzeri The Mills est juste à côté pour un verre ensuite.",
+   "name": "Moulins de Vrontados"
+  },
+  "olympi-cave": {
+   "region": "Sud-ouest, près d’Olympoi",
+   "blurb": "Grotte aménagée aux stalactites et stalagmites impressionnantes, à visiter avec un guide.",
+   "tip": "Les visites guidées ont lieu à heures fixes. Vérifiez les jours d’ouverture, surtout hors saison.",
+   "name": "Grotte d’Olympoi"
+  },
+  "daskalopetra": {
+   "region": "Vrontados, au bord de la mer",
+   "blurb": "Sanctuaire antique de Cybèle taillé dans la roche au bord de la mer. Selon la tradition, Homère y enseignait.",
+   "tip": "Dix minutes suffisent. À combiner avec les moulins et les églises de la guerre des fusées.",
+   "name": "Daskalopetra (pierre d’Homère)"
+  },
+  "citrus": {
+   "region": "Kambos, 5 min de chez nous",
+   "blurb": "Domaine restauré de Kambos qui raconte le commerce des agrumes de l’île, avec café au jardin et douceurs maison.",
+   "tip": "À cinq minutes de notre porte : parfait comme premier ou dernier arrêt de la journée.",
+   "name": "Musée des agrumes, Kambos",
+   "url": "https://chioshotel.gr/fr/chios/kampos-chios/"
+  },
+  "volissos-castle": {
+   "region": "Nord-ouest, au-dessus de Volissos",
+   "blurb": "Ruines d’un château byzantin au-dessus de Volissos, avec une large vue sur la côte ouest.",
+   "tip": "Montez à pied depuis la place du village en fin d’après-midi.",
+   "name": "Château de Volissos"
+  },
+  "markella-monastery": {
+   "region": "Côte nord-ouest, près de Volissos",
+   "blurb": "Le monastère en bord de mer de la sainte patronne de l’île. Le 22 juillet s’y tient la plus grande fête de Chios.",
+   "tip": "Baignez-vous à la plage en contrebas et mangez au café-restaurant voisin.",
+   "name": "Monastère d’Agia Markella"
+  },
+  "agios-minas": {
+   "region": "Près de Neochori, 10 min de chez nous",
+   "blurb": "Monastère sur une colline avec vue sur Kambos et la mer, et mémorial des victimes du massacre de 1822.",
+   "tip": "Calme et proche de chez nous. Mieux le matin.",
+   "name": "Monastère d’Agios Minas"
+  },
+  "moundon": {
+   "region": "Collines du nord-ouest, près de Diefcha",
+   "blurb": "Monastère historique isolé dans les collines du nord-ouest, connu pour ses peintures murales anciennes.",
+   "tip": "Ouverture irrégulière. Renseignez-vous dans les villages voisins avant de monter.",
+   "name": "Monastère de Moundon"
+  },
+  "agioi-pateres": {
+   "region": "Au-dessus de Nea Moni",
+   "blurb": "Petit monastère au-dessus de Nea Moni, où vécurent les trois ermites qui l’ont fondée.",
+   "tip": "Un sentier le relie à Nea Moni : une belle petite randonnée.",
+   "url": "https://chioshotel.gr/fr/randonnee-a-chios/"
+  },
+  "rocket-war": {
+   "region": "Vrontados",
+   "blurb": "Les églises Panagia Erythiani et Agios Markos, qui se lancent des milliers de fusées artisanales chaque nuit du samedi de Pâques.",
+   "tip": "Hors de Pâques, l’arrêt est court. À Pâques, réservez tôt et regardez depuis un endroit sûr.",
+   "name": "Églises de la guerre des fusées",
+   "url": "https://chioshotel.gr/fr/guerre-des-fusees-chios/"
+  },
+  "emporios-acropolis": {
+   "region": "Sud, au-dessus d’Emporios",
+   "blurb": "Vestiges d’un habitat antique et d’un temple d’Athéna sur la colline d’Emporios, avec vue sur Mavra Volia.",
+   "tip": "Courte montée depuis Emporios. Partez tôt en été, il n’y a pas d’ombre.",
+   "name": "Emporios antique"
+  },
+  "fana-apollo": {
+   "region": "Sud-ouest, baie de Kato Fana",
+   "blurb": "Vestiges d’un important sanctuaire antique d’Apollon, près de la baie tranquille de Kato Fana.",
+   "tip": "À combiner avec une baignade à Kato Fana.",
+   "name": "Sanctuaire d’Apollon, Fana"
+  },
+  "rimokastro": {
+   "region": "Collines du nord-est",
+   "blurb": "Ruines d’un fort médiéval au sommet d’une colline, pour ceux qui aiment les lieux calmes hors des circuits habituels.",
+   "tip": "La fin de la route est mauvaise. Vérifiez l’itinéraire avant de partir."
+  },
+  "kalamoti": {
+   "region": "Sud, villages du mastic",
+   "blurb": "Village médiéval fortifié du mastic, avec ruelles de pierre et arches, plus calme que Pyrgi et Mesta.",
+   "tip": "La plage de Komi est à cinq minutes pour se baigner ensuite.",
+   "url": "https://chioshotel.gr/fr/villages-du-mastic-chios/"
+  },
+  "agio-gala": {
+   "region": "Extrême nord-ouest",
+   "blurb": "Grotte de l’extrême nord-ouest, avec une église bâtie à l’entrée et des découvertes du Néolithique.",
+   "tip": "La route est longue. Faites-en une journée au nord-ouest avec Agiasmata et Volissos.",
+   "name": "Grotte d’Agio Galas"
+  },
+  "agiasmata": {
+   "region": "Côte nord-ouest",
+   "blurb": "Sources thermales au bord de la mer, sur la côte nord-ouest, avec un petit bâtiment de bains.",
+   "tip": "Vérifiez la période d’ouverture avant de partir. En général, c’est l’été.",
+   "name": "Sources thermales d’Agiasmata",
+   "url": "https://chioshotel.gr/fr/sources-thermales-de-chios/"
+  },
+  "br-44-bar": {
+   "type": "Bar à cocktails sur le front de mer"
+  },
+  "br-kubrick": {
+   "type": "Bar"
+  },
+  "br-plan-b": {
+   "type": "Café-bar sur le front de mer, ouvert tard"
+  },
+  "br-rodi": {
+   "type": "Bar"
+  },
+  "br-meli-the-blackbee": {
+   "type": "Bar"
+  },
+  "br-kouroumpelo": {
+   "type": "Bar et restaurant"
+  },
+  "br-piperoriza": {
+   "type": "Café-bar"
+  },
+  "br-luminar-lounge-cafe-bar": {
+   "type": "Lounge bar"
+  },
+  "br-pura-vida": {
+   "type": "Café-bar sur le port"
+  },
+  "br-bourtzi": {
+   "type": "Café-bar sur le port, toute la journée"
+  },
+  "br-aeriko-cafe-bar": {
+   "type": "Café-bar"
+  },
+  "br-la-notte": {
+   "type": "Café-bar"
+  },
+  "br-panselinos-roof-bar-cafe": {
+   "type": "Bar sur le toit"
+  },
+  "br-kokkinos-vrachos": {
+   "type": "Bar en bord de mer"
+  },
+  "br-el-verano-beach-bar": {
+   "type": "Bar de plage"
+  },
+  "br-iasmos-cafe-bar": {
+   "type": "Café-bar"
+  },
+  "br-tipi-sea-side-bar": {
+   "type": "Bar de plage"
+  },
+  "br-saint-fire": {
+   "type": "Bar de plage"
+  },
+  "br-yucca-into-the-sand": {
+   "type": "Bar de plage"
+  },
+  "br-viri-carpe-diem-beach-bar": {
+   "type": "Bar de plage"
+  },
+  "br-makuti-beach-bar": {
+   "type": "Bar de plage et restaurant"
+  },
+  "br-veranda-by-oz": {
+   "type": "Bar"
+  },
+  "br-oz-bay": {
+   "type": "Bar de plage et restaurant"
+  }
+ },
+ "areas": {
+  "Agia Fotia": "Agia Fotia",
+  "Agia Markella": "Agia Markella",
+  "Agios Isidoros": "Agios Isidoros",
+  "Anavatos": "Anavatos",
+  "Armolia": "Armolia",
+  "Avgonyma": "Avgonyma",
+  "Chios Town": "Chios-ville",
+  "Emporios": "Emporios",
+  "Kallimasia": "Kallimasia",
+  "Kardamyla": "Kardamyla",
+  "Karfas": "Karfas",
+  "Kataraktis": "Kataraktis",
+  "Komi": "Komi",
+  "Lagada": "Lagada",
+  "Limnia": "Limnia",
+  "Lithi": "Lithi",
+  "Makelos": "Makelos",
+  "Megas Limnionas": "Megas Limnionas",
+  "Mesta": "Mesta",
+  "Olympoi": "Olympoi",
+  "Pantoukios": "Pantoukios",
+  "Viri": "Viri",
+  "Volissos": "Volissos",
+  "Volissos coast": "Côte de Volissos",
+  "Vrontados": "Vrontados"
+ },
+ "chips": {
+  "Abandoned village": "Village abandonné",
+  "Ancient": "Antique",
+  "Ancient Chios": "Chios antique",
+  "Black pebbles": "Galets noirs",
+  "Byzantine": "Byzantin",
+  "Café": "Café",
+  "Castle": "Château",
+  "Cave": "Grotte",
+  "Crafts": "Artisanat",
+  "Deep water": "Eau profonde",
+  "Drinks": "Verre",
+  "Easter": "Pâques",
+  "Emerald water": "Eau émeraude",
+  "Family": "Familles",
+  "Fortress village": "Village fortifié",
+  "Free": "Gratuit",
+  "Harbour": "Port",
+  "Hiking": "Randonnée",
+  "History": "Histoire",
+  "Icons": "Icônes",
+  "Kampos": "Kambos",
+  "Kids like it": "Plaît aux enfants",
+  "Lively": "Animée",
+  "Mastic": "Mastic",
+  "Mastic village": "Village du mastic",
+  "Medieval": "Médiéval",
+  "Medieval village": "Village médiéval",
+  "Monastery": "Monastère",
+  "Natural": "Naturelle",
+  "Off the beaten path": "Hors des sentiers battus",
+  "Open views": "Vue dégagée",
+  "Organized": "Aménagée",
+  "Painted houses": "Maisons peintes",
+  "Pebbles": "Galets",
+  "Photo stop": "Pause photo",
+  "Pottery": "Poterie",
+  "Quiet": "Calme",
+  "Rare books": "Livres rares",
+  "Sand": "Sable",
+  "Sand & pebbles": "Sable et galets",
+  "Sea": "Mer",
+  "Seafaring": "Navigation",
+  "Seaside": "Bord de mer",
+  "Shade": "Ombre",
+  "Shallow": "Peu profonde",
+  "Sheltered": "Abritée",
+  "Ships": "Bateaux",
+  "Small": "Petit",
+  "Snorkel": "Snorkeling",
+  "Springs": "Sources",
+  "Stone alleys": "Ruelles de pierre",
+  "Sunset": "Coucher de soleil",
+  "Tavernas": "Tavernes",
+  "Thermal springs": "Sources thermales",
+  "Tradition": "Tradition",
+  "Turquoise": "Turquoise",
+  "UNESCO": "UNESCO",
+  "View": "Vue",
+  "Views": "Vues",
+  "Village life": "Vie de village",
+  "Walk": "Balade",
+  "Walking trail": "Sentier",
+  "White pebbles": "Galets blancs"
+ },
+ "duration": {
+  "min": " min",
+  "h1": " h",
+  "h": " h",
+  "sep": " ",
+  "after": ""
+ },
+ "map": {
+  "place": "Kambos, Chios",
+  "tree": "Le lentisque, arbre à mastic et symbole du sud de Chios",
+  "treeCap": "Arbre à mastic",
+  "show": "Afficher les lieux",
+  "f": [
+   "Plages",
+   "Villages",
+   "Tavernes",
+   "Musées",
+   "À voir",
+   "Un verre",
+   "Sable",
+   "Transats",
+   "Repas",
+   "Calme",
+   "Snorkeling",
+   "Familles",
+   "Moins de 30 min",
+   "Mer calme"
+  ],
+  "k": [
+   "Plage",
+   "Village",
+   "Taverne",
+   "Musée",
+   "À voir",
+   "Un verre"
+  ],
+  "s": [
+   "Calme",
+   "Quelques vagues",
+   "Vagues"
+  ],
+  "st": [
+   "Mer calme",
+   "Quelques vagues",
+   "Vagues"
+  ],
+  "seaDay": "Jour de la prévision de mer",
+  "seaFor": "Mer prévue",
+  "mapAria": "Carte de Chios",
+  "mapAria2": "Île de Chios avec plages, villages et sites à voir",
+  "hint": "Temps de route depuis Voulamandis House",
+  "myDay": "Ma belle journée",
+  "daySub": "Vos lieux, dans le meilleur ordre de route.",
+  "lab": [
+   "MER ÉGÉE",
+   "TURQUIE",
+   "KAMBOS",
+   "VILLAGES DU MASTIC",
+   "Chios-ville"
+  ],
+  "faces": [
+   "au nord",
+   "au nord-est",
+   "à l’est",
+   "au sud-est",
+   "au sud",
+   "au sud-ouest",
+   "à l’ouest",
+   "au nord-ouest"
+  ],
+  "seaH": "Mer et vent, heures de plage 10:00–18:00 · exposée {f}",
+  "wave": "Vagues",
+  "wind": "Vent",
+  "close": "Fermer",
+  "musT": "Musées à Chios-ville",
+  "musM": "Quatre lieux à quelques minutes à pied l’un de l’autre · <b>{m} min</b> en voiture de chez nous (Google Maps)",
+  "inDay": "Dans ma journée",
+  "add": "Ajouter",
+  "addDay": "Ajouter à ma journée",
+  "musTip": "Notre conseil : garez-vous une fois près du port et allez de l’un à l’autre à pied. Vérifiez les jours d’ouverture, beaucoup ferment le lundi ou en hiver.",
+  "drinksIn": "Prendre un verre : {a}",
+  "drink1": "Un endroit que nous aimons pour prendre un verre",
+  "drinkN": "Des endroits que nous aimons pour prendre un verre",
+  "good": "avec de bons avis Google",
+  "reviews": "avis",
+  "byCar": "en voiture",
+  "min": "min",
+  "drinkTip": "Le verre vient en fin de journée. Notes Google Maps, décembre 2026. Les bars de plage n’ouvrent qu’en été. Si vous buvez, ne conduisez pas : rentrez à Kambos en taxi.",
+  "tavIn": "Tavernes : {a}",
+  "tav1": "Une adresse que nous avons choisie",
+  "tavN": "Des adresses que nous avons choisies",
+  "gReviews": "avis Google",
+  "tavTip": "Notes Google Maps, décembre 2026. En hiver, appelez avant : certaines n’ouvrent que le week-end.",
+  "chios": "Chios",
+  "photo": "Photo",
+  "km": "km",
+  "fromUs": "de chez nous",
+  "tip": "Conseil local",
+  "guides": [
+   "Guide du village",
+   "Guide du musée",
+   "Notre guide",
+   "Guide de la plage"
+  ],
+  "match1": "lieu correspond",
+  "matchN": "lieux correspondent",
+  "clearF": "Effacer les filtres",
+  "noMatch": "Aucun lieu ne correspond à tout.",
+  "remF": "Retirez un filtre",
+  "empty": "Votre journée est vide. Choisissez un lieu sur la carte et appuyez sur <b>Ajouter à ma journée</b>, ou partez de l’une de nos journées préférées :",
+  "pre": [
+   [
+    "Journée tranquille tout près",
+    "Karfas, puis Agia Fotia pour dîner"
+   ],
+   [
+    "La côte sud",
+    "Komi, Mavra Volia et Vroulidia"
+   ],
+   [
+    "Ouest sauvage et poisson",
+    "Elinta, puis déjeuner à Lithi"
+   ],
+   [
+    "Villages médiévaux et baies turquoise",
+    "Avlonia et Agia Dynami, près de Mesta et d’Olympoi"
+   ],
+   [
+    "Village peint et galets noirs",
+    "Armolia, Pyrgi, puis baignade à Mavra Volia"
+   ],
+   [
+    "Ouest médiéval et coucher de soleil",
+    "Anavatos, Lithi, puis dîner à Avgonyma"
+   ],
+   [
+    "Le nord verdoyant",
+    "Nagos, puis du poisson chez Stou Gerou à Lagada"
+   ],
+   [
+    "Mer et bon repas tout près",
+    "Karfas, puis déjeuner à To Bachari"
+   ],
+   [
+    "Journée mastic",
+    "Musée du Mastic, Pyrgi, Olympoi et baignade à Mavra Volia"
+   ],
+   [
+    "Nea Moni et les villages médiévaux",
+    "Nea Moni, Anavatos, puis repas à To Asteri, à Avgonyma"
+   ],
+   [
+    "Coucher de soleil à Vrontados",
+    "Daskalopetra, les moulins, puis The Mills"
+   ],
+   [
+    "Jour de pluie en ville",
+    "Musées archéologique et byzantin, déjeuner à Vradipus"
+   ]
+  ],
+  "leave": "Départ de Voulamandis House après le petit-déjeuner",
+  "home": "Retour à Kambos",
+  "drive": "de route",
+  "acts": {
+   "drinks": "verre",
+   "eat": "repas",
+   "walk": "balade",
+   "visit": "visite",
+   "swim": "baignade"
+  },
+  "lunch": "déjeuner ici",
+  "remove": "Retirer",
+  "rough": "Vagues ({d}) : {p}. Essayez un autre jour ou choisissez une plage avec le filtre « Mer calme ».",
+  "lot": "C’est beaucoup pour une journée. Nous conseillons deux ou trois arrêts, pour avoir le temps de se baigner, de flâner et de bien manger.",
+  "far": "Plus de trois heures de voiture. Et si vous gardiez les plus éloignés pour un autre jour ?",
+  "leaveAt": "Départ à",
+  "stop1": "arrêt",
+  "stopN": "arrêts",
+  "driving": "de route",
+  "round": "au total",
+  "openG": "Ouvrir l’itinéraire dans Google Maps",
+  "clear": "Effacer",
+  "mailH": "Recevoir ma journée par e-mail",
+  "mailP": "Vous recevez un seul e-mail avec vos arrêts, les horaires et un bouton qui ouvre tout l’itinéraire dans Google Maps sur votre téléphone.",
+  "mailA": "Votre e-mail",
+  "send": "Envoyer",
+  "mailOk": "Envoyez-moi ce programme. Nous l’envoyons une fois et gardons votre e-mail uniquement pour cela.",
+  "mailNews": "Je souhaite aussi recevoir les nouvelles et offres de Voulamandis House (facultatif, désinscription à tout moment).",
+  "note": "Temps et distances issus de Google Maps (trafic habituel, vérifié le 19 déc. 2026) ; ≈ indique un trajet additionné à partir de deux itinéraires Google. Les durées de baignade, de balade et de repas sont nos suggestions. Notes des tavernes Google Maps (déc. 2026). Prévision de mer issue de nos pages plages, mise à jour {u} ; données vagues et vent Open-Meteo.com (CC BY 4.0). C’est une estimation, pas une garantie de sécurité : jugez toujours la mer sur place.",
+  "openDay": "Ouvrir ma journée dans Google Maps",
+  "morning": "Itinéraire du matin (arrêts {a}–{b})",
+  "afternoon": "Itinéraire de l’après-midi (arrêts {a}–{b})",
+  "sending": "Envoi…",
+  "sent": "Envoyé. Regardez votre boîte de réception (et les spams, au cas où).",
+  "many": "Trop d’e-mails envoyés d’ici. Réessayez plus tard.",
+  "fail": "Désolés, l’envoi a échoué. Réessayez."
+ },
+ "sea": {
+  "intl": "fr-FR",
+  "m": "m",
+  "upTo": "jusqu’à",
+  "gusts": "rafales",
+  "kmh": "km/h",
+  "bft": "Bft",
+  "time": "heure de Chios",
+  "dir": {
+   "N": "N",
+   "NE": "NE",
+   "E": "E",
+   "SE": "SE",
+   "S": "S",
+   "SW": "SO",
+   "W": "O",
+   "NW": "NO"
+  }
+ },
+ "mail": {
+  "place": "Voulamandis House · Kambos, Chios",
+  "title": "Votre belle journée à Chios",
+  "intro": "Voici la journée que vous avez préparée sur notre carte. Départ à <b>{start}</b> · {n} {stops} · {drive} de route · {km} km au total.",
+  "phone": "Sur votre téléphone, le bouton ouvre Google Maps avec tous vos arrêts, au départ et à l’arrivée de notre porte à Kambos.",
+  "map": "carte",
+  "sea": [
+   "La mer change d’un jour à l’autre. Le matin du départ, regardez les vagues et le vent sur nos ",
+   "pages plages",
+   "."
+  ],
+  "taxi": " Si vous sortez boire un verre, rentrez à Kambos en taxi.",
+  "notStaying": "Vous ne logez pas encore chez nous ?",
+  "pitch": "Chambres et appartements dans une demeure familiale, parmi les jardins d’agrumes de Kambos, à 3 km de l’aéroport.",
+  "book": "Réserver en direct sur chioshotel.gr",
+  "why": "Vous recevez cet e-mail car vous avez demandé votre programme sur chioshotel.gr. Nous l’avons envoyé une seule fois.",
+  "textLeave": "Départ de Voulamandis House à {t}",
+  "textHome": "Retour à Kambos à {t}",
+  "kinds": {
+   "beach": "Plage",
+   "village": "Village",
+   "taverna": "Taverne",
+   "museum": "Musée",
+   "sight": "À voir",
+   "bar": "Un verre"
+  },
+  "acts": {
+   "drinks": "verre",
+   "eat": "repas",
+   "walk": "balade",
+   "visit": "visite",
+   "swim": "baignade"
+  },
+  "openDay": "Ouvrir ma journée dans Google Maps",
+  "morning": "Itinéraire du matin (arrêts {a}–{b})",
+  "afternoon": "Itinéraire de l’après-midi (arrêts {a}–{b})",
+  "drive": "de route",
+  "stop1": "arrêt",
+  "stopN": "arrêts",
+  "leave": "Départ de Voulamandis House après le petit-déjeuner",
+  "home": "Retour à Kambos",
+  "seaUrl": "https://chioshotel.gr/fr/plages-de-chios/",
+  "bookUrl": "https://chioshotel.gr/fr/",
+  "km": "km"
+ },
+ "page": {
+  "seo": {
+   "title": "Carte de Chios {{seasonYear}} : votre excursion, conseils locaux",
+   "description": "Préparez votre excursion à Chios avec les conseils d’habitants : les plus beaux lieux, où manger et où se baigner, sur une seule carte avec itinéraire.",
+   "headingHtml": "<h1>Carte de Chios : <span>préparez votre excursion</span></h1>",
+   "introHtml": "<p>Nous vivons ici, et voici les lieux que nous recommandons à nos propres hôtes : les meilleures plages, les villages, les tavernes et les sites de Chios, avec nos conseils. Choisissez ce qui vous plaît et nous les mettons dans le meilleur ordre, au départ de notre porte à Kambos.</p>"
+  },
+  "breadcrumbs": [
+   {
+    "name": "Île de Chios",
+    "path": "/fr/chios-en-grece/"
+   },
+   {
+    "name": "Carte de Chios",
+    "path": "/fr/carte-chios/"
+   }
+  ],
+  "imageAlt": "Carte interactive de Chios avec plages, villages et sites à voir",
+  "photoAlt": "Plage de Karfas, Chios",
+  "listName": "Lieux sur la carte de Chios",
+  "lists": [
+   {
+    "id": "map-villages",
+    "kind": "village",
+    "title": "Carte de Chios : où se trouvent les villages",
+    "intro": "Les villages médiévaux du mastic sont proches les uns des autres, au sud : on en voit deux ou trois en un jour. Anavatos et Avgonyma sont au centre, Volissos au nord-ouest.",
+    "hub": {
+     "label": "Tous les villages de Chios",
+     "href": "/fr/villages-de-chios/"
+    },
+    "related": [
+     {
+      "label": "Villages du mastic",
+      "href": "/fr/villages-du-mastic-chios/"
+     },
+     {
+      "label": "Villages médiévaux",
+      "href": "/fr/villages-medievaux-chios/"
+     },
+     {
+      "label": "Villages en bord de mer",
+      "href": "/fr/villages-en-bord-de-mer-chios/"
+     }
+    ]
+   },
+   {
+    "id": "map-sights",
+    "kind": "sight",
+    "title": "Sites et monastères sur la carte",
+    "intro": "Châteaux, grottes, monastères et sites antiques, de cinq minutes de route à l’extrême nord-ouest.",
+    "hub": {
+     "label": "Activités à Chios",
+     "href": "/fr/activites-a-chios/"
+    },
+    "related": [
+     {
+      "label": "Randonnée à Chios",
+      "href": "/fr/randonnee-a-chios/"
+     },
+     {
+      "label": "Sources thermales",
+      "href": "/fr/sources-thermales-de-chios/"
+     },
+     {
+      "label": "La guerre des fusées à Pâques",
+      "href": "/fr/guerre-des-fusees-chios/"
+     },
+     {
+      "label": "Saveurs de Chios",
+      "href": "/fr/saveurs-de-chios/"
+     }
+    ]
+   },
+   {
+    "id": "map-beaches",
+    "kind": "beach",
+    "title": "Où se trouvent les plages sur la carte",
+    "intro": "Les plages de sable comme Karfas sont à l’est, près de Kambos. Le sud a des galets noirs et de petites criques turquoise ; la côte ouest, plus sauvage, regarde le coucher du soleil.",
+    "hub": {
+     "label": "Plages de Chios : le guide complet",
+     "href": "/fr/plages-de-chios/"
+    },
+    "related": [
+     {
+      "label": "Plages proches de Voulamandis House",
+      "href": "/fr/plages-proches-voulamandis-house/"
+     },
+     {
+      "label": "Plages de sable",
+      "href": "/fr/plages-de-sable-chios/"
+     },
+     {
+      "label": "Plages pour enfants",
+      "href": "/fr/plages-de-chios-pour-enfants/"
+     },
+     {
+      "label": "Plages aménagées",
+      "href": "/fr/plages-organisees-chios/"
+     },
+     {
+      "label": "Plages calmes",
+      "href": "/fr/plages-calmes-chios/"
+     },
+     {
+      "label": "Plages abritées",
+      "href": "/fr/plages-abritees-chios/"
+     }
+    ]
+   },
+   {
+    "id": "map-museums",
+    "kind": "museum",
+    "title": "Les musées sur la carte",
+    "intro": "Quatre des six musées sont à quelques pas les uns des autres, à Chios-ville.",
+    "hub": {
+     "label": "Tous les musées de Chios",
+     "href": "/fr/musees-de-chios/"
+    },
+    "related": [
+     {
+      "label": "Kambos et ses jardins d’agrumes",
+      "href": "/fr/chios/kampos-chios/"
+     },
+     {
+      "label": "Guide de l’île de Chios",
+      "href": "/fr/chios-en-grece/"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "Où se trouve l’île de Chios sur la carte ?",
+    "answer": "Chios est une île grecque du nord-est de la mer Égée, en face de la côte turque, près de Çeşme. Chios-ville, avec le port, est au milieu de la côte est, et Kambos juste au sud."
+   },
+   {
+    "question": "Que voir à Chios en une journée d’excursion ?",
+    "answer": "Au sud, Armolia, Pyrgi, Olympoi et Mesta se combinent facilement. Au centre, Nea Moni, Anavatos et Avgonyma vont bien ensemble. Ajoutez-les à votre journée et la carte les met dans le bon ordre."
+   },
+   {
+    "question": "À quelle distance de Kambos sont Pyrgi et Mesta ?",
+    "answer": "En voiture depuis Voulamandis House, comptez environ 27 minutes pour Pyrgi et 39 pour Mesta."
+   },
+   {
+    "question": "Comment sont calculés les temps de route ?",
+    "answer": "Ce sont les temps Google Maps depuis Voulamandis House à Kambos, sans arrêt. Depuis Chios-ville ou le port, ils diffèrent un peu."
+   }
+  ],
+  "ui": {
+   "roomsTitle": "Séjournez là où commence votre journée",
+   "roomsBefore": "Tous les temps de route partent de Voulamandis House, notre domaine d’agrumes à",
+   "kampos": {
+    "label": "Kambos",
+    "href": "/fr/chios/kampos-chios/"
+   },
+   "roomsAfter": ". La plage de Karfas est à 7 minutes en voiture et Chios-ville à environ un quart d’heure.",
+   "allRooms": {
+    "label": "Comparer toutes les chambres et appartements",
+    "href": "/fr/chambres-a-chios/"
+   },
+   "rates": {
+    "label": "Voir les tarifs et disponibilités",
+    "href": "/fr/tarifs-des-hotels-a-chios/"
+   },
+   "distance": "{min} min en voiture, {km} km",
+   "tip": "Conseil local :",
+   "faqTitle": "Carte de Chios : questions fréquentes"
+  }
+ }
+}

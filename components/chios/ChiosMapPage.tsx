@@ -5,6 +5,11 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { chiosMapIsPublic, chiosMapPaths, type ChiosMapLocale } from "@/content/chios-map/launch";
 import { chiosMapMarkup, chiosMapVersion } from "@/content/chios-map/markup";
 import { chiosMapMarkupEl, chiosMapVersionEl } from "@/content/chios-map/markup-el";
+import * as mapDe from "@/content/chios-map/markup-de";
+import * as mapEs from "@/content/chios-map/markup-es";
+import * as mapFr from "@/content/chios-map/markup-fr";
+import * as mapIt from "@/content/chios-map/markup-it";
+import * as mapTr from "@/content/chios-map/markup-tr";
 import { chiosMapContent } from "@/content/chios-map/seo";
 import { getChiosMapSea } from "@/lib/chios-map/sea";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
@@ -23,6 +28,11 @@ import {
 const maps = {
   en: { markup: chiosMapMarkup, script: `/chios-map/map.js?v=${chiosMapVersion}` },
   el: { markup: chiosMapMarkupEl, script: `/chios-map/map.el.js?v=${chiosMapVersionEl}` },
+  fr: { markup: mapFr.markup, script: `/chios-map/map.fr.js?v=${mapFr.version}` },
+  de: { markup: mapDe.markup, script: `/chios-map/map.de.js?v=${mapDe.version}` },
+  it: { markup: mapIt.markup, script: `/chios-map/map.it.js?v=${mapIt.version}` },
+  es: { markup: mapEs.markup, script: `/chios-map/map.es.js?v=${mapEs.version}` },
+  tr: { markup: mapTr.markup, script: `/chios-map/map.tr.js?v=${mapTr.version}` },
 } satisfies Record<ChiosMapLocale, unknown>;
 
 // Stays out of search results until chiosMapIsPublic is switched on (content/chios-map/launch.ts).
@@ -41,8 +51,9 @@ export function buildChiosMapMetadata(locale: ChiosMapLocale): Metadata {
     alternates: {
       canonical: absoluteUrl(path),
       languages: {
-        en: absoluteUrl(chiosMapPaths.en),
-        el: absoluteUrl(chiosMapPaths.el),
+        ...Object.fromEntries(
+          Object.entries(chiosMapPaths).map(([language, localizedPath]) => [language, absoluteUrl(localizedPath)]),
+        ),
         "x-default": absoluteUrl(chiosMapPaths.en),
       },
     },

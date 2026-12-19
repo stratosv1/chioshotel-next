@@ -1,5 +1,11 @@
 import "server-only";
 import { getBeachSeaOutlook, type SeaState } from "@/lib/beach-conditions/outlook";
+import { type ChiosMapLocale } from "@/content/chios-map/launch";
+import de from "@/content/chios-map/i18n/de.json";
+import es from "@/content/chios-map/i18n/es.json";
+import fr from "@/content/chios-map/i18n/fr.json";
+import it from "@/content/chios-map/i18n/it.json";
+import tr from "@/content/chios-map/i18n/tr.json";
 import { directionFromDegrees } from "@/lib/beach-conditions/beach-meta";
 
 /** Sea forecast in the compact shape the Chios map script reads (window data, 3 days). */
@@ -27,14 +33,28 @@ const MAP_BEACH_FACES: Record<string, string> = {
 };
 
 /** Wording per language; the script keeps the English state keys. */
-const SEA_TEXT = {
+type SeaText = {
+  intl: string;
+  m: string;
+  upTo: string;
+  gusts: string;
+  kmh: string;
+  bft: string;
+  time: string;
+  dir: Record<string, string> | null;
+};
+const SEA_TEXT: Record<ChiosMapLocale, SeaText> = {
   en: { intl: "en-GB", m: "m", upTo: "up to", gusts: "gusts", kmh: "km/h", bft: "Bft", time: "Chios time", dir: null },
   el: {
     intl: "el-GR", m: "μ.", upTo: "έως", gusts: "ριπές", kmh: "χλμ./ώρα", bft: "Μποφόρ", time: "ώρα Χίου",
-    dir: { N: "Β", NE: "ΒΑ", E: "Α", SE: "ΝΑ", S: "Ν", SW: "ΝΔ", W: "Δ", NW: "ΒΔ" } as Record<string, string>,
+    dir: { N: "Β", NE: "ΒΑ", E: "Α", SE: "ΝΑ", S: "Ν", SW: "ΝΔ", W: "Δ", NW: "ΒΔ" },
   },
+  fr: fr.sea,
+  de: de.sea,
+  it: it.sea,
+  es: es.sea,
+  tr: tr.sea,
 };
-export type ChiosMapSeaLocale = keyof typeof SEA_TEXT;
 
 const TIMEZONE = "Europe/Athens";
 
@@ -49,15 +69,15 @@ function shortState(state: SeaState): "calm" | "some" | "wavy" {
   return state === "some-waves" ? "some" : state;
 }
 
-function decimal(value: number, locale: ChiosMapSeaLocale) {
-  return locale === "el" ? value.toFixed(1).replace(".", ",") : value.toFixed(1);
+function decimal(value: number, locale: ChiosMapLocale) {
+  return locale === "en" ? value.toFixed(1) : value.toFixed(1).replace(".", ",");
 }
 
-function metres(value: number | null, locale: ChiosMapSeaLocale) {
+function metres(value: number | null, locale: ChiosMapLocale) {
   return value === null || !Number.isFinite(value) ? "–" : `${decimal(value, locale)} ${SEA_TEXT[locale].m}`;
 }
 
-export async function getChiosMapSea(locale: ChiosMapSeaLocale = "en"): Promise<ChiosMapSea> {
+export async function getChiosMapSea(locale: ChiosMapLocale = "en"): Promise<ChiosMapSea> {
   const t = SEA_TEXT[locale];
   const outlook = await getBeachSeaOutlook();
   const now = new Date();

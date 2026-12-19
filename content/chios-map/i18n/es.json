@@ -1,0 +1,885 @@
+{
+ "places": {
+  "karfas": {
+   "region": "Junto a Kambos",
+   "blurb": "Larga playa de arena con agua cálida y poco profunda, chiringuitos y sitios para comer. El baño más fácil desde nuestra puerta.",
+   "tip": "Se llena los fines de semana de julio y agosto. Ve temprano o entre semana si buscas calma.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-karfas/"
+  },
+  "agia-fotia": {
+   "region": "Costa este",
+   "blurb": "Agua clara y fresca sobre guijarros, con cafés, tabernas y minimercado junto al mar, y vistas a la costa turca.",
+   "tip": "A la gente joven de la isla le encanta. Buena comida y ambiente desde la mañana hasta tarde.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-agia-fotia/"
+  },
+  "komi": {
+   "region": "Sureste",
+   "blurb": "Amplia playa de arena dorada con agua poco profunda, tumbonas, patinetes y un paseo de tabernas de pescado y cafés-bar.",
+   "tip": "Recorre la calle peatonal detrás de la playa para comer pescado fresco y mezes locales.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-komi/"
+  },
+  "mavra-volia": {
+   "region": "Emporios, sur",
+   "blurb": "Tres calas de guijarros volcánicos negros y agua profunda, oscura y fresca bajo acantilados salvajes. La playa más impactante de Quíos.",
+   "tip": "Para de camino en el Museo del Mastiha y come en las tabernas de pescado del puerto de Emporios.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-mavra-volia/"
+  },
+  "vroulidia": {
+   "region": "Extremo sur",
+   "blurb": "Pequeña cala de agua turquesa abierta al mar, en la punta sur de la isla.",
+   "tip": "Combínala con Mavra Volia y Komi para un día entero en el sur. Lleva agua.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-vroulidia/"
+  },
+  "kato-fana": {
+   "region": "Suroeste",
+   "blurb": "Playa tranquila y abierta, de horizonte amplio y ambiente local, cerca de la histórica zona de Fana.",
+   "tip": "Sin servicios: lleva agua, sombra y todo lo necesario para un baño relajado.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-kato-fana/"
+  },
+  "agia-dynami": {
+   "region": "Cerca de Olympoi",
+   "blurb": "Pequeña bahía de ensueño con agua esmeralda, arena fina y piedrecitas, algunos árboles para la sombra y una capilla blanca.",
+   "tip": "Se ha hecho muy popular y la bahía es pequeña. Llega temprano para conseguir sombra.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-agia-dynami/"
+  },
+  "salagona": {
+   "region": "Suroeste",
+   "blurb": "Bahía tranquila y apartada, de agua turquesa sobre arena gruesa y guijarros finos.",
+   "tip": "Ideal para hacer snorkel. No suele estar organizada: lleva sombrilla, agua y algo de comer.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-salagona/"
+  },
+  "avlonia": {
+   "region": "Cerca de Mesta",
+   "blurb": "Bahía resguardada de agua tranquila y clara, guijarros pequeños y rocas con cuevecitas a ambos lados.",
+   "tip": "En temporada abre una cantina con tumbonas. Termina con un paseo por Mesta al final de la tarde.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-avlonia/"
+  },
+  "lithi": {
+   "region": "Costa oeste",
+   "blurb": "Puerto natural con playa de arena organizada, poco profunda, y tabernas de pescado a pie de agua.",
+   "tip": "Más tranquila entre semana. Combínala con Anavatos y Avgonyma de camino.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-lithi/"
+  },
+  "elinta": {
+   "region": "Costa oeste",
+   "blurb": "Gran bahía cerrada de guijarros blancos, agua fresca verde azulada y montañas cubiertas de pinos.",
+   "tip": "No hay comida ni servicios cerca y el último tramo no está asfaltado. Lleva agua y comida.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-elinta/"
+  },
+  "lefkathia": {
+   "region": "Volissos, noroeste",
+   "blurb": "Bahía en media luna de agua cristalina, con tumbonas y grandes tamariscos para la sombra, junto al puerto de Limnia.",
+   "tip": "Quédate hasta tarde: mira al oeste y tiene uno de los mejores atardeceres de Quíos.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-lefkathia/"
+  },
+  "nagos": {
+   "region": "Kardamyla, norte",
+   "blurb": "Guijarros de colores donde el agua de los manantiales y los viejos plátanos se unen al mar. Fresca incluso en los días de más calor.",
+   "tip": "Más tranquila entre semana. La carretera por la costa noreste es preciosa.",
+   "url": "https://chioshotel.gr/es/playas-chios/playa-nagos/"
+  },
+  "pyrgi": {
+   "region": "Pueblos del mastiha, sur",
+   "blurb": "El pueblo pintado: fachadas cubiertas de dibujos geométricos en blanco y negro, los xysta, y callejuelas medievales.",
+   "tip": "Camina despacio y mira hacia arriba, a las fachadas. Luce más con la luz suave de la tarde.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-pyrgi/"
+  },
+  "mesta": {
+   "region": "Pueblos del mastiha, suroeste",
+   "blurb": "Pueblo medieval muy bien conservado, construido como un castillo, con casas de piedra unidas, arcos y un laberinto de calles.",
+   "tip": "No te quedes en la plaza: piérdete bajo los arcos, ahí es donde se descubre el pueblo.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-mesta/"
+  },
+  "olympoi": {
+   "region": "Pueblos del mastiha, sur",
+   "blurb": "Pueblo fortificado del mastiha cuyas casas exteriores formaban antes la muralla, cerca de la cueva de Olympoi.",
+   "tip": "Si te gusta caminar, toma el sendero fácil hacia Mesta entre lentiscos y olivos.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-olympoi/"
+  },
+  "armolia": {
+   "region": "De camino al sur",
+   "blurb": "El pueblo alfarero: talleres, cerámica y casas de piedra en la carretera a los pueblos del mastiha.",
+   "tip": "Buena parada para comprar cerámica local antes de Pyrgi, Mesta o Mavra Volia.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-armolia/"
+  },
+  "vessa": {
+   "region": "Centro-sur",
+   "blurb": "Apacible pueblo medieval del mastiha, con casas como torres y ritmo pausado.",
+   "tip": "Combina bien con la playa de Lithi y una larga comida junto al mar.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-vessa/"
+  },
+  "anavatos": {
+   "region": "Centro de Quíos",
+   "blurb": "Pueblo medieval abandonado sobre una roca de 450 m entre dos gargantas, la “Mistrá del Egeo”.",
+   "tip": "Ve por la mañana o al final de la tarde. La subida es empinada y con poca sombra: buen calzado y agua.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-anavatos/"
+  },
+  "avgonyma": {
+   "region": "Centro de Quíos",
+   "blurb": "Pueblo de montaña con casas de piedra cúbicas alrededor de una plaza empedrada y atardecer hacia Psara.",
+   "tip": "Ven al final de la tarde, pasea por sus calles y quédate al atardecer y a cenar. Reserva mesa los fines de semana de verano.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-avgonyma/"
+  },
+  "volissos": {
+   "region": "Noroeste, Amani",
+   "blurb": "El pueblo principal del noroeste, con un castillo bizantino sobre viejas calles en cuesta y olivares.",
+   "tip": "Dedícale un día entero: castillo, comida, Agia Markella y baño en Lefkathia.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-volissos/"
+  },
+  "lagada": {
+   "region": "Costa noreste",
+   "blurb": "Pueblo costero en un pequeño valle, con puertecito, tabernas de pescado junto al agua y vistas a Oinousses.",
+   "tip": "Ven a comer o a cenar temprano en el puerto: marisco con ouzo o tsipouro.",
+   "url": "https://chioshotel.gr/es/pueblos-chios/pueblo-lagada/"
+  },
+  "mastic-museum": {
+   "region": "Cerca de Pyrgi, sur",
+   "blurb": "Un museo imprescindible sobre la historia, el cultivo y la cultura del mastiha, el producto más singular de la isla.",
+   "tip": "Visítalo antes de los pueblos del mastiha. Entenderás mejor por qué el sur es tan especial.",
+   "name": "Museo del Mastiha de Quíos",
+   "short": "La historia del mastiha, del árbol a hoy.",
+   "url": "https://chioshotel.gr/es/museos-chios/museo-mastiha-chios/"
+  },
+  "kallimasia-museum": {
+   "region": "Kallimasia, sureste",
+   "blurb": "La vida diaria de los pueblos de Quíos a través de objetos tradicionales, herramientas, trajes y memoria local.",
+   "tip": "Para quien quiere conocer la isla por su vida real y no solo por sus monumentos.",
+   "name": "Museo del Folclore de Kallimasia",
+   "short": "Vida de pueblo, herramientas, costumbres y memoria.",
+   "url": "https://chioshotel.gr/es/museos-chios/museo-folclorico-kallimasia/"
+  },
+  "archaeological-museum": {
+   "region": "Ciudad de Quíos",
+   "blurb": "El museo clave para entender la Quíos antigua, con piezas que unen la isla a la historia del Egeo.",
+   "tip": "Inclúyelo en un día cultural en la ciudad, con el Museo Bizantino, la Biblioteca Korais y el Museo Marítimo.",
+   "name": "Museo Arqueológico",
+   "short": "Piezas antiguas y los orígenes de la isla.",
+   "url": "https://chioshotel.gr/es/museos-chios/museo-arqueologico-chios/"
+  },
+  "byzantine-museum": {
+   "region": "Ciudad de Quíos, en la antigua mezquita Mecidiye",
+   "blurb": "Arte bizantino y posbizantino, patrimonio religioso y las capas históricas de la isla.",
+   "tip": "Con el Museo Arqueológico y la Biblioteca Korais ves distintas épocas de Quíos en un día.",
+   "name": "Museo Bizantino",
+   "short": "Iconos, arte religioso y herencia bizantina.",
+   "url": "https://chioshotel.gr/es/museos-chios/museo-bizantino-chios/"
+  },
+  "koraes-library": {
+   "region": "Ciudad de Quíos",
+   "blurb": "Gran institución cultural con libros raros, manuscritos, archivos y el legado de Adamantios Korais.",
+   "tip": "Para un día cultural más tranquilo en la ciudad, sobre todo si te gusta la historia.",
+   "name": "Biblioteca Korais",
+   "short": "Libros raros, manuscritos y cultura griega.",
+   "url": "https://chioshotel.gr/es/museos-chios/biblioteca-korais-chios/"
+  },
+  "maritime-museum": {
+   "region": "Ciudad de Quíos",
+   "blurb": "La historia marinera de la isla: construcción naval, navegación y la larga relación de Quíos con el mar.",
+   "tip": "Elígelo si quieres entender por qué el mar es central para las familias y la economía de Quíos.",
+   "name": "Museo Marítimo",
+   "short": "Navegación, maquetas de barcos y tradición marinera.",
+   "url": "https://chioshotel.gr/es/museos-chios/museo-maritimo-chios/"
+  },
+  "nea-moni": {
+   "region": "Centro de Quíos, cerca de Karyes",
+   "blurb": "Monasterio del siglo XI entre colinas de pinos, Patrimonio de la UNESCO, famoso por sus mosaicos dorados.",
+   "tip": "Ve por la mañana y cúbrete hombros y rodillas. Combina bien con Anavatos y Avgonyma.",
+   "name": "Monasterio de Nea Moni"
+  },
+  "chios-castle": {
+   "region": "Ciudad de Quíos, junto al puerto",
+   "blurb": "La fortaleza bizantina y genovesa de la ciudad. Dentro de las murallas sigue vivo un viejo barrio de calles estrechas, casas antiguas y baños otomanos restaurados.",
+   "tip": "Entra por la Porta Maggiora, junto al puerto, y pasea por sus calles al final de la tarde.",
+   "name": "Castillo de Quíos"
+  },
+  "windmills": {
+   "region": "Vrontados, 15 min al norte de casa",
+   "blurb": "Una hilera de molinos restaurados sobre las rocas junto al mar en Vrontados: la foto clásica de Quíos.",
+   "tip": "Mejor al atardecer. El ouzeri The Mills está justo ahí para tomar algo después.",
+   "name": "Molinos de Vrontados"
+  },
+  "olympi-cave": {
+   "region": "Suroeste, cerca de Olympoi",
+   "blurb": "Cueva visitable con estalactitas y estalagmitas impresionantes, con guía.",
+   "tip": "Las visitas guiadas tienen horario fijo. Comprueba los días de apertura, sobre todo fuera de temporada.",
+   "name": "Cueva de Olympoi"
+  },
+  "daskalopetra": {
+   "region": "Vrontados, junto al mar",
+   "blurb": "Antiguo santuario de Cibeles tallado en la roca junto al mar. Según la tradición, aquí enseñaba Homero.",
+   "tip": "Bastan diez minutos. Combínala con los molinos y las iglesias de la guerra de cohetes.",
+   "name": "Daskalopetra (Piedra de Homero)"
+  },
+  "citrus": {
+   "region": "Kambos, a 5 min de casa",
+   "blurb": "Finca restaurada de Kambos que cuenta el comercio de los cítricos de la isla, con café en el jardín y dulces caseros.",
+   "tip": "Está a cinco minutos de nuestra puerta: sirve de primera o última parada cualquier día.",
+   "name": "Museo de los Cítricos, Kambos",
+   "url": "https://chioshotel.gr/es/chios/kampos-chios/"
+  },
+  "volissos-castle": {
+   "region": "Noroeste, sobre Volissos",
+   "blurb": "Ruinas de un castillo bizantino sobre Volissos, con amplias vistas de la costa oeste.",
+   "tip": "Sube a pie desde la plaza del pueblo al final de la tarde.",
+   "name": "Castillo de Volissos"
+  },
+  "markella-monastery": {
+   "region": "Costa noroeste, cerca de Volissos",
+   "blurb": "El monasterio junto al mar de la patrona de la isla. El 22 de julio acoge la mayor fiesta de Quíos.",
+   "tip": "Báñate en la playa de abajo y come en el café-restaurante de al lado.",
+   "name": "Monasterio de Agia Markella"
+  },
+  "agios-minas": {
+   "region": "Cerca de Neochori, a 10 min de casa",
+   "blurb": "Monasterio en una colina con vistas a Kambos y al mar, y memorial de las víctimas de la masacre de 1822.",
+   "tip": "Tranquilo y cerca de casa. Mejor por la mañana.",
+   "name": "Monasterio de Agios Minas"
+  },
+  "moundon": {
+   "region": "Colinas del noroeste, cerca de Diefcha",
+   "blurb": "Monasterio histórico y apartado en las colinas del noroeste, conocido por sus antiguas pinturas murales.",
+   "tip": "Apertura irregular. Pregunta en los pueblos cercanos antes de subir.",
+   "name": "Monasterio de Moundon"
+  },
+  "agioi-pateres": {
+   "region": "Sobre Nea Moni",
+   "blurb": "Pequeño monasterio sobre Nea Moni, donde vivieron los tres ermitaños que la fundaron.",
+   "tip": "Un sendero lo une con Nea Moni: una bonita caminata corta.",
+   "url": "https://chioshotel.gr/es/senderismo-en-quios/"
+  },
+  "rocket-war": {
+   "region": "Vrontados",
+   "blurb": "Las iglesias de Panagia Erythiani y Agios Markos, que cada noche de Sábado Santo se lanzan miles de cohetes caseros.",
+   "tip": "Fuera de Pascua es una parada corta. En Pascua, reserva pronto y míralo desde un lugar seguro.",
+   "name": "Iglesias de la guerra de cohetes",
+   "url": "https://chioshotel.gr/es/guerra-de-cohetes-quios/"
+  },
+  "emporios-acropolis": {
+   "region": "Sur, sobre Emporios",
+   "blurb": "Restos de un asentamiento antiguo y de un templo de Atenea en la colina de Emporios, con vistas a Mavra Volia.",
+   "tip": "Subida corta desde Emporios. En verano ve temprano, no hay sombra.",
+   "name": "Emporios antigua"
+  },
+  "fana-apollo": {
+   "region": "Suroeste, bahía de Kato Fana",
+   "blurb": "Restos de un importante santuario antiguo de Apolo, cerca de la tranquila bahía de Kato Fana.",
+   "tip": "Combínalo con un baño en Kato Fana.",
+   "name": "Santuario de Apolo, Fana"
+  },
+  "rimokastro": {
+   "region": "Colinas del noreste",
+   "blurb": "Ruinas de un fuerte medieval en lo alto de una colina, para quien busca sitios tranquilos fuera de lo habitual.",
+   "tip": "El último tramo de carretera está mal. Revisa el camino antes de ir."
+  },
+  "kalamoti": {
+   "region": "Sur, pueblos del mastiha",
+   "blurb": "Pueblo medieval fortificado del mastiha, con calles de piedra y arcos, más tranquilo que Pyrgi y Mesta.",
+   "tip": "La playa de Komi está a cinco minutos para un baño después.",
+   "url": "https://chioshotel.gr/es/pueblos-del-mastiha-quios/"
+  },
+  "agio-gala": {
+   "region": "Extremo noroeste",
+   "blurb": "Cueva en el extremo noroeste, con una iglesia construida en la entrada y hallazgos del Neolítico.",
+   "tip": "El trayecto es largo. Haz un día por el noroeste con Agiasmata y Volissos.",
+   "name": "Cueva de Agio Galas"
+  },
+  "agiasmata": {
+   "region": "Costa noroeste",
+   "blurb": "Aguas termales junto al mar, en la costa noroeste, con un pequeño edificio de baños.",
+   "tip": "Comprueba la temporada de apertura antes de ir. Suele abrir en verano.",
+   "name": "Termas de Agiasmata",
+   "url": "https://chioshotel.gr/es/banos-termales-de-quios/"
+  },
+  "br-44-bar": {
+   "type": "Coctelería en el paseo marítimo"
+  },
+  "br-kubrick": {
+   "type": "Bar"
+  },
+  "br-plan-b": {
+   "type": "Café-bar en el paseo marítimo, abierto hasta tarde"
+  },
+  "br-rodi": {
+   "type": "Bar"
+  },
+  "br-meli-the-blackbee": {
+   "type": "Bar"
+  },
+  "br-kouroumpelo": {
+   "type": "Bar y restaurante"
+  },
+  "br-piperoriza": {
+   "type": "Café-bar"
+  },
+  "br-luminar-lounge-cafe-bar": {
+   "type": "Lounge bar"
+  },
+  "br-pura-vida": {
+   "type": "Café-bar en el puerto"
+  },
+  "br-bourtzi": {
+   "type": "Café-bar en el puerto, todo el día"
+  },
+  "br-aeriko-cafe-bar": {
+   "type": "Café-bar"
+  },
+  "br-la-notte": {
+   "type": "Café-bar"
+  },
+  "br-panselinos-roof-bar-cafe": {
+   "type": "Bar en la azotea"
+  },
+  "br-kokkinos-vrachos": {
+   "type": "Bar junto al mar"
+  },
+  "br-el-verano-beach-bar": {
+   "type": "Chiringuito"
+  },
+  "br-iasmos-cafe-bar": {
+   "type": "Café-bar"
+  },
+  "br-tipi-sea-side-bar": {
+   "type": "Chiringuito"
+  },
+  "br-saint-fire": {
+   "type": "Chiringuito"
+  },
+  "br-yucca-into-the-sand": {
+   "type": "Chiringuito"
+  },
+  "br-viri-carpe-diem-beach-bar": {
+   "type": "Chiringuito"
+  },
+  "br-makuti-beach-bar": {
+   "type": "Chiringuito y restaurante"
+  },
+  "br-veranda-by-oz": {
+   "type": "Bar"
+  },
+  "br-oz-bay": {
+   "type": "Chiringuito y restaurante"
+  }
+ },
+ "areas": {
+  "Agia Fotia": "Agia Fotia",
+  "Agia Markella": "Agia Markella",
+  "Agios Isidoros": "Agios Isidoros",
+  "Anavatos": "Anavatos",
+  "Armolia": "Armolia",
+  "Avgonyma": "Avgonyma",
+  "Chios Town": "Ciudad de Quíos",
+  "Emporios": "Emporios",
+  "Kallimasia": "Kallimasia",
+  "Kardamyla": "Kardamyla",
+  "Karfas": "Karfas",
+  "Kataraktis": "Kataraktis",
+  "Komi": "Komi",
+  "Lagada": "Lagada",
+  "Limnia": "Limnia",
+  "Lithi": "Lithi",
+  "Makelos": "Makelos",
+  "Megas Limnionas": "Megas Limnionas",
+  "Mesta": "Mesta",
+  "Olympoi": "Olympoi",
+  "Pantoukios": "Pantoukios",
+  "Viri": "Viri",
+  "Volissos": "Volissos",
+  "Volissos coast": "Costa de Volissos",
+  "Vrontados": "Vrontados"
+ },
+ "chips": {
+  "Abandoned village": "Pueblo abandonado",
+  "Ancient": "Antiguo",
+  "Ancient Chios": "Quíos antigua",
+  "Black pebbles": "Guijarros negros",
+  "Byzantine": "Bizantino",
+  "Café": "Café",
+  "Castle": "Castillo",
+  "Cave": "Cueva",
+  "Crafts": "Artesanía",
+  "Deep water": "Agua profunda",
+  "Drinks": "Copas",
+  "Easter": "Pascua",
+  "Emerald water": "Agua esmeralda",
+  "Family": "Familias",
+  "Fortress village": "Pueblo fortaleza",
+  "Free": "Gratis",
+  "Harbour": "Puerto",
+  "Hiking": "Senderismo",
+  "History": "Historia",
+  "Icons": "Iconos",
+  "Kampos": "Kambos",
+  "Kids like it": "Gusta a los niños",
+  "Lively": "Animada",
+  "Mastic": "Mastiha",
+  "Mastic village": "Pueblo del mastiha",
+  "Medieval": "Medieval",
+  "Medieval village": "Pueblo medieval",
+  "Monastery": "Monasterio",
+  "Natural": "Natural",
+  "Off the beaten path": "Fuera de ruta",
+  "Open views": "Vistas abiertas",
+  "Organized": "Organizada",
+  "Painted houses": "Casas pintadas",
+  "Pebbles": "Guijarros",
+  "Photo stop": "Parada para fotos",
+  "Pottery": "Cerámica",
+  "Quiet": "Tranquilo",
+  "Rare books": "Libros raros",
+  "Sand": "Arena",
+  "Sand & pebbles": "Arena y guijarros",
+  "Sea": "Mar",
+  "Seafaring": "Navegación",
+  "Seaside": "Junto al mar",
+  "Shade": "Sombra",
+  "Shallow": "Poco profunda",
+  "Sheltered": "Resguardada",
+  "Ships": "Barcos",
+  "Small": "Pequeño",
+  "Snorkel": "Snorkel",
+  "Springs": "Manantiales",
+  "Stone alleys": "Calles de piedra",
+  "Sunset": "Atardecer",
+  "Tavernas": "Tabernas",
+  "Thermal springs": "Aguas termales",
+  "Tradition": "Tradición",
+  "Turquoise": "Turquesa",
+  "UNESCO": "UNESCO",
+  "View": "Vistas",
+  "Views": "Vistas",
+  "Village life": "Vida de pueblo",
+  "Walk": "Paseo",
+  "Walking trail": "Sendero",
+  "White pebbles": "Guijarros blancos"
+ },
+ "duration": {
+  "min": " min",
+  "h1": " h",
+  "h": " h",
+  "sep": " ",
+  "after": " min"
+ },
+ "map": {
+  "place": "Kambos, Quíos",
+  "tree": "El lentisco, árbol del mastiha y símbolo del sur de Quíos",
+  "treeCap": "Árbol del mastiha",
+  "show": "Mostrar lugares",
+  "f": [
+   "Playas",
+   "Pueblos",
+   "Tabernas",
+   "Museos",
+   "Qué ver",
+   "Copas",
+   "Arena",
+   "Tumbonas",
+   "Con comida",
+   "Tranquilas",
+   "Snorkel",
+   "Familias",
+   "Hasta 30 min",
+   "Mar en calma"
+  ],
+  "k": [
+   "Playa",
+   "Pueblo",
+   "Taberna",
+   "Museo",
+   "Qué ver",
+   "Copas"
+  ],
+  "s": [
+   "En calma",
+   "Algo de oleaje",
+   "Oleaje"
+  ],
+  "st": [
+   "Mar en calma",
+   "Algo de oleaje",
+   "Oleaje"
+  ],
+  "seaDay": "Día de la previsión del mar",
+  "seaFor": "Mar previsto",
+  "mapAria": "Mapa de Quíos",
+  "mapAria2": "Isla de Quíos con playas, pueblos y lugares que ver",
+  "hint": "Tiempos en coche desde Voulamandis House",
+  "myDay": "Mi día perfecto",
+  "daySub": "Tus lugares, en el mejor orden de ruta.",
+  "lab": [
+   "MAR EGEO",
+   "TURQUÍA",
+   "KAMBOS",
+   "PUEBLOS DEL MASTIHA",
+   "Ciudad de Quíos"
+  ],
+  "faces": [
+   "al norte",
+   "al noreste",
+   "al este",
+   "al sureste",
+   "al sur",
+   "al suroeste",
+   "al oeste",
+   "al noroeste"
+  ],
+  "seaH": "Mar y viento, horas de playa 10:00–18:00 · orientada {f}",
+  "wave": "Olas",
+  "wind": "Viento",
+  "close": "Cerrar",
+  "musT": "Museos en la ciudad de Quíos",
+  "musM": "Cuatro lugares a pocos minutos a pie entre sí · <b>{m} min</b> en coche desde casa (Google Maps)",
+  "inDay": "En mi día",
+  "add": "Añadir",
+  "addDay": "Añadir a mi día",
+  "musTip": "Nuestro consejo: aparca una vez cerca del puerto y ve a pie de uno a otro. Comprueba antes los días de apertura, muchos cierran los lunes o en invierno.",
+  "drinksIn": "Tomar algo: {a}",
+  "drink1": "Un sitio que nos gusta para tomar algo",
+  "drinkN": "Sitios que nos gustan para tomar algo",
+  "good": "con buenas reseñas en Google",
+  "reviews": "reseñas",
+  "byCar": "en coche",
+  "min": "min",
+  "drinkTip": "Las copas van al final del día. Valoraciones de Google Maps, diciembre de 2026. Los chiringuitos solo abren en verano. Si bebes, no conduzcas: vuelve a Kambos en taxi.",
+  "tavIn": "Tabernas: {a}",
+  "tav1": "Un sitio elegido por nosotros",
+  "tavN": "Sitios elegidos por nosotros",
+  "gReviews": "reseñas de Google",
+  "tavTip": "Valoraciones de Google Maps, diciembre de 2026. En invierno llama antes: algunas solo abren los fines de semana.",
+  "chios": "Quíos",
+  "photo": "Foto",
+  "km": "km",
+  "fromUs": "desde casa",
+  "tip": "Consejo local",
+  "guides": [
+   "Guía del pueblo",
+   "Guía del museo",
+   "Nuestra guía",
+   "Guía de la playa"
+  ],
+  "match1": "lugar coincide",
+  "matchN": "lugares coinciden",
+  "clearF": "Quitar filtros",
+  "noMatch": "Ningún lugar cumple todo.",
+  "remF": "Quita un filtro",
+  "empty": "Tu día está vacío. Elige un lugar en el mapa y pulsa <b>Añadir a mi día</b>, o empieza con uno de nuestros días favoritos:",
+  "pre": [
+   [
+    "Día tranquilo cerca de casa",
+    "Karfas y luego Agia Fotia para cenar"
+   ],
+   [
+    "La costa sur",
+    "Komi, Mavra Volia y Vroulidia"
+   ],
+   [
+    "Oeste salvaje y pescado",
+    "Elinta y luego comida en Lithi"
+   ],
+   [
+    "Pueblos medievales y bahías turquesa",
+    "Avlonia y Agia Dynami, cerca de Mesta y Olympoi"
+   ],
+   [
+    "Pueblo pintado y guijarros negros",
+    "Armolia, Pyrgi y luego baño en Mavra Volia"
+   ],
+   [
+    "Oeste medieval y atardecer",
+    "Anavatos, Lithi y luego cena en Avgonyma"
+   ],
+   [
+    "El norte verde",
+    "Nagos y luego pescado en Stou Gerou, en Lagada"
+   ],
+   [
+    "Mar y buena comida cerca de casa",
+    "Karfas y luego comida en To Bachari"
+   ],
+   [
+    "Día del mastiha",
+    "Museo del Mastiha, Pyrgi, Olympoi y baño en Mavra Volia"
+   ],
+   [
+    "Nea Moni y los pueblos medievales",
+    "Nea Moni, Anavatos y luego comida en To Asteri, en Avgonyma"
+   ],
+   [
+    "Atardecer en Vrontados",
+    "Daskalopetra, los molinos y luego The Mills"
+   ],
+   [
+    "Día de lluvia en la ciudad",
+    "Museos Arqueológico y Bizantino, comida en Vradipus"
+   ]
+  ],
+  "leave": "Salida de Voulamandis House después del desayuno",
+  "home": "De vuelta en Kambos",
+  "drive": "en coche",
+  "acts": {
+   "drinks": "copas",
+   "eat": "comida",
+   "walk": "paseo",
+   "visit": "visita",
+   "swim": "baño"
+  },
+  "lunch": "come aquí",
+  "remove": "Quitar",
+  "rough": "Oleaje ({d}): {p}. Prueba otro día o elige una playa con el filtro “Mar en calma”.",
+  "lot": "Es mucho para un día. Recomendamos dos o tres paradas, para tener tiempo de bañarte, pasear y comer bien.",
+  "far": "Más de tres horas en coche. ¿Y si dejas los sitios lejanos para otro día?",
+  "leaveAt": "Salida a las",
+  "stop1": "parada",
+  "stopN": "paradas",
+  "driving": "en coche",
+  "round": "en total",
+  "openG": "Abrir la ruta en Google Maps",
+  "clear": "Vaciar",
+  "mailH": "Enviar mi día a mi correo",
+  "mailP": "Recibes un solo correo con tus paradas, horarios y un botón que abre toda la ruta en Google Maps en tu móvil.",
+  "mailA": "Tu correo",
+  "send": "Enviar",
+  "mailOk": "Enviadme este plan del día. Lo enviamos una vez y usamos tu correo solo para eso.",
+  "mailNews": "También quiero recibir novedades y ofertas de Voulamandis House (opcional, baja cuando quieras).",
+  "note": "Los tiempos y distancias son de Google Maps (tráfico habitual, comprobado el 19 dic 2026); ≈ indica un trayecto sumado de dos rutas de Google. Los tiempos de baño, paseo y comida son nuestra sugerencia. Valoraciones de tabernas de Google Maps (dic 2026). Previsión del mar de nuestras páginas de playas, actualizada {u}; datos de olas y viento Open-Meteo.com (CC BY 4.0). Es una estimación, no una garantía de seguridad: valora siempre el mar en el lugar.",
+  "openDay": "Abrir mi día en Google Maps",
+  "morning": "Ruta de la mañana (paradas {a}–{b})",
+  "afternoon": "Ruta de la tarde (paradas {a}–{b})",
+  "sending": "Enviando…",
+  "sent": "Enviado. Mira tu bandeja de entrada (y el spam, por si acaso).",
+  "many": "Demasiados correos desde aquí. Inténtalo más tarde.",
+  "fail": "No hemos podido enviarlo. Inténtalo de nuevo."
+ },
+ "sea": {
+  "intl": "es-ES",
+  "m": "m",
+  "upTo": "hasta",
+  "gusts": "rachas",
+  "kmh": "km/h",
+  "bft": "Bft",
+  "time": "hora de Quíos",
+  "dir": {
+   "N": "N",
+   "NE": "NE",
+   "E": "E",
+   "SE": "SE",
+   "S": "S",
+   "SW": "SO",
+   "W": "O",
+   "NW": "NO"
+  }
+ },
+ "mail": {
+  "place": "Voulamandis House · Kambos, Quíos",
+  "title": "Tu día perfecto en Quíos",
+  "intro": "Este es el día que has planeado en nuestro mapa. Salida a las <b>{start}</b> · {n} {stops} · {drive} en coche · {km} km en total.",
+  "phone": "En el móvil, el botón abre Google Maps con todas tus paradas, con salida y llegada en nuestra puerta de Kambos.",
+  "map": "mapa",
+  "sea": [
+   "El mar cambia de un día a otro. La mañana de la excursión, mira las olas y el viento en nuestras ",
+   "páginas de playas",
+   "."
+  ],
+  "taxi": " Si sales a tomar algo, vuelve a Kambos en taxi.",
+  "notStaying": "¿Todavía no te alojas con nosotros?",
+  "pitch": "Habitaciones y apartamentos en una casa señorial familiar, entre los huertos de cítricos de Kambos, a 3 km del aeropuerto.",
+  "book": "Reserva directa en chioshotel.gr",
+  "why": "Recibes este correo porque pediste tu plan del día en chioshotel.gr. Lo enviamos una sola vez.",
+  "textLeave": "Salida de Voulamandis House a las {t}",
+  "textHome": "De vuelta en Kambos a las {t}",
+  "kinds": {
+   "beach": "Playa",
+   "village": "Pueblo",
+   "taverna": "Taberna",
+   "museum": "Museo",
+   "sight": "Qué ver",
+   "bar": "Copas"
+  },
+  "acts": {
+   "drinks": "copas",
+   "eat": "comida",
+   "walk": "paseo",
+   "visit": "visita",
+   "swim": "baño"
+  },
+  "openDay": "Abrir mi día en Google Maps",
+  "morning": "Ruta de la mañana (paradas {a}–{b})",
+  "afternoon": "Ruta de la tarde (paradas {a}–{b})",
+  "drive": "en coche",
+  "stop1": "parada",
+  "stopN": "paradas",
+  "leave": "Salida de Voulamandis House después del desayuno",
+  "home": "De vuelta en Kambos",
+  "seaUrl": "https://chioshotel.gr/es/playas-chios/",
+  "bookUrl": "https://chioshotel.gr/es/",
+  "km": "km"
+ },
+ "page": {
+  "seo": {
+   "title": "Mapa de Quíos (Chios) {{seasonYear}}: tu ruta con consejos locales",
+   "description": "Organiza tu excursión por Quíos (Chios) con consejos de quienes viven aquí: los mejores lugares, dónde comer y dónde bañarte, en un mapa con ruta lista.",
+   "headingHtml": "<h1>Mapa de Quíos: <span>organiza tu excursión</span></h1>",
+   "introHtml": "<p>Vivimos aquí, y estos son los lugares que recomendamos a nuestros huéspedes: las mejores playas, los pueblos, las tabernas y los lugares que ver en Quíos (Chios), con nuestros consejos. Elige los que te gusten y los ponemos en el mejor orden, saliendo de nuestra puerta en Kambos.</p>"
+  },
+  "breadcrumbs": [
+   {
+    "name": "Isla de Quíos",
+    "path": "/es/chios-en-grecia/"
+   },
+   {
+    "name": "Mapa de Quíos",
+    "path": "/es/mapa-quios/"
+   }
+  ],
+  "imageAlt": "Mapa interactivo de Quíos con playas, pueblos y lugares que ver",
+  "photoAlt": "Playa de Karfas, Quíos",
+  "listName": "Lugares en el mapa de Quíos",
+  "lists": [
+   {
+    "id": "map-villages",
+    "kind": "village",
+    "title": "Mapa de Quíos: dónde están los pueblos",
+    "intro": "Los pueblos medievales del mastiha están cerca unos de otros, en el sur: en un día ves dos o tres. Anavatos y Avgonyma están en el centro y Volissos en el noroeste.",
+    "hub": {
+     "label": "Todos los pueblos de Quíos",
+     "href": "/es/pueblos-chios/"
+    },
+    "related": [
+     {
+      "label": "Pueblos del mastiha",
+      "href": "/es/pueblos-del-mastiha-quios/"
+     },
+     {
+      "label": "Pueblos medievales",
+      "href": "/es/pueblos-medievales-quios/"
+     },
+     {
+      "label": "Pueblos costeros",
+      "href": "/es/pueblos-costeros-quios/"
+     }
+    ]
+   },
+   {
+    "id": "map-sights",
+    "kind": "sight",
+    "title": "Lugares que ver y monasterios en el mapa",
+    "intro": "Castillos, cuevas, monasterios y lugares antiguos, desde cinco minutos de camino hasta el extremo noroeste.",
+    "hub": {
+     "label": "Actividades en Quíos",
+     "href": "/es/actividades-en-quios/"
+    },
+    "related": [
+     {
+      "label": "Senderismo en Quíos",
+      "href": "/es/senderismo-en-quios/"
+     },
+     {
+      "label": "Baños termales",
+      "href": "/es/banos-termales-de-quios/"
+     },
+     {
+      "label": "La guerra de cohetes de Pascua",
+      "href": "/es/guerra-de-cohetes-quios/"
+     },
+     {
+      "label": "Sabores de Quíos",
+      "href": "/es/sabores-de-quios/"
+     }
+    ]
+   },
+   {
+    "id": "map-beaches",
+    "kind": "beach",
+    "title": "Dónde están las playas en el mapa",
+    "intro": "Las playas de arena como Karfas están en el este, cerca de Kambos. El sur tiene guijarros negros y pequeñas calas turquesa; la costa oeste es más salvaje y mira al atardecer.",
+    "hub": {
+     "label": "Playas de Quíos: la guía completa",
+     "href": "/es/playas-chios/"
+    },
+    "related": [
+     {
+      "label": "Playas cerca de Voulamandis House",
+      "href": "/es/playas-cerca-voulamandis-house/"
+     },
+     {
+      "label": "Playas de arena",
+      "href": "/es/playas-de-arena-quios/"
+     },
+     {
+      "label": "Playas para niños",
+      "href": "/es/playas-de-quios-para-ninos/"
+     },
+     {
+      "label": "Playas organizadas",
+      "href": "/es/playas-organizadas-quios/"
+     },
+     {
+      "label": "Playas tranquilas",
+      "href": "/es/playas-tranquilas-quios/"
+     },
+     {
+      "label": "Playas resguardadas",
+      "href": "/es/playas-resguardadas-quios/"
+     }
+    ]
+   },
+   {
+    "id": "map-museums",
+    "kind": "museum",
+    "title": "Los museos en el mapa",
+    "intro": "Cuatro de los seis museos están a un corto paseo entre sí, en la ciudad de Quíos.",
+    "hub": {
+     "label": "Todos los museos de Quíos",
+     "href": "/es/museos-chios/"
+    },
+    "related": [
+     {
+      "label": "Kambos y sus huertos de cítricos",
+      "href": "/es/chios/kampos-chios/"
+     },
+     {
+      "label": "Guía de la isla de Quíos",
+      "href": "/es/chios-en-grecia/"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "¿Dónde está la isla de Quíos en el mapa?",
+    "answer": "Quíos (Chios) es una isla griega del noreste del Egeo, frente a la costa turca, cerca de Çeşme. La ciudad de Quíos, con el puerto, está en el centro de la costa este, y Kambos justo al sur."
+   },
+   {
+    "question": "¿Qué ver en Quíos en un día?",
+    "answer": "En el sur se combinan fácilmente Armolia, Pyrgi, Olympoi y Mesta. En el centro encajan Nea Moni, Anavatos y Avgonyma. Añádelos a tu día y el mapa los pone en el orden correcto."
+   },
+   {
+    "question": "¿A qué distancia de Kambos están Pyrgi y Mesta?",
+    "answer": "En coche desde Voulamandis House, Pyrgi está a unos 27 minutos y Mesta a unos 39."
+   },
+   {
+    "question": "¿Cómo se calculan los tiempos en coche?",
+    "answer": "Son los tiempos de Google Maps desde Voulamandis House en Kambos, sin paradas. Desde la ciudad de Quíos o el puerto varían un poco."
+   }
+  ],
+  "ui": {
+   "roomsTitle": "Alójate donde empieza tu día",
+   "roomsBefore": "Todos los tiempos en coche salen de Voulamandis House, nuestra finca de cítricos en",
+   "kampos": {
+    "label": "Kambos",
+    "href": "/es/chios/kampos-chios/"
+   },
+   "roomsAfter": ". La playa de Karfas está a 7 minutos en coche y la ciudad de Quíos a un cuarto de hora más o menos.",
+   "allRooms": {
+    "label": "Comparar todas las habitaciones y apartamentos",
+    "href": "/es/habitaciones-en-chios/"
+   },
+   "rates": {
+    "label": "Ver precios y disponibilidad",
+    "href": "/es/los-mejores-precios-de-hotel-en-la-isla-chios/"
+   },
+   "distance": "{min} min en coche, {km} km",
+   "tip": "Consejo local:",
+   "faqTitle": "Mapa de Quíos: preguntas frecuentes"
+  }
+ }
+}

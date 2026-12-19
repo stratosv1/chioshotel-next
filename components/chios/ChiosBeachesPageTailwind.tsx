@@ -1,4 +1,4 @@
-import { chiosMapIsPublic, chiosMapPaths } from "@/content/chios-map/launch";
+import { chiosMapBeachLinkLabels, chiosMapIsPublic, chiosMapPaths } from "@/content/chios-map/launch";
 import Image from "next/image";
 import type { ChiosBeachesPageData } from "@/content/chios-beaches";
 import { ChiosCollectionImageGallery } from "@/components/chios/ChiosCollectionImageGallery";
@@ -71,7 +71,6 @@ const beachCategoryGuideCopy = {
       { label: "Sandy beaches", href: "/chios-sandy-beaches/", icon: "🏖️" },
       { label: "Quiet beaches", href: "/chios-quiet-beaches/", icon: "🧘" },
       { label: "Near Voulamandis House", href: "/beaches-near-voulamandis-house/", icon: "📍" },
-      ...(chiosMapIsPublic ? [{ label: "Chios beaches map", href: chiosMapPaths.en, icon: "🗺️" }] : []),
     ],
   },
   el: {
@@ -85,7 +84,6 @@ const beachCategoryGuideCopy = {
       { label: "Παραλίες με άμμο", href: "/el/paralies-me-ammo-xios/", icon: "🏖️" },
       { label: "Ήσυχες παραλίες", href: "/el/isixes-paralies-xios/", icon: "🧘" },
       { label: "Κοντινές στο Voulamandis", href: "/el/kontines-paralies-voulamandis-house/", icon: "📍" },
-      ...(chiosMapIsPublic ? [{ label: "Χάρτης Χίου: φτιάξε τη μέρα σου", href: chiosMapPaths.el, icon: "🗺️" }] : []),
     ],
   },
   fr: {
@@ -251,6 +249,9 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
   const language = getBeachesPageLanguage(data);
   const copy = beachesPageUiCopy[language];
   const categoryGuide = beachCategoryGuideCopy[language];
+  const categoryLinks = chiosMapIsPublic
+    ? [...categoryGuide.items, { label: chiosMapBeachLinkLabels[language], href: chiosMapPaths[language], icon: "🗺️" }]
+    : categoryGuide.items;
   const heroImageAlt =
     data.beaches.find((beach) => beach.image === data.hero.image)?.imageAlt ??
     data.hero.title;
@@ -345,7 +346,7 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
           </h2>
           <p className="mt-2 max-w-[720px] text-sm leading-6 text-slate-600 md:text-base">{categoryGuide.text}</p>
           <nav aria-label={categoryGuide.title} className="mt-5 grid grid-cols-2 gap-2 md:grid-cols-3 md:gap-3">
-            {categoryGuide.items.map((item) => (
+            {categoryLinks.map((item) => (
               <a
                 className="flex min-h-14 items-center gap-2 rounded-2xl bg-teal-50 px-2.5 py-2 text-xs min-[380px]:text-[13px] font-bold leading-tight text-[#102b2d] ring-1 ring-teal-900/10 transition hover:bg-teal-100 md:px-5 md:text-base"
                 href={item.href}

@@ -1,5 +1,11 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import de from "@/content/chios-map/i18n/de.json";
+import es from "@/content/chios-map/i18n/es.json";
+import fr from "@/content/chios-map/i18n/fr.json";
+import it from "@/content/chios-map/i18n/it.json";
+import tr from "@/content/chios-map/i18n/tr.json";
+import { chiosMapPaths, type ChiosMapLocale } from "@/content/chios-map/launch";
 import elText from "@/content/chios-map/places-el.json";
 import places from "@/content/chios-map/places-mail.json";
 
@@ -7,7 +13,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * "Send my day to my email" for the Chios map (/chios/chios-map/ and /el/xartis-xios/).
+ * "Send my day to my email" for the Chios map (all languages).
  * The email is built only from our own place data: the visitor sends place ids and times,
  * never free text or HTML, so this cannot be used to mail arbitrary content.
  */
@@ -22,8 +28,37 @@ const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 const ACTS = new Set(["swim", "walk", "visit", "eat", "drinks"]);
 const HOUSE_Q = "Voulamandis House, Chios";
 
-type Lang = "en" | "el";
-const NAMES_EL = elText.places as Record<string, { name?: string }>;
+type Lang = ChiosMapLocale;
+type Names = Record<string, { name?: string }>;
+const NAMES: Partial<Record<Lang, Names>> = {
+  el: elText.places as Names,
+  fr: fr.places as Names,
+  de: de.places as Names,
+  it: it.places as Names,
+  es: es.places as Names,
+  tr: tr.places as Names,
+};
+
+/** Email text of the languages kept in content/chios-map/i18n/<lang>.json. */
+function textFrom({ mail: m, duration: d }: typeof fr) {
+  const fill = (text: string, values: Record<string, string | number>) =>
+    text.replace(/\{(\w+)\}/g, (match, key) => String(values[key] ?? match));
+
+  return {
+    ...m,
+    kinds: m.kinds as Record<string, string>,
+    acts: m.acts as Record<string, string>,
+    dur: (min: number) =>
+      min < 60 ? `${min}${d.min}` : `${Math.floor(min / 60)}${min < 120 ? d.h1 : d.h}${min % 60 ? `${d.sep}${min % 60}${d.after}` : ""}`,
+    num: (n: string) => n.replace(".", ","),
+    morning: (to: number) => fill(m.morning, { a: 1, b: to }),
+    afternoon: (from: number, to: number) => fill(m.afternoon, { a: from, b: to }),
+    intro: (start: string, n: number, drive: string, km: number) =>
+      fill(m.intro, { start, n, stops: n === 1 ? m.stop1 : m.stopN, drive, km }),
+    textLeave: (start: string) => fill(m.textLeave, { t: start }),
+    textHome: (time: string) => fill(m.textHome, { t: time }),
+  };
+}
 
 /** Every sentence of the email, per language. */
 const TEXT = {
@@ -86,6 +121,11 @@ const TEXT = {
     textLeave: (start: string) => `Αναχώρηση από το Voulamandis House στις ${start}`,
     textHome: (time: string) => `Πίσω στον Κάμπο στις ${time}`,
   },
+  fr: textFrom(fr),
+  de: textFrom(de),
+  it: textFrom(it),
+  es: textFrom(es),
+  tr: textFrom(tr),
 };
 
 type RateLimitEntry = { count: number; resetAt: number };
@@ -156,7 +196,7 @@ function placeLink(p: Place) {
 
 function buildEmail(site: string, start: string, back: number, drive: number, km: number, stops: Stop[], lang: Lang) {
   const t = TEXT[lang];
-  const nameOf = (p: Place) => (lang === "el" && NAMES_EL[p.id]?.name) || p.name;
+  const nameOf = (p: Place) => NAMES[lang]?.[p.id]?.name || p.name;
   const F = "font-family:Helvetica,Arial,sans-serif";
   const S = "font-family:Georgia,'Times New Roman',serif";
   const btn = (label: string, url: string, bg: string) =>
@@ -248,7 +288,7 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "server" }, { status: 500 });
   }
 
-  const lang: Lang = body.lang === "el" ? "el" : "en";
+  const lang: Lang = typeof body.lang === "string" && Object.hasOwn(chiosMapPaths, body.lang) ? (body.lang as Lang) : "en";
   const site = new URL(request.url).origin;
   const { html, text } = buildEmail(site, start, int(body.back, 0, 3000), int(body.drive, 0, 3000), num(body.km, 2000), stops, lang);
 

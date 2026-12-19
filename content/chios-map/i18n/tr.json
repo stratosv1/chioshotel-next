@@ -1,0 +1,885 @@
+{
+ "places": {
+  "karfas": {
+   "region": "Kambos’un hemen yanında",
+   "blurb": "Sığ ve ılık suyu, plaj barları ve yemek seçenekleriyle uzun bir kumsal. Kapımızdan denize girmenin en kolay yolu.",
+   "tip": "Temmuz ve ağustosta hafta sonları kalabalık olur. Sakin bir deniz için erken saatte ya da hafta içi gidin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/karfas-plaji/"
+  },
+  "agia-fotia": {
+   "region": "Doğu kıyısı",
+   "blurb": "Çakıllı sahilde berrak ve serin su; denizin hemen kıyısında kafeler, tavernalar, küçük bir market ve Türkiye kıyılarına bakan manzara.",
+   "tip": "Adanın gençleri burayı çok sever. Sabahtan geceye kadar iyi yemek ve hareket bulursunuz.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/agia-fotia-plaji/"
+  },
+  "komi": {
+   "region": "Güneydoğu",
+   "blurb": "Sığ suyu, şezlongları ve deniz bisikletleriyle geniş, altın rengi bir kumsal; sahil boyunca balık tavernaları ve kafe-barlar.",
+   "tip": "Taze balık ve yerel mezeler için plajın arkasındaki yaya yolunda yürüyün.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/komi-plaji/"
+  },
+  "mavra-volia": {
+   "region": "Emporios, güney",
+   "blurb": "Yabani kayalıkların altında siyah volkanik çakıllı üç koy; derin, koyu ve serin su. Sakız Adası’nın en etkileyici plajı.",
+   "tip": "Yolda Mastik Müzesi’nde mola verin, yemeği Emporios limanındaki balık tavernalarında yiyin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/mavra-volia-plaji/"
+  },
+  "vroulidia": {
+   "region": "En güney uç",
+   "blurb": "Adanın güney ucunda, açık deniz manzaralı, turkuaz sulu küçük bir koy.",
+   "tip": "Güney kıyısında dolu dolu bir gün için Mavra Volia ve Komi ile birleştirin. Yanınıza su alın.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/vroulidia-plaji/"
+  },
+  "kato-fana": {
+   "region": "Güneybatı",
+   "blurb": "Tarihi Fana bölgesinin yakınında, geniş ufuklu, sakin ve yerel havasını koruyan açık bir plaj.",
+   "tip": "Hiçbir hizmet yok: su, gölgelik ve rahat bir gün için gereken her şeyi yanınıza alın.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/kato-fana-plaji/"
+  },
+  "agia-dynami": {
+   "region": "Olympoi yakınında",
+   "blurb": "Zümrüt rengi suyu, ince kumu ve küçük çakılları, birkaç gölgelik ağacı ve küçük beyaz şapeliyle rüya gibi bir koy.",
+   "tip": "Çok popüler oldu ve koy küçük. Gölgede yer bulmak için erken gidin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/agia-dynami-plaji/"
+  },
+  "salagona": {
+   "region": "Güneybatı",
+   "blurb": "İri kum ve ince çakıl üzerinde turkuaz sulu, sapa ve sessiz bir koy.",
+   "tip": "Şnorkel için çok iyi. Genellikle düzenli değildir; şemsiye, su ve atıştırmalık alın.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/salagona-plaji/"
+  },
+  "avlonia": {
+   "region": "Mesta yakınında",
+   "blurb": "Sakin ve berrak suyu, küçük çakılları ve iki yanında mağaracıklı kayalarıyla korunaklı bir koy.",
+   "tip": "Sezonda şezlonglu bir kantin açılır. Günü Mesta’da akşamüstü yürüyüşüyle bitirin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/avlonia-plaji/"
+  },
+  "lithi": {
+   "region": "Batı kıyısı",
+   "blurb": "Sığ, kumlu ve düzenli plajı, suyun kıyısındaki balık tavernalarıyla doğal bir liman.",
+   "tip": "Hafta içi daha sakindir. Yol üzerindeki Anavatos ve Avgonyma ile birleştirin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/lithi-plaji/"
+  },
+  "elinta": {
+   "region": "Batı kıyısı",
+   "blurb": "Beyaz çakılları, serin mavi-yeşil suyu ve çam kaplı dağlarıyla geniş ve kapalı bir koy.",
+   "tip": "Yakında yemek ya da hizmet yok, yolun son kısmı toprak. Su ve yiyecek getirin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/elinta-plaji/"
+  },
+  "lefkathia": {
+   "region": "Volissos, kuzeybatı",
+   "blurb": "Limnia limanının yanında, kristal suyu, şezlongları ve gölge veren büyük ılgın ağaçlarıyla hilal biçimli bir koy.",
+   "tip": "Geç saate kadar kalın: batıya bakar ve adanın en güzel gün batımlarından birini sunar.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/lefkathia-plaji/"
+  },
+  "nagos": {
+   "region": "Kardamyla, kuzey",
+   "blurb": "Kaynak sularının ve yaşlı çınarların denizle buluştuğu renkli çakıllar. En sıcak günlerde bile serin.",
+   "tip": "Hafta içi en sakin zamanıdır. Kuzeydoğu kıyısı boyunca yol da çok güzeldir.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/nagos-plaji/"
+  },
+  "pyrgi": {
+   "region": "Mastik köyleri, güney",
+   "blurb": "Boyalı köy: siyah-beyaz geometrik xysta desenleriyle kaplı cepheler ve dar Orta Çağ sokakları.",
+   "tip": "Yavaş yürüyün ve başınızı kaldırıp cephelere bakın. En güzeli yumuşak öğleden sonra ışığında.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/pyrgi-koyu/"
+  },
+  "mesta": {
+   "region": "Mastik köyleri, güneybatı",
+   "blurb": "Kale gibi inşa edilmiş, çok iyi korunmuş bir Orta Çağ köyü; bitişik taş evler, kemerler ve labirent gibi sokaklar.",
+   "tip": "Meydanda durup kalmayın: kemerlerin altında dolaşın, köyün asıl yüzü orada.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/mesta-koyu/"
+  },
+  "olympoi": {
+   "region": "Mastik köyleri, güney",
+   "blurb": "Dış evleri bir zamanlar surlarını oluşturan tahkimli bir mastik köyü; Olympoi Mağarası’na yakın.",
+   "tip": "Yürümeyi seviyorsanız, sakız ve zeytin ağaçlarının arasından Mesta’ya giden kolay patikayı seçin.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/olympoi-koyu/"
+  },
+  "armolia": {
+   "region": "Güneye giden yolda",
+   "blurb": "Çömlekçi köyü: mastik köylerine giden yolda atölyeler, seramikler ve taş evler.",
+   "tip": "Pyrgi, Mesta ya da Mavra Volia’dan önce yerel seramik almak için iyi bir mola.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/armolia-koyu/"
+  },
+  "vessa": {
+   "region": "Orta güney",
+   "blurb": "Kule gibi evleri ve ağır akan yerel hayatıyla huzurlu bir Orta Çağ mastik köyü.",
+   "tip": "Lithi plajı ve deniz kıyısında uzun bir öğle yemeğiyle çok iyi gider.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/vessa-koyu/"
+  },
+  "anavatos": {
+   "region": "Adanın ortası",
+   "blurb": "İki boğazın arasında 450 metrelik bir kayanın üzerinde terk edilmiş bir Orta Çağ köyü; “Ege’nin Mystras’ı”.",
+   "tip": "Sabah ya da akşamüstü gidin. Yokuş dik, gölge az: sağlam ayakkabı ve su şart.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/anavatos-koyu/"
+  },
+  "avgonyma": {
+   "region": "Adanın ortası",
+   "blurb": "Taş döşeli bir meydanın çevresinde küp biçimli taş evleriyle bir dağ köyü; Psara’ya doğru gün batımı manzarası.",
+   "tip": "Akşamüstü gelin, sokaklarda dolaşın, gün batımı ve yemek için kalın. Yaz hafta sonlarında masa ayırtın.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/avgonyma-koyu/"
+  },
+  "volissos": {
+   "region": "Kuzeybatı, Amani",
+   "blurb": "Eski yokuşlu sokakların ve zeytinliklerin üzerinde bir Bizans kalesiyle kuzeybatının ana köyü.",
+   "tip": "Tam bir gün ayırın: kale, yemek, Agia Markella ve Lefkathia’da deniz.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/volissos-koyu/"
+  },
+  "lagada": {
+   "region": "Kuzeydoğu kıyısı",
+   "blurb": "Küçük bir vadide, minik limanı, su kıyısındaki balık tavernaları ve Oinousses manzarasıyla bir sahil köyü.",
+   "tip": "Öğle ya da erken akşam yemeği için limana gelin: uzo ya da tsipouro eşliğinde deniz ürünleri.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-koyleri/lagada-koyu/"
+  },
+  "mastic-museum": {
+   "region": "Pyrgi yakınında, güney",
+   "blurb": "Adanın en özgün ürünü olan sakızın tarihini, yetiştirilmesini ve kültürünü anlatan, mutlaka görülmesi gereken bir müze.",
+   "tip": "Mastik köylerini gezmeden önce uğrayın. Güneyin neden bu kadar özel olduğunu daha iyi anlarsınız.",
+   "name": "Sakız Mastik Müzesi",
+   "short": "Ağaçtan bugüne sakızın hikâyesi.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-muzeleri/sakiz-mastik-muzesi/"
+  },
+  "kallimasia-museum": {
+   "region": "Kallimasia, güneydoğu",
+   "blurb": "Geleneksel eşyalar, aletler, giysiler ve yerel hafıza üzerinden adanın köylerindeki gündelik hayat.",
+   "tip": "Adayı yalnızca anıtlarıyla değil, gerçek gündelik hayatıyla tanımak isteyenler için.",
+   "name": "Kallimasia Folklor Müzesi",
+   "short": "Köy hayatı, aletler, gelenekler ve hatıralar.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-muzeleri/kallimasia-folklor-muzesi/"
+  },
+  "archaeological-museum": {
+   "region": "Sakız merkez",
+   "blurb": "Antik Sakız’ı anlamak için temel müze; eserleri adayı Ege ve Doğu Akdeniz tarihine bağlar.",
+   "tip": "Merkezde bir kültür gününe ekleyin; Bizans Müzesi, Korais Kütüphanesi ve Denizcilik Müzesi ile iyi gider.",
+   "name": "Arkeoloji Müzesi",
+   "short": "Antik eserler ve adanın ilk çağları.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-muzeleri/arkeoloji-muzesi-sakiz/"
+  },
+  "byzantine-museum": {
+   "region": "Sakız merkez, eski Mecidiye Camii",
+   "blurb": "Bizans ve sonrası sanat, dini miras ve adanın tarihsel katmanları; hepsi merkezde.",
+   "tip": "Arkeoloji Müzesi ve Korais Kütüphanesi ile birleştirip bir günde adanın farklı dönemlerini görün.",
+   "name": "Bizans Müzesi",
+   "short": "İkonalar, dini sanat ve Bizans mirası.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-muzeleri/bizans-muzesi-sakiz/"
+  },
+  "koraes-library": {
+   "region": "Sakız merkez",
+   "blurb": "Nadir kitapları, el yazmaları, arşivleri ve Adamantios Korais’in mirasıyla önemli bir kültür kurumu.",
+   "tip": "Merkezde daha sakin bir kültür günü için, özellikle tarihi seviyorsanız.",
+   "name": "Korais Kütüphanesi",
+   "short": "Nadir kitaplar, el yazmaları ve Yunan kültürü.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-muzeleri/korais-kutuphanesi-sakiz/"
+  },
+  "maritime-museum": {
+   "region": "Sakız merkez",
+   "blurb": "Adanın denizcilik tarihi: gemi yapımı, seyrüsefer ve Sakız’ın denizle uzun ilişkisi.",
+   "tip": "Denizin ada ailelerinin kimliğinde ve ekonomisinde neden bu kadar merkezde olduğunu anlamak için seçin.",
+   "name": "Denizcilik Müzesi",
+   "short": "Denizcilik, gemi maketleri ve deniz mirası.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-muzeleri/denizcilik-muzesi-sakiz/"
+  },
+  "nea-moni": {
+   "region": "Adanın ortası, Karyes yakınında",
+   "blurb": "Çam kaplı tepelerde 11. yüzyıldan bir manastır; altın mozaikleriyle ünlü bir UNESCO Dünya Mirası.",
+   "tip": "Sabah gidin, omuzlarınızı ve dizlerinizi örtün. Anavatos ve Avgonyma ile iyi gider.",
+   "name": "Nea Moni Manastırı"
+  },
+  "chios-castle": {
+   "region": "Sakız merkez, limanın yanında",
+   "blurb": "Merkezdeki Bizans ve Ceneviz kalesi. Surların içinde dar sokakları, eski evleri ve restore edilmiş Osmanlı hamamıyla hâlâ yaşayan bir mahalle var.",
+   "tip": "Limanın yanındaki Porta Maggiora’dan girin ve sokaklarda akşamüstü dolaşın.",
+   "name": "Sakız Kalesi"
+  },
+  "windmills": {
+   "region": "Vrontados, bizden 15 dk kuzeyde",
+   "blurb": "Vrontados’ta denizin kıyısındaki kayalarda restore edilmiş yel değirmenleri: adanın klasik fotoğrafı.",
+   "tip": "En güzeli gün batımında. Ardından bir kadeh için The Mills uzo evi hemen orada.",
+   "name": "Vrontados Yel Değirmenleri"
+  },
+  "olympi-cave": {
+   "region": "Güneybatı, Olympoi yakınında",
+   "blurb": "Etkileyici sarkıt ve dikitleriyle, rehber eşliğinde gezilen bir mağara.",
+   "tip": "Ziyaretler belirli saatlerde rehberle yapılır. Özellikle sezon dışında önce açık günlere bakın.",
+   "name": "Olympoi Mağarası"
+  },
+  "daskalopetra": {
+   "region": "Vrontados, deniz kıyısında",
+   "blurb": "Deniz kıyısında kayaya oyulmuş antik Kibele tapınağı. Yerel geleneğe göre Homeros öğrencilerine burada ders verirdi.",
+   "tip": "On dakika yeter. Yakındaki yel değirmenleri ve roket savaşı kiliseleriyle birleştirin.",
+   "name": "Daskalopetra (Homeros’un Taşı)"
+  },
+  "citrus": {
+   "region": "Kambos, bizden 5 dk",
+   "blurb": "Adanın narenciye ticaretinin hikâyesini anlatan restore edilmiş bir Kambos konağı; bahçe kafesi ve ev yapımı tatlılar.",
+   "tip": "Kapımıza beş dakika; her günün ilk ya da son durağı olabilir.",
+   "name": "Narenciye Müzesi, Kambos",
+   "url": "https://chioshotel.gr/tr/chios/kampos-chios/"
+  },
+  "volissos-castle": {
+   "region": "Kuzeybatı, Volissos’un üstünde",
+   "blurb": "Volissos köyünün üzerinde, batı kıyısına bakan Bizans kalesi kalıntıları.",
+   "tip": "Akşamüstü köy meydanından yürüyerek çıkın.",
+   "name": "Volissos Kalesi"
+  },
+  "markella-monastery": {
+   "region": "Kuzeybatı kıyısı, Volissos yakınında",
+   "blurb": "Adanın koruyucu azizesinin deniz kıyısındaki manastırı. 22 Temmuz’da Sakız’ın en büyük panayırı burada yapılır.",
+   "tip": "Aşağıdaki plajda denize girin, yanındaki kafe-restoranda yemek yiyin.",
+   "name": "Agia Markella Manastırı"
+  },
+  "agios-minas": {
+   "region": "Neochori yakınında, bizden 10 dk",
+   "blurb": "Kambos’a ve denize bakan tepede bir manastır ve 1822 katliamının kurbanları için bir anıt.",
+   "tip": "Sessiz ve bize yakın. En iyisi sabah.",
+   "name": "Agios Minas Manastırı"
+  },
+  "moundon": {
+   "region": "Kuzeybatı tepeleri, Diefcha yakınında",
+   "blurb": "Kuzeybatı tepelerinde, eski duvar resimleriyle bilinen ıssız ve tarihi bir manastır.",
+   "tip": "Açılış saatleri düzensiz. Çıkmadan önce yakındaki köylerde sorun.",
+   "name": "Moundon Manastırı"
+  },
+  "agioi-pateres": {
+   "region": "Nea Moni’nin üstünde",
+   "blurb": "Nea Moni’nin üzerinde, onu kuran üç keşişin yaşadığı küçük bir manastır.",
+   "tip": "Bir patika onu Nea Moni’ye bağlar; güzel ve kısa bir yürüyüş.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-yuruyus-rotalari/"
+  },
+  "rocket-war": {
+   "region": "Vrontados",
+   "blurb": "Panagia Erythiani ve Agios Markos kiliseleri, her Paskalya cumartesi gecesi birbirine binlerce el yapımı roket atar.",
+   "tip": "Paskalya dışında kısa bir mola. Paskalya’da erken rezervasyon yapın ve güvenli bir yerden izleyin.",
+   "name": "Roket savaşı kiliseleri",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-roket-savasi/"
+  },
+  "emporios-acropolis": {
+   "region": "Güney, Emporios’un üstünde",
+   "blurb": "Emporios’un üzerindeki tepede antik yerleşim ve Athena tapınağı kalıntıları; Mavra Volia manzarası.",
+   "tip": "Emporios’tan kısa bir tırmanış. Yazın erken gidin, gölge yok.",
+   "name": "Antik Emporios"
+  },
+  "fana-apollo": {
+   "region": "Güneybatı, Kato Fana koyu",
+   "blurb": "Sakin Kato Fana koyunun yakınında, önemli bir antik Apollon tapınağının kalıntıları.",
+   "tip": "Kato Fana plajında denizle birleştirin.",
+   "name": "Fana Apollon Tapınağı"
+  },
+  "rimokastro": {
+   "region": "Kuzeydoğu tepeleri",
+   "blurb": "Bir tepenin üzerinde Orta Çağ kalesi kalıntıları; alışılmış rotaların dışında sessiz yerleri sevenler için.",
+   "tip": "Yolun son kısmı bozuk. Gitmeden önce yolu kontrol edin."
+  },
+  "kalamoti": {
+   "region": "Güney, mastik köyleri",
+   "blurb": "Taş sokakları ve kemerleriyle tahkimli bir Orta Çağ mastik köyü; Pyrgi ve Mesta’dan daha sakin.",
+   "tip": "Sonrasında deniz için Komi plajı beş dakika.",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-mastik-koyleri/"
+  },
+  "agio-gala": {
+   "region": "En kuzeybatı",
+   "blurb": "Girişine kilise inşa edilmiş, Neolitik döneme ait buluntuların çıktığı uzak kuzeybatıda bir mağara.",
+   "tip": "Yol uzun. Agiasmata ve Volissos ile bir kuzeybatı günü yapın.",
+   "name": "Agio Galas Mağarası"
+  },
+  "agiasmata": {
+   "region": "Kuzeybatı kıyısı",
+   "blurb": "Kuzeybatı kıyısında deniz kenarında, küçük bir kaplıca binası olan termal kaynaklar.",
+   "tip": "Gitmeden önce açık olduğu dönemi kontrol edin. Genellikle yazın açılır.",
+   "name": "Agiasmata termal kaynakları",
+   "url": "https://chioshotel.gr/tr/sakiz-adasi-termal-kaplicalari/"
+  },
+  "br-44-bar": {
+   "type": "Sahilde kokteyl bar"
+  },
+  "br-kubrick": {
+   "type": "Bar"
+  },
+  "br-plan-b": {
+   "type": "Sahilde kafe-bar, geç saate kadar"
+  },
+  "br-rodi": {
+   "type": "Bar"
+  },
+  "br-meli-the-blackbee": {
+   "type": "Bar"
+  },
+  "br-kouroumpelo": {
+   "type": "Bar ve restoran"
+  },
+  "br-piperoriza": {
+   "type": "Kafe-bar"
+  },
+  "br-luminar-lounge-cafe-bar": {
+   "type": "Lounge bar"
+  },
+  "br-pura-vida": {
+   "type": "Limanda kafe-bar"
+  },
+  "br-bourtzi": {
+   "type": "Limanda gün boyu kafe-bar"
+  },
+  "br-aeriko-cafe-bar": {
+   "type": "Kafe-bar"
+  },
+  "br-la-notte": {
+   "type": "Kafe-bar"
+  },
+  "br-panselinos-roof-bar-cafe": {
+   "type": "Çatı barı"
+  },
+  "br-kokkinos-vrachos": {
+   "type": "Deniz kıyısında bar"
+  },
+  "br-el-verano-beach-bar": {
+   "type": "Plaj barı"
+  },
+  "br-iasmos-cafe-bar": {
+   "type": "Kafe-bar"
+  },
+  "br-tipi-sea-side-bar": {
+   "type": "Plaj barı"
+  },
+  "br-saint-fire": {
+   "type": "Plaj barı"
+  },
+  "br-yucca-into-the-sand": {
+   "type": "Plaj barı"
+  },
+  "br-viri-carpe-diem-beach-bar": {
+   "type": "Plaj barı"
+  },
+  "br-makuti-beach-bar": {
+   "type": "Plaj barı ve restoran"
+  },
+  "br-veranda-by-oz": {
+   "type": "Bar"
+  },
+  "br-oz-bay": {
+   "type": "Plaj barı ve restoran"
+  }
+ },
+ "areas": {
+  "Agia Fotia": "Agia Fotia",
+  "Agia Markella": "Agia Markella",
+  "Agios Isidoros": "Agios Isidoros",
+  "Anavatos": "Anavatos",
+  "Armolia": "Armolia",
+  "Avgonyma": "Avgonyma",
+  "Chios Town": "Sakız merkez",
+  "Emporios": "Emporios",
+  "Kallimasia": "Kallimasia",
+  "Kardamyla": "Kardamyla",
+  "Karfas": "Karfas",
+  "Kataraktis": "Kataraktis",
+  "Komi": "Komi",
+  "Lagada": "Lagada",
+  "Limnia": "Limnia",
+  "Lithi": "Lithi",
+  "Makelos": "Makelos",
+  "Megas Limnionas": "Megas Limnionas",
+  "Mesta": "Mesta",
+  "Olympoi": "Olympoi",
+  "Pantoukios": "Pantoukios",
+  "Viri": "Viri",
+  "Volissos": "Volissos",
+  "Volissos coast": "Volissos kıyısı",
+  "Vrontados": "Vrontados"
+ },
+ "chips": {
+  "Abandoned village": "Terk edilmiş köy",
+  "Ancient": "Antik",
+  "Ancient Chios": "Antik Sakız",
+  "Black pebbles": "Siyah çakıl",
+  "Byzantine": "Bizans",
+  "Café": "Kafe",
+  "Castle": "Kale",
+  "Cave": "Mağara",
+  "Crafts": "El sanatları",
+  "Deep water": "Derin su",
+  "Drinks": "İçki",
+  "Easter": "Paskalya",
+  "Emerald water": "Zümrüt su",
+  "Family": "Aileler",
+  "Fortress village": "Kale köy",
+  "Free": "Ücretsiz",
+  "Harbour": "Liman",
+  "Hiking": "Yürüyüş",
+  "History": "Tarih",
+  "Icons": "İkonalar",
+  "Kampos": "Kambos",
+  "Kids like it": "Çocuklar sever",
+  "Lively": "Hareketli",
+  "Mastic": "Sakız",
+  "Mastic village": "Mastik köyü",
+  "Medieval": "Orta Çağ",
+  "Medieval village": "Orta Çağ köyü",
+  "Monastery": "Manastır",
+  "Natural": "Doğal",
+  "Off the beaten path": "Sapa",
+  "Open views": "Açık manzara",
+  "Organized": "Düzenli",
+  "Painted houses": "Boyalı evler",
+  "Pebbles": "Çakıl",
+  "Photo stop": "Fotoğraf molası",
+  "Pottery": "Çömlek",
+  "Quiet": "Sakin",
+  "Rare books": "Nadir kitaplar",
+  "Sand": "Kum",
+  "Sand & pebbles": "Kum ve çakıl",
+  "Sea": "Deniz",
+  "Seafaring": "Denizcilik",
+  "Seaside": "Deniz kıyısı",
+  "Shade": "Gölge",
+  "Shallow": "Sığ su",
+  "Sheltered": "Korunaklı",
+  "Ships": "Gemiler",
+  "Small": "Küçük",
+  "Snorkel": "Şnorkel",
+  "Springs": "Kaynaklar",
+  "Stone alleys": "Taş sokaklar",
+  "Sunset": "Gün batımı",
+  "Tavernas": "Tavernalar",
+  "Thermal springs": "Termal kaynaklar",
+  "Tradition": "Gelenek",
+  "Turquoise": "Turkuaz su",
+  "UNESCO": "UNESCO",
+  "View": "Manzara",
+  "Views": "Manzara",
+  "Village life": "Köy hayatı",
+  "Walk": "Yürüyüş",
+  "Walking trail": "Patika",
+  "White pebbles": "Beyaz çakıl"
+ },
+ "duration": {
+  "min": " dk",
+  "h1": " sa",
+  "h": " sa",
+  "sep": " ",
+  "after": " dk"
+ },
+ "map": {
+  "place": "Kambos, Sakız Adası",
+  "tree": "Güney Sakız’ın simgesi sakız ağacı",
+  "treeCap": "Sakız ağacı",
+  "show": "Şu yerleri göster",
+  "f": [
+   "Plajlar",
+   "Köyler",
+   "Tavernalar",
+   "Müzeler",
+   "Görülecekler",
+   "İçki",
+   "Kumlu",
+   "Şezlong",
+   "Yemekli",
+   "Sakin",
+   "Şnorkel",
+   "Aileler",
+   "30 dk altı",
+   "Sakin deniz"
+  ],
+  "k": [
+   "Plaj",
+   "Köy",
+   "Taverna",
+   "Müze",
+   "Görülecek yer",
+   "İçki"
+  ],
+  "s": [
+   "Sakin",
+   "Hafif dalga",
+   "Dalgalı"
+  ],
+  "st": [
+   "Sakin deniz",
+   "Hafif dalga",
+   "Dalgalı"
+  ],
+  "seaDay": "Deniz tahmini günü",
+  "seaFor": "Deniz tahmini:",
+  "mapAria": "Sakız Adası haritası",
+  "mapAria2": "Plajları, köyleri ve görülecek yerleriyle Sakız Adası",
+  "hint": "Süreler Voulamandis House çıkışlıdır",
+  "myDay": "Güzel günüm",
+  "daySub": "Seçtiğiniz yerler, en iyi sürüş sırasıyla.",
+  "lab": [
+   "EGE DENİZİ",
+   "TÜRKİYE",
+   "KAMBOS",
+   "MASTİK KÖYLERİ",
+   "Sakız"
+  ],
+  "faces": [
+   "kuzeye",
+   "kuzeydoğuya",
+   "doğuya",
+   "güneydoğuya",
+   "güneye",
+   "güneybatıya",
+   "batıya",
+   "kuzeybatıya"
+  ],
+  "seaH": "Deniz ve rüzgâr, plaj saatleri 10:00–18:00 · {f} bakar",
+  "wave": "Dalga",
+  "wind": "Rüzgâr",
+  "close": "Kapat",
+  "musT": "Sakız merkezdeki müzeler",
+  "musM": "Birbirine birkaç dakika yürüme mesafesinde dört yer · bizden arabayla <b>{m} dk</b> (Google Maps)",
+  "inDay": "Günümde",
+  "add": "Ekle",
+  "addDay": "Günüme ekle",
+  "musTip": "Tavsiyemiz: arabayı liman yakınında bir kez park edip aralarında yürüyün. Gitmeden önce açık günlere bakın; çoğu pazartesi ya da kışın kapalıdır.",
+  "drinksIn": "{a}: içki",
+  "drink1": "İçki için sevdiğimiz bir yer",
+  "drinkN": "İçki için sevdiğimiz yerler",
+  "good": "Google yorumları iyi",
+  "reviews": "yorum",
+  "byCar": "arabayla",
+  "min": "dk",
+  "drinkTip": "İçkiyi günün sonuna koyuyoruz. Puanlar Google Maps’ten, Aralık 2026. Plaj barları yalnızca yazın açıktır. Lütfen içkili araç kullanmayın: Kambos’a taksiyle dönün.",
+  "tavIn": "{a}: tavernalar",
+  "tav1": "Seçtiğimiz bir yer",
+  "tavN": "Seçtiğimiz yerler",
+  "gReviews": "Google yorumu",
+  "tavTip": "Puanlar Google Maps’ten, Aralık 2026. Kışın önce arayın: bazıları yalnızca hafta sonu açıktır.",
+  "chios": "Sakız Adası",
+  "photo": "Fotoğraf",
+  "km": "km",
+  "fromUs": "bizden",
+  "tip": "Yerel tavsiye",
+  "guides": [
+   "Köy rehberi",
+   "Müze rehberi",
+   "Rehberimiz",
+   "Plaj rehberi"
+  ],
+  "match1": "yer uyuyor",
+  "matchN": "yer uyuyor",
+  "clearF": "Filtreleri temizle",
+  "noMatch": "Hepsine uyan yer yok.",
+  "remF": "Bir filtreyi kaldırın",
+  "empty": "Gününüz boş. Haritada bir yer seçip <b>Günüme ekle</b> düğmesine basın ya da sevdiğimiz günlerden biriyle başlayın:",
+  "pre": [
+   [
+    "Eve yakın sakin bir gün",
+    "Karfas, ardından Agia Fotia’da akşam yemeği"
+   ],
+   [
+    "Güney kıyısı",
+    "Komi, Mavra Volia ve Vroulidia"
+   ],
+   [
+    "Vahşi batı ve balık",
+    "Elinta, ardından Lithi’de öğle yemeği"
+   ],
+   [
+    "Orta Çağ köyleri ve turkuaz koylar",
+    "Mesta ve Olympoi yakınında Avlonia ve Agia Dynami"
+   ],
+   [
+    "Boyalı köy ve siyah çakıllar",
+    "Armolia, Pyrgi, ardından Mavra Volia’da deniz"
+   ],
+   [
+    "Orta Çağ batısı ve gün batımı",
+    "Anavatos, Lithi, ardından Avgonyma’da akşam yemeği"
+   ],
+   [
+    "Yeşil kuzey",
+    "Nagos, ardından Lagada’da Stou Gerou’da balık"
+   ],
+   [
+    "Eve yakın deniz ve yemek",
+    "Karfas, ardından To Bachari’de öğle yemeği"
+   ],
+   [
+    "Sakız günü",
+    "Mastik Müzesi, Pyrgi, Olympoi ve Mavra Volia’da deniz"
+   ],
+   [
+    "Nea Moni ve Orta Çağ köyleri",
+    "Nea Moni, Anavatos, ardından Avgonyma’da To Asteri’de yemek"
+   ],
+   [
+    "Vrontados’ta gün batımı",
+    "Daskalopetra, yel değirmenleri, ardından The Mills"
+   ],
+   [
+    "Merkezde yağmurlu bir gün",
+    "Arkeoloji ve Bizans müzeleri, Vradipus’ta öğle yemeği"
+   ]
+  ],
+  "leave": "Kahvaltıdan sonra Voulamandis House’tan çıkış",
+  "home": "Kambos’a dönüş",
+  "drive": "yol",
+  "acts": {
+   "drinks": "içki",
+   "eat": "yemek",
+   "walk": "gezinti",
+   "visit": "ziyaret",
+   "swim": "deniz"
+  },
+  "lunch": "öğle yemeği burada",
+  "remove": "Kaldır",
+  "rough": "Dalgalı görünüyor ({d}): {p}. Başka bir gün deneyin ya da “Sakin deniz” filtresiyle bir plaj seçin.",
+  "lot": "Bir gün için çok fazla. Yüzmeye, gezmeye ve iyi yemeye vakit kalsın diye iki ya da üç durak öneririz.",
+  "far": "Arabada üç saatten fazla. Uzak olanları başka güne bırakmaya ne dersiniz?",
+  "leaveAt": "Çıkış saati",
+  "stop1": "durak",
+  "stopN": "durak",
+  "driving": "yolda",
+  "round": "toplam",
+  "openG": "Rotayı Google Maps’te aç",
+  "clear": "Temizle",
+  "mailH": "Günümü e-postama gönder",
+  "mailP": "Duraklarınızı, saatleri ve tüm rotayı telefonunuzda Google Maps’te açan bir düğmeyi içeren tek bir e-posta alırsınız.",
+  "mailA": "E-posta adresiniz",
+  "send": "Gönder",
+  "mailOk": "Bu gün planını bana e-postayla gönderin. Bir kez göndeririz ve adresinizi yalnızca bunun için kullanırız.",
+  "mailNews": "Voulamandis House haber ve tekliflerini de göndermeyi kabul ediyorum (isteğe bağlı, istediğiniz zaman çıkabilirsiniz).",
+  "note": "Süreler ve mesafeler Google Maps’ten alınmıştır (olağan trafik, 19 Aralık 2026’da kontrol edildi); ≈ iki Google rotasının toplamını gösterir. Deniz, gezinti ve yemek süreleri bizim önerimizdir. Taverna puanları Google Maps’ten (Aralık 2026). Deniz tahmini plaj sayfalarımızdan, güncelleme {u}; dalga ve rüzgâr verisi Open-Meteo.com (CC BY 4.0). Bu bir tahmindir, güvenlik garantisi değildir: denizi her zaman yerinde değerlendirin.",
+  "openDay": "Günümü Google Maps’te aç",
+  "morning": "Sabah rotası (durak {a}–{b})",
+  "afternoon": "Öğleden sonra rotası (durak {a}–{b})",
+  "sending": "Gönderiliyor…",
+  "sent": "Gönderildi. Gelen kutunuza (ve her ihtimale karşı spam klasörüne) bakın.",
+  "many": "Buradan çok fazla e-posta gönderildi. Lütfen daha sonra tekrar deneyin.",
+  "fail": "Üzgünüz, gönderemedik. Lütfen tekrar deneyin."
+ },
+ "sea": {
+  "intl": "tr-TR",
+  "m": "m",
+  "upTo": "en fazla",
+  "gusts": "hamle",
+  "kmh": "km/sa",
+  "bft": "Bofor",
+  "time": "Sakız saati",
+  "dir": {
+   "N": "K",
+   "NE": "KD",
+   "E": "D",
+   "SE": "GD",
+   "S": "G",
+   "SW": "GB",
+   "W": "B",
+   "NW": "KB"
+  }
+ },
+ "mail": {
+  "place": "Voulamandis House · Kambos, Sakız Adası",
+  "title": "Sakız Adası’ndaki güzel gününüz",
+  "intro": "Haritamızda planladığınız gün burada. Çıkış <b>{start}</b> · {n} {stops} · {drive} yol · toplam {km} km.",
+  "phone": "Telefonunuzda düğme, Kambos’taki kapımızdan başlayıp orada biten tüm duraklarınızla Google Maps’i açar.",
+  "map": "harita",
+  "sea": [
+   "Deniz günden güne değişir. Gideceğiniz sabah dalga ve rüzgâr tahminine ",
+   "plaj sayfalarımızdan",
+   " bakın."
+  ],
+  "taxi": " İçki içecekseniz lütfen Kambos’a taksiyle dönün.",
+  "notStaying": "Henüz bizde kalmıyor musunuz?",
+  "pitch": "Kambos’un narenciye bahçelerinde, aile işletmesi bir konakta odalar ve daireler; havalimanına 3 km.",
+  "book": "chioshotel.gr’de doğrudan rezervasyon",
+  "why": "Bu e-postayı chioshotel.gr’de gün planınızı istediğiniz için aldınız. Bir kez gönderdik.",
+  "textLeave": "Voulamandis House’tan çıkış: {t}",
+  "textHome": "Kambos’a dönüş: {t}",
+  "kinds": {
+   "beach": "Plaj",
+   "village": "Köy",
+   "taverna": "Taverna",
+   "museum": "Müze",
+   "sight": "Görülecek yer",
+   "bar": "İçki"
+  },
+  "acts": {
+   "drinks": "içki",
+   "eat": "yemek",
+   "walk": "gezinti",
+   "visit": "ziyaret",
+   "swim": "deniz"
+  },
+  "openDay": "Günümü Google Maps’te aç",
+  "morning": "Sabah rotası (durak {a}–{b})",
+  "afternoon": "Öğleden sonra rotası (durak {a}–{b})",
+  "drive": "yol",
+  "stop1": "durak",
+  "stopN": "durak",
+  "leave": "Kahvaltıdan sonra Voulamandis House’tan çıkış",
+  "home": "Kambos’a dönüş",
+  "seaUrl": "https://chioshotel.gr/tr/sakiz-adasi-plajlari/",
+  "bookUrl": "https://chioshotel.gr/tr/",
+  "km": "km"
+ },
+ "page": {
+  "seo": {
+   "title": "Sakız Adası Haritası {{seasonYear}}: Yerel Tavsiyelerle Gezi Planı",
+   "description": "Sakız Adası gezinizi yerel halkın tavsiyeleriyle planlayın: nereyi görmeli, nerede yemeli, nerede denize girmeli; hepsi tek haritada, hazır rotayla.",
+   "headingHtml": "<h1>Sakız Adası haritası: <span>günlük gezinizi planlayın</span></h1>",
+   "introHtml": "<p>Biz burada yaşıyoruz ve bunlar kendi misafirlerimize önerdiğimiz yerler: Sakız Adası’nın en iyi plajları, köyleri, tavernaları ve görülecek yerleri, yerel tavsiyelerimizle. Beğendiklerinizi seçin; Kambos’taki kapımızdan başlayarak en iyi sürüş sırasına koyalım.</p>"
+  },
+  "breadcrumbs": [
+   {
+    "name": "Sakız Adası",
+    "path": "/tr/sakiz-adasi/"
+   },
+   {
+    "name": "Sakız Adası haritası",
+    "path": "/tr/sakiz-adasi-haritasi/"
+   }
+  ],
+  "imageAlt": "Plajlar, köyler ve görülecek yerlerle etkileşimli Sakız Adası haritası",
+  "photoAlt": "Karfas plajı, Sakız Adası",
+  "listName": "Sakız Adası haritasındaki yerler",
+  "lists": [
+   {
+    "id": "map-sights",
+    "kind": "sight",
+    "title": "Haritada görülecek yerler ve manastırlar",
+    "intro": "Beş dakika uzaktan en kuzeybatıya kadar kaleler, mağaralar, manastırlar ve antik alanlar.",
+    "hub": {
+     "label": "Sakız Adası aktiviteleri",
+     "href": "/tr/sakiz-adasi-aktiviteleri/"
+    },
+    "related": [
+     {
+      "label": "Yürüyüş rotaları",
+      "href": "/tr/sakiz-adasi-yuruyus-rotalari/"
+     },
+     {
+      "label": "Termal kaplıcalar",
+      "href": "/tr/sakiz-adasi-termal-kaplicalari/"
+     },
+     {
+      "label": "Paskalya roket savaşı",
+      "href": "/tr/sakiz-adasi-roket-savasi/"
+     },
+     {
+      "label": "Yerel lezzetler",
+      "href": "/tr/sakiz-adasi-lezzetleri/"
+     }
+    ]
+   },
+   {
+    "id": "map-beaches",
+    "kind": "beach",
+    "title": "Plajlar haritada nerede?",
+    "intro": "Karfas gibi kumlu plajlar doğuda, Kambos’a yakındır. Güneyde siyah çakıllar ve küçük turkuaz koylar var; batı kıyısı daha yabanidir ve gün batımına bakar.",
+    "hub": {
+     "label": "Sakız Adası plajları rehberi",
+     "href": "/tr/sakiz-adasi-plajlari/"
+    },
+    "related": [
+     {
+      "label": "Voulamandis House’a yakın plajlar",
+      "href": "/tr/voulamandis-house-yakin-plajlar/"
+     },
+     {
+      "label": "Kumlu plajlar",
+      "href": "/tr/sakiz-adasi-kumlu-plajlar/"
+     },
+     {
+      "label": "Çocuklar için plajlar",
+      "href": "/tr/cocuklar-icin-sakiz-adasi-plajlari/"
+     },
+     {
+      "label": "Düzenli plajlar",
+      "href": "/tr/sakiz-adasi-duzenli-plajlar/"
+     },
+     {
+      "label": "Sakin plajlar",
+      "href": "/tr/sakiz-adasi-sakin-plajlar/"
+     },
+     {
+      "label": "Korunaklı plajlar",
+      "href": "/tr/sakiz-adasi-korunakli-plajlar/"
+     }
+    ]
+   },
+   {
+    "id": "map-villages",
+    "kind": "village",
+    "title": "Köyler haritada nerede?",
+    "intro": "Orta Çağ mastik köyleri güneyde birbirine yakındır; bir günde iki üç tanesini görebilirsiniz. Anavatos ve Avgonyma adanın ortasında, Volissos kuzeybatıdadır.",
+    "hub": {
+     "label": "Sakız Adası köyleri rehberi",
+     "href": "/tr/sakiz-adasi-koyleri/"
+    },
+    "related": [
+     {
+      "label": "Mastik köyleri",
+      "href": "/tr/sakiz-adasi-mastik-koyleri/"
+     },
+     {
+      "label": "Orta Çağ köyleri",
+      "href": "/tr/sakiz-adasi-orta-cag-koyleri/"
+     },
+     {
+      "label": "Sahil köyleri",
+      "href": "/tr/sakiz-adasi-sahil-koyleri/"
+     }
+    ]
+   },
+   {
+    "id": "map-museums",
+    "kind": "museum",
+    "title": "Haritadaki müzeler",
+    "intro": "Altı müzenin dördü merkezde, birbirine kısa yürüme mesafesindedir.",
+    "hub": {
+     "label": "Sakız Adası müzeleri",
+     "href": "/tr/sakiz-adasi-muzeleri/"
+    },
+    "related": [
+     {
+      "label": "Kambos ve narenciye bahçeleri",
+      "href": "/tr/chios/kampos-chios/"
+     },
+     {
+      "label": "Sakız Adası gezi rehberi",
+      "href": "/tr/sakiz-adasi/"
+     }
+    ]
+   }
+  ],
+  "faq": [
+   {
+    "question": "Sakız Adası haritada nerede?",
+    "answer": "Sakız Adası (Chios), kuzeydoğu Ege’de, Çeşme’nin tam karşısında bir Yunan adasıdır. Limanın bulunduğu Sakız merkez doğu kıyısının ortasındadır, Kambos da hemen güneyindedir."
+   },
+   {
+    "question": "Sakız Adası’nda günübirlik nereler gezilir?",
+    "answer": "Güneyde Armolia, Pyrgi, Olympoi ve Mesta kolayca birleşir; Mavra Volia plajı da Pyrgi’ye yakındır. Seçtiklerinizi haritada gününüze ekleyin, sırayı biz ayarlayalım."
+   },
+   {
+    "question": "Pyrgi ve Mesta, Kambos’tan ne kadar uzakta?",
+    "answer": "Voulamandis House’tan arabayla Pyrgi yaklaşık 27, Mesta yaklaşık 39 dakikadır."
+   },
+   {
+    "question": "Haritadaki süreler nasıl hesaplanıyor?",
+    "answer": "Kambos’taki Voulamandis House’tan, molasız Google Maps sürüş süreleridir. Merkezden ya da limandan biraz farklı olur."
+   }
+  ],
+  "ui": {
+   "roomsTitle": "Haritadaki gününüzün başladığı yerde kalın",
+   "roomsBefore": "Buradaki tüm süreler, narenciye bahçeleri içindeki evimiz Voulamandis House’tan başlar:",
+   "kampos": {
+    "label": "Kambos",
+    "href": "/tr/chios/kampos-chios/"
+   },
+   "roomsAfter": ". Karfas plajı arabayla 7 dakika, Sakız merkez yaklaşık çeyrek saat.",
+   "allRooms": {
+    "label": "Tüm oda ve daireleri karşılaştırın",
+    "href": "/tr/sakiz-adasi-odalari/"
+   },
+   "rates": {
+    "label": "Fiyat ve müsaitliğe bakın",
+    "href": "/tr/sakiz-adasi-rezervasyon/"
+   },
+   "distance": "arabayla {min} dk, {km} km",
+   "tip": "Yerel tavsiye:",
+   "faqTitle": "Sakız Adası haritası: sık sorulan sorular"
+  }
+ }
+}

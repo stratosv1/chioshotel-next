@@ -1,14 +1,32 @@
 import { RoomCard } from "@/components/rooms/RoomCard";
-import { roomsCategoryEl, roomsCategoryEn } from "@/content/rooms";
+import {
+  roomsCategoryDe,
+  roomsCategoryEl,
+  roomsCategoryEn,
+  roomsCategoryEs,
+  roomsCategoryFr,
+  roomsCategoryIt,
+  roomsCategoryTr,
+} from "@/content/rooms";
 import type { ChiosMapLocale } from "@/content/chios-map/launch";
 import { chiosMapContent } from "@/content/chios-map/seo";
+
+const roomPages = {
+  en: roomsCategoryEn,
+  el: roomsCategoryEl,
+  fr: roomsCategoryFr,
+  de: roomsCategoryDe,
+  it: roomsCategoryIt,
+  es: roomsCategoryEs,
+  tr: roomsCategoryTr,
+} satisfies Record<ChiosMapLocale, unknown>;
 
 const linkClass = "font-bold text-[#9A4A2C] underline underline-offset-4";
 
 /** Server-rendered list of the places on the Chios map, so every guide is a real link. */
 export function ChiosMapGuide({ locale }: { locale: ChiosMapLocale }) {
   const { lists, faq, ui } = chiosMapContent[locale];
-  const rooms = locale === "el" ? roomsCategoryEl : roomsCategoryEn;
+  const rooms = roomPages[locale];
 
   return (
     <div className="bg-[#F1E8D8] px-5 pb-14 pt-4 text-[#33392A]">

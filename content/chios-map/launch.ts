@@ -7,6 +7,22 @@ export const chiosMapIsPublic: boolean = true;
 export const chiosMapPaths = {
   en: "/chios/chios-map/",
   el: "/el/xartis-xios/",
+  fr: "/fr/carte-chios/",
+  de: "/de/chios-karte/",
+  it: "/it/mappa-chios/",
+  es: "/es/mapa-quios/",
+  tr: "/tr/sakiz-adasi-haritasi/",
 } as const;
 
 export type ChiosMapLocale = keyof typeof chiosMapPaths;
+
+/** Label of the link to the map on the beach guide of each language. */
+export const chiosMapBeachLinkLabels: Record<ChiosMapLocale, string> = {
+  en: "Chios map: plan your day",
+  el: "Χάρτης Χίου: φτιάξε τη μέρα σου",
+  fr: "Carte de Chios : votre journée",
+  de: "Chios Karte: Tag planen",
+  it: "Mappa di Chios: la tua giornata",
+  es: "Mapa de Quíos: organiza tu día",
+  tr: "Sakız Adası haritası: gününüzü planlayın",
+};

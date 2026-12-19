@@ -1,7 +1,7 @@
 import "server-only";
 
 import { kamposChiosPaths } from "@/content/kampos-chios-paths";
-import { chiosMapPaths, type ChiosMapLocale } from "@/content/chios-map/launch";
+import { chiosMapPaths } from "@/content/chios-map/launch";
 import { getGroupedLanguagePath } from "@/lib/accommodation-landing-i18n";
 import { languages, normalizePath, type LanguageCode } from "@/lib/languages";
 import {
@@ -53,7 +53,7 @@ function languageHref(pathname: string, language: LanguageCode) {
   }
 
   if ((Object.values(chiosMapPaths) as string[]).includes(normalizedPathname)) {
-    return chiosMapPaths[language as ChiosMapLocale] || pathFor(routeIds.home, language);
+    return chiosMapPaths[language];
   }
 
   const groupedPath = getGroupedLanguagePath(pathname, language);
