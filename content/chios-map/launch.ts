@@ -29,7 +29,7 @@ export const chiosMapBeachLinkLabels: Record<ChiosMapLocale, string> = {
 
 /** Label and short note of the map link in the site menu and footer. */
 export const chiosMapMenuLabels: Record<ChiosMapLocale, { label: string; text: string }> = {
-  en: { label: "Chios map", text: "Plan your day trip" },
+  en: { label: "Chios Map", text: "Plan your day trip" },
   el: { label: "Χάρτης Χίου", text: "Φτιάξτε την εκδρομή σας" },
   fr: { label: "Carte de Chios", text: "Préparez votre excursion" },
   de: { label: "Chios Karte", text: "Tagesausflug planen" },

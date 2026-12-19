@@ -245,6 +245,12 @@ export function VoulamandisHeaderTailwind({ language = "en", pathname = "/", hea
       ? [{ ...(chiosMapMenuLabels[language] || chiosMapMenuLabels.en), href: chiosMapPaths[language] || chiosMapPaths.en }]
       : []),
   ];
+  // The mobile menu lists the map under "Explore", so only the desktop bar adds it here.
+  const desktopLinks: HeaderMenuLink[] = links.flatMap((link) =>
+    chiosMapIsPublic && link.href === headerLinks.nav.chios
+      ? [link, { label: (chiosMapMenuLabels[language] || chiosMapMenuLabels.en).label, href: chiosMapPaths[language] || chiosMapPaths.en }]
+      : [link],
+  );
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const currentPath = normalizePath(pathname);
@@ -320,8 +326,8 @@ export function VoulamandisHeaderTailwind({ language = "en", pathname = "/", hea
           </span>
         </a>
 
-        <nav aria-label={copy.nav} className="hidden max-w-[650px] flex-[1_1_auto] items-center justify-center gap-0.5 rounded-full border border-stone-900/10 bg-white/66 p-1 shadow-sm shadow-stone-900/5 xl:flex">
-          {links.map((link) => (
+        <nav aria-label={copy.nav} className="hidden max-w-[760px] flex-[1_1_auto] items-center justify-center gap-0.5 rounded-full border border-stone-900/10 bg-white/66 p-1 shadow-sm shadow-stone-900/5 xl:flex">
+          {desktopLinks.map((link) => (
             <a key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-2 py-2 text-center text-[13px] font-black text-stone-700 2xl:px-3 2xl:text-[13.5px] transition hover:bg-amber-50 hover:text-amber-900">
               {link.label}
             </a>
