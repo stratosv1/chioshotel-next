@@ -55,6 +55,14 @@ export const chiosMapLists = [
     intro:
       "Sandy beaches such as Karfas are on the east side, close to Kampos. The south has black pebbles and small turquoise coves, and the west coast is wilder and faces the sunset.",
     hub: { label: "All Chios beaches", href: "/chios/chios-beaches/" },
+    related: [
+      { label: "Beaches near Voulamandis House", href: "/beaches-near-voulamandis-house/" },
+      { label: "Sandy beaches", href: "/chios-sandy-beaches/" },
+      { label: "Family beaches", href: "/chios-family-beaches/" },
+      { label: "Organized beaches with sunbeds", href: "/chios-organized-beaches/" },
+      { label: "Quiet beaches", href: "/chios-quiet-beaches/" },
+      { label: "Sheltered beaches for windy days", href: "/chios-sheltered-beaches/" },
+    ],
     items: listOf("beach"),
   },
   {
@@ -63,6 +71,11 @@ export const chiosMapLists = [
     intro:
       "The medieval mastic villages sit close together in the south, so you can see two or three in one day. Anavatos and Avgonyma are in the centre, Volissos in the north west.",
     hub: { label: "All Chios villages", href: "/chios/chios-villages/" },
+    related: [
+      { label: "Mastic villages", href: "/chios-mastic-villages/" },
+      { label: "Medieval villages", href: "/chios-medieval-villages/" },
+      { label: "Seaside villages", href: "/chios-seaside-villages/" },
+    ],
     items: listOf("village"),
   },
   {
@@ -70,6 +83,12 @@ export const chiosMapLists = [
     title: "Sights and monasteries on the map",
     intro: "Castles, caves, monasteries and ancient sites, from five minutes away to the far north west.",
     hub: { label: "Things to do in Chios", href: "/chios-activities/" },
+    related: [
+      { label: "Hiking in Chios", href: "/chios-hiking/" },
+      { label: "Thermal baths", href: "/chios-thermal-baths/" },
+      { label: "The Easter rocket war", href: "/rocket-war-chios/" },
+      { label: "Local food and tastes", href: "/taste-lover-chios/" },
+    ],
     items: listOf("sight"),
   },
   {
@@ -77,6 +96,10 @@ export const chiosMapLists = [
     title: "Chios museums on the map",
     intro: "Four of the six museums are a short walk apart in Chios Town.",
     hub: { label: "All Chios museums", href: "/chios/chios-museums/" },
+    related: [
+      { label: "Kampos and its citrus estates", href: "/chios/kampos-chios/" },
+      { label: "Chios island guide", href: "/chios-island/" },
+    ],
     items: listOf("museum"),
   },
 ];

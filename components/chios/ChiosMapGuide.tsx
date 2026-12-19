@@ -1,10 +1,40 @@
+import { RoomCard } from "@/components/rooms/RoomCard";
+import { roomsCategoryEn } from "@/content/rooms";
 import { chiosMapFaq, chiosMapLists } from "@/content/chios-map/seo";
+
+const linkClass = "font-bold text-[#9A4A2C] underline underline-offset-4";
 
 /** Server-rendered list of the places on the Chios map, so every guide is a real link. */
 export function ChiosMapGuide() {
   return (
     <div className="bg-[#F1E8D8] px-5 pb-14 pt-4 text-[#33392A]">
       <div className="mx-auto max-w-[1720px]">
+        <section id="map-rooms" aria-labelledby="map-rooms-title" className="border-t border-[#DCCDB0] py-8">
+          <h2 id="map-rooms-title" className="text-2xl font-bold leading-tight md:text-3xl">
+            Stay where your day on the map starts
+          </h2>
+          <p className="mt-2 max-w-[75ch] leading-7 text-[#555C40]">
+            Every drive time here starts from Voulamandis House, our citrus estate in{" "}
+            <a className={linkClass} href="/chios/kampos-chios/">
+              Kampos
+            </a>
+            . Karfas beach is 7 minutes away by car and Chios Town about a quarter of an hour.
+          </p>
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+            {roomsCategoryEn.cards.map((card) => (
+              <RoomCard key={card.id} card={card} locale="en" ctaLabel={`${card.ctaLabel}: ${card.title}`} />
+            ))}
+          </div>
+          <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+            <a className={linkClass} href="/chios-rooms/">
+              Compare all rooms and apartments
+            </a>
+            <a className={linkClass} href="/chios-hotels-rates/">
+              Check rates and availability
+            </a>
+          </p>
+        </section>
+
         {chiosMapLists.map((list) => (
           <section key={list.id} id={list.id} aria-labelledby={`${list.id}-title`} className="border-t border-[#DCCDB0] py-8">
             <h2 id={`${list.id}-title`} className="text-2xl font-bold leading-tight md:text-3xl">
@@ -31,11 +61,15 @@ export function ChiosMapGuide() {
                 </li>
               ))}
             </ul>
-            <p className="mt-6">
-              <a className="font-bold text-[#9A4A2C] underline underline-offset-4" href={list.hub.href}>
-                {list.hub.label}
-              </a>
-            </p>
+            <ul className="mt-6 flex list-none flex-wrap gap-x-8 gap-y-3 p-0">
+              {[list.hub, ...list.related].map((link) => (
+                <li key={link.href}>
+                  <a className={linkClass} href={link.href}>
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           </section>
         ))}
 
@@ -51,13 +85,6 @@ export function ChiosMapGuide() {
               </div>
             ))}
           </dl>
-          <p className="mt-8 leading-7">
-            Want to wake up in the middle of this map?{" "}
-            <a className="font-bold text-[#9A4A2C] underline underline-offset-4" href="/chios-rooms/">
-              See our rooms and apartments in Kampos
-            </a>
-            .
-          </p>
         </section>
       </div>
     </div>
