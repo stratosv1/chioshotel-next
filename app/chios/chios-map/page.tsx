@@ -69,10 +69,12 @@ export default async function Page() {
   // JSON inside <script type="application/json">: escape "<" so the data can never close the tag.
   const seaJson = JSON.stringify(sea).replace(/</g, "\\u003c");
 
+  const markup = chiosMapMarkup.replace(/<h1>[\s\S]*?<\/h1>/, chiosMapSeo.headingHtml);
+
   return (
     <>
       <JsonLd data={buildChiosMapSchema()} />
-      <div dangerouslySetInnerHTML={{ __html: chiosMapMarkup }} />
+      <div dangerouslySetInnerHTML={{ __html: markup }} />
       <ChiosMapGuide />
       <script id="chios-map-sea" type="application/json" dangerouslySetInnerHTML={{ __html: seaJson }} />
       <Script src={`/chios-map/map.js?v=${chiosMapVersion}`} strategy="afterInteractive" />

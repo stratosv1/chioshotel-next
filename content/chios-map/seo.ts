@@ -1,12 +1,15 @@
 import "server-only";
 import data from "@/public/chios-map/places.json";
 
-// Target queries: "chios map", "map of chios", "chios beaches map", "chios villages map".
+// Intent: a tool, "plan your day trip". Target queries: "chios map", "map of chios".
+// "chios beaches", "chios villages" and "what to see" belong to their own guide pages.
 export const chiosMapSeo = {
-  title: "Chios Map {{seasonYear}}: Beaches, Villages & 100+ Places to See",
+  title: "Chios Map {{seasonYear}}: Plan Your Day Trip on the Island",
   description:
-    "Open the interactive map of Chios: 13 beaches, 9 villages, tavernas, museums and sights, with drive times and today's sea. Tap your favourites for a day plan.",
+    "Plan your day trip in Chios on one map: pick beaches, villages and tavernas, and get the best driving order, drive times and today's sea. Free, no sign-up.",
   image: "/images/chios-map/karfas.webp",
+  /** Replaces the <h1> of the generated markup, so regenerating the map keeps it. */
+  headingHtml: "<h1>Chios map: <span>plan your day trip</span></h1>",
 } as const;
 
 type MapPlace = {
