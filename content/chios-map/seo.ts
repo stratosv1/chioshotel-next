@@ -3,9 +3,9 @@ import data from "@/public/chios-map/places.json";
 
 // Target queries: "chios map", "map of chios", "chios beaches map", "chios villages map".
 export const chiosMapSeo = {
-  title: "Chios Map {{seasonYear}}: 100+ Beaches, Villages, Food & Sights",
+  title: "Chios Map {{seasonYear}}: Beaches, Villages & 100+ Places to See",
   description:
-    "Open the interactive map of Chios: 13 beaches, 9 villages, tavernas, museums and sights, with drive times and today's sea. Tap your favourites and get a ready day plan.",
+    "Open the interactive map of Chios: 13 beaches, 9 villages, tavernas, museums and sights, with drive times and today's sea. Tap your favourites for a day plan.",
   image: "/images/chios-map/karfas.webp",
 } as const;
 
