@@ -123,8 +123,8 @@
       "modified": "2026-11-08"
     },
     "/chios/chios-beaches/": {
-      "hash": "45f8312f61392d44dc35",
-      "modified": "2026-12-16"
+      "hash": "317a755f5fe45ade0e47",
+      "modified": "2026-12-19"
     },
     "/chios/chios-beaches/agia-dynami-beach-chios/": {
       "hash": "6827052b946d9c6409a3",
@@ -177,6 +177,10 @@
     "/chios/chios-beaches/vroulidia-beach/": {
       "hash": "f9eccc7f228c9e61637f",
       "modified": "2026-12-16"
+    },
+    "/chios/chios-map/": {
+      "hash": "4a0910637d871ddc1389",
+      "modified": "2026-12-19"
     },
     "/chios/chios-museums/": {
       "hash": "c6f4cd0fd8d9068e50db",
@@ -675,8 +679,8 @@
       "modified": "2026-11-08"
     },
     "/el/paralies-xios/": {
-      "hash": "54b8b326e806666b6d76",
-      "modified": "2026-12-16"
+      "hash": "d283fe1f0972050866a6",
+      "modified": "2026-12-19"
     },
     "/el/paralies-xios/paralia-agia-dynami/": {
       "hash": "ef0ae37bde5d51525b54",
@@ -753,6 +757,10 @@
     "/el/ti-na-do-sti-xio/": {
       "hash": "ab9864a629407877f6d2",
       "modified": "2026-11-09"
+    },
+    "/el/xartis-xios/": {
+      "hash": "6610c6e1a7f5731d13c4",
+      "modified": "2026-12-19"
     },
     "/el/xenodoxeia-xios/": {
       "hash": "856e9db799195ddc1145",
