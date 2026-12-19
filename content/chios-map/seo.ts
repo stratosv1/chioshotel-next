@@ -12,7 +12,7 @@ export const chiosMapSeo = {
   headingHtml: "<h1>Chios map: <span>plan your day trip</span></h1>",
   /** Replaces the intro paragraph right after the <h1>. */
   introHtml:
-    "<p>We live here, and these are the places we send our own guests to: the best beaches, villages, tavernas and sights of Chios, each with a tip from us. Tap the ones you like and we put them in the best driving order, starting from our gate in Kampos.</p>",
+    "<p>We live here, and these are the places we send our own guests to: the best beaches, villages, tavernas and sights of Chios, with our own local tips. Tap the ones you like and we put them in the best driving order, starting from our gate in Kampos.</p>",
 } as const;
 
 type MapPlace = {
