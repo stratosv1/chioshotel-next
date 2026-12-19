@@ -11,9 +11,10 @@
 .cmap a{color:var(--terra)}
 .cmap button{font:inherit;cursor:pointer}
 .cmap :focus-visible{outline:2px solid var(--tang);outline-offset:2px}
-.cmap header{max-width:1720px;margin:0 auto;padding:22px 20px 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.cmap header{max-width:1720px;margin:0 auto;padding:22px 20px 10px;display:flex;flex-wrap:nowrap;gap:20px;align-items:center;justify-content:space-between}
+.cmap header>div{flex:1 1 0}
 .cmap header h1{font-size:clamp(32px,4.6vw,50px)}
-.cmap header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.cmap header p{margin:6px 0 0;color:var(--soft);max-width:none}
 .cmap .brand{font-family:Georgia,serif;font-size:19px;color:var(--olive)}
 .cmap .brand b{color:var(--tang)}
 .cmap .xysta{height:14px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2214%22%20viewBox%3D%220%200%2028%2014%22%3E%3Crect%20width%3D%2228%22%20height%3D%2214%22%20fill%3D%22%23F4EEE2%22/%3E%3Cpath%20d%3D%22M0%200h28v2H0zM0%2012h28v2H0z%22%20fill%3D%22%232F2E2A%22/%3E%3Cpath%20d%3D%22M0%2012%207%204l7%208zM14%202l7%208%207-8z%22%20fill%3D%22%232F2E2A%22/%3E%3Ccircle%20cx%3D%227%22%20cy%3D%229.3%22%20r%3D%221.1%22%20fill%3D%22%23F4EEE2%22/%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%224.7%22%20r%3D%221.1%22%20fill%3D%22%23F4EEE2%22/%3E%3C/svg%3E") repeat-x;background-size:28px 14px;opacity:.92}
@@ -33,7 +34,8 @@
 .cmap #day::before{content:"";display:block;height:14px;margin:-20px -20px 16px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2228%22%20height%3D%2214%22%20viewBox%3D%220%200%2028%2014%22%3E%3Crect%20width%3D%2228%22%20height%3D%2214%22%20fill%3D%22%23F4EEE2%22/%3E%3Cpath%20d%3D%22M0%200h28v2H0zM0%2012h28v2H0z%22%20fill%3D%22%232F2E2A%22/%3E%3Cpath%20d%3D%22M0%2012%207%204l7%208zM14%202l7%208%207-8z%22%20fill%3D%22%232F2E2A%22/%3E%3Ccircle%20cx%3D%227%22%20cy%3D%229.3%22%20r%3D%221.1%22%20fill%3D%22%23F4EEE2%22/%3E%3Ccircle%20cx%3D%2221%22%20cy%3D%224.7%22%20r%3D%221.1%22%20fill%3D%22%23F4EEE2%22/%3E%3C/svg%3E") repeat-x;background-size:28px 14px}
 .cmap .mapbox{border-color:var(--coast)}
 .cmap header h1 span{color:var(--terra)}
-.cmap .mastic{width:clamp(130px,17vw,210px);height:auto;flex:none;margin:-6px 0 -10px}
+.cmap .mastic{width:clamp(80px,12vw,175px);height:auto;flex:none;margin:-8px 0 -6px}
+@media(min-width:601px){.cmap header h1{font-size:clamp(26px,3.6vw,50px)}}
 .cmap .mlab{font:italic 500 10px Georgia,serif;fill:var(--soft)}
 @media(max-width:600px){.cmap .mastic{display:none}
 .cmap .mlab{display:none}
@@ -45,6 +47,9 @@
 .cmap .fcount button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--coast);background:transparent;color:var(--ink);font-weight:600;font-size:13px}
 .cmap .fcount[hidden]{display:none}
 .cmap .filters button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--coast);background:transparent;color:var(--ink);font-size:14px;font-weight:500}
+@media(min-width:601px){.cmap .filters{flex-wrap:nowrap;gap:6px;overflow-x:auto;scrollbar-width:none}
+.cmap .filters button{flex:none;white-space:nowrap;padding-inline:clamp(5px,calc((100vw - 1065px)/28),14px)}}
+@media(min-width:601px) and (max-width:1200px){.cmap .filters button{font-size:13px}}
 .cmap .filters button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--bg)}
 .cmap .cmap-main{max-width:1720px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start}
 @media(max-width:880px){.cmap .cmap-main{grid-template-columns:minmax(0,1fr)}}
