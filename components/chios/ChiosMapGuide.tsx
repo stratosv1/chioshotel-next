@@ -58,6 +58,11 @@ export function ChiosMapGuide() {
                     {item.min} min by car, {item.km} km
                   </p>
                   <p className="mt-1 leading-6">{item.text}</p>
+                  {item.tip ? (
+                    <p className="mt-1 leading-6 text-[#555C40]">
+                      <b className="text-[#33392A]">Local tip:</b> {item.tip}
+                    </p>
+                  ) : null}
                 </li>
               ))}
             </ul>

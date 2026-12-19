@@ -69,7 +69,10 @@ export default async function Page() {
   // JSON inside <script type="application/json">: escape "<" so the data can never close the tag.
   const seaJson = JSON.stringify(sea).replace(/</g, "\\u003c");
 
-  const markup = chiosMapMarkup.replace(/<h1>[\s\S]*?<\/h1>/, chiosMapSeo.headingHtml);
+  const markup = chiosMapMarkup.replace(
+    /<h1>[\s\S]*?<\/h1>\s*<p>[\s\S]*?<\/p>/,
+    chiosMapSeo.headingHtml + chiosMapSeo.introHtml,
+  );
 
   return (
     <>

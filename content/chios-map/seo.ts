@@ -4,12 +4,15 @@ import data from "@/public/chios-map/places.json";
 // Intent: a tool, "plan your day trip". Target queries: "chios map", "map of chios".
 // "chios beaches", "chios villages" and "what to see" belong to their own guide pages.
 export const chiosMapSeo = {
-  title: "Chios Map {{seasonYear}}: Plan Your Day Trip on the Island",
+  title: "Chios Map {{seasonYear}}: Plan Your Day Trip with Local Tips",
   description:
-    "Plan your day trip in Chios on one map: pick beaches, villages and tavernas, and get the best driving order, drive times and today's sea. Free, no sign-up.",
+    "Plan your day trip in Chios with tips from locals: the best beaches, villages and tavernas on one map, in the best driving order, with today's sea. Free.",
   image: "/images/chios-map/karfas.webp",
   /** Replaces the <h1> of the generated markup, so regenerating the map keeps it. */
   headingHtml: "<h1>Chios map: <span>plan your day trip</span></h1>",
+  /** Replaces the intro paragraph right after the <h1>. */
+  introHtml:
+    "<p>We live here, and these are the places we send our own guests to: the best beaches, villages, tavernas and sights of Chios, each with a tip from us. Tap the ones you like and we put them in the best driving order, starting from our gate in Kampos.</p>",
 } as const;
 
 type MapPlace = {
@@ -18,6 +21,7 @@ type MapPlace = {
   name: string;
   region?: string;
   blurb?: string;
+  tip?: string;
   url?: string;
   min: number;
   km: number;
@@ -27,6 +31,7 @@ export type ChiosMapListItem = {
   id: string;
   name: string;
   text: string;
+  tip?: string;
   region: string;
   min: number;
   km: number;
@@ -43,6 +48,7 @@ function listOf(kind: string): ChiosMapListItem[] {
       id: place.id,
       name: place.name,
       text: place.blurb ?? "",
+      tip: place.tip,
       region: place.region ?? "",
       min: place.min,
       km: place.km,
