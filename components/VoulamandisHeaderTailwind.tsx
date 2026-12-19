@@ -237,6 +237,12 @@ export function VoulamandisHeaderTailwind({ language = "en", pathname = "/", hea
     { label: copy.links.activities, href: headerLinks.nav.activities },
     { label: copy.links.contact, href: headerLinks.nav.contact },
   ];
+  // Short words so the bar fits at 1280px next to "Chios Island".
+  const chiosMapBarLabels: Record<string, string> = { en: "Map", el: "Χάρτης", fr: "Carte", de: "Karte", it: "Mappa", es: "Mapa", tr: "Harita", pl: "Map" };
+  // Desktop bar only: on mobile the map is already in the menu's explore list below.
+  const desktopLinks: HeaderMenuLink[] = chiosMapIsPublic
+    ? [...links.slice(0, 3), { label: chiosMapBarLabels[language] || chiosMapBarLabels.en, href: chiosMapPaths[language] || chiosMapPaths.en }, ...links.slice(3)]
+    : links;
   const exploreLinks: HeaderMenuLink[] = [
     { label: copy.links.beaches, href: headerLinks.nav.beaches, text: copy.explore.beaches },
     { label: copy.links.villages, href: headerLinks.nav.villages, text: copy.explore.villages },
@@ -321,7 +327,7 @@ export function VoulamandisHeaderTailwind({ language = "en", pathname = "/", hea
         </a>
 
         <nav aria-label={copy.nav} className="hidden max-w-[650px] flex-[1_1_auto] items-center justify-center gap-0.5 rounded-full border border-stone-900/10 bg-white/66 p-1 shadow-sm shadow-stone-900/5 xl:flex">
-          {links.map((link) => (
+          {desktopLinks.map((link) => (
             <a key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-2 py-2 text-center text-[13px] font-black text-stone-700 2xl:px-3 2xl:text-[13.5px] transition hover:bg-amber-50 hover:text-amber-900">
               {link.label}
             </a>
