@@ -328,7 +328,7 @@ export function VoulamandisHeaderTailwind({ language = "en", pathname = "/", hea
 
         <nav aria-label={copy.nav} className="hidden max-w-[760px] flex-[1_1_auto] items-center justify-center gap-0.5 rounded-full border border-stone-900/10 bg-white/66 p-1 shadow-sm shadow-stone-900/5 xl:flex">
           {desktopLinks.map((link) => (
-            <a key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-2 py-2 text-center text-[13px] font-black text-stone-700 2xl:px-3 2xl:text-[13.5px] transition hover:bg-amber-50 hover:text-amber-900">
+            <a key={link.href} href={link.href} className="whitespace-nowrap rounded-full px-1.5 py-2 text-center text-[12px] font-black text-stone-700 min-[1366px]:px-2 min-[1366px]:text-[13px] 2xl:px-3 2xl:text-[13.5px] transition hover:bg-amber-50 hover:text-amber-900">
               {link.label}
             </a>
           ))}
