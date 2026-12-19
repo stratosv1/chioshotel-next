@@ -1,3 +1,4 @@
+import { chiosMapPaths } from "@/content/chios-map/launch";
 import { kamposChiosPaths } from "@/content/kampos-chios-paths";
 
 // Desktop-only quick menu shown on the right side of the homepage hero.
@@ -39,7 +40,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Medieval villages", href: "/chios-medieval-villages/" },
       { label: "Kambos, Chios", href: kamposChiosPaths.en },
     ],
-    planner: { label: "Plan your day in Chios", href: "/trip-planner/" },
+    planner: { label: "Plan your day in Chios", href: chiosMapPaths.en },
   },
   el: {
     title: "Εξερευνήστε τη Χίο",
@@ -60,7 +61,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Μεσαιωνικά χωριά", href: "/el/mesaionika-xoria-xios/" },
       { label: "Κάμπος Χίου", href: kamposChiosPaths.el },
     ],
-    planner: { label: "Οργανώστε τη μέρα σας", href: "/trip-planner/" },
+    planner: { label: "Οργανώστε τη μέρα σας", href: chiosMapPaths.el },
   },
   fr: {
     title: "Découvrir Chios",
@@ -81,7 +82,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Villages médiévaux", href: "/fr/villages-medievaux-chios/" },
       { label: "Kambos, Chios", href: kamposChiosPaths.fr },
     ],
-    planner: { label: "Planifiez votre journée", href: "/trip-planner/" },
+    planner: { label: "Planifiez votre journée", href: chiosMapPaths.fr },
   },
   de: {
     title: "Chios entdecken",
@@ -102,7 +103,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Mittelalterliche Dörfer", href: "/de/mittelalterliche-doerfer-chios/" },
       { label: "Kambos, Chios", href: kamposChiosPaths.de },
     ],
-    planner: { label: "Ihren Tag planen", href: "/trip-planner/" },
+    planner: { label: "Ihren Tag planen", href: chiosMapPaths.de },
   },
   it: {
     title: "Scopri Chios",
@@ -123,7 +124,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Villaggi medievali", href: "/it/villaggi-medievali-chios/" },
       { label: "Kambos, Chios", href: kamposChiosPaths.it },
     ],
-    planner: { label: "Pianifica la tua giornata", href: "/trip-planner/" },
+    planner: { label: "Pianifica la tua giornata", href: chiosMapPaths.it },
   },
   es: {
     title: "Descubre Quíos",
@@ -144,7 +145,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Pueblos medievales", href: "/es/pueblos-medievales-quios/" },
       { label: "Kambos, Quíos", href: kamposChiosPaths.es },
     ],
-    planner: { label: "Planifica tu día", href: "/trip-planner/" },
+    planner: { label: "Planifica tu día", href: chiosMapPaths.es },
   },
   tr: {
     title: "Sakız Adası'nı keşfedin",
@@ -165,7 +166,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Orta Çağ köyleri", href: "/tr/sakiz-adasi-orta-cag-koyleri/" },
       { label: "Kambos, Sakız Adası", href: kamposChiosPaths.tr },
     ],
-    planner: { label: "Gününüzü planlayın", href: "/trip-planner/" },
+    planner: { label: "Gününüzü planlayın", href: chiosMapPaths.tr },
   },
   // Polish has no localized beach/village guides yet, so the links point to
   // the English guides; Kambos goes to the Polish Kambos page.
@@ -188,7 +189,7 @@ const copy: Record<LocaleCode, HeroChiosMenuCopy> = {
       { label: "Wioski średniowieczne", href: "/chios-medieval-villages/" },
       { label: "Kambos, Chios", href: "/pl/kambos-chios/" },
     ],
-    planner: { label: "Zaplanuj swój dzień", href: "/trip-planner/" },
+    planner: { label: "Zaplanuj swój dzień", href: chiosMapPaths.en },
   },
 };
 

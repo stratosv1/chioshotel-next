@@ -26,3 +26,14 @@ export const chiosMapBeachLinkLabels: Record<ChiosMapLocale, string> = {
   es: "Mapa de Quíos: organiza tu día",
   tr: "Sakız Adası haritası: gününüzü planlayın",
 };
+
+/** Label and short note of the map link in the site menu and footer. */
+export const chiosMapMenuLabels: Record<ChiosMapLocale, { label: string; text: string }> = {
+  en: { label: "Chios map", text: "Plan your day trip" },
+  el: { label: "Χάρτης Χίου", text: "Φτιάξτε την εκδρομή σας" },
+  fr: { label: "Carte de Chios", text: "Préparez votre excursion" },
+  de: { label: "Chios Karte", text: "Tagesausflug planen" },
+  it: { label: "Mappa di Chios", text: "Organizza la tua gita" },
+  es: { label: "Mapa de Quíos", text: "Organiza tu excursión" },
+  tr: { label: "Sakız Adası haritası", text: "Günlük gezinizi planlayın" },
+};

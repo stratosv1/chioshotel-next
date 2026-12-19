@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { LanguageCode } from "@/lib/languages";
 import { languages, normalizePath } from "@/lib/languages";
+import { chiosMapIsPublic, chiosMapMenuLabels, chiosMapPaths } from "@/content/chios-map/launch";
 import type { HeaderLinks } from "@/lib/header-links";
 
 // All localized hrefs are resolved on the server (lib/header-links) and passed
@@ -240,6 +241,9 @@ export function VoulamandisHeaderTailwind({ language = "en", pathname = "/", hea
     { label: copy.links.beaches, href: headerLinks.nav.beaches, text: copy.explore.beaches },
     { label: copy.links.villages, href: headerLinks.nav.villages, text: copy.explore.villages },
     { label: copy.links.museums, href: headerLinks.nav.museums, text: copy.explore.museums },
+    ...(chiosMapIsPublic
+      ? [{ ...(chiosMapMenuLabels[language] || chiosMapMenuLabels.en), href: chiosMapPaths[language] || chiosMapPaths.en }]
+      : []),
   ];
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

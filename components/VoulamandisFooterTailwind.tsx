@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { LanguageCode } from "@/lib/languages";
 import { businessData } from "@/lib/structured-data";
 import { propertyFaqPaths } from "@/content/property-faq";
+import { chiosMapIsPublic, chiosMapMenuLabels, chiosMapPaths } from "@/content/chios-map/launch";
 import { getFooterPopularGuides } from "@/content/footer-popular-guides";
 import { agentRoomGuidePaths } from "@/content/agent-room-guide";
 import { getSiteNavigationPath } from "@/lib/site-navigation";
@@ -51,7 +52,7 @@ export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
   const footerNavLabel = language === "tr" ? "Alt bilgi menüsü" : language === "el" ? "Πλοήγηση υποσέλιδου" : language === "fr" ? "Navigation du pied de page" : language === "de" ? "Fußzeilennavigation" : language === "it" ? "Navigazione a piè di pagina" : language === "es" ? "Navegación del pie de página" : "Footer navigation";
   const groups = [
     { title: copy.groups.stay, links: [{ label: copy.links.rooms, href: getSiteNavigationPath("rooms", language) }, { label: copy.links.travelAgents, href: agentRoomGuidePaths[language] }, { label: copy.links.ratesAvailability, href: getSiteNavigationPath("rates", language) }, { label: copy.links.faq, href: propertyFaqPaths[language] }, { label: copy.links.contact, href: getSiteNavigationPath("contact", language) }] },
-    { title: copy.groups.exploreChios, links: [{ label: copy.links.chiosIslandGuide, href: getSiteNavigationPath("chios", language) }, { label: copy.links.beaches, href: getSiteNavigationPath("beaches", language) }, { label: copy.links.villages, href: getSiteNavigationPath("villages", language) }, { label: copy.links.museums, href: getSiteNavigationPath("museums", language) }, { label: copy.links.holidayQuiz, href: getSiteNavigationPath("quiz", language) }] },
+    { title: copy.groups.exploreChios, links: [{ label: copy.links.chiosIslandGuide, href: getSiteNavigationPath("chios", language) }, { label: copy.links.beaches, href: getSiteNavigationPath("beaches", language) }, { label: copy.links.villages, href: getSiteNavigationPath("villages", language) }, { label: copy.links.museums, href: getSiteNavigationPath("museums", language) }, ...(chiosMapIsPublic ? [{ label: chiosMapMenuLabels[language].label, href: chiosMapPaths[language] }] : []), { label: copy.links.holidayQuiz, href: getSiteNavigationPath("quiz", language) }] },
     { title: copy.groups.popularGuides, links: getFooterPopularGuides(language) },
   ];
 

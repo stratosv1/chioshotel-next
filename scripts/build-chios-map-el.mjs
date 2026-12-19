@@ -75,7 +75,7 @@ js = apply(js, [
   ["'Medieval west and sunset','Anavatos, Lithi, then dinner in Avgonyma'", "'Μεσαιωνική δύση και ηλιοβασίλεμα','Ανάβατος, Λιθί και μετά φαγητό στα Αυγώνυμα'"],
   ["'Green north','Nagos, then fish at Stou Gerou in Lagada'", "'Ο πράσινος βορράς','Ναγός και μετά ψάρι στου Γέρου, στη Λαγκάδα'"],
   ["'Sea and grill near home','Karfas, then lunch at To Bachari'", "'Θάλασσα και φαγητό κοντά στο σπίτι','Καρφάς και μετά μεσημεριανό στο Μπαχάρι'"],
-  ["'Mastic day','Mastic Museum, Pyrgi, Olympoi and a swim at Mavra Volia'", "'Η μέρα της μαστίχας','Μουσείο Μαστίχας, Πυργί, Ολύμποι και μπάνιο στα Μαύρα Βόλια'"],
+  ["'Mastic day','Mastic Museum, Pyrgi and a swim at Mavra Volia'", "'Η μέρα της μαστίχας','Μουσείο Μαστίχας, Πυργί και μπάνιο στα Μαύρα Βόλια'"],
   ["'Nea Moni and the medieval villages','Nea Moni, Anavatos, then dinner at To Asteri in Avgonyma'", "'Νέα Μονή και μεσαιωνικά χωριά','Νέα Μονή, Ανάβατος και φαγητό στο Αστέρι, στα Αυγώνυμα'"],
   ["'Sunset in Vrontados','Daskalopetra, the windmills, then The Mills ouzeri'", "'Ηλιοβασίλεμα στον Βροντάδο','Δασκαλόπετρα, ανεμόμυλοι και μετά ουζερί Οι Μύλοι'"],
   ["'Rainy day in town','Archaeological and Byzantine museums, lunch at Vradipus'", "'Βροχερή μέρα στη Χώρα','Αρχαιολογικό και Βυζαντινό Μουσείο, φαγητό στον Βραδύποδα'"],

@@ -49,7 +49,7 @@ const CH=c=>L.chips[c]||c,FACES=${JSON.stringify(Object.fromEntries(faces.map((f
     ["Medieval west and sunset", "Anavatos, Lithi, then dinner in Avgonyma"],
     ["Green north", "Nagos, then fish at Stou Gerou in Lagada"],
     ["Sea and grill near home", "Karfas, then lunch at To Bachari"],
-    ["Mastic day", "Mastic Museum, Pyrgi, Olympoi and a swim at Mavra Volia"],
+    ["Mastic day", "Mastic Museum, Pyrgi and a swim at Mavra Volia"],
     ["Nea Moni and the medieval villages", "Nea Moni, Anavatos, then dinner at To Asteri in Avgonyma"],
     ["Sunset in Vrontados", "Daskalopetra, the windmills, then The Mills ouzeri"],
     ["Rainy day in town", "Archaeological and Byzantine museums, lunch at Vradipus"],
