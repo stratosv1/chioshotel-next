@@ -11,7 +11,7 @@
 .cmap a{color:var(--terra)}
 .cmap button{font:inherit;cursor:pointer}
 .cmap :focus-visible{outline:2px solid var(--tang);outline-offset:2px}
-.cmap header{max-width:1320px;margin:0 auto;padding:22px 20px 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.cmap header{max-width:1720px;margin:0 auto;padding:22px 20px 10px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
 .cmap header h1{font-size:clamp(32px,4.6vw,50px)}
 .cmap header p{margin:6px 0 0;color:var(--soft);max-width:60ch}
 .cmap .brand{font-family:Georgia,serif;font-size:19px;color:var(--olive)}
@@ -38,15 +38,15 @@
 @media(max-width:600px){.cmap .mastic{display:none}
 .cmap .mlab{display:none}
 .cmap header{position:relative}}
-.cmap .filters{max-width:1320px;margin:0 auto;padding:6px 20px 12px;display:flex;flex-wrap:wrap;gap:8px}
-.cmap .fcount{max-width:1320px;margin:-4px auto 10px;padding:0 20px;font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.cmap .filters{max-width:1720px;margin:0 auto;padding:6px 20px 12px;display:flex;flex-wrap:wrap;gap:8px}
+.cmap .fcount{max-width:1720px;margin:-4px auto 10px;padding:0 20px;font-size:14px;color:var(--soft);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .cmap .fcount b{color:var(--ink)}
 .cmap .fcount.none b{color:var(--terra)}
 .cmap .fcount button{min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--coast);background:transparent;color:var(--ink);font-weight:600;font-size:13px}
 .cmap .fcount[hidden]{display:none}
 .cmap .filters button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--coast);background:transparent;color:var(--ink);font-size:14px;font-weight:500}
 .cmap .filters button[aria-pressed=true]{background:var(--olive);border-color:var(--olive);color:var(--bg)}
-.cmap .cmap-main{max-width:1320px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start}
+.cmap .cmap-main{max-width:1720px;margin:0 auto;padding:0 20px 40px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);gap:22px;align-items:start}
 @media(max-width:880px){.cmap .cmap-main{grid-template-columns:minmax(0,1fr)}}
 .cmap .mapbox{position:relative;background:var(--sea);border-radius:18px;overflow:hidden;border:1px solid var(--line)}
 .cmap svg{display:block;width:100%;height:auto;max-height:86vh}
@@ -200,7 +200,7 @@
 .cmap #mailprev .meta{padding:10px 14px;font-size:13px;background:#E4D9C3;border-bottom:1px solid #D2C3A5}
 .cmap #mailprev .mbody{padding:18px 10px 24px}
 .cmap .fab{display:none}
-.cmap .seabar{max-width:1320px;margin:0 auto;padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
+.cmap .seabar{max-width:1720px;margin:0 auto;padding:0 20px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--soft)}
 .cmap .seabar button{min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:14px;font-weight:600}
 .cmap .seabar button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .cmap .key{display:inline-flex;align-items:center;gap:5px;margin-left:6px}
