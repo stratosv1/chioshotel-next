@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import elText from "@/content/chios-map/places-el.json";
 import places from "@/content/chios-map/places-mail.json";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 /**
- * "Send my day to my email" for the Chios map (/chios/chios-map/).
+ * "Send my day to my email" for the Chios map (/chios/chios-map/ and /el/xartis-xios/).
  * The email is built only from our own place data: the visitor sends place ids and times,
  * never free text or HTML, so this cannot be used to mail arbitrary content.
  */
@@ -20,7 +21,72 @@ const MAX_STOPS = 20;
 const EMAIL_PATTERN = /^[^\s@]{1,64}@[^\s@]{1,190}\.[^\s@]{2,24}$/;
 const ACTS = new Set(["swim", "walk", "visit", "eat", "drinks"]);
 const HOUSE_Q = "Voulamandis House, Chios";
-const KIND_LABEL: Record<string, string> = { beach: "Beach", village: "Village", taverna: "Taverna", museum: "Museum", sight: "Sight", bar: "Drinks" };
+
+type Lang = "en" | "el";
+const NAMES_EL = elText.places as Record<string, { name?: string }>;
+
+/** Every sentence of the email, per language. */
+const TEXT = {
+  en: {
+    kinds: { beach: "Beach", village: "Village", taverna: "Taverna", museum: "Museum", sight: "Sight", bar: "Drinks" } as Record<string, string>,
+    acts: { swim: "swim", walk: "walk", visit: "visit", eat: "eat", drinks: "drinks" } as Record<string, string>,
+    dur: (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ""}`),
+    num: (n: string) => n,
+    km: "km",
+    drive: "drive",
+    map: "map",
+    openDay: "Open my day in Google Maps",
+    morning: (to: number) => `Morning route (stops 1–${to})`,
+    afternoon: (from: number, to: number) => `Afternoon route (stops ${from}–${to})`,
+    place: "Voulamandis House · Kampos, Chios",
+    title: "Your wonderful day on Chios",
+    intro: (start: string, n: number, drive: string, km: number) =>
+      `Here is the day you planned on our map. Leave at <b>${start}</b> · ${n} ${n === 1 ? "stop" : "stops"} · ${drive} driving · ${km} km round trip.`,
+    phone: "On your phone the button opens the Google Maps app with all your stops, starting and ending at our gate in Kampos.",
+    leave: "Leave Voulamandis House after breakfast",
+    home: "Back home in Kampos",
+    sea: ["The sea changes from day to day. On the morning you go, check the live sea and wind on our ", "beach pages", "."],
+    seaUrl: "https://chioshotel.gr/chios/chios-beaches/",
+    taxi: " If you go out for drinks, please take a taxi back to Kampos.",
+    notStaying: "Not staying with us yet?",
+    pitch: "Rooms and apartments in a family-run mansion in the citrus gardens of Kampos, 3 km from the airport.",
+    book: "Book direct at chioshotel.gr",
+    bookUrl: "https://chioshotel.gr/",
+    why: "You get this email because you asked for your day plan on chioshotel.gr. We sent it once.",
+    textLeave: (start: string) => `Leave Voulamandis House at ${start}`,
+    textHome: (time: string) => `Back home in Kampos at ${time}`,
+  },
+  el: {
+    kinds: { beach: "Παραλία", village: "Χωριό", taverna: "Ταβέρνα", museum: "Μουσείο", sight: "Αξιοθέατο", bar: "Ποτό" } as Record<string, string>,
+    acts: { swim: "μπάνιο", walk: "βόλτα", visit: "επίσκεψη", eat: "φαγητό", drinks: "ποτό" } as Record<string, string>,
+    dur: (m: number) =>
+      m < 60 ? `${m} λεπτά` : `${Math.floor(m / 60)} ${m < 120 ? "ώρα" : "ώρες"}${m % 60 ? ` και ${m % 60} λεπτά` : ""}`,
+    num: (n: string) => n.replace(".", ","),
+    km: "χλμ.",
+    drive: "οδήγηση",
+    map: "χάρτης",
+    openDay: "Άνοιξε τη μέρα μου στο Google Maps",
+    morning: (to: number) => `Πρωινή διαδρομή (στάσεις 1–${to})`,
+    afternoon: (from: number, to: number) => `Απογευματινή διαδρομή (στάσεις ${from}–${to})`,
+    place: "Voulamandis House · Κάμπος, Χίος",
+    title: "Η όμορφη μέρα σου στη Χίο",
+    intro: (start: string, n: number, drive: string, km: number) =>
+      `Αυτή είναι η μέρα που έφτιαξες στον χάρτη μας. Αναχώρηση στις <b>${start}</b> · ${n} ${n === 1 ? "στάση" : "στάσεις"} · ${drive} οδήγηση · ${km} χλμ. συνολικά.`,
+    phone: "Στο κινητό το κουμπί ανοίγει το Google Maps με όλες τις στάσεις, με αρχή και τέλος την πόρτα μας στον Κάμπο.",
+    leave: "Ξεκινάς από το Voulamandis House μετά το πρωινό",
+    home: "Πίσω στον Κάμπο",
+    sea: ["Η θάλασσα αλλάζει από μέρα σε μέρα. Το πρωί που θα ξεκινήσεις, δες την πρόγνωση για κύμα και άνεμο στις ", "σελίδες μας για τις παραλίες", "."],
+    seaUrl: "https://chioshotel.gr/el/paralies-xios/",
+    taxi: " Αν βγεις για ποτό, γύρνα στον Κάμπο με ταξί.",
+    notStaying: "Δεν μένεις ακόμα μαζί μας;",
+    pitch: "Δωμάτια και διαμερίσματα σε οικογενειακό αρχοντικό, μέσα στα περιβόλια του Κάμπου, 3 χλμ. από το αεροδρόμιο.",
+    book: "Κλείσε απευθείας στο chioshotel.gr",
+    bookUrl: "https://chioshotel.gr/el/",
+    why: "Λαμβάνεις αυτό το email επειδή ζήτησες το πρόγραμμα της μέρας σου στο chioshotel.gr. Το στείλαμε μία φορά.",
+    textLeave: (start: string) => `Αναχώρηση από το Voulamandis House στις ${start}`,
+    textHome: (time: string) => `Πίσω στον Κάμπο στις ${time}`,
+  },
+};
 
 type RateLimitEntry = { count: number; resetAt: number };
 const globalStore = globalThis as typeof globalThis & { __chiosMapMailRateLimit?: Map<string, RateLimitEntry> };
@@ -59,7 +125,6 @@ const fmt = (m: number) => {
   m = ((m % 1440) + 1440) % 1440;
   return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };
-const dur = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ` ${m % 60}` : ""}`);
 const fkm = (k: number) => (k < 10 ? k.toFixed(1) : String(Math.round(k)));
 
 type Stop = { place: Place; from: number; to: number; act: string; stay: number; drive: number; km: number; est: boolean };
@@ -69,15 +134,16 @@ function directionsUrl(origin: string, destination: string, waypoints: Place[]) 
   return `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}${wp}&travelmode=driving`;
 }
 
-function routeLinks(stops: Place[]) {
-  if (stops.length <= 9) return [{ label: "Open my day in Google Maps", url: directionsUrl(HOUSE_Q, HOUSE_Q, stops) }];
+function routeLinks(stops: Place[], lang: Lang) {
+  const t = TEXT[lang];
+  if (stops.length <= 9) return [{ label: t.openDay, url: directionsUrl(HOUSE_Q, HOUSE_Q, stops) }];
   const half = Math.ceil(stops.length / 2);
   const a = stops.slice(0, half);
   const b = stops.slice(half);
   const mid = a[a.length - 1];
   return [
-    { label: `Morning route (stops 1–${half})`, url: directionsUrl(HOUSE_Q, `${mid.lat},${mid.lng}`, a.slice(0, -1)) },
-    { label: `Afternoon route (stops ${half + 1}–${stops.length})`, url: directionsUrl(`${mid.lat},${mid.lng}`, HOUSE_Q, b) },
+    { label: t.morning(half), url: directionsUrl(HOUSE_Q, `${mid.lat},${mid.lng}`, a.slice(0, -1)) },
+    { label: t.afternoon(half + 1, stops.length), url: directionsUrl(`${mid.lat},${mid.lng}`, HOUSE_Q, b) },
   ];
 }
 
@@ -88,7 +154,9 @@ function placeLink(p: Place) {
   return `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`;
 }
 
-function buildEmail(site: string, start: string, back: number, drive: number, km: number, stops: Stop[]) {
+function buildEmail(site: string, start: string, back: number, drive: number, km: number, stops: Stop[], lang: Lang) {
+  const t = TEXT[lang];
+  const nameOf = (p: Place) => (lang === "el" && NAMES_EL[p.id]?.name) || p.name;
   const F = "font-family:Helvetica,Arial,sans-serif";
   const S = "font-family:Georgia,'Times New Roman',serif";
   const btn = (label: string, url: string, bg: string) =>
@@ -101,39 +169,39 @@ function buildEmail(site: string, start: string, back: number, drive: number, km
       const pic = noImg
         ? `<div style="width:72px;height:54px;border-radius:8px;background:#F1E3C6;color:#A8701C;text-align:center;line-height:54px;font-size:22px">${icon}</div>`
         : `<img src="${esc(`${site}/images/chios-map/${p.id}.webp`)}" width="72" height="54" alt="" style="display:block;width:72px;height:54px;object-fit:cover;border-radius:8px;background:#EFE7D6">`;
-      const rating = (p.kind === "taverna" || p.kind === "bar") && p.rating ? ` · &#9733; ${p.rating.toFixed(1)}` : "";
-      return `<tr><td colspan="2" style="padding:6px 0 6px 86px;${F};font-size:12.5px;color:#7A7468">${s.est ? "≈ " : ""}${dur(s.drive)} drive · ${fkm(s.km)} km</td></tr>
+      const rating = (p.kind === "taverna" || p.kind === "bar") && p.rating ? ` · &#9733; ${t.num(p.rating.toFixed(1))}` : "";
+      return `<tr><td colspan="2" style="padding:6px 0 6px 86px;${F};font-size:12.5px;color:#7A7468">${s.est ? "≈ " : ""}${t.dur(s.drive)} ${t.drive} · ${t.num(fkm(s.km))} ${t.km}</td></tr>
 <tr><td width="84" valign="top" style="padding:6px 12px 10px 0">${pic}</td><td valign="top" style="padding:4px 0 10px;border-bottom:1px solid #E6DCC8">
-<div style="${F};font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7A7468">${esc(KIND_LABEL[p.kind] || "")}</div>
-<div style="${S};font-size:19px;font-weight:700;color:#2F2E2A">${i + 1}. ${esc(p.name)}</div>
-<div style="${F};font-size:14px;color:#2F2E2A"><b style="color:#B4603E">${fmt(s.from)}–${fmt(s.to)}</b> · ${esc(s.act)} ${dur(s.stay)}${rating} · <a href="${esc(placeLink(p))}" style="color:#36597A">map</a></div></td></tr>`;
+<div style="${F};font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7A7468">${esc(t.kinds[p.kind] || "")}</div>
+<div style="${S};font-size:19px;font-weight:700;color:#2F2E2A">${i + 1}. ${esc(nameOf(p))}</div>
+<div style="${F};font-size:14px;color:#2F2E2A"><b style="color:#B4603E">${fmt(s.from)}–${fmt(s.to)}</b> · ${esc(t.acts[s.act])} ${t.dur(s.stay)}${rating} · <a href="${esc(placeLink(p))}" style="color:#36597A">${t.map}</a></div></td></tr>`;
     })
     .join("");
-  const links = routeLinks(stops.map((s) => s.place));
+  const links = routeLinks(stops.map((s) => s.place), lang);
   const n = stops.length;
-  const html = `<!doctype html><html><body style="margin:0;padding:16px 8px;background:#EFE7D6">
+  const html = `<!doctype html><html lang="${lang}"><body style="margin:0;padding:16px 8px;background:#EFE7D6">
 <div style="max-width:600px;margin:0 auto;background:#FBF7EE;border-radius:14px;overflow:hidden;border:1px solid #DCCDB0">
 <div style="height:8px;background:#2F2E2A"></div>
-<div style="padding:24px 26px 8px"><div style="${S};font-size:15px;color:#7A7468">Voulamandis House · Kampos, Chios</div>
-<h1 style="${S};font-size:30px;line-height:1.15;margin:6px 0 8px;color:#2F2E2A">Your wonderful day on Chios</h1>
-<p style="${F};font-size:15px;color:#2F2E2A;margin:0 0 14px">Here is the day you planned on our map. Leave at <b>${esc(start)}</b> · ${n} ${n === 1 ? "stop" : "stops"} · ${dur(drive)} driving · ${Math.round(km)} km round trip.</p>
+<div style="padding:24px 26px 8px"><div style="${S};font-size:15px;color:#7A7468">${t.place}</div>
+<h1 style="${S};font-size:30px;line-height:1.15;margin:6px 0 8px;color:#2F2E2A">${t.title}</h1>
+<p style="${F};font-size:15px;color:#2F2E2A;margin:0 0 14px">${t.intro(esc(start), n, t.dur(drive), Math.round(km))}</p>
 ${links.map((l) => btn(l.label, l.url, "#EE8424")).join("")}
-<p style="${F};font-size:12.5px;color:#7A7468;margin:8px 0 0">On your phone the button opens the Google Maps app with all your stops, starting and ending at our gate in Kampos.</p></div>
+<p style="${F};font-size:12.5px;color:#7A7468;margin:8px 0 0">${t.phone}</p></div>
 <div style="padding:8px 26px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
-<tr><td colspan="2" style="padding:8px 0;${F};font-size:14px"><b style="color:#EE8424">${esc(start)}</b> &nbsp;Leave Voulamandis House after breakfast</td></tr>${rows}
-<tr><td colspan="2" style="padding:10px 0;${F};font-size:14px"><b style="color:#EE8424">${fmt(back)}</b> &nbsp;Back home in Kampos</td></tr></table></div>
-<div style="margin:10px 26px 18px;padding:12px 14px;border-radius:10px;background:#E3F0EE;${F};font-size:13.5px;color:#2F2E2A">The sea changes from day to day. On the morning you go, check the live sea and wind on our <a href="https://chioshotel.gr/chios/chios-beaches/" style="color:#36597A">beach pages</a>.${stops.some((s) => s.place.kind === "bar") ? " If you go out for drinks, please take a taxi back to Kampos." : ""}</div>
-<div style="padding:18px 26px 22px;background:#2F2E2A;color:#F4EEE2;${F};font-size:14px"><div style="${S};font-size:20px;margin-bottom:6px">Not staying with us yet?</div>Rooms and apartments in a family-run mansion in the citrus gardens of Kampos, 3 km from the airport.<br>${btn("Book direct at chioshotel.gr", "https://chioshotel.gr/", "#7A2E3A")}</div>
-<div style="padding:12px 26px 18px;${F};font-size:11.5px;color:#7A7468">Voulamandis House · Dimarchou Kalvokoressi 117, Kambos, Chios, Greece<br>You get this email because you asked for your day plan on chioshotel.gr. We sent it once.</div></div></body></html>`;
+<tr><td colspan="2" style="padding:8px 0;${F};font-size:14px"><b style="color:#EE8424">${esc(start)}</b> &nbsp;${t.leave}</td></tr>${rows}
+<tr><td colspan="2" style="padding:10px 0;${F};font-size:14px"><b style="color:#EE8424">${fmt(back)}</b> &nbsp;${t.home}</td></tr></table></div>
+<div style="margin:10px 26px 18px;padding:12px 14px;border-radius:10px;background:#E3F0EE;${F};font-size:13.5px;color:#2F2E2A">${t.sea[0]}<a href="${t.seaUrl}" style="color:#36597A">${t.sea[1]}</a>${t.sea[2]}${stops.some((s) => s.place.kind === "bar") ? t.taxi : ""}</div>
+<div style="padding:18px 26px 22px;background:#2F2E2A;color:#F4EEE2;${F};font-size:14px"><div style="${S};font-size:20px;margin-bottom:6px">${t.notStaying}</div>${t.pitch}<br>${btn(t.book, t.bookUrl, "#7A2E3A")}</div>
+<div style="padding:12px 26px 18px;${F};font-size:11.5px;color:#7A7468">Voulamandis House · Dimarchou Kalvokoressi 117, Kambos, Chios, Greece<br>${t.why}</div></div></body></html>`;
   const text = [
-    "Your wonderful day on Chios",
-    `Leave Voulamandis House at ${start}`,
-    ...stops.map((s, i) => `${i + 1}. ${s.place.name} (${KIND_LABEL[s.place.kind] || ""}) ${fmt(s.from)}-${fmt(s.to)}`),
-    `Back home in Kampos at ${fmt(back)}`,
+    t.title,
+    t.textLeave(start),
+    ...stops.map((s, i) => `${i + 1}. ${nameOf(s.place)} (${t.kinds[s.place.kind] || ""}) ${fmt(s.from)}-${fmt(s.to)}`),
+    t.textHome(fmt(back)),
     "",
     ...links.map((l) => `${l.label}: ${l.url}`),
     "",
-    "Voulamandis House, Kampos, Chios · https://chioshotel.gr/",
+    `${t.place} · ${t.bookUrl}`,
   ].join("\n");
   return { html, text };
 }
@@ -180,15 +248,16 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: "server" }, { status: 500 });
   }
 
+  const lang: Lang = body.lang === "el" ? "el" : "en";
   const site = new URL(request.url).origin;
-  const { html, text } = buildEmail(site, start, int(body.back, 0, 3000), int(body.drive, 0, 3000), num(body.km, 2000), stops);
+  const { html, text } = buildEmail(site, start, int(body.back, 0, 3000), int(body.drive, 0, 3000), num(body.km, 2000), stops, lang);
 
   try {
     const transporter = nodemailer.createTransport({ host: smtpHost, port: smtpPort, secure: smtpPort === 465, auth: { user: smtpUser, pass: smtpPass } });
     await transporter.sendMail({
       from: `"Voulamandis House" <${smtpFrom}>`,
       to: email,
-      subject: "Your wonderful day on Chios",
+      subject: TEXT[lang].title,
       text,
       html,
     });

@@ -26,11 +26,21 @@ const MAP_BEACH_FACES: Record<string, string> = {
   nagos: "North-east",
 };
 
+/** Wording per language; the script keeps the English state keys. */
+const SEA_TEXT = {
+  en: { intl: "en-GB", m: "m", upTo: "up to", gusts: "gusts", kmh: "km/h", bft: "Bft", time: "Chios time", dir: null },
+  el: {
+    intl: "el-GR", m: "μ.", upTo: "έως", gusts: "ριπές", kmh: "χλμ./ώρα", bft: "Μποφόρ", time: "ώρα Χίου",
+    dir: { N: "Β", NE: "ΒΑ", E: "Α", SE: "ΝΑ", S: "Ν", SW: "ΝΔ", W: "Δ", NW: "ΒΔ" } as Record<string, string>,
+  },
+};
+export type ChiosMapSeaLocale = keyof typeof SEA_TEXT;
+
 const TIMEZONE = "Europe/Athens";
 
-function dayLabel(isoDate: string) {
+function dayLabel(isoDate: string, intl: string) {
   const [y, m, d] = isoDate.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
+  return new Intl.DateTimeFormat(intl, { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" })
     .format(new Date(Date.UTC(y, m - 1, d)))
     .replace(",", "");
 }
@@ -39,23 +49,28 @@ function shortState(state: SeaState): "calm" | "some" | "wavy" {
   return state === "some-waves" ? "some" : state;
 }
 
-function metres(value: number | null) {
-  return value === null || !Number.isFinite(value) ? "–" : `${value.toFixed(1)} m`;
+function decimal(value: number, locale: ChiosMapSeaLocale) {
+  return locale === "el" ? value.toFixed(1).replace(".", ",") : value.toFixed(1);
 }
 
-export async function getChiosMapSea(): Promise<ChiosMapSea> {
+function metres(value: number | null, locale: ChiosMapSeaLocale) {
+  return value === null || !Number.isFinite(value) ? "–" : `${decimal(value, locale)} ${SEA_TEXT[locale].m}`;
+}
+
+export async function getChiosMapSea(locale: ChiosMapSeaLocale = "en"): Promise<ChiosMapSea> {
+  const t = SEA_TEXT[locale];
   const outlook = await getBeachSeaOutlook();
   const now = new Date();
   const updated =
-    new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: TIMEZONE })
+    new Intl.DateTimeFormat(t.intl, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: TIMEZONE })
       .format(outlook ? new Date(outlook.generatedAt) : now)
-      + " (Chios time)";
+      + ` (${t.time})`;
 
   if (!outlook) {
     const base = new Date();
     const days = [0, 1, 2].map((offset) => {
       const d = new Date(base.getTime() + offset * 86400000);
-      return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: TIMEZONE }).format(d).replace(",", "");
+      return new Intl.DateTimeFormat(t.intl, { weekday: "short", day: "numeric", month: "short", timeZone: TIMEZONE }).format(d).replace(",", "");
     });
     return { updated, days, beaches: {} };
   }
@@ -66,15 +81,16 @@ export async function getChiosMapSea(): Promise<ChiosMapSea> {
       const row = day.byId[id];
       if (!row) return null;
       const max = row.waveHeightMaxM !== null && row.waveHeightM !== null && row.waveHeightMaxM > row.waveHeightM + 0.05
-        ? ` (up to ${row.waveHeightMaxM.toFixed(1)})`
+        ? ` (${t.upTo} ${decimal(row.waveHeightMaxM, locale)})`
         : "";
-      const dir = directionFromDegrees(row.windDirectionDeg) ?? "";
-      const bft = row.beaufort === null ? "" : `${row.beaufort} Bft`;
-      const gusts = row.windGustsKmh === null ? "" : `, gusts ${Math.round(row.windGustsKmh)} km/h`;
-      return { s: shortState(row.state), w: metres(row.waveHeightM) + max, wind: `${dir} ${bft}`.trim() + gusts };
+      const direction = directionFromDegrees(row.windDirectionDeg) ?? "";
+      const dir = t.dir?.[direction] ?? direction;
+      const bft = row.beaufort === null ? "" : `${row.beaufort} ${t.bft}`;
+      const gusts = row.windGustsKmh === null ? "" : `, ${t.gusts} ${Math.round(row.windGustsKmh)} ${t.kmh}`;
+      return { s: shortState(row.state), w: metres(row.waveHeightM, locale) + max, wind: `${dir} ${bft}`.trim() + gusts };
     });
     if (f.every(Boolean)) beaches[id] = { faces, f: f as ChiosMapSea["beaches"][string]["f"] };
   }
 
-  return { updated, days: outlook.days.map((day) => dayLabel(day.date)), beaches };
+  return { updated, days: outlook.days.map((day) => dayLabel(day.date, t.intl)), beaches };
 }

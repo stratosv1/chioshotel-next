@@ -1,41 +1,45 @@
 import { RoomCard } from "@/components/rooms/RoomCard";
-import { roomsCategoryEn } from "@/content/rooms";
-import { chiosMapFaq, chiosMapLists } from "@/content/chios-map/seo";
+import { roomsCategoryEl, roomsCategoryEn } from "@/content/rooms";
+import type { ChiosMapLocale } from "@/content/chios-map/launch";
+import { chiosMapContent } from "@/content/chios-map/seo";
 
 const linkClass = "font-bold text-[#9A4A2C] underline underline-offset-4";
 
 /** Server-rendered list of the places on the Chios map, so every guide is a real link. */
-export function ChiosMapGuide() {
+export function ChiosMapGuide({ locale }: { locale: ChiosMapLocale }) {
+  const { lists, faq, ui } = chiosMapContent[locale];
+  const rooms = locale === "el" ? roomsCategoryEl : roomsCategoryEn;
+
   return (
     <div className="bg-[#F1E8D8] px-5 pb-14 pt-4 text-[#33392A]">
       <div className="mx-auto max-w-[1720px]">
         <section id="map-rooms" aria-labelledby="map-rooms-title" className="border-t border-[#DCCDB0] py-8">
           <h2 id="map-rooms-title" className="text-2xl font-bold leading-tight md:text-3xl">
-            Stay where your day on the map starts
+            {ui.roomsTitle}
           </h2>
           <p className="mt-2 max-w-[75ch] leading-7 text-[#555C40]">
-            Every drive time here starts from Voulamandis House, our citrus estate in{" "}
-            <a className={linkClass} href="/chios/kampos-chios/">
-              Kampos
+            {ui.roomsBefore}{" "}
+            <a className={linkClass} href={ui.kampos.href}>
+              {ui.kampos.label}
             </a>
-            . Karfas beach is 7 minutes away by car and Chios Town about a quarter of an hour.
+            {ui.roomsAfter}
           </p>
           <div className="mt-5 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {roomsCategoryEn.cards.map((card) => (
-              <RoomCard key={card.id} card={card} locale="en" ctaLabel={`${card.ctaLabel}: ${card.title}`} />
+            {rooms.cards.map((card) => (
+              <RoomCard key={card.id} card={card} locale={locale} ctaLabel={`${card.ctaLabel}: ${card.title}`} />
             ))}
           </div>
           <p className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-            <a className={linkClass} href="/chios-rooms/">
-              Compare all rooms and apartments
+            <a className={linkClass} href={ui.allRooms.href}>
+              {ui.allRooms.label}
             </a>
-            <a className={linkClass} href="/chios-hotels-rates/">
-              Check rates and availability
+            <a className={linkClass} href={ui.rates.href}>
+              {ui.rates.label}
             </a>
           </p>
         </section>
 
-        {chiosMapLists.map((list) => (
+        {lists.map((list) => (
           <section key={list.id} id={list.id} aria-labelledby={`${list.id}-title`} className="border-t border-[#DCCDB0] py-8">
             <h2 id={`${list.id}-title`} className="text-2xl font-bold leading-tight md:text-3xl">
               {list.title}
@@ -55,12 +59,12 @@ export function ChiosMapGuide() {
                   </h3>
                   <p className="text-sm text-[#555C40]">
                     {item.region ? `${item.region} · ` : ""}
-                    {item.min} min by car, {item.km} km
+                    {ui.distance(item.min, item.km)}
                   </p>
                   <p className="mt-1 leading-6">{item.text}</p>
                   {item.tip ? (
                     <p className="mt-1 leading-6 text-[#555C40]">
-                      <b className="text-[#33392A]">Local tip:</b> {item.tip}
+                      <b className="text-[#33392A]">{ui.tip}</b> {item.tip}
                     </p>
                   ) : null}
                 </li>
@@ -80,10 +84,10 @@ export function ChiosMapGuide() {
 
         <section aria-labelledby="map-faq-title" className="border-t border-[#DCCDB0] py-8">
           <h2 id="map-faq-title" className="text-2xl font-bold leading-tight md:text-3xl">
-            Chios map: common questions
+            {ui.faqTitle}
           </h2>
           <dl className="mt-5 grid gap-x-10 gap-y-6 md:grid-cols-2">
-            {chiosMapFaq.map((item) => (
+            {faq.map((item) => (
               <div key={item.question}>
                 <dt className="text-lg font-bold">{item.question}</dt>
                 <dd className="m-0 mt-1 leading-7">{item.answer}</dd>

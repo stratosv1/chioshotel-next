@@ -12,7 +12,7 @@ import { kamposChiosPaths } from "@/content/kampos-chios";
 import { villageCategoryPaths } from "@/content/village-categories";
 import { getVillageSlugs } from "@/content/village-details";
 import { getMuseumSlugs } from "@/content/museum-details";
-import { chiosMapIsPublic, chiosMapPath } from "@/content/chios-map/launch";
+import { chiosMapIsPublic, chiosMapPaths } from "@/content/chios-map/launch";
 import { propertyFaqPaths } from "@/content/property-faq";
 import { agentRoomGuidePaths } from "@/content/agent-room-guide";
 import { CHIOS_HOTELS_GUIDE_PATHS } from "@/lib/chios-hotels-guide-i18n";
@@ -212,7 +212,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   const chiosMapRoutes: SitemapEntry[] = chiosMapIsPublic
-    ? [{ url: absoluteUrl(chiosMapPath), changeFrequency: "weekly", priority: 0.8 }]
+    ? Object.values(chiosMapPaths).map((path) => ({ url: absoluteUrl(path), changeFrequency: "weekly" as const, priority: 0.8 }))
     : [];
 
   return withContentDates(withImages(deduplicateByCanonicalUrl([
