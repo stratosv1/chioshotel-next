@@ -218,6 +218,9 @@ export type BulkBatchResult = { sent: number; failed: number; remaining: number;
 type Recipient = { email: string; firstName: string; lastName: string; language: EmailLanguage };
 type BuiltEmail = { subject: string; html: string; text: string };
 
+/** How a send leaves. Without one it goes through Gmail, with the Gmail limit. */
+export type BulkChannel = { deliver: typeof deliverEmail; dailyLimit: number; countSent: () => Promise<number> };
+
 async function listRecipients(languages: EmailLanguage[]): Promise<Recipient[]> {
   return (await listContacts())
     .filter((contact) => !contact.unsubscribed && languages.includes(contact.language))
@@ -233,14 +236,22 @@ async function loadLog(prefix: string) {
 async function sentToday() {
   const sql = getSql();
   const [row] = (await sql`select count(*)::int as count from public.crm_email_log
-    where (email_type like 'greeting_%' or email_type like 'campaign_%') and status = 'sent'
+    where email_type like 'campaign_%' and status = 'sent'
       and (created_at at time zone 'Europe/Athens')::date = ${athensDate()}::date`) as any[];
   return Number(row?.count ?? 0);
 }
 
+/** Greetings sent in the last 24 hours: Resend's daily quota is a rolling window. */
+export async function greetingsSentLastDay() {
+  const sql = getSql();
+  const [row] = (await sql`select count(*)::int as count from public.crm_email_log
+    where email_type like 'greeting_%' and status = 'sent' and created_at > now() - interval '24 hours'`) as any[];
+  return Number(row?.count ?? 0);
+}
+
 /** `prefix` identifies one send (e.g. "greeting:christmas:2026:"): each contact gets it once. */
-export async function getBulkStatus(prefix: string, languages: EmailLanguage[] = BULK_LANGUAGES): Promise<BulkStatus> {
-  const [recipients, log, today] = await Promise.all([listRecipients(languages), loadLog(prefix), sentToday()]);
+export async function getBulkStatus(prefix: string, languages: EmailLanguage[] = BULK_LANGUAGES, channel?: BulkChannel): Promise<BulkStatus> {
+  const [recipients, log, today] = await Promise.all([listRecipients(languages), loadLog(prefix), (channel?.countSent ?? sentToday)()]);
   const empty = (): BulkCounts => ({ total: 0, sent: 0, failed: 0, waiting: 0 });
   const byLanguage: BulkStatus["byLanguage"] = { el: empty(), en: empty(), tr: empty() };
   for (const recipient of recipients) {
@@ -251,7 +262,7 @@ export async function getBulkStatus(prefix: string, languages: EmailLanguage[] =
     else if (status === "failed") bucket.failed += 1;
     else if (!status) bucket.waiting += 1;
   }
-  return { byLanguage, sentToday: today, dailyLimit: BULK_DAILY_LIMIT };
+  return { byLanguage, sentToday: today, dailyLimit: channel?.dailyLimit ?? BULK_DAILY_LIMIT };
 }
 
 export async function sendBulkBatch(params: {
@@ -261,14 +272,21 @@ export async function sendBulkBatch(params: {
   retryFailed: boolean;
   /** Fewer than the default batch (the background sender sends one at a time). */
   limit?: number;
+  channel?: BulkChannel;
+  /** Who goes first when the daily limit splits the list. */
+  languageOrder?: EmailLanguage[];
   build: (recipient: Recipient, unsubscribeLink: string) => BuiltEmail;
 }): Promise<BulkBatchResult> {
-  const [recipients, log, today] = await Promise.all([listRecipients(params.languages), loadLog(params.prefix), sentToday()]);
+  const dailyLimit = params.channel?.dailyLimit ?? BULK_DAILY_LIMIT;
+  const deliver = params.channel?.deliver ?? deliverEmail;
+  const [recipients, log, today] = await Promise.all([listRecipients(params.languages), loadLog(params.prefix), (params.channel?.countSent ?? sentToday)()]);
+  const order = params.languageOrder;
+  if (order) recipients.sort((a, b) => order.indexOf(a.language) - order.indexOf(b.language));
   const candidates = recipients.filter((recipient) => {
     const status = log.get(recipient.email);
     return params.retryFailed ? status === "failed" : !status;
   });
-  const room = Math.max(0, BULK_DAILY_LIMIT - today);
+  const room = Math.max(0, dailyLimit - today);
   const result: BulkBatchResult = { sent: 0, failed: 0, remaining: candidates.length, limitReached: room === 0 };
   if (!room) return result;
 
@@ -288,7 +306,7 @@ export async function sendBulkBatch(params: {
     const link = unsubscribeUrl(recipient.email, recipient.language);
     const email = params.build(recipient, link);
     try {
-      await deliverEmail(recipient.email, email.subject, email.html, email.text, {
+      await deliver(recipient.email, email.subject, email.html, email.text, {
         "List-Unsubscribe": `<${link}>`,
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       });
@@ -300,6 +318,6 @@ export async function sendBulkBatch(params: {
       result.failed += 1;
     }
   }
-  result.limitReached = today + result.sent >= BULK_DAILY_LIMIT && result.remaining > 0;
+  result.limitReached = today + result.sent >= dailyLimit && result.remaining > 0;
   return result;
 }

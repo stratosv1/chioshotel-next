@@ -6,7 +6,7 @@ import type { EmailLanguage } from "@/lib/crm/email-design";
 import { useBulkSend, type BulkBatchResult } from "./useBulkSend";
 
 type Counts = { total: number; sent: number; failed: number; waiting: number };
-type Status = { type: GreetingType; year: number; byLanguage: Record<EmailLanguage, Counts>; sentToday: number; dailyLimit: number };
+type Status = { type: GreetingType; year: number; byLanguage: Record<EmailLanguage, Counts>; sentToday: number; dailyLimit: number; sender: string; senderReady: boolean };
 
 const API = "/api/staff/crm/greetings/";
 const LANGUAGES: { key: EmailLanguage; label: string }[] = [
@@ -145,16 +145,17 @@ export default function GreetingsPanel() {
                 );
               })}
             </ul>
-            <p className="mt-2 text-xs text-[#5b6b80]">Σήμερα στάλθηκαν {status.sentToday} από {status.dailyLimit} ευχές (όριο για να μη μπλοκάρει το Gmail).</p>
+            <p className="mt-2 text-xs text-[#5b6b80]">Φεύγουν από το {status.sender}, έως {status.dailyLimit} το 24ωρο: πρώτα ελληνικά, μετά αγγλικά, τελευταία τα τουρκικά. Στο τελευταίο 24ωρο στάλθηκαν {status.sentToday}.</p>
+            {!status.senderReady ? <p className="mt-2 text-sm font-bold text-red-800">Λείπει το κλειδί του Resend (RESEND_API_KEY) στο Vercel. Μέχρι να μπει, δεν φεύγει τίποτα.</p> : null}
             <div className="mt-3 flex flex-wrap gap-2">
-              <button type="button" className={primaryButton} disabled={sending || busy || !waitingSelected} onClick={() => sendAll(false)}>
+              <button type="button" className={primaryButton} disabled={sending || busy || !waitingSelected || !status.senderReady} onClick={() => sendAll(false)}>
                 {sending ? "Αποστολή…" : `Αποστολή σε ${waitingSelected}`}
               </button>
               {sending ? (
                 <button type="button" className={secondaryButton} onClick={stop}>Διακοπή</button>
               ) : null}
               {!sending && failedSelected ? (
-                <button type="button" className={secondaryButton} disabled={busy} onClick={() => sendAll(true)}>
+                <button type="button" className={secondaryButton} disabled={busy || !status.senderReady} onClick={() => sendAll(true)}>
                   Ξαναδοκίμασε {failedSelected} αποτυχημένα
                 </button>
               ) : null}
@@ -174,7 +175,7 @@ export default function GreetingsPanel() {
             </select>
           </div>
           <div>
-            <button type="button" className={secondaryButton} disabled={busy || sending || !testEmail} onClick={sendTest}>
+            <button type="button" className={secondaryButton} disabled={busy || sending || !testEmail || !status?.senderReady} onClick={sendTest}>
               Στείλε μου δοκιμή{testEmail ? ` στο ${testEmail}` : ""}
             </button>
           </div>

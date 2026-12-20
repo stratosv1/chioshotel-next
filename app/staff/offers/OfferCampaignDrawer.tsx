@@ -192,7 +192,7 @@ export default function OfferCampaignDrawer({ offerKey, title, onClose, onChange
                       );
                     })}
                   </div>
-                  <p className="mt-3 text-xs text-[#5b6b80]">Σήμερα στάλθηκαν {view.status.sentToday} από τα {view.status.dailyLimit} email της ημέρας (μαζί με τις ευχές και τα newsletter).</p>
+                  <p className="mt-3 text-xs text-[#5b6b80]">Σήμερα στάλθηκαν {view.status.sentToday} από τα {view.status.dailyLimit} email της ημέρας (μαζί με τα newsletter).</p>
                 </section>
               ) : null}
 

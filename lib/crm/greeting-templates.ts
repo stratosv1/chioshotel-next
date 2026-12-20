@@ -21,7 +21,7 @@ const HERO_IMAGES: Partial<Record<GreetingType, string>> = {
 };
 
 const UNSUBSCRIBE: Record<EmailLanguage, { text: string; link: string }> = {
-  el: { text: "Δεν θέλετε να λαμβάνετε τέτοια μηνύματα;", link: "Διαγραφή" },
+  el: { text: "Δεν θέλετε να λαμβάνετε τέτοια μηνύματα;", link: "Διαγραφή (unsubscribe)" },
   en: { text: "Prefer not to receive messages like this?", link: "Unsubscribe" },
   tr: { text: "Bu tür mesajlar almak istemiyor musunuz?", link: "Abonelikten çık" },
 };

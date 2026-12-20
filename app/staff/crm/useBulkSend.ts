@@ -23,7 +23,7 @@ export function useBulkSend() {
         sent += result.sent;
         failed += result.failed;
         setProgress(`Στάλθηκαν ${sent}${failed ? `, απέτυχαν ${failed}` : ""} · απομένουν ${result.remaining}`);
-        if (result.limitReached) return `Φτάσαμε το ημερήσιο όριο του Gmail: ${sent} στάλθηκαν σήμερα. Πάτα ξανά αποστολή αύριο για τους υπόλοιπους ${result.remaining}.`;
+        if (result.limitReached) return `Φτάσαμε το ημερήσιο όριο: ${sent} στάλθηκαν τώρα. Πάτα ξανά αποστολή αύριο για τους υπόλοιπους ${result.remaining}.`;
         if (result.remaining <= 0) return `Ολοκληρώθηκε: ${sent} στάλθηκαν${failed ? `, ${failed} απέτυχαν` : ""}.`;
         await wait(1_000);
       }
