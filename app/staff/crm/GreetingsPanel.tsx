@@ -146,6 +146,7 @@ export default function GreetingsPanel() {
               })}
             </ul>
             <p className="mt-2 text-xs text-[#5b6b80]">Φεύγουν από το {status.sender}, έως {status.dailyLimit} το 24ωρο: πρώτα ελληνικά, μετά αγγλικά, τελευταία τα τουρκικά. Στο τελευταίο 24ωρο στάλθηκαν {status.sentToday}.</p>
+            {status.type === "christmas" && status.year === 2026 ? <p className="mt-1 text-xs font-bold text-[#334155]">Οι υπόλοιπες φεύγουν αυτόματα κάθε βράδυ γύρω στις 20:41, έως 31/12. Δεν χρειάζεται να πατάς το κουμπί.</p> : null}
             {!status.senderReady ? <p className="mt-2 text-sm font-bold text-red-800">Λείπει το κλειδί του Resend (RESEND_API_KEY) στο Vercel. Μέχρι να μπει, δεν φεύγει τίποτα.</p> : null}
             <div className="mt-3 flex flex-wrap gap-2">
               <button type="button" className={primaryButton} disabled={sending || busy || !waitingSelected || !status.senderReady} onClick={() => sendAll(false)}>

@@ -46,6 +46,14 @@
       "schedule": "41 6 * * *"
     },
     {
+      "path": "/api/cron/christmas-greetings/",
+      "schedule": "41 18 21-31 12 *"
+    },
+    {
+      "path": "/api/cron/christmas-greetings/?run=morning",
+      "schedule": "41 7 22-31 12 *"
+    },
+    {
       "path": "/api/cron/seo-dynamic-titles/",
       "schedule": "13 22 * * *"
     }
