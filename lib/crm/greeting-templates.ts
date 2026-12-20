@@ -32,33 +32,33 @@ function entries(language: EmailLanguage, ctx: GreetingContext): Record<Greeting
   const content: Record<GreetingType, Record<EmailLanguage, Entry>> = {
     christmas: {
       el: {
-        subject: "Καλά Χριστούγεννα από τον Κάμπο της Χίου 🎄",
+        subject: "Χρόνια πολλά από τον Κάμπο 🍊",
         eyebrow: `Χριστούγεννα ${ctx.year}`,
-        heading: `Καλά Χριστούγεννα και ευτυχισμένο ${next}!`,
-        preheader: "Ζεστές ευχές από όλους μας στο Voulamandis House.",
-        body: greet("Αγαπητέ/ή")
-          + p("Τα μανταρίνια στον Κάμπο έχουν ωριμάσει, τα σπίτια γεμίζουν φως, και στο τέλος της χρονιάς σκεφτόμαστε με χαρά τους ανθρώπους που την έκαναν ξεχωριστή. Σας ευχαριστούμε που μείνατε μαζί μας.")
-          + p(`Σας ευχόμαστε υγεία, αγάπη και ό,τι ωραιότερο για το ${next}. Στη Χίο θα έχετε πάντα ένα σπίτι που σας περιμένει.`)
+        heading: "Καλά Χριστούγεννα και καλή χρονιά!",
+        preheader: "Λίγη μυρωδιά από τα μανταρίνια μας, μαζί με τις ευχές μας.",
+        body: p("Στον Κάμπο είναι η εποχή των μανταρινιών και ο κήπος μας μοσχοβολάει. Είπαμε να σας στείλουμε λίγη από αυτή τη μυρωδιά, μαζί με τις ευχές μας.")
+          + p("Καλά Χριστούγεννα και καλή χρονιά, με υγεία και όμορφες στιγμές με τους δικούς σας ανθρώπους.")
+          + p("Θα χαρούμε πολύ να σας ξαναδούμε.")
           + button(home, "Voulamandis House"),
       },
       en: {
-        subject: "Merry Christmas from Kambos, Chios 🎄",
+        subject: "Season's greetings from our garden in Chios 🍊",
         eyebrow: `Christmas ${ctx.year}`,
-        heading: `Merry Christmas and a happy ${next}!`,
-        preheader: "Warm wishes from all of us at Voulamandis House.",
-        body: greet("Dear")
-          + p("The mandarin trees in Kambos are heavy with fruit, and as the year comes to an end we are thinking of the guests who made it special. Thank you for staying with us.")
-          + p(`We wish you and your loved ones health, warmth and joy in ${next}. Chios, and our garden, will be here whenever you would like to come back.`)
+        heading: "Merry Christmas and a happy New Year!",
+        preheader: "A little of our mandarin season, along with our warmest wishes.",
+        body: p("It's mandarin season in Kambos and the whole garden smells of citrus. We wanted to send you a little of it, along with our warmest wishes.")
+          + p("Merry Christmas and a happy New Year, with good health and time with the people you love.")
+          + p("We would be delighted to see you again.")
           + button(home, "Voulamandis House"),
       },
       tr: {
-        subject: "Mutlu yıllar! Sakız Adası'ndan sevgilerle ✨",
+        subject: "Sakız Adası'ndan mutlu yıllar 🍊",
         eyebrow: `Yeni yıl ${next}`,
-        heading: `Mutlu Noeller ve mutlu yıllar!`,
-        preheader: "Voulamandis House'taki hepimizden sıcak dilekler.",
-        body: greet("Sevgili")
-          + p("Kambos'taki mandalina ağaçları meyveyle doldu ve yılın sonunda bu yılı özel kılan misafirlerimizi sevgiyle anıyoruz. Bizimle kaldığınız için teşekkür ederiz.")
-          + p(`Size ve sevdiklerinize ${next} yılında sağlık, huzur ve mutluluk diliyoruz. Sakız Adası'nda sizi her zaman bekleyen bir eviniz var.`)
+        heading: "Mutlu yıllar!",
+        preheader: "Mandalina bahçemizden sıcak yeni yıl dilekleri.",
+        body: p("Kambos'ta mandalina mevsimi, bahçemiz mis gibi kokuyor. Size bu kokudan biraz göndermek ve yeni yılınızı kutlamak istedik.")
+          + p("Yeni yılın size ve sevdiklerinize sağlık, huzur ve mutluluk getirmesini dileriz.")
+          + p("Sizi yeniden görmekten çok mutlu oluruz.")
           + button(home, "Voulamandis House"),
       },
     },
