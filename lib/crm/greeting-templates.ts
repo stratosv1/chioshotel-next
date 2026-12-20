@@ -17,7 +17,7 @@ const SITE_HOME: Record<EmailLanguage, string> = { el: `${SITE_URL}/el/`, en: `$
 
 // Seasonal photo; a type without one uses the standard email photo.
 const HERO_IMAGES: Partial<Record<GreetingType, string>> = {
-  christmas: `${SITE_URL}/images/voulamandis-house-christmas-email.jpg`,
+  christmas: `${SITE_URL}/images/voulamandis-house-christmas-tree-email.jpg`,
 };
 
 const UNSUBSCRIBE: Record<EmailLanguage, { text: string; link: string }> = {
