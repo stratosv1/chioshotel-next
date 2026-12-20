@@ -15,6 +15,11 @@ export type GreetingContext = { firstName: string; lastName: string; year: numbe
 
 const SITE_HOME: Record<EmailLanguage, string> = { el: `${SITE_URL}/el/`, en: `${SITE_URL}/`, tr: `${SITE_URL}/tr/` };
 
+// Seasonal photo; a type without one uses the standard email photo.
+const HERO_IMAGES: Partial<Record<GreetingType, string>> = {
+  christmas: `${SITE_URL}/images/voulamandis-house-christmas-email.jpg`,
+};
+
 const UNSUBSCRIBE: Record<EmailLanguage, { text: string; link: string }> = {
   el: { text: "Δεν θέλετε να λαμβάνετε τέτοια μηνύματα;", link: "Διαγραφή" },
   en: { text: "Prefer not to receive messages like this?", link: "Unsubscribe" },
@@ -102,6 +107,6 @@ export function buildGreetingEmail(type: GreetingType, language: EmailLanguage, 
   const entry = entries(language, ctx)[type];
   const unsubscribe = UNSUBSCRIBE[language];
   const footerNote = `${esc(unsubscribe.text)} <a href="${esc(ctx.unsubscribeUrl)}" style="color:#7c8682;text-decoration:underline">${esc(unsubscribe.link)}</a>`;
-  const html = emailShell({ language, preheader: entry.preheader, eyebrow: entry.eyebrow, heading: entry.heading, body: entry.body, footerNote });
+  const html = emailShell({ language, preheader: entry.preheader, eyebrow: entry.eyebrow, heading: entry.heading, body: entry.body, heroImage: HERO_IMAGES[type], footerNote });
   return { subject: entry.subject, html, text: htmlToText(html) };
 }
