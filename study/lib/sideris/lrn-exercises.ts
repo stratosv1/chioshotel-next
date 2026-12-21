@@ -1,3 +1,5 @@
+import { LRN_GLOSSARY_TESTS } from "./lrn-glossary-tests";
+
 // LRN B2 exercises transcribed from the book "The Key to LRN B2" (Super Course), for /sideris/agglika/lrn.
 // Add a new test as another entry in LRN_MC_TESTS. Each option carries its own explanation, so a
 // wrong choice can be explained, not only marked.
@@ -523,5 +525,5 @@ export const LRN_MC_TESTS: McTest[] = [
 ];
 
 export function getLrnMcTest(slug: string): McTest | null {
-  return LRN_MC_TESTS.find((t) => t.slug === slug) ?? null;
+  return [...LRN_MC_TESTS, ...LRN_GLOSSARY_TESTS].find((t) => t.slug === slug) ?? null;
 }

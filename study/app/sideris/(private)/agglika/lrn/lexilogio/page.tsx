@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { LRN_CLASS_NOTES, LRN_GLOSSARIES, LRN_TOPICS, type LrnTopic } from "@/lib/sideris/lrn";
+import { glossaryTestSlug } from "@/lib/sideris/lrn-glossary-tests";
 
-function DeckList({ decks }: { decks: LrnTopic[] }) {
+function DeckList({ decks, withTest = false }: { decks: LrnTopic[]; withTest?: boolean }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {decks.map((t) => (
-        <li key={t.slug}>
+        <li key={t.slug} className="flex flex-col">
           <Link
             href={`/sideris/agglika/lrn/lexilogio/${t.slug}`}
             prefetch={false}
@@ -16,6 +17,15 @@ function DeckList({ decks }: { decks: LrnTopic[] }) {
             <span className="mt-2 text-sm text-[#6f665f]">{t.summary}</span>
             <span className="mt-3 text-sm font-semibold text-[#24496d]">{t.words.length} flashcards →</span>
           </Link>
+          {withTest ? (
+            <Link
+              href={`/sideris/agglika/lrn/multiple-choice/${glossaryTestSlug(t.slug)}`}
+              prefetch={false}
+              className="mt-2 rounded-xl bg-[#2f5d8a] px-4 py-2.5 text-center text-sm font-semibold text-white hover:bg-[#24496d]"
+            >
+              Τεστ πολλαπλών επιλογών · 20 ερωτήσεις →
+            </Link>
+          ) : null}
         </li>
       ))}
     </ul>
@@ -59,7 +69,7 @@ export default function LrnVocabPage() {
           <p className="mt-1 mb-4 text-sm text-[#6f665f]">
             Οι λέξεις του βιβλίου για κάθε τεστ · {count(LRN_GLOSSARIES)} λέξεις. Μάθε τες πριν λύσεις το τεστ.
           </p>
-          <DeckList decks={LRN_GLOSSARIES} />
+          <DeckList decks={LRN_GLOSSARIES} withTest />
         </section>
 
         <section id="themata" className="scroll-mt-6">
