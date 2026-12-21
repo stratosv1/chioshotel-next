@@ -19,7 +19,6 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
   // The server renders the book order; the browser shuffles questions and options on every visit.
   const [items, setItems] = useState<Item[]>(() => arrange(questions, false));
   const [picked, setPicked] = useState<Record<string, number>>({});
-  const [checked, setChecked] = useState(false);
   const [best, setBest] = useState<number | null>(null);
 
   useEffect(() => {
@@ -30,21 +29,23 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
   const total = questions.length;
   const answered = Object.keys(picked).length;
   const score = questions.filter((q) => picked[q.id] === q.answer).length;
+  const finished = answered === total;
 
-  function check() {
-    setChecked(true);
-    if (best === null || score > best) {
-      setBest(score);
-      writeStore(storageKey, score);
-    }
-    const firstWrong = items.find((it) => picked[it.q.id] !== it.q.answer);
-    if (firstWrong) document.getElementById(`mc-${firstWrong.q.id}`)?.scrollIntoView({ block: "center" });
-  }
+  // Each answer is marked right or wrong as soon as it is picked; the best score is saved when the test is complete.
+  useEffect(() => {
+    if (!finished) return;
+    setBest((current) => {
+      if (current === null || score > current) {
+        writeStore(storageKey, score);
+        return score;
+      }
+      return current;
+    });
+  }, [finished, score, storageKey]);
 
   function restart() {
     setItems(arrange(questions, true));
     setPicked({});
-    setChecked(false);
     window.scrollTo({ top: 0 });
   }
 
@@ -53,6 +54,7 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
       <ol className="space-y-4">
         {items.map(({ q, order }, n) => {
           const choice = picked[q.id];
+          const checked = choice !== undefined;
           const right = choice === q.answer;
           const frame = !checked ? "border-black/10" : right ? "border-[#3d6328]" : "border-[#b5562a]";
           return (
@@ -67,7 +69,6 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
                   const isPicked = choice === opt;
                   const isAnswer = opt === q.answer;
                   let tone = "border-black/10 bg-[#faf8f5]";
-                  if (!checked && isPicked) tone = "border-[#2f5d8a] bg-[#e6eef6]";
                   if (checked && isAnswer) tone = "border-[#3d6328] bg-[#dcebd2] font-semibold";
                   if (checked && isPicked && !isAnswer) tone = "border-[#b5562a] bg-[#f6e3d8] line-through";
                   return (
@@ -96,15 +97,9 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
                     </p>
                   ) : (
                     <>
-                      {choice === undefined ? (
-                        <p>
-                          <strong className="text-[#86391a]">Δεν απάντησες.</strong>
-                        </p>
-                      ) : (
-                        <p>
-                          <strong className="text-[#86391a]">✗ Διάλεξες «{q.options[choice].text}»:</strong> {q.options[choice].why}
-                        </p>
-                      )}
+                      <p>
+                        <strong className="text-[#86391a]">✗ Λάθος. Διάλεξες «{q.options[choice].text}»:</strong> {q.options[choice].why}
+                      </p>
                       <p>
                         <strong className="text-[#3d6328]">✓ Σωστό είναι «{q.options[q.answer].text}»:</strong> {q.options[q.answer].why}
                       </p>
@@ -123,7 +118,7 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
       <div className="sticky bottom-0 mt-6 -mx-4 border-t border-black/10 bg-[#f3efe8]/95 px-4 py-3 backdrop-blur sm:mx-0 sm:rounded-2xl sm:border">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="font-semibold" aria-live="polite">
-            {checked ? (
+            {finished ? (
               <>
                 <span className="text-xl">
                   {score} / {total}
@@ -134,22 +129,14 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
               </>
             ) : (
               <span className="text-sm">
-                {answered} / {total} απαντήθηκαν
+                ✓ {score} σωστές · {answered} / {total} απαντήθηκαν
                 {best !== null ? <span className="ml-2 font-normal text-[#6f665f]">· Καλύτερο: {best}/{total}</span> : null}
               </span>
             )}
           </p>
-          <div className="flex gap-2">
-            {checked ? (
-              <button type="button" onClick={restart} className="min-h-11 rounded-xl bg-[#2f5d8a] px-5 text-sm font-semibold text-white">
-                🔀 Ξανά με νέα σειρά
-              </button>
-            ) : (
-              <button type="button" onClick={check} className="min-h-11 rounded-xl bg-[#2f5d8a] px-5 text-sm font-semibold text-white">
-                Έλεγχος
-              </button>
-            )}
-          </div>
+          <button type="button" onClick={restart} className="min-h-11 rounded-xl bg-[#2f5d8a] px-5 text-sm font-semibold text-white">
+            🔀 {finished ? "Ξανά με νέα σειρά" : "Από την αρχή"}
+          </button>
         </div>
       </div>
     </div>
