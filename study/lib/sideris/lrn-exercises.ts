@@ -2,13 +2,13 @@
 // Add a new test as another entry in LRN_MC_TESTS. Each option carries its own explanation, so a
 // wrong choice can be explained, not only marked.
 
-export type McOption = { text: string; why: string };
+export type McOption = { text: string; why: string; meaning?: string };
 export type McQuestion = { id: string; prompt: string; options: McOption[]; answer: number; rule: string };
 export type McTest = { slug: string; title: string; topic: string; source: string; questions: McQuestion[] };
 
 type RawQ = [prompt: string, options: [string, string][], answer: number, rule: string];
 
-function test(slug: string, title: string, topic: string, source: string, raw: RawQ[]): McTest {
+function test(slug: string, title: string, topic: string, source: string, raw: RawQ[], gloss: Record<string, string> = {}): McTest {
   return {
     slug,
     title,
@@ -17,12 +17,72 @@ function test(slug: string, title: string, topic: string, source: string, raw: R
     questions: raw.map(([prompt, options, answer, rule], i) => ({
       id: `${slug}-${i + 1}`,
       prompt,
-      options: options.map(([text, why]) => ({ text, why })),
+      options: options.map(([text, why]) => ({ text, why, meaning: gloss[text] })),
       answer,
       rule,
     })),
   };
 }
+
+const MICHIGAN_GLOSS: Record<string, string> = {
+    "expect": "περιμένω (από κάποιον)",
+    "hope": "ελπίζω",
+    "wait": "περιμένω (χρονικά)",
+    "look forward": "ανυπομονώ",
+    "how": "πώς",
+    "like": "σαν, όπως",
+    "as": "καθώς, όπως",
+    "that": "ότι, που",
+    "inferring": "συμπεραίνω",
+    "deserving": "αξίζω",
+    "implying": "υπονοώ",
+    "requiring": "απαιτώ",
+    "mature": "ώριμος",
+    "premature": "πρόωρος",
+    "partial": "μερικός",
+    "demanding": "απαιτητικός",
+    "requires": "απαιτεί, χρειάζεται",
+    "deserves": "αξίζει",
+    "proposes": "προτείνει",
+    "infers": "συμπεραίνει",
+    "motivated": "με κίνητρο (για άνθρωπο)",
+    "motivating": "που δίνει κίνητρο",
+    "propose": "προτείνω",
+    "imply": "υπονοώ",
+    "deserve": "αξίζω",
+    "infer": "συμπεραίνω",
+    "require": "απαιτώ",
+    "required": "απαίτησε",
+    "deserved": "άξιζε",
+    "proposed": "πρότεινε",
+    "claimed": "ισχυρίστηκε",
+    "partially": "μερικώς, εν μέρει",
+    "completely": "εντελώς",
+    "currently": "αυτή τη στιγμή, προς το παρόν",
+    "prematurely": "πρόωρα",
+    "recently": "πρόσφατα",
+    "in fact": "στην πραγματικότητα",
+    "In fact": "στην πραγματικότητα",
+    "consequence": "συνέπεια",
+    "proposal": "πρόταση (ιδέα)",
+    "sentence": "πρόταση (γραμματική), ποινή",
+    "claim": "ισχυρίζομαι · ισχυρισμός",
+    "expected": "αναμενόταν",
+    "sentenced": "καταδικάστηκε",
+    "consequences": "συνέπειες",
+    "sentences": "προτάσεις, ποινές",
+    "claims": "ισχυρισμοί",
+    "proposals": "προτάσεις (ιδέες)",
+    "aging": "γήρανση",
+    "sack": "σάκος (hit the sack = πάω για ύπνο)",
+    "bed": "κρεβάτι",
+    "bag": "τσάντα",
+    "pillow": "μαξιλάρι",
+    "light bulb": "λάμπα",
+    "Moreover": "επιπλέον",
+    "What's more": "επιπλέον",
+    "Additionally": "επιπρόσθετα",
+};
 
 export const LRN_MC_TESTS: McTest[] = [
   test("michigan-1-21", "Λέξεις Michigan · 1–21", "Λεξιλόγιο από το τετράδιο", "Οι 21 λέξεις της ενότητας «Λέξεις Michigan»", [
@@ -257,7 +317,7 @@ export const LRN_MC_TESTS: McTest[] = [
       0,
       "propose that… / propose + -ing = προτείνω.",
     ],
-  ]),
+  ], MICHIGAN_GLOSS),
   test("module-1-tenses", "Module 1 · Tenses", "Χρόνοι (Tenses)", "The Key to LRN B2, Module 1, άσκηση 1, σελ. 5", [
     [
       "My cousin ___ to Spain tomorrow.",
