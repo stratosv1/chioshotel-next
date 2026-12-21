@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flashcards } from "@/components/sideris/vocab/Flashcards";
-import { getLrnTopic } from "@/lib/sideris/lrn";
+import { getLrnTopic, LRN_GLOSSARIES } from "@/lib/sideris/lrn";
+import { glossaryTestSlug } from "@/lib/sideris/lrn-glossary-tests";
 
 export default async function LrnVocabTopicPage({ params }: { params: Promise<{ topic: string }> }) {
   const { topic: slug } = await params;
@@ -20,6 +21,15 @@ export default async function LrnVocabTopicPage({ params }: { params: Promise<{ 
           <p className="mt-1 text-sm text-[#857a70]">
             {topic.greek} · {topic.words.length} λέξεις
           </p>
+          {LRN_GLOSSARIES.some((g) => g.slug === topic.slug) ? (
+            <Link
+              href={`/sideris/agglika/lrn/multiple-choice/${glossaryTestSlug(topic.slug)}`}
+              prefetch={false}
+              className="mt-3 inline-block rounded-xl bg-[#2f5d8a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#24496d]"
+            >
+              Τεστ πολλαπλών επιλογών · 20 ερωτήσεις →
+            </Link>
+          ) : null}
         </header>
 
         <Flashcards

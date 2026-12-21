@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { LRN_MC_TESTS } from "@/lib/sideris/lrn-exercises";
+import { LRN_GLOSSARY_TESTS } from "@/lib/sideris/lrn-glossary-tests";
 import { LRN_CLASS_NOTES, LRN_GLOSSARIES, LRN_TOPICS } from "@/lib/sideris/lrn";
 
 export default function LrnPage() {
   const decks = [...LRN_CLASS_NOTES, ...LRN_GLOSSARIES, ...LRN_TOPICS];
   const words = decks.reduce((n, t) => n + t.words.length, 0);
-  const questions = LRN_MC_TESTS.reduce((n, t) => n + t.questions.length, 0);
+  const mcTests = [...LRN_MC_TESTS, ...LRN_GLOSSARY_TESTS];
+  const questions = mcTests.reduce((n, t) => n + t.questions.length, 0);
   const sections = [
     {
       href: "/sideris/agglika/lrn/lexilogio",
@@ -19,7 +21,7 @@ export default function LrnPage() {
       badge: "ABC",
       title: "Multiple Choice",
       text: "Τα τεστ του βιβλίου, σε νέα σειρά κάθε φορά. Μόλις απαντήσεις, σου λέει αμέσως αν είναι σωστό και γιατί.",
-      count: `${LRN_MC_TESTS.length} τεστ · ${questions} ερωτήσεις`,
+      count: `${mcTests.length} τεστ · ${questions} ερωτήσεις`,
     },
   ];
 
