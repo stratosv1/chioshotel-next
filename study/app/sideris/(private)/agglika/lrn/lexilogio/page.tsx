@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LRN_GLOSSARIES, LRN_TOPICS, type LrnTopic } from "@/lib/sideris/lrn";
+import { LRN_CLASS_NOTES, LRN_GLOSSARIES, LRN_TOPICS, type LrnTopic } from "@/lib/sideris/lrn";
 
 function DeckList({ decks }: { decks: LrnTopic[] }) {
   return (
@@ -38,6 +38,14 @@ export default function LrnVocabPage() {
             Μπροστά η αγγλική λέξη με προφορά, πίσω η μετάφραση και μια πρόταση που δείχνει πώς χρησιμοποιείται.
           </p>
         </header>
+
+        <section id="taksi" className="mb-10 scroll-mt-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Από την τάξη</h2>
+          <p className="mt-1 mb-4 text-sm text-[#6f665f]">
+            Οι λέξεις που έδωσε η καθηγήτρια στο μάθημα · {count(LRN_CLASS_NOTES)} λέξεις.
+          </p>
+          <DeckList decks={LRN_CLASS_NOTES} />
+        </section>
 
         <section id="glossary" className="mb-10 scroll-mt-6">
           <h2 className="text-2xl font-semibold tracking-tight">Glossary των Practice Tests</h2>

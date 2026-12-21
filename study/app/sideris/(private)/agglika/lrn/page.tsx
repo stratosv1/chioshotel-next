@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { LRN_MC_TESTS } from "@/lib/sideris/lrn-exercises";
-import { LRN_GLOSSARIES, LRN_TOPICS } from "@/lib/sideris/lrn";
+import { LRN_CLASS_NOTES, LRN_GLOSSARIES, LRN_TOPICS } from "@/lib/sideris/lrn";
 
 export default function LrnPage() {
-  const decks = [...LRN_GLOSSARIES, ...LRN_TOPICS];
+  const decks = [...LRN_CLASS_NOTES, ...LRN_GLOSSARIES, ...LRN_TOPICS];
   const words = decks.reduce((n, t) => n + t.words.length, 0);
   const questions = LRN_MC_TESTS.reduce((n, t) => n + t.questions.length, 0);
   const sections = [
