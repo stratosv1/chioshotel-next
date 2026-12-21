@@ -52,6 +52,11 @@ export function Flashcards({
     [storageKey],
   );
 
+  const goBack = useCallback(() => {
+    setIndex((i) => Math.max(0, i - 1));
+    setFlipped(false);
+  }, []);
+
   const start = (list: Word[], mix: boolean) => {
     setDeck(mix ? shuffle(list) : list);
     setIndex(0);
@@ -71,10 +76,11 @@ export function Flashcards({
         setFlipped((f) => !f);
       } else if (flipped && e.key === "ArrowRight") mark(card.id, "known");
       else if (flipped && e.key === "ArrowLeft") mark(card.id, "again");
+      else if (e.key === "Backspace") goBack();
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [card, flipped, mark]);
+  }, [card, flipped, mark, goBack]);
 
   const pill = "rounded-full border border-black/10 px-3 py-1.5 text-sm font-medium transition";
 
@@ -131,6 +137,9 @@ export function Flashcards({
                 Ξανά όσες δεν ξέρω ({toReview.length})
               </button>
             ) : null}
+            <button type="button" onClick={goBack} className="rounded-xl border border-black/15 bg-white px-5 py-2.5 text-sm font-semibold">
+              ← Back
+            </button>
             <button type="button" onClick={() => start(words, true)} className="rounded-xl border border-black/15 bg-white px-5 py-2.5 text-sm font-semibold">
               Από την αρχή
             </button>
@@ -163,7 +172,16 @@ export function Flashcards({
             )}
           </button>
 
-          <div className="mt-4 flex items-center justify-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={goBack}
+              disabled={index === 0}
+              className="rounded-xl border border-black/15 bg-white px-4 py-3 text-sm font-medium hover:bg-[#f7f4ef] disabled:opacity-40"
+              aria-label="Προηγούμενη κάρτα"
+            >
+              ← Back
+            </button>
             {!reverse || flipped ? (
             <button
               type="button"
