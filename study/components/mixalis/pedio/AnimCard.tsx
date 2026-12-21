@@ -1,6 +1,7 @@
 "use client";
 
 import { Children, cloneElement, isValidElement, useEffect, useState, type ReactNode } from "react";
+import { MBlock } from "@/components/mixalis/varytiko/MathText";
 import { StudyMark } from "@/components/mixalis/study/StudyMark";
 import { usePlaying, useClock } from "@/components/mixalis/omali/shared";
 import { H, W } from "@/components/mixalis/ormi/kit";
@@ -72,13 +73,26 @@ function MoreQuestion({ q, a, accent }: { q: string; a: ReactNode; accent: strin
   );
 }
 
-export function AnimCard({ data, accent, study }: { data: ECase; accent: string; study?: { lesson: string; path: string } }) {
-  const [playing, setPlaying] = usePlaying(true);
+export function AnimCard({
+  data,
+  statement,
+  accent,
+  study,
+}: {
+  data: ECase;
+  /** Πλήρης εκφώνηση: μπαίνει πρώτη στην κάρτα και αντικαθιστά το «Ζητάμε». */
+  statement?: { text: string; parts?: string[] };
+  accent: string;
+  study?: { lesson: string; path: string };
+}) {
+  const [playing, setPlaying] = usePlaying(!data.think);
   const [slow, setSlow] = useState(false);
   // "step": each phase plays once and waits, so there is time to read. "loop": plays non-stop.
   const [mode, setMode] = useState<"step" | "loop">("step");
   const [stepIdx, setStepIdx] = useState(0);
   const [showSolution, setShowSolution] = useState(false);
+  const [showThink, setShowThink] = useState(false);
+  const guided = Boolean(data.think);
   const { ref, t, setT } = useClock(playing, slow ? 0.45 : 1);
 
   const phases = data.phases;
@@ -100,8 +114,8 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
   const finished = waiting && stepIdx === last;
 
   useEffect(() => {
-    if (finished) setShowSolution(true);
-  }, [finished]);
+    if (finished && !guided) setShowSolution(true);
+  }, [finished, guided]);
 
   const goTo = (i: number) => {
     const from = i ? phases[i - 1].until : 0;
@@ -138,7 +152,9 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
           ? "↺ Ξανά από την αρχή"
           : waiting
             ? `Επόμενο βήμα ▶ (${stepIdx + 2}/${phases.length})`
-            : "▶ Συνέχεια";
+            : guided && t < EPS
+              ? "▶ Κίνηση"
+              : "▶ Συνέχεια";
 
   const switchMode = () => {
     if (mode === "step") {
@@ -177,6 +193,32 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
         </div>
       </header>
 
+      {statement ? (
+        <section className="mx-4 mt-3 rounded-2xl border-2 bg-white px-4 py-3 text-base leading-7 text-[#1c2433] sm:mx-5" style={{ borderColor: accent }}>
+          <h4 className="text-sm font-bold" style={{ color: accent }}>
+            Εκφώνηση
+          </h4>
+          <p className="mt-1">{rich(statement.text)}</p>
+          {statement.parts ? (
+            <ul className="mt-2 space-y-1.5">
+              {statement.parts.map((part) => {
+                const [, mark, body] = part.match(/^(\([^)]+\)) ([\s\S]*)$/) ?? [null, "", part];
+                return (
+                  <li key={part} className="flex gap-2">
+                    <span className="shrink-0 font-semibold" style={{ color: accent }}>
+                      {mark}
+                    </span>
+                    <span>{rich(body)}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : null}
+        </section>
+      ) : null}
+
+      {guided ? null : (
+        <>
       <p className="mt-2 px-4 text-[15px] leading-6 text-[#3d4452] sm:px-5">
         <span className="font-semibold" style={{ color: accent }}>
           Τι βλέπεις:{" "}
@@ -189,11 +231,15 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
           <dt className="inline font-semibold text-[#1c2433]">Δεδομένα: </dt>
           <dd className="inline text-[#3d4452]">{rich(data.given)}</dd>
         </div>
-        <div>
-          <dt className="inline font-semibold text-[#1c2433]">Ζητάμε: </dt>
-          <dd className="inline text-[#3d4452]">{rich(data.ask)}</dd>
-        </div>
+        {statement ? null : (
+          <div>
+            <dt className="inline font-semibold text-[#1c2433]">Ζητάμε: </dt>
+            <dd className="inline text-[#3d4452]">{rich(data.ask)}</dd>
+          </div>
+        )}
       </dl>
+        </>
+      )}
 
       <div className="mt-3 border-y border-black/5 bg-[#fbfaf7]">
         <svg
@@ -281,9 +327,52 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
         ) : null}
       </div>
 
+      {data.think ? (
+        <div className="border-t border-black/5 px-4 py-3 sm:px-5">
+          {showThink ? (
+            <div className="space-y-3 text-base leading-7 text-[#2c2825]">
+              <h4 className="font-semibold" style={{ color: accent }}>
+                Πώς το σκέφτομαι
+              </h4>
+              {data.think.map((para) => (
+                <p key={para}>{rich(para)}</p>
+              ))}
+            </div>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 text-sm leading-6">
+              <p className="text-[#5b6577]">Δεν ξέρεις από πού να ξεκινήσεις; Διάβασε πρώτα τη σκέψη και μετά δοκίμασε μόνος σου τις πράξεις.</p>
+              <button
+                type="button"
+                onClick={() => setShowThink(true)}
+                className="rounded-full border bg-white px-3.5 py-1 text-sm font-semibold hover:bg-[#f3efe8]"
+                style={{ borderColor: accent, color: accent }}
+              >
+                Πώς το σκέφτομαι
+              </button>
+            </div>
+          )}
+        </div>
+      ) : null}
+
       <div className="border-t border-black/5 bg-[#fbf8f3] px-4 py-3 text-sm leading-6 sm:px-5">
         {showSolution ? (
           <div className="space-y-3">
+            {data.calc?.map((part) => (
+              <section key={part.t} className="text-base leading-7 text-[#2c2825]">
+                <h4 className="font-semibold text-[#1f9d55]">{part.t}</h4>
+                {part.rows.map((row, i) =>
+                  "f" in row ? (
+                    <div key={i} className="my-2 overflow-x-auto pl-3 text-lg text-[#1c2433]">
+                      <MBlock t={row.f} />
+                    </div>
+                  ) : (
+                    <p key={i} className="mt-1">
+                      {rich(row.p)}
+                    </p>
+                  ),
+                )}
+              </section>
+            ))}
             {data.steps ? (
               <ol className="space-y-2">
                 {data.steps.map((step, i) => (
@@ -299,8 +388,8 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
                 ))}
               </ol>
             ) : null}
-            <p className={data.steps ? "rounded-xl border bg-white px-3 py-2" : undefined} style={data.steps ? { borderColor: "rgba(31, 157, 85, 0.3)" } : undefined}>
-              <span className="font-semibold text-[#1f9d55]">{data.steps ? "Στο γραπτό σου: " : "Γράφεις: "}</span>
+            <p className={data.steps || data.calc ? "rounded-xl border bg-white px-3 py-2" : undefined} style={data.steps || data.calc ? { borderColor: "rgba(31, 157, 85, 0.3)" } : undefined}>
+              <span className="font-semibold text-[#1f9d55]">{data.steps || data.calc ? "Στο γραπτό σου: " : "Γράφεις: "}</span>
               {rich(data.solve)}
             </p>
             {data.trap ? (
@@ -312,7 +401,7 @@ export function AnimCard({ data, accent, study }: { data: ECase; accent: string;
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-[#5b6577]">Προσπάθησε πρώτα να το λύσεις με τα δεδομένα. Η λύση ανοίγει και μόνη της στο τέλος.</p>
+            <p className="text-[#5b6577]">{guided ? "Όταν τελειώσεις, σύγκρινε με τους τύπους και τις πράξεις." : "Προσπάθησε πρώτα να το λύσεις με τα δεδομένα. Η λύση ανοίγει και μόνη της στο τέλος."}</p>
             <button
               type="button"
               onClick={() => setShowSolution(true)}
