@@ -182,7 +182,6 @@ export function Flashcards({
             >
               ← Back
             </button>
-            {!reverse || flipped ? (
             <button
               type="button"
               onClick={() => speak(card.example && flipped ? `${card.term}. ${card.example}` : card.term, speechLang)}
@@ -191,7 +190,6 @@ export function Flashcards({
             >
               🔊 Άκου
             </button>
-            ) : null}
             {flipped ? (
               <>
                 <button type="button" onClick={() => mark(card.id, "again")} className="rounded-xl bg-[#f6e3d8] px-5 py-3 text-sm font-semibold text-[#8a3a17] hover:bg-[#f0d2c1]">
