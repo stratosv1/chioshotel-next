@@ -651,7 +651,7 @@ export const LRN_GLOSSARIES: LrnTopic[] = [
 
 // Words the teacher gave in class (notebook, «Εξετάσεις» 1–21).
 export const LRN_CLASS_NOTES: LrnTopic[] = [
-  topic("class-exams-1-21", "Class notes · Εξετάσεις 1–21", "Από το τετράδιο", "Οι λέξεις 1–21 που έδωσε η καθηγήτρια στην τάξη.", [
+  topic("class-exams-1-21", "Λέξεις Michigan · 1–21", "Από το τετράδιο", "Οι λέξεις 1–21 για το Michigan που έδωσε η καθηγήτρια στην τάξη.", [
     ["expect someone to do something", "περιμένω από κάποιον να κάνει κάτι", "verb pattern · expect + αντικείμενο + to + ρήμα", "My parents expect me to tidy my room every Saturday."],
     ["I can't imagine what it's like to…", "Δεν μπορώ να φανταστώ πώς είναι να…", "phrase · + ρήμα (απαρέμφατο)", "I can't imagine what it's like to live without a mobile phone."],
     ["imply", "υπονοώ", "verb · imply that…", "Are you implying that I didn't study for the test?"],

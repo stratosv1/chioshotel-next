@@ -39,8 +39,8 @@ export default function LrnVocabPage() {
           </p>
         </header>
 
-        <section id="taksi" className="mb-10 scroll-mt-6">
-          <h2 className="text-2xl font-semibold tracking-tight">Από την τάξη</h2>
+        <section id="michigan" className="mb-10 scroll-mt-6">
+          <h2 className="text-2xl font-semibold tracking-tight">Λέξεις Michigan</h2>
           <p className="mt-1 mb-4 text-sm text-[#6f665f]">
             Οι λέξεις που έδωσε η καθηγήτρια στο μάθημα · {count(LRN_CLASS_NOTES)} λέξεις.
           </p>
