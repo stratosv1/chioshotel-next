@@ -3,6 +3,8 @@
 import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
 import type { ECase } from "@/components/mixalis/pedio/kitE";
 import { QuickCheck } from "@/components/mixalis/pedio/PedioExtras";
+import { EKFONISEIS } from "./ekfoniseis";
+import { M } from "./MathText";
 import { section1, section2, section3 } from "./scenes-1";
 import { section4, section5 } from "./scenes-2";
 
@@ -108,11 +110,12 @@ export function VarytikoAnimations() {
               Ενότητα {i + 1} · τύποι {first === last ? first : `${first}–${last}`}
             </p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[#1c2433] sm:text-3xl">{s.title}</h2>
-            <p className="mt-2 max-w-3xl text-[15px] leading-7 text-[#3d4452]">{s.intro}</p>
+            <p className="mt-2 max-w-3xl text-[15px] leading-7 text-[#3d4452]"><M t={s.intro} />
+            </p>
             <TheoryLink id={s.theory.id} slides={s.theory.slides} color={s.color} />
             <div className="mt-5 grid gap-5 lg:grid-cols-2">
               {s.cases.map((c) => (
-                <AnimCard key={c.n} data={c} accent={s.color} study={{ lesson: "varytiko", path: "/mixalis/varytiko" }} />
+                <AnimCard key={c.n} data={c} statement={EKFONISEIS[c.n]} accent={s.color} study={{ lesson: "varytiko", path: "/mixalis/varytiko" }} />
               ))}
             </div>
             <QuickCheck items={s.quiz} color={s.color} />
