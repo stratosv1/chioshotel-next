@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, cloneElement, isValidElement, useEffect, useState, type ReactNode } from "react";
-import { MBlock } from "@/components/mixalis/varytiko/MathText";
+import { M, MBlock } from "@/components/mixalis/varytiko/MathText";
 import { StudyMark } from "@/components/mixalis/study/StudyMark";
 import { usePlaying, useClock } from "@/components/mixalis/omali/shared";
 import { H, W } from "@/components/mixalis/ormi/kit";
@@ -201,7 +201,7 @@ export function AnimCard({
           <h4 className="text-sm font-bold" style={{ color: accent }}>
             Εκφώνηση
           </h4>
-          <p className="mt-1">{rich(statement.text)}</p>
+          <p className="mt-1"><M t={statement.text} /></p>
           {statement.parts ? (
             <ul className="mt-2 space-y-1.5">
               {statement.parts.map((part) => {
@@ -211,7 +211,9 @@ export function AnimCard({
                     <span className="shrink-0 font-semibold" style={{ color: accent }}>
                       {mark}
                     </span>
-                    <span>{rich(body)}</span>
+                    <span>
+                      <M t={body} />
+                    </span>
                   </li>
                 );
               })}
@@ -371,7 +373,7 @@ export function AnimCard({
                     </div>
                   ) : (
                     <p key={i} className="mt-1">
-                      {rich(row.p)}
+                      <M t={row.p} />
                     </p>
                   ),
                 )}
