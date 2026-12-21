@@ -70,7 +70,7 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
                   const isAnswer = opt === q.answer;
                   let tone = "border-black/10 bg-[#faf8f5]";
                   if (checked && isAnswer) tone = "border-[#3d6328] bg-[#dcebd2] font-semibold";
-                  if (checked && isPicked && !isAnswer) tone = "border-[#b5562a] bg-[#f6e3d8] line-through";
+                  if (checked && isPicked && !isAnswer) tone = "border-[#b5562a] bg-[#f6e3d8]";
                   return (
                     <label key={opt} className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-2 ${tone}`}>
                       <input
@@ -82,7 +82,11 @@ export function MultipleChoiceTest({ questions, storageKey }: { questions: McQue
                       />
                       <span>
                         <span className="mr-1.5 font-semibold">{LETTERS[pos]}.</span>
-                        {q.options[opt].text}
+                        <span className={checked && isPicked && !isAnswer ? "line-through" : undefined}>{q.options[opt].text}</span>
+                        {checked && q.options[opt].meaning ? (
+                          <span className="ml-2 font-normal text-[#6f665f]">= {q.options[opt].meaning}</span>
+                        ) : null}
+                        {checked && isAnswer ? <span className="ml-2 text-[#3d6328]">✓ σωστό</span> : null}
                       </span>
                     </label>
                   );
