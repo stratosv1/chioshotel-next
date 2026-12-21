@@ -6,6 +6,9 @@ import { readStore, shuffle, speak, writeStore } from "./speak";
 type Word = { id: string; term: string; meaning: string; note: string; example: string };
 type Marks = Record<string, "known" | "again">;
 
+// Η κατεύθυνση (ξένη → ελληνικά ή ανάποδα) θυμάται την τελευταία επιλογή, για όλα τα decks.
+const DIRECTION_KEY = "sideris:vocab:direction";
+
 export function Flashcards({
   words,
   storageKey,
@@ -27,7 +30,14 @@ export function Flashcards({
 
   useEffect(() => {
     setMarks(readStore<Marks>(storageKey, {}));
+    setReverse(readStore<boolean>(DIRECTION_KEY, false));
   }, [storageKey]);
+
+  const chooseDirection = (r: boolean) => {
+    setReverse(r);
+    setFlipped(false);
+    writeStore(DIRECTION_KEY, r);
+  };
 
   const mark = useCallback(
     (id: string, value: "known" | "again") => {
@@ -70,6 +80,20 @@ export function Flashcards({
 
   return (
     <div>
+      <div className="mb-3 grid grid-cols-2 gap-1 rounded-2xl border border-black/10 bg-white p-1 shadow-sm" role="group" aria-label="Κατεύθυνση">
+        {[false, true].map((r) => (
+          <button
+            key={String(r)}
+            type="button"
+            aria-pressed={reverse === r}
+            onClick={() => chooseDirection(r)}
+            className={`rounded-xl px-3 py-2.5 text-sm font-semibold transition ${reverse === r ? "bg-[#3e352f] text-white" : "text-[#5f5045] hover:bg-[#f7f4ef]"}`}
+          >
+            {r ? `Ελληνικά → ${termLabel}` : `${termLabel} → Ελληνικά`}
+          </button>
+        ))}
+      </div>
+
       <div className="mb-4 flex flex-wrap items-center gap-2">
         <button type="button" onClick={() => start(words, true)} className={`${pill} bg-white hover:bg-[#f7f4ef]`}>
           🔀 Ανακάτεμα
@@ -84,16 +108,6 @@ export function Flashcards({
           className={`${pill} bg-white hover:bg-[#f7f4ef] disabled:opacity-40`}
         >
           Μόνο όσες δεν ξέρω ({toReview.length})
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            setReverse((r) => !r);
-            setFlipped(false);
-          }}
-          className={`${pill} bg-[#3e352f] text-white`}
-        >
-          {reverse ? `Ελληνικά → ${termLabel}` : `${termLabel} → Ελληνικά`}
         </button>
         <span className="ml-auto text-sm font-semibold text-[#5f7d4a]">
           ✓ {knownCount}/{words.length}
@@ -150,6 +164,7 @@ export function Flashcards({
           </button>
 
           <div className="mt-4 flex items-center justify-center gap-3">
+            {!reverse || flipped ? (
             <button
               type="button"
               onClick={() => speak(card.example && flipped ? `${card.term}. ${card.example}` : card.term, speechLang)}
@@ -158,6 +173,7 @@ export function Flashcards({
             >
               🔊 Άκου
             </button>
+            ) : null}
             {flipped ? (
               <>
                 <button type="button" onClick={() => mark(card.id, "again")} className="rounded-xl bg-[#f6e3d8] px-5 py-3 text-sm font-semibold text-[#8a3a17] hover:bg-[#f0d2c1]">
