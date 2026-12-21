@@ -863,8 +863,8 @@ export function Stories() {
         <StoryCard key={st.id} story={st} />
       ))}
 
-      <details data-back-origin="" data-back-label="λίστα των 45 περιπτώσεων" className="mt-2 border-t border-black/10 pt-5">
-        <summary className="cursor-pointer text-lg font-semibold text-[#1c2433]">Πού είναι κάθε μία από τις 45 περιπτώσεις;</summary>
+      <details data-back-origin="" data-back-label="λίστα των 33 περιπτώσεων" className="mt-2 border-t border-black/10 pt-5">
+        <summary className="cursor-pointer text-lg font-semibold text-[#1c2433]">Πού είναι κάθε μία από τις 33 περιπτώσεις;</summary>
         <ul className="mt-3 grid gap-x-6 gap-y-1 text-[15px] leading-6 sm:grid-cols-2">
           {coverage.map((c) => (
             <li key={c.id}>

@@ -18,7 +18,7 @@ export default function VarytikoThema2Page() {
               ← Τα μαθήματά μου
             </Link>
             <Link href="/mixalis/varytiko" prefetch={false} className="text-sm font-semibold text-[#857261] hover:text-[#5f5045]">
-              Βαρυτικό πεδίο: θεωρία και τυπολόγιο →
+              Βαρυτικό πεδίο: θεωρία και ασκήσεις →
             </Link>
             <Link href="/mixalis/varytiko/quiz" prefetch={false} className="text-sm font-semibold text-[#c9822f] hover:text-[#a96a20]">
               Quiz Θέματος 2 · 40 ερωτήσεις →

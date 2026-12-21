@@ -12,7 +12,7 @@ type Drill = {
   id: string;
   /** Ποιον τύπο εξασκεί. */
   tag: string;
-  /** Κουτάκι του τυπολογίου που εξηγεί τον τύπο. */
+  /** Ο αριθμός (1–18) του τύπου με κίνηση. */
   box: number;
   text: string;
   value: number;
@@ -219,8 +219,8 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
           <p className="mt-1 text-xs text-[#5b6577]">
             <b>Πηγή:</b> δική μας άσκηση εξάσκησης · <b>Αριθμός:</b> {d.id.replace("d", "Α")} ·{" "}
             <b>Παρόμοιες:</b>{" "}
-            <a href={`#t${d.box}`} className="underline underline-offset-2">
-              κουτάκι {d.box} του τυπολογίου
+            <a href={`#k${d.box}`} className="underline underline-offset-2">
+              τύπος {d.box} με κίνηση
             </a>
             {(() => {
               const same = DRILLS.filter((x) => x.box === d.box && x.id !== d.id).map((x) => x.id.replace("d", "Α"));

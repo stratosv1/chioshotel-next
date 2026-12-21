@@ -126,10 +126,9 @@ const SUBJECTS: Subject[] = [
       },
       {
         title: "Βαρυτικό πεδίο",
-        subtitle: "5 βήματα: θεωρία με κίνηση, εύκολες ασκήσεις, 15 περιπτώσεις θεωρίας, 16 περιπτώσεις προβλημάτων (βιβλίο + Τράπεζα) και 6 τεστ με χρονόμετρο.",
+        subtitle: "5 βήματα: θεωρία με κίνηση, εύκολες ασκήσεις, 15 περιπτώσεις θεωρίας, 18 περιπτώσεις προβλημάτων (βιβλίο + Τράπεζα) και 6 τεστ με χρονόμετρο.",
         href: "/mixalis/varytiko",
         study: "varytiko",
-        pdf: "/mixalis/varytiko-typologio-A4.pdf",
         links: [
           { label: "★ Οι 6 ιστορίες", href: "/mixalis/varytiko#istories" },
           { label: "1. Θεωρία", href: "/mixalis/varytiko#theoria" },

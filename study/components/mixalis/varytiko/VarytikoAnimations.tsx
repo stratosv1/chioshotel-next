@@ -105,7 +105,7 @@ export function VarytikoAnimations() {
         return (
           <section key={s.title} id={`enotita-${i + 1}`} className="scroll-mt-20 rounded-3xl border p-4 sm:p-6" style={{ borderColor: s.color, backgroundColor: s.bg }}>
             <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: s.color }}>
-              Ενότητα {i + 1} · κουτάκια {first === last ? first : `${first}–${last}`}
+              Ενότητα {i + 1} · τύποι {first === last ? first : `${first}–${last}`}
             </p>
             <h2 className="mt-1 text-2xl font-semibold tracking-tight text-[#1c2433] sm:text-3xl">{s.title}</h2>
             <p className="mt-2 max-w-3xl text-[15px] leading-7 text-[#3d4452]">{s.intro}</p>

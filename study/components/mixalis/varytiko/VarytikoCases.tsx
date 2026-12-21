@@ -4,11 +4,18 @@ import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
 import type { ECase } from "@/components/mixalis/pedio/kitE";
 import { PracticeList, type Practice } from "./Practice";
 import { EKFONISEIS } from "./ekfoniseis";
-import { workedSrc } from "./source";
+import { describeSrc, workedSrc } from "./source";
 import { THEORY_CASES } from "./cases-theoria";
 import { PROBLEM_CASES } from "./cases-problimata";
 
 const STUDY = { lesson: "varytiko", path: "/mixalis/varytiko" };
+
+function sourceOf(c: ECase): string | undefined {
+  const src = workedSrc(c.given);
+  if (!src) return undefined;
+  const { from, num } = describeSrc(src);
+  return `${from}, ${num}`;
+}
 
 function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }[]; accent: string }) {
   return (
@@ -28,7 +35,7 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
       </nav>
       {cases.map(({ c, practice }) => (
         <div key={c.n} className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <AnimCard data={c} statement={EKFONISEIS[c.n]} accent={accent} study={STUDY} />
+          <AnimCard data={c} statement={EKFONISEIS[c.n]} source={sourceOf(c)} accent={accent} study={STUDY} />
           <PracticeList items={practice} accent={accent} worked={{ badge: c.badge, src: workedSrc(c.given), href: `#k${c.n}` }} />
         </div>
       ))}

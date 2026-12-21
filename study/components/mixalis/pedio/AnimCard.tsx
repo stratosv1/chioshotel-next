@@ -76,12 +76,15 @@ function MoreQuestion({ q, a, accent }: { q: string; a: ReactNode; accent: strin
 export function AnimCard({
   data,
   statement,
+  source,
   accent,
   study,
 }: {
   data: ECase;
   /** Πλήρης εκφώνηση: μπαίνει πρώτη στην κάρτα και αντικαθιστά το «Ζητάμε». */
   statement?: { text: string; parts?: string[] };
+  /** Από πού είναι η άσκηση, με μικρά γράμματα κάτω από την εκφώνηση. */
+  source?: string;
   accent: string;
   study?: { lesson: string; path: string };
 }) {
@@ -214,6 +217,7 @@ export function AnimCard({
               })}
             </ul>
           ) : null}
+          {guided && source ? <p className="mt-2 text-xs text-[#5b6577]">Πηγή: {source}</p> : null}
         </section>
       ) : null}
 
