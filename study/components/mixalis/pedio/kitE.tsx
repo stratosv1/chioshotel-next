@@ -37,6 +37,14 @@ export type ECase = {
   kind?: string;
   /** Extra follow-up questions under the solution, each with its own hidden answer. */
   more?: { q: string; a: ReactNode }[];
+  /**
+   * «Πώς το σκέφτομαι»: όλη η σειρά της σκέψης με λόγια, μία παράγραφος ανά στοιχείο.
+   * Όταν υπάρχει, η κάρτα δεν δείχνει «Τι βλέπεις»/«Δεδομένα», το σχέδιο ξεκινά με κουμπί
+   * και η λύση ανοίγει μόνο όταν τη ζητήσει ο μαθητής.
+   */
+  think?: string[];
+  /** Τύποι και πράξεις: λόγια (`p`) και τύποι σε δική τους γραμμή (`f`). Αντικαθιστά τα `steps`. */
+  calc?: { t: string; rows: ({ p: string } | { f: string })[] }[];
 };
 
 /** Point charge drawn as a coloured disc with its sign. */
