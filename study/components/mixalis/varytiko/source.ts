@@ -17,8 +17,6 @@ const OWN: Record<string, { from: string; num: string }> = {
   "Γη και Σελήνη · 3ος νόμος": { from: "Giancoli, κεφ. 5", num: "παρανόηση 8 (δική μας διατύπωση)" },
   "Αντίστροφο πρόβλημα": { from: "Giancoli, κεφ. 5", num: "πρόβλημα 31 (δικά μας νούμερα)" },
   "Εργαλείο που ξεφεύγει": { from: "Giancoli, κεφ. 5", num: "ερώτηση 16 (δική μας διατύπωση)" },
-  "Εκτόξευση προς ανατολάς": { from: "Giancoli, κεφ. 5", num: "ερώτηση 15 (δική μας διατύπωση)" },
-  "Τεχνητή βαρύτητα": { from: "Giancoli, κεφ. 5", num: "πρόβλημα 55 (δικά μας νούμερα)" },
   "Δορυφόρος «ξυστά» · μόνο η πυκνότητα μετράει": { from: "Giancoli, κεφ. 5", num: "πρόβλημα 56 (δικά μας νούμερα)" },
   // OpenStax University Physics 1, κεφ. 13
   "mgh σε ύψος R": { from: "OpenStax, κεφ. 13.3", num: "παράδειγμα 13.6 (δικά μας νούμερα)" },
@@ -50,47 +48,6 @@ const OWN: Record<string, { from: string; num: string }> = {
 export function describeSrc(src: string): SrcInfo {
   const own = OWN[src];
   if (own) return { ...own, short: `${own.from}: ${src}` };
-
-  const isaac = src.match(/^Isaac (F[\d.]+(?:, F[\d.]+)*(?: και F[\d.]+)?)(?: · (.+))?$/);
-  if (isaac) {
-    const [, ids, note] = isaac;
-    const many = /,| και /.test(ids);
-    return {
-      from: "Isaac Science (Cambridge)",
-      num: `${many ? "ερωτήσεις" : "ερώτηση"} ${ids} του βιβλίου Essential Pre-University Physics${note ? ` (${note})` : ""}`,
-      short: `Isaac ${ids}`,
-    };
-  }
-
-  const gia = src.match(/^Giancoli §([\d-]+)(?: · (.+))?$/);
-  if (gia) {
-    const [, sec, note] = gia;
-    return {
-      from: "Giancoli, Physics: Principles with Applications",
-      num: `κεφ. 5, §${sec}${note ? ` (${note})` : ""}`,
-      short: `Giancoli §${sec}`,
-    };
-  }
-
-  const cam = src.match(/^Cambridge (.+?)(?: · (.+))?$/);
-  if (cam) {
-    const [, id, note] = cam;
-    return {
-      from: "Cambridge International AS & A Level Physics",
-      num: `κεφ. 18, ${id}${note ? ` (${note})` : ""}`,
-      short: `Cambridge ${id}`,
-    };
-  }
-
-  const pvl = src.match(/^(?:Αφίσα )?PVL(?: ([^·]+?))?(?: · (.+))?$/);
-  if (pvl) {
-    const [, topic, note] = pvl;
-    return {
-      from: "Αφίσες φυσικής PVL",
-      num: `${topic ? `αφίσα «${topic}»` : "αφίσα"}${note ? ` (${note})` : ""}`,
-      short: `PVL${topic ? ` ${topic}` : ""}`,
-    };
-  }
 
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
@@ -134,6 +91,6 @@ export function describeSrc(src: string): SrcInfo {
 
 /** Το src της λυμένης άσκησης μιας περίπτωσης, από το πεδίο «given» (π.χ. «… (Βιβλίο 10.42).»). */
 export function workedSrc(given: string): string | null {
-  const m = given.match(/\(((?:Βιβλίο|Τράπεζα|Isaac|Giancoli|Cambridge|Αφίσα PVL) [^()]*?)\)\.?\s*$/);
+  const m = given.match(/\(((?:Βιβλίο|Τράπεζα) [^()]*?)\)\.?\s*$/);
   return m ? m[1] : null;
 }

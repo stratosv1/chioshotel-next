@@ -11,7 +11,7 @@ export function similarFor(href: string): Similar | null {
   const n = Number(href.replace("#k", ""));
   const found = ALL.find((x) => x.c.n === n);
   if (!found) {
-    if (n >= 1 && n <= 18) return { href, title: `κουτάκι ${n} του τυπολογίου (λυμένο παράδειγμα με κίνηση)`, items: [] };
+    if (n >= 1 && n <= 18) return { href, title: `τύπος ${n} (λυμένο παράδειγμα με κίνηση)`, items: [] };
     return null;
   }
   const w = workedSrc(found.c.given);

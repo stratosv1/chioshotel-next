@@ -345,13 +345,11 @@ const R = {
   th12: { label: "Θ12 · Πότε ξανασυναντιούνται", href: "#k112" },
   th8: { label: "Θ8 · Ολική ενέργεια στο ψηλότερο σημείο", href: "#k108" },
   th13: { label: "Θ13 · Πότε επιτρέπεται το m·g·h", href: "#k113" },
-  p27: { label: "Π27 · Γιατί δεν πέφτει ο δορυφόρος", href: "#k227" },
   th4: { label: "Θ4 · Σώμα ανάμεσα σε δύο μάζες", href: "#k104" },
   th6: { label: "Θ6 · Ποιος κάνει το έργο", href: "#k106" },
   th14: { label: "Θ14 · Ζυγαριά στον ισημερινό", href: "#k114" },
   p15: { label: "Π15 · Σώμα μέσα στον δορυφόρο", href: "#k215" },
-  p21: { label: "Π21 · Φαινόμενο βάρος και αβαρία", href: "#k221" },
-  t3: { label: "Κουτάκι 3 · Πού μηδενίζεται η g", href: "#k3" },
+  t3: { label: "Τύπος 3 · Πού μηδενίζεται η g", href: "#k3" },
   p1: { label: "Π1 · Δύο μάζες: g και V στο μέσο", href: "#k201" },
   p3: { label: "Π3 · U συστήματος μαζών", href: "#k203" },
   p4: { label: "Π4 · g και V σε ύψος", href: "#k204" },
@@ -365,8 +363,8 @@ const R = {
 } satisfies Record<string, Review>;
 
 export const REVIEW: Record<string, { theory: Review[]; parts: Review[] }> = {
-  e1: { theory: [R.p21, R.th6, R.th13], parts: [R.th7, R.p6, R.p6, R.p6] },
-  e2: { theory: [R.th5, R.th4, R.p27], parts: [R.p9, R.p9, R.p10] },
+  e1: { theory: [R.p15, R.th6, R.th13], parts: [R.th7, R.p6, R.p6, R.p6] },
+  e2: { theory: [R.th5, R.th4, R.p9], parts: [R.p9, R.p9, R.p10] },
   m1: { theory: [R.th12, R.th9, R.p5], parts: [R.th7, R.p7, R.p7, R.th5] },
   m2: { theory: [R.th14, R.p1, R.th9], parts: [R.p9, R.p9, R.th12, R.p12] },
   h1: { theory: [R.p5, R.th4, R.th7], parts: [R.p9, R.th7, R.p11, R.p11] },
