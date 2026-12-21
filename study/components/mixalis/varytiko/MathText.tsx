@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 // Μετατρέπει «γραμμικούς» τύπους σε κανονικά κλάσματα και ρίζες:
 //   "F = G·m₁·m₂/r²"      → F = G·m₁·m₂ πάνω από r²
@@ -9,8 +9,8 @@ import { Fragment, type ReactNode } from "react";
 const STOP = new Set([" ", "+", "−", "-", "=", "⇒", "≈", "<", ">", "≤", "≥", ",", ";", ":", "(", ")", "[", "]", "«", "»", "∝", "→", "!", "?", "\u00a0", "∕"]);
 const SUP = "²³⁴⁵⁶⁷⁸⁹¹⁰⁻ⁿ";
 
-const UNIT_NUM = /^(J|N|m|km|kg|cm|N·m²|m³|g|kg·m)$/;
-const UNIT_DEN = /^(kg²?|s²?|h|m|m²|mol)$/;
+const UNIT_NUM = /^(J|N|m|km|kg|cm|N·m²|m³|g|kg·m|rad|m²)$/;
+const UNIT_DEN = /^(kg²?|s²?|h|m|m²|m³|mol|min|C)$/;
 
 function isDecimalComma(s: string, i: number) {
   if (s[i] !== ",") return false;
@@ -184,7 +184,12 @@ function inline(s: string, key: string): ReactNode[] {
       const j = matchFwd(s, i, "(", ")");
       if (j > 0 && /[/√_^]/.test(s.slice(i + 1, j))) {
         flush();
-        out.push(<Fragment key={`${key}p${k++}`}>({render(s.slice(i + 1, j), `${key}p${k}`)})</Fragment>);
+        // μικρές παρενθέσεις, π.χ. (20/3), δεν σπάνε σε δύο γραμμές
+        out.push(
+          <span key={`${key}p${k++}`} className={j - i < 16 ? "whitespace-nowrap" : undefined}>
+            ({render(s.slice(i + 1, j), `${key}p${k}`)})
+          </span>,
+        );
         i = j;
         continue;
       }
