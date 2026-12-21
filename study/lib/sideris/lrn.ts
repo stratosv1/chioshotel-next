@@ -649,6 +649,33 @@ export const LRN_GLOSSARIES: LrnTopic[] = [
   ]),
 ];
 
+// Words the teacher gave in class (notebook, «Εξετάσεις» 1–21).
+export const LRN_CLASS_NOTES: LrnTopic[] = [
+  topic("class-exams-1-21", "Class notes · Εξετάσεις 1–21", "Από το τετράδιο", "Οι λέξεις 1–21 που έδωσε η καθηγήτρια στην τάξη.", [
+    ["expect someone to do something", "περιμένω από κάποιον να κάνει κάτι", "verb pattern · expect + αντικείμενο + to + ρήμα", "My parents expect me to tidy my room every Saturday."],
+    ["I can't imagine what it's like to…", "Δεν μπορώ να φανταστώ πώς είναι να…", "phrase · + ρήμα (απαρέμφατο)", "I can't imagine what it's like to live without a mobile phone."],
+    ["imply", "υπονοώ", "verb · imply that…", "Are you implying that I didn't study for the test?"],
+    ["demanding", "απαιτητικός", "adjective · a demanding job / teacher", "Being a doctor is a very demanding job."],
+    ["require", "απαιτώ, χρειάζομαι", "verb · πιο επίσημο από το need · noun: requirement", "This exercise requires a lot of concentration."],
+    ["motivating", "που δίνει κίνητρο, παρακινητικός", "adjective · verb: motivate · noun: motivation", "Our coach gives us a motivating talk before every match."],
+    ["deserve", "αξίζω", "verb · deserve something / deserve to do something", "You studied hard, so you deserve a good mark."],
+    ["claim", "ισχυρίζομαι", "verb · claim that… · also noun: ισχυρισμός", "He claims that he saw a UFO last night."],
+    ["partially", "μερικώς, εν μέρει", "adverb · = partly · ≠ completely", "The road was partially closed because of the snow."],
+    ["currently", "αυτή τη στιγμή, προς το παρόν", "adverb · προσοχή: πρόσφατα = recently", "She is currently studying for her B2 exam."],
+    ["sentence", "πρόταση (γραμματική)", "noun · also: ποινή (σε δικαστήριο)", "Write a sentence with each new word."],
+    ["sentence someone to death", "καταδικάζω κάποιον σε θάνατο", "verb · sentence someone to + ποινή", "In the story, the king sentenced the thief to death."],
+    ["consequences", "συνέπειες", "noun, συνήθως πληθυντικός · face the consequences", "If you lie, you will have to face the consequences."],
+    ["premature", "πρόωρος", "adjective · ≠ mature · premature ageing = πρόωρη γήρανση", "Too much sun can cause premature ageing of the skin."],
+    ["mature", "ώριμος", "adjective · ≠ immature · noun: maturity", "She is very mature for her age."],
+    ["aging", "γήρανση", "noun · βρετανικά: ageing · verb: age", "Sleep and exercise can slow down aging."],
+    ["hit the sack", "πάω για ύπνο", "idiom, ανεπίσημο · = go to bed", "I'm exhausted, so I'm going to hit the sack."],
+    ["infer", "συμπεραίνω", "verb · = conclude · infer something from something", "What can you infer from the last paragraph of the text?"],
+    ["light bulb", "λάμπα (ηλεκτρική), γλόμπος", "noun · change a light bulb", "Thomas Edison is famous for the light bulb."],
+    ["in fact", "στην πραγματικότητα, για την ακρίβεια", "linking phrase", "I thought the test would be hard. In fact, it was quite easy."],
+    ["propose", "προτείνω", "verb · = suggest · noun: proposal · also: κάνω πρόταση γάμου", "I propose that we meet at the library after school."],
+  ]),
+];
+
 export function getLrnTopic(slug: string): LrnTopic | null {
-  return [...LRN_TOPICS, ...LRN_GLOSSARIES].find((t) => t.slug === slug) ?? null;
+  return [...LRN_CLASS_NOTES, ...LRN_TOPICS, ...LRN_GLOSSARIES].find((t) => t.slug === slug) ?? null;
 }
