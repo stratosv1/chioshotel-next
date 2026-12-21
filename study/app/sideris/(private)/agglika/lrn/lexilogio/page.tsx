@@ -45,6 +45,13 @@ export default function LrnVocabPage() {
             Οι λέξεις που έδωσε η καθηγήτρια στο μάθημα · {count(LRN_CLASS_NOTES)} λέξεις.
           </p>
           <DeckList decks={LRN_CLASS_NOTES} />
+          <Link
+            href="/sideris/agglika/lrn/multiple-choice/michigan-1-21"
+            prefetch={false}
+            className="mt-3 inline-block rounded-xl bg-[#2f5d8a] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#24496d]"
+          >
+            Τεστ πολλαπλών επιλογών με αυτές τις λέξεις →
+          </Link>
         </section>
 
         <section id="glossary" className="mb-10 scroll-mt-6">

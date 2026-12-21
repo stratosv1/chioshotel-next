@@ -25,6 +25,239 @@ function test(slug: string, title: string, topic: string, source: string, raw: R
 }
 
 export const LRN_MC_TESTS: McTest[] = [
+  test("michigan-1-21", "Λέξεις Michigan · 1–21", "Λεξιλόγιο από το τετράδιο", "Οι 21 λέξεις της ενότητας «Λέξεις Michigan»", [
+    [
+      "My parents ___ me to be home by ten o'clock.",
+      [
+        ["expect", "expect someone to do something = περιμένω από κάποιον να κάνει κάτι."],
+        ["hope", "Το hope δεν παίρνει αντικείμενο + to: λέμε I hope (that) you…, όχι hope me to."],
+        ["wait", "Το wait θέλει for: wait for someone to do something = περιμένω (χρονικά) να κάνει κάτι."],
+        ["look forward", "look forward to + -ing = ανυπομονώ, δεν ταιριάζει εδώ."],
+      ],
+      0,
+      "expect + αντικείμενο + to + ρήμα.",
+    ],
+    [
+      "I can't imagine what it's ___ to live on a desert island.",
+      [
+        ["how", "Το how δεν μπαίνει μετά το what it's. Θα λέγαμε how it is to…, όχι what it's how."],
+        ["like", "what it's like to… = πώς είναι να…"],
+        ["as", "Το as δεν κάνει αυτή τη δουλειά μετά το what it's."],
+        ["that", "Το that δεν δίνει νόημα εδώ."],
+      ],
+      1,
+      "I can't imagine what it's like to… = Δεν μπορώ να φανταστώ πώς είναι να…",
+    ],
+    [
+      "Are you ___ that I copied my homework from Nick?",
+      [
+        ["inferring", "infer = συμπεραίνω: το κάνει αυτός που ακούει. Αυτός που μιλάει υπονοεί (imply)."],
+        ["deserving", "deserve = αξίζω, δεν παίρνει that-πρόταση με αυτό το νόημα."],
+        ["implying", "imply = υπονοώ: λέω κάτι χωρίς να το πω καθαρά."],
+        ["requiring", "require = απαιτώ, δεν ταιριάζει."],
+      ],
+      2,
+      "imply (υπονοώ, αυτός που μιλάει) ≠ infer (συμπεραίνω, αυτός που ακούει).",
+    ],
+    [
+      "Nursing is a very ___ job: you work long hours and need a lot of energy.",
+      [
+        ["mature", "mature = ώριμος, δεν περιγράφει δουλειά."],
+        ["premature", "premature = πρόωρος, δεν ταιριάζει."],
+        ["partial", "partial = μερικός, δεν βγάζει νόημα."],
+        ["demanding", "demanding = απαιτητικός: θέλει πολύ κόπο και ενέργεια."],
+      ],
+      3,
+      "a demanding job / teacher = απαιτητική δουλειά / καθηγητής.",
+    ],
+    [
+      "This job ___ a good level of English and some computer skills.",
+      [
+        ["requires", "require = απαιτώ, χρειάζομαι (πιο επίσημο από το need)."],
+        ["deserves", "deserve = αξίζω: η δουλειά δεν «αξίζει» αγγλικά."],
+        ["proposes", "propose = προτείνω, δεν ταιριάζει."],
+        ["infers", "infer = συμπεραίνω, δεν ταιριάζει."],
+      ],
+      0,
+      "require something = χρειάζεται / απαιτεί κάτι.",
+    ],
+    [
+      "The coach's speech was so ___ that we all wanted to train harder.",
+      [
+        ["motivated", "Το -ed περιγράφει πώς νιώθει ένας άνθρωπος (I felt motivated). Η ομιλία δεν νιώθει."],
+        ["motivating", "Το -ing περιγράφει αυτό που προκαλεί το συναίσθημα: η ομιλία μάς έδωσε κίνητρο."],
+        ["demanding", "demanding = απαιτητικός: δεν εξηγεί γιατί θέλαμε να προπονηθούμε περισσότερο."],
+        ["mature", "mature = ώριμος, δεν ταιριάζει."],
+      ],
+      1,
+      "-ing = αυτό που προκαλεί (motivating speech), -ed = πώς νιώθω (I'm motivated).",
+    ],
+    [
+      "You worked really hard this term, so you ___ a good mark.",
+      [
+        ["propose", "propose = προτείνω, δεν ταιριάζει."],
+        ["imply", "imply = υπονοώ, δεν ταιριάζει."],
+        ["deserve", "deserve = αξίζω: δούλεψες σκληρά, άρα σου αξίζει."],
+        ["infer", "infer = συμπεραίνω, δεν ταιριάζει."],
+      ],
+      2,
+      "deserve something / deserve to do something = αξίζω κάτι.",
+    ],
+    [
+      "The man ___ that he had never seen the stolen bike before.",
+      [
+        ["required", "require = απαιτώ, δεν ταιριάζει."],
+        ["deserved", "deserve = αξίζω, δεν ταιριάζει."],
+        ["proposed", "propose = προτείνω: δεν «προτείνεις» ότι δεν είδες κάτι."],
+        ["claimed", "claim = ισχυρίζομαι: λέει ότι κάτι ισχύει, χωρίς απόδειξη."],
+      ],
+      3,
+      "claim that… = ισχυρίζομαι ότι…",
+    ],
+    [
+      "The bridge was only ___ destroyed, so cars can still use one side of it.",
+      [
+        ["partially", "partially = μερικώς, εν μέρει: γι' αυτό η μία πλευρά δουλεύει ακόμα."],
+        ["completely", "Αν είχε καταστραφεί completely (εντελώς), δεν θα περνούσαν αυτοκίνητα."],
+        ["currently", "currently = αυτή τη στιγμή, δεν ταιριάζει με το only."],
+        ["prematurely", "prematurely = πρόωρα, δεν βγάζει νόημα."],
+      ],
+      0,
+      "partially = partly = εν μέρει, ≠ completely.",
+    ],
+    [
+      "She is ___ working on a new project, but she will be free next month.",
+      [
+        ["recently", "recently = πρόσφατα: πάει με Present Perfect ή Past Simple, όχι με κάτι που γίνεται τώρα."],
+        ["currently", "currently = αυτή τη στιγμή, προς το παρόν: ταιριάζει με το is working."],
+        ["partially", "partially = εν μέρει, δεν ταιριάζει."],
+        ["in fact", "Το in fact δεν μπαίνει ανάμεσα στο is και στο working."],
+      ],
+      1,
+      "currently = τώρα, προς το παρόν · recently = πρόσφατα.",
+    ],
+    [
+      "Every ___ in your essay must start with a capital letter.",
+      [
+        ["consequence", "consequence = συνέπεια, δεν ταιριάζει."],
+        ["proposal", "proposal = πρόταση με την έννοια «ιδέα που προτείνω», όχι γραμματική πρόταση."],
+        ["sentence", "sentence = πρόταση (γραμματική)."],
+        ["claim", "claim = ισχυρισμός, δεν ταιριάζει."],
+      ],
+      2,
+      "sentence = γραμματική πρόταση · proposal = πρόταση (ιδέα).",
+    ],
+    [
+      "In the past, people could be ___ to death for stealing a horse.",
+      [
+        ["claimed", "claim = ισχυρίζομαι, δεν ταιριάζει."],
+        ["required", "require = απαιτώ, δεν ταιριάζει."],
+        ["expected", "be expected to = αναμένεται να, δεν ταιριάζει με το to death."],
+        ["sentenced", "sentence someone to death = καταδικάζω κάποιον σε θάνατο."],
+      ],
+      3,
+      "sentence someone to + ποινή (to death, to ten years in prison).",
+    ],
+    [
+      "If you don't study for the exam, you will have to face the ___.",
+      [
+        ["consequences", "face the consequences = αντιμετωπίζω τις συνέπειες."],
+        ["sentences", "sentences = προτάσεις ή ποινές: δεν λέμε face the sentences."],
+        ["claims", "claims = ισχυρισμοί, δεν ταιριάζει."],
+        ["proposals", "proposals = προτάσεις (ιδέες), δεν ταιριάζει."],
+      ],
+      0,
+      "face the consequences = αντιμετωπίζω τις συνέπειες.",
+    ],
+    [
+      "The baby was born six weeks early, so it was ___.",
+      [
+        ["mature", "mature = ώριμος: το αντίθετο από αυτό που θέλουμε."],
+        ["premature", "premature = πρόωρος: γεννήθηκε πριν την ώρα του."],
+        ["demanding", "demanding = απαιτητικός, δεν ταιριάζει."],
+        ["aging", "aging = γήρανση, δεν ταιριάζει."],
+      ],
+      1,
+      "premature = πρόωρος · a premature baby = πρόωρο μωρό.",
+    ],
+    [
+      "Anna is only fourteen, but she is very ___ for her age.",
+      [
+        ["premature", "premature = πρόωρος, δεν λέγεται για τον χαρακτήρα."],
+        ["partial", "partial = μερικός, δεν ταιριάζει."],
+        ["mature", "mature for her age = ώριμη για την ηλικία της."],
+        ["demanding", "demanding for her age δεν βγάζει νόημα."],
+      ],
+      2,
+      "mature = ώριμος ≠ immature = ανώριμος.",
+    ],
+    [
+      "Too much sun can speed up the ___ of your skin.",
+      [
+        ["consequence", "consequence = συνέπεια: «η συνέπεια του δέρματος» δεν βγάζει νόημα."],
+        ["sentence", "sentence = πρόταση, δεν ταιριάζει."],
+        ["claim", "claim = ισχυρισμός, δεν ταιριάζει."],
+        ["aging", "aging (βρετανικά ageing) = γήρανση."],
+      ],
+      3,
+      "aging of the skin = γήρανση του δέρματος.",
+    ],
+    [
+      "I'm exhausted. I think I'll hit the ___.",
+      [
+        ["sack", "hit the sack = πάω για ύπνο (ανεπίσημο)."],
+        ["bed", "Λέμε go to bed, όχι hit the bed."],
+        ["bag", "Η φράση είναι hit the sack, όχι bag."],
+        ["pillow", "Η φράση είναι hit the sack, όχι pillow."],
+      ],
+      0,
+      "hit the sack = go to bed = πάω για ύπνο.",
+    ],
+    [
+      "What can you ___ from the last paragraph of the text?",
+      [
+        ["imply", "imply = υπονοώ: το κάνει ο συγγραφέας, όχι ο αναγνώστης."],
+        ["infer", "infer from = συμπεραίνω από: ο αναγνώστης βγάζει συμπέρασμα."],
+        ["propose", "propose = προτείνω, δεν ταιριάζει με το from."],
+        ["require", "require = απαιτώ, δεν ταιριάζει."],
+      ],
+      1,
+      "infer something from something = συμπεραίνω κάτι από κάτι (= conclude).",
+    ],
+    [
+      "The kitchen light isn't working. Can you change the ___?",
+      [
+        ["sentence", "sentence = πρόταση, δεν ταιριάζει."],
+        ["sack", "sack = σάκος, δεν ταιριάζει."],
+        ["light bulb", "light bulb = λάμπα: αυτή αλλάζουμε όταν το φως δεν ανάβει."],
+        ["consequence", "consequence = συνέπεια, δεν ταιριάζει."],
+      ],
+      2,
+      "change a light bulb = αλλάζω λάμπα.",
+    ],
+    [
+      "I thought the test would be difficult. ___, it was quite easy.",
+      [
+        ["Moreover", "moreover = επιπλέον: προσθέτει κάτι προς την ίδια κατεύθυνση, όχι κάτι αντίθετο."],
+        ["What's more", "what's more = επιπλέον: προσθέτει, δεν διορθώνει."],
+        ["Additionally", "additionally = επιπρόσθετα: προσθέτει, δεν διορθώνει."],
+        ["In fact", "in fact = στην πραγματικότητα: διορθώνει αυτό που πίστευα."],
+      ],
+      3,
+      "in fact = στην πραγματικότητα · moreover / what's more / additionally = επιπλέον.",
+    ],
+    [
+      "I ___ that we meet at the library after school.",
+      [
+        ["propose", "propose that… = προτείνω να… (= suggest)."],
+        ["claim", "claim that = ισχυρίζομαι ότι: δεν το λέμε για σχέδιο που προτείνουμε."],
+        ["imply", "imply = υπονοώ, δεν ταιριάζει."],
+        ["deserve", "deserve = αξίζω, δεν ταιριάζει."],
+      ],
+      0,
+      "propose that… / propose + -ing = προτείνω.",
+    ],
+  ]),
   test("module-1-tenses", "Module 1 · Tenses", "Χρόνοι (Tenses)", "The Key to LRN B2, Module 1, άσκηση 1, σελ. 5", [
     [
       "My cousin ___ to Spain tomorrow.",
