@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { rich } from "@/components/mixalis/pedio/AnimCard";
+import { M } from "./MathText";
 
 /**
  * «Οι παγίδες»: 14 λάθη που φαίνονται σωστά. Κάθε κάρτα ξεκινά με μια
@@ -64,7 +64,7 @@ const TRAPS: Trap[] = [
     thought: "«Οι δύο μάζες αλληλοεξουδετερώνονται, άρα όλα μηδέν.»",
     truth:
       "Οι εντάσεις είναι βελάκια: στο μέσο δείχνουν αντίθετα και ακυρώνονται. Τα δυναμικά όμως είναι απλοί αρνητικοί αριθμοί, δεν έχουν κατεύθυνση. Δύο αρνητικά δεν κάνουν μηδέν: κάνουν διπλάσιο αρνητικό.",
-    formula: "g_ολ = g₁ + g₂ (με βελάκια)   ·   V_ολ = V₁ + V₂ (με πρόσημα)",
+    formula: "g_{ολ} = g₁ + g₂ (με βελάκια)   ·   V_{ολ} = V₁ + V₂ (με πρόσημα)",
     trick: "Εντάσεις και δυνάμεις: ζωγράφισε βελάκια. Δυναμικά: απλή πρόσθεση.",
   },
   {
@@ -217,8 +217,8 @@ const TRAPS: Trap[] = [
     correct: 0,
     thought: "«Στη Φυσική όλα σε S.I., άρα πρώτα κάνω το έτος δευτερόλεπτα, μετά τα ξαναγυρίζω σε έτη.» Ή: «διπλάσια ακτίνα, διπλάσιος χρόνος».",
     truth:
-      "Όταν συγκρίνεις δύο τροχιές γύρω από το ΙΔΙΟ σώμα, κάνεις λόγο: T₂/T₁ = (r₂/r₁)^(3/2). Σε έναν λόγο οι μονάδες φεύγουν, οπότε το T βγαίνει στη μονάδα που σου έδωσαν. Και δεν είναι διπλάσιος: 2^(3/2) = 2√2 ≈ 2,83. Τα δευτερόλεπτα χρειάζονται μόνο όταν βάζεις αριθμούς μαζί με το G (π.χ. για να βρεις τη μάζα του Ήλιου).",
-    formula: "T² ∝ r³   ·   T₂ = T₁·(r₂/r₁)^(3/2)",
+      "Όταν συγκρίνεις δύο τροχιές γύρω από το ΙΔΙΟ σώμα, κάνεις λόγο: T₂/T₁ = (r₂/r₁)^{3/2}. Σε έναν λόγο οι μονάδες φεύγουν, οπότε το T βγαίνει στη μονάδα που σου έδωσαν. Και δεν είναι διπλάσιος: 2^{3/2} = 2√2 ≈ 2,83. Τα δευτερόλεπτα χρειάζονται μόνο όταν βάζεις αριθμούς μαζί με το G (π.χ. για να βρεις τη μάζα του Ήλιου).",
+    formula: "T² ∝ r³   ·   T₂ = T₁·(r₂/r₁)^{3/2}",
     trick: "Λόγος ⇒ μένεις στις μονάδες της άσκησης. G στον τύπο ⇒ όλα σε S.I.",
   },
 ];
@@ -310,7 +310,7 @@ export function Pagides() {
               </header>
 
               <div className="space-y-4 p-5">
-                <p className="text-[15px] font-semibold leading-7 text-[#2c2825]">{rich(t.question)}</p>
+                <p className="text-[15px] font-semibold leading-7 text-[#2c2825]"><M t={t.question} /></p>
                 <div className="grid gap-2">
                   {t.options.map((o, i) => {
                     const isPick = p === i;
@@ -327,7 +327,7 @@ export function Pagides() {
                         onClick={() => pick(t.id, i)}
                         className={`flex items-center justify-between rounded-xl border px-4 py-2.5 text-left text-[15px] transition ${cls}`}
                       >
-                        <span>{rich(o)}</span>
+                        <span><M t={o} /></span>
                         {done && isRight ? <span aria-hidden>✅</span> : done && isPick ? <span aria-hidden>❌</span> : null}
                       </button>
                     );
@@ -341,20 +341,20 @@ export function Pagides() {
                     </p>
                     <div className="rounded-xl bg-[#faf6ef] px-4 py-3">
                       <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#b0753a]">🤔 Τι σου έρχεται στο μυαλό</p>
-                      <p className="mt-1 text-[15px] italic leading-7 text-[#5c534c]">{rich(t.thought)}</p>
+                      <p className="mt-1 text-[15px] italic leading-7 text-[#5c534c]"><M t={t.thought} /></p>
                     </div>
                     <div>
                       <p className="text-xs font-bold uppercase tracking-[0.14em]" style={{ color: t.color }}>
                         💡 Τι συμβαίνει στ' αλήθεια
                       </p>
-                      <p className="mt-1 text-[15px] leading-7 text-[#2c2825]">{rich(t.truth)}</p>
+                      <p className="mt-1 text-[15px] leading-7 text-[#2c2825]"><M t={t.truth} /></p>
                     </div>
                     <p className="rounded-xl border-2 border-dashed px-4 py-2.5 text-center font-mono text-[15px] font-semibold" style={{ borderColor: `${t.color}88`, color: t.color }}>
-                      {rich(t.formula)}
+                      <M t={t.formula} />
                     </p>
                     <p className="flex gap-2 rounded-xl bg-[#fff4cc] px-4 py-2.5 text-[15px] font-semibold text-[#6b4e00]">
                       <span aria-hidden>🧠</span>
-                      <span>{rich(t.trick)}</span>
+                      <span><M t={t.trick} /></span>
                     </p>
                   </div>
                 ) : (

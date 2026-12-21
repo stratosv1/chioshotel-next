@@ -7,6 +7,16 @@ import { usePlaying, useClock } from "@/components/mixalis/omali/shared";
 import { H, W } from "@/components/mixalis/ormi/kit";
 import { EC, type ECase } from "./kitE";
 
+/** Όπως το `rich`, αλλά με κανονικά κλάσματα και ρίζες (για τις κάρτες με «Πώς το σκέφτομαι»). */
+function math(node: ReactNode): ReactNode {
+  if (typeof node === "string") return <M t={node.replace(/_([\p{L}\p{N}]{2,})/gu, "_{$1}")} />;
+  if (Array.isArray(node)) return node.map((n, i) => <span key={i}>{math(n)}</span>);
+  if (isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined) {
+    return cloneElement(node, undefined, Children.map(node.props.children, (c) => math(c)));
+  }
+  return node;
+}
+
 /** Turns "υ_1", "F_μ" or "p_{ολ,πριν}" inside plain text into real subscripts. */
 export function rich(node: ReactNode): ReactNode {
   if (typeof node === "string") {
@@ -45,7 +55,7 @@ const LEGEND = {
 const EPS = 0.001;
 
 /** A follow-up question on the same data; the answer stays hidden until asked for. */
-function MoreQuestion({ q, a, accent }: { q: string; a: ReactNode; accent: string }) {
+function MoreQuestion({ q, a, accent, fmt }: { q: string; a: ReactNode; accent: string; fmt: (node: ReactNode) => ReactNode }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="border-t border-black/5 bg-[#fbf8f3] px-4 py-3 text-sm leading-6 sm:px-5">
@@ -53,12 +63,12 @@ function MoreQuestion({ q, a, accent }: { q: string; a: ReactNode; accent: strin
         <span className="font-semibold" style={{ color: accent }}>
           Και ένα ερώτημα ακόμα:{" "}
         </span>
-        {rich(q)}
+        {fmt(q)}
       </p>
       {open ? (
         <p className="mt-1.5">
           <span className="font-semibold text-[#1f9d55]">Απάντηση: </span>
-          {rich(a)}
+          {fmt(a)}
         </p>
       ) : (
         <button
@@ -341,7 +351,7 @@ export function AnimCard({
                 Πώς το σκέφτομαι
               </h4>
               {data.think.map((para) => (
-                <p key={para}>{rich(para)}</p>
+                <p key={para}>{math(para)}</p>
               ))}
             </div>
           ) : (
@@ -396,12 +406,12 @@ export function AnimCard({
             ) : null}
             <p className={data.steps || data.calc ? "rounded-xl border bg-white px-3 py-2" : undefined} style={data.steps || data.calc ? { borderColor: "rgba(31, 157, 85, 0.3)" } : undefined}>
               <span className="font-semibold text-[#1f9d55]">{data.steps || data.calc ? "Στο γραπτό σου: " : "Γράφεις: "}</span>
-              {rich(data.solve)}
+              {guided ? math(data.solve) : rich(data.solve)}
             </p>
             {data.trap ? (
               <p className="text-[#7a2c22]">
                 <span className="font-semibold">Προσοχή: </span>
-                {rich(data.trap)}
+                {guided ? math(data.trap) : rich(data.trap)}
               </p>
             ) : null}
           </div>
@@ -418,7 +428,7 @@ export function AnimCard({
           </div>
         )}
       </div>
-      {data.more?.map((m, i) => <MoreQuestion key={i} q={m.q} a={m.a} accent={accent} />)}
+      {data.more?.map((m, i) => <MoreQuestion key={i} q={m.q} a={m.a} accent={accent} fmt={guided ? math : rich} />)}
       {study ? (
         <StudyMark lesson={study.lesson} id={`k${data.n}`} title={`${data.badge ?? data.n}. ${data.title}`} path={study.path} className="border-t border-black/5 px-4 py-3 sm:px-5" />
       ) : null}

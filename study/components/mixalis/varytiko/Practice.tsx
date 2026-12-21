@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { rich } from "@/components/mixalis/pedio/AnimCard";
+import { M } from "./MathText";
 import { PRACTICE_STEPS, type Step } from "./steps-trapeza";
 import { describeSrc } from "./source";
 
@@ -74,7 +74,7 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
       <p className="mt-1 text-xs text-[#5b6577]">
         <b>Πηγή:</b> {info.from} · <b>Αριθμός:</b> {info.num}
       </p>
-      <p className="mt-1 text-[15px] leading-6 text-[#2c2825]">{rich(p.text)}</p>
+      <p className="mt-1 text-[15px] leading-6 text-[#2c2825]"><M t={p.text} /></p>
       {mc ? (
         <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
           {p.options!.map((o, i) => {
@@ -99,7 +99,7 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
                 }`}
               >
                 <b className="mr-1">({LETTERS[i]})</b>
-                {rich(o)}
+                <M t={o} />
               </button>
             );
           })}
@@ -111,21 +111,21 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
         </p>
       ) : null}
       {open ? (
-        <div className="mt-2 rounded-xl bg-[#ecf7f0] px-3 py-2 text-sm leading-6 text-[#245c3d]">
-          <p className="font-semibold">{rich(p.answer)}</p>
+        <div className="mt-2 rounded-xl bg-[#ecf7f0] px-3 py-2 text-sm leading-7 text-[#245c3d]">
+          <p className="font-semibold"><M t={p.answer} /></p>
           {steps ? (
             <ol className="mt-2 space-y-1.5 text-[#2c2825]">
               {steps.map((st, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#1f9d55] text-[11px] font-bold text-white">{i + 1}</span>
                   <span>
-                    <b>{rich(st.t)}.</b> {rich(st.b)}
+                    <b><M t={st.t} />.</b> <M t={st.b} />
                   </span>
                 </li>
               ))}
             </ol>
           ) : p.why ? (
-            <p className="mt-1 font-normal text-[#2c2825]">{rich(p.why)}</p>
+            <p className="mt-1 font-normal text-[#2c2825]"><M t={p.why} /></p>
           ) : null}
         </div>
       ) : (

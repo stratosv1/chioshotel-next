@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
-import { rich } from "@/components/mixalis/pedio/AnimCard";
+import { M } from "./MathText";
 
 /**
  * Ενότητα 2 · Απλές, εύκολες ασκήσεις. Μία για κάθε τύπο του κεφαλαίου,
@@ -91,7 +91,7 @@ const DRILLS: Drill[] = [
     text: "Από την προηγούμενη άσκηση, πόση είναι η μάζα της Γης; (G = 6,67·10⁻¹¹ N·m²/kg²)",
     value: 6.14e24,
     unit: "kg",
-    steps: ["M = g₀·R²/G = 4,096·10¹⁴/6,67·10⁻¹¹", "M ≈ 6,1·10²⁴ kg"],
+    steps: ["M = g₀·R²/G = 4,096·10¹⁴/(6,67·10⁻¹¹)", "M ≈ 6,1·10²⁴ kg"],
   },
   {
     id: "d9",
@@ -176,12 +176,12 @@ const DRILLS: Drill[] = [
   },
   {
     id: "d18",
-    tag: "υ_δ = √2 · υ_τροχιάς",
+    tag: "υ_δ = √2 · υ_{τροχιάς}",
     box: 12,
     text: "Δορυφόρος σε κυκλική τροχιά σε ύψος h = R κινείται με 4√2·10³ m/s. Ποια ταχύτητα πρέπει να αποκτήσει στο ίδιο σημείο για να διαφύγει; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
     value: 8000,
     unit: "m/s",
-    steps: ["Στην ίδια ακτίνα: υ_τρ = √(GM/r) και υ_δ = √(2GM/r)", "Άρα υ_δ = √2 · υ_τρ = √2 · 4√2·10³", "υ_δ = 8·10³ m/s (= √(g₀R), αφού r = 2R)"],
+    steps: ["Στην ίδια ακτίνα: υ_{τρ} = √(GM/r) και υ_δ = √(2GM/r)", "Άρα υ_δ = √2 · υ_{τρ} = √2 · 4√2·10³", "υ_δ = 8·10³ m/s (= √(g₀R), αφού r = 2R)"],
   },
 ];
 
@@ -214,7 +214,7 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
           <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
             <span className="rounded-full bg-[#eef1f6] px-2 py-0.5 text-[#3d4452]">Απλή άσκηση</span>
             <span className="rounded-full bg-[#e9f8ef] px-2 py-0.5 text-[#1f9d55]">● εύκολη</span>
-            <span className="uppercase tracking-[0.08em] text-[#c9822f]">Τύπος: {d.tag}</span>
+            <span className=" text-[#c9822f]">Τύπος: <M t={d.tag} /></span>
           </div>
           <p className="mt-1 text-xs text-[#5b6577]">
             <b>Πηγή:</b> δική μας άσκηση εξάσκησης · <b>Αριθμός:</b> {d.id.replace("d", "Α")} ·{" "}
@@ -227,7 +227,7 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
               return same.length ? ` · ασκήσεις ${same.join(", ")} αυτής της ενότητας` : "";
             })()}
           </p>
-          <p className="mt-1 text-[15px] leading-6 text-[#2c2825]">{rich(d.text)}</p>
+          <p className="mt-1 text-[15px] leading-6 text-[#2c2825]"><M t={d.text} /></p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <input
               value={value}
@@ -261,7 +261,7 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
               {d.steps.map((s, i) => (
                 <li key={i} className="rounded-lg bg-[#fbf8f3] px-3 py-1.5 font-mono text-[13px] leading-6 text-[#2c2825]">
                   <b className="mr-1 font-sans text-[#c9822f]">{i + 1}.</b>
-                  {rich(s)}
+                  <M t={s} />
                 </li>
               ))}
             </ol>
