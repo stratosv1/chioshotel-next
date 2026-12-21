@@ -18,7 +18,7 @@ export default function LrnPage() {
       href: "/sideris/agglika/lrn/multiple-choice",
       badge: "ABC",
       title: "Multiple Choice",
-      text: "Τα τεστ του βιβλίου, σε νέα σειρά κάθε φορά. Στον έλεγχο εξηγεί γιατί η σωστή απάντηση είναι σωστή και γιατί η δική σου όχι.",
+      text: "Τα τεστ του βιβλίου, σε νέα σειρά κάθε φορά. Μόλις απαντήσεις, σου λέει αμέσως αν είναι σωστό και γιατί.",
       count: `${LRN_MC_TESTS.length} τεστ · ${questions} ερωτήσεις`,
     },
   ];

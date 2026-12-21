@@ -12,7 +12,7 @@ export default function LrnMultipleChoicePage() {
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#857261]">LRN B2</p>
           <h1 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">Multiple Choice</h1>
           <p className="mt-2 text-sm text-[#6f665f] sm:text-base">
-            Κάθε φορά που ανοίγεις ένα τεστ, οι ερωτήσεις και οι απαντήσεις αλλάζουν σειρά. Στον έλεγχο βλέπεις γιατί κάθε απάντηση είναι σωστή ή λάθος.
+            Κάθε φορά που ανοίγεις ένα τεστ, οι ερωτήσεις και οι απαντήσεις αλλάζουν σειρά. Μόλις διαλέξεις απάντηση, βλέπεις αμέσως αν είναι σωστή ή λάθος και γιατί.
           </p>
         </header>
         <ul className="grid gap-3 sm:grid-cols-2">
