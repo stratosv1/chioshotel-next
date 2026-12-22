@@ -73,6 +73,17 @@ function isTouchKeyboardDevice() {
     && window.matchMedia("(pointer: coarse)").matches;
 }
 
+// Shown when the guest taps "send" on the summary card with something still empty.
+const MISSING_FIELDS_COPY: Record<RoomFinderLanguage, { title: string; privacy: string }> = {
+  el: { title: "Λείπει ακόμα:", privacy: "το τικ συγκατάθεσης" },
+  en: { title: "Still needed:", privacy: "the consent tick box" },
+  de: { title: "Es fehlt noch:", privacy: "das Häkchen zur Einwilligung" },
+  fr: { title: "Il manque encore :", privacy: "la case de consentement" },
+  it: { title: "Manca ancora:", privacy: "la casella di consenso" },
+  es: { title: "Todavía falta:", privacy: "la casilla de consentimiento" },
+  tr: { title: "Eksik olanlar:", privacy: "onay kutusu" },
+};
+
 type ContactPrivacyCopy = {
   firstName: string;
   lastName: string;
@@ -322,6 +333,7 @@ export function RoomFinderProduction({
   const [detail, setDetail] = useState<RoomOffer | null>(null);
   const [contact, setContact] = useState({ firstName: "", lastName: "", phone: "", email: "" });
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
+  const [showMissing, setShowMissing] = useState(false);
   const [sendStatus, setSendStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
   const [leadStatus, setLeadStatus] = useState<LeadStatus>("idle");
   const [hiddenQuickReplyPromptId, setHiddenQuickReplyPromptId] = useState<string | null>(null);
@@ -686,7 +698,14 @@ export function RoomFinderProduction({
   }
 
   async function sendRequest() {
-    if (!contact.firstName.trim() || !contact.lastName.trim() || !contact.phone.trim() || !privacyAccepted) return;
+    if (missingFields.length) {
+      setShowMissing(true);
+      const field = document.getElementById(missingFields[0].id);
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    setShowMissing(false);
 
     setSendStatus("sending");
     const breakfastTotal = finder.breakfast
@@ -754,12 +773,13 @@ export function RoomFinderProduction({
   const guestSummary = finder.guestTotal ? copy.guestLabel(finder.guestTotal) : "";
   const roomSummary = finder.roomCount ? copy.roomLabel(finder.roomCount) : "";
   const bookingSummary = [stay, guestSummary, roomSummary].filter(Boolean).join(", ");
-  const canSendRequest = Boolean(
-    contact.firstName.trim()
-      && contact.lastName.trim()
-      && contact.phone.trim()
-      && privacyAccepted,
-  );
+  const missingFields = [
+    !contact.firstName.trim() && { id: "room-finder-first-name", label: contactCopy.firstName },
+    !contact.lastName.trim() && { id: "room-finder-last-name", label: contactCopy.lastName },
+    !contact.phone.trim() && { id: "room-finder-phone", label: copy.phone },
+    !privacyAccepted && { id: "room-finder-privacy", label: MISSING_FIELDS_COPY[language].privacy },
+  ].filter(Boolean) as { id: string; label: string }[];
+  const isMissing = (id: string) => showMissing && missingFields.some(field => field.id === id);
   const latestLeadMessageId = [...finder.messages]
     .reverse()
     .find(message => message.kind === "lead")?.id;
@@ -1357,26 +1377,28 @@ export function RoomFinderProduction({
                         <label htmlFor="room-finder-first-name" className="sr-only">{contactCopy.firstName}</label>
                         <input
                           id="room-finder-first-name"
+                          aria-invalid={isMissing("room-finder-first-name")}
                           name="given-name"
                           autoComplete="given-name"
                           required
                           value={contact.firstName}
                           onChange={event => setContact({ ...contact, firstName: event.target.value })}
                           placeholder={`${contactCopy.firstName} *`}
-                          className="h-12 w-full min-w-0 rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px]"
+                          className="h-12 w-full min-w-0 rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px] aria-[invalid=true]:border-red-500 aria-[invalid=true]:bg-red-50"
                         />
                       </div>
                       <div className="min-w-0">
                         <label htmlFor="room-finder-last-name" className="sr-only">{contactCopy.lastName}</label>
                         <input
                           id="room-finder-last-name"
+                          aria-invalid={isMissing("room-finder-last-name")}
                           name="family-name"
                           autoComplete="family-name"
                           required
                           value={contact.lastName}
                           onChange={event => setContact({ ...contact, lastName: event.target.value })}
                           placeholder={`${contactCopy.lastName} *`}
-                          className="h-12 w-full min-w-0 rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px]"
+                          className="h-12 w-full min-w-0 rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px] aria-[invalid=true]:border-red-500 aria-[invalid=true]:bg-red-50"
                         />
                       </div>
                     </div>
@@ -1384,6 +1406,7 @@ export function RoomFinderProduction({
                       <label htmlFor="room-finder-phone" className="sr-only">{copy.phone}</label>
                       <input
                         id="room-finder-phone"
+                        aria-invalid={isMissing("room-finder-phone")}
                         name="tel"
                         type="tel"
                         inputMode="tel"
@@ -1392,7 +1415,7 @@ export function RoomFinderProduction({
                         value={contact.phone}
                         onChange={event => setContact({ ...contact, phone: event.target.value })}
                         placeholder={`${copy.phone} *`}
-                        className="h-12 w-full rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px]"
+                        className="h-12 w-full rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px] aria-[invalid=true]:border-red-500 aria-[invalid=true]:bg-red-50"
                       />
                     </div>
                     <div>
@@ -1412,12 +1435,13 @@ export function RoomFinderProduction({
                     <div className="flex items-start gap-3 px-1 pt-1 text-[13px] leading-[18px] text-[#625b52]">
                       <input
                         id="room-finder-privacy"
+                        aria-invalid={isMissing("room-finder-privacy")}
                         type="checkbox"
                         required
                         checked={privacyAccepted}
                         onChange={event => setPrivacyAccepted(event.target.checked)}
                         aria-describedby="room-finder-privacy-full"
-                        className="mt-0.5 h-5 w-5 shrink-0 accent-[#66714f]"
+                        className="mt-0.5 h-5 w-5 shrink-0 accent-[#66714f] aria-[invalid=true]:outline aria-[invalid=true]:outline-2 aria-[invalid=true]:outline-red-500"
                       />
                       <div className="min-w-0">
                         <label htmlFor="room-finder-privacy" className="cursor-pointer">{breakdownCopy.privacyShort}</label>
@@ -1429,10 +1453,15 @@ export function RoomFinderProduction({
                     </div>
                   </div>
                   <p className="mt-3 rounded-2xl border border-[#eadfce] bg-white px-3.5 py-2.5 text-[13px] font-semibold leading-[18px] text-[#625b52]">ℹ️ {contactCopy.notBookingYet}</p>
+                  {showMissing && missingFields.length > 0 && (
+                    <p role="alert" className="mt-3 rounded-2xl bg-red-50 p-3 text-[14px] font-bold leading-5 text-red-700">
+                      {MISSING_FIELDS_COPY[language].title} {missingFields.map(field => field.label).join(", ")}
+                    </p>
+                  )}
                   <div className="mt-3.5 grid grid-cols-1 gap-2 min-[400px]:grid-cols-[1fr_auto]">
                     <button
                       type="button"
-                      disabled={sendStatus === "sending" || !canSendRequest}
+                      disabled={sendStatus === "sending"}
                       onClick={() => void sendRequest()}
                       className="min-h-12 rounded-full bg-[#66714f] px-5 text-[15px] font-bold text-white transition hover:bg-[#5a6446] active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-45"
                     >
