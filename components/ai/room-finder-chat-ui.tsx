@@ -213,19 +213,6 @@ export function ChatMessage({ message }:{ message:ChatItem }) {
     trackRoomFinderMessage(message);
   }, [message.id, message.reaction]);
 
-  // Like a person in a messenger app, the like/heart lands a little while after
-  // the message, never at the same pace. Only the badge waits, not the reply.
-  const [showReaction, setShowReaction] = useState(false);
-
-  useEffect(() => {
-    if (!message.reaction) {
-      setShowReaction(false);
-      return;
-    }
-    const timer = window.setTimeout(() => setShowReaction(true), 1600 + Math.random() * 2400);
-    return () => window.clearTimeout(timer);
-  }, [message.id, message.reaction]);
-
   useEffect(() => {
     if (!welcomeLang) {
       setShowWelcomeFollowup(true);
@@ -283,7 +270,7 @@ export function ChatMessage({ message }:{ message:ChatItem }) {
     {message.role === "assistant" && <AssistantAvatar />}
     <div className="relative min-w-0 max-w-[85%] sm:max-w-[75%]">
       <div className={`whitespace-pre-line break-words px-4 py-3 text-[15px] leading-6 shadow-[0_5px_18px_rgba(70,55,35,.06)] ${message.role === "user" ? "rounded-[20px] rounded-br-[7px] bg-[#62594d] text-white" : "rounded-[20px] rounded-bl-[7px] border border-[#ded4c8] bg-white"}`}>{content}</div>
-      {message.role === "user" && message.reaction && showReaction && (
+      {message.role === "user" && message.reaction && (
         <span aria-hidden="true" className="reaction relative z-10 -mt-2 ml-2 flex h-7 w-7 items-center justify-center rounded-full border border-[#ded4c8] bg-white text-[15px] leading-none shadow-[0_2px_8px_rgba(70,55,35,.14)]">{message.reaction}</span>
       )}
     </div>

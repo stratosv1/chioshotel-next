@@ -12,7 +12,7 @@ import { plainDateAnswerCommand } from "@/lib/ai-assistant/room-finder-fallback"
 import type { RoomFinderLanguage } from "./room-finder-copy";
 import { ROOM_FINDER_COPY } from "./room-finder-copy";
 import { ROOM_FINDER_TONE } from "./room-finder-tone";
-import { TURN_TIMING, type TurnPace } from "./room-finder-flow-helpers";
+import { REACTION_TIMING, TURN_TIMING, type TurnPace } from "./room-finder-flow-helpers";
 import {
   bookingFlowReducer,
   createInitialBookingFlowState,
@@ -642,6 +642,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
   const [preferredRoomNumber, setPreferredRoomNumber] = useState<number | null>(null);
   const [breakfast, setBreakfast] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [reactionPending, setReactionPending] = useState(false);
   const [selectingOfferKey, setSelectingOfferKey] = useState<string | null>(null);
   // The last search that failed because live availability could not be
   // confirmed, so the guest can retry it without re-entering anything.
@@ -868,24 +869,36 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     kind: MessageKind = "normal",
     reaction: Reaction = "👍",
     pace: TurnPace = "normal",
+    // Only dates, rooms and breakfast get a like/heart: one on every message
+    // looks automatic.
+    reacts: boolean = kind === "date" || kind === "room",
   ) {
     if (turnLocked.current) return false;
     turnLocked.current = true;
     setTyping(true);
+    setReactionPending(reacts);
     const timing = TURN_TIMING[pace];
     const id = rid();
     setMessages(current => [...current, { id, role: "user", content, kind }]);
-    await wait(timing.reaction);
-    setMessages(current => current.map(message => (
-      message.id === id ? { ...message, reaction } : message
-    )));
-    await wait(timing.after);
+    if (reacts) {
+      // Like a person: first the reaction, then "typing…", then the reply.
+      await wait(REACTION_TIMING.min + Math.random() * REACTION_TIMING.spread);
+      setMessages(current => current.map(message => (
+        message.id === id ? { ...message, reaction } : message
+      )));
+      await wait(REACTION_TIMING.beforeDots);
+      setReactionPending(false);
+      await wait(REACTION_TIMING.dots);
+    } else {
+      await wait(timing.reaction + timing.after);
+    }
     return true;
   }
 
   const endUserTurn = () => {
     turnLocked.current = false;
     setTyping(false);
+    setReactionPending(false);
   };
 
   async function maybeAnnounceLongStay(nextDraft: BookingDraft) {
@@ -2229,6 +2242,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       value ? copy.yesBreakfast : copy.noBreakfast,
       "normal",
       value ? "❤️" : "👍",
+      "normal",
+      true,
     )) return;
 
     setBreakfast(value);
@@ -2253,6 +2268,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     preferences,
     breakfast,
     typing,
+    reactionPending,
     selectingOfferKey,
     guestTotal,
     nights,

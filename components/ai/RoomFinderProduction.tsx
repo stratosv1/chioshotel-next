@@ -1199,7 +1199,7 @@ export function RoomFinderProduction({
                   )}
               </div>
             ))}
-            {finder.typing && <TypingIndicator label={CHAT_UI_LABELS[language].typing} />}
+            {finder.typing && !finder.reactionPending && <TypingIndicator label={CHAT_UI_LABELS[language].typing} />}
 
             {(finder.step === "checkin" || (finder.step === "checkout" && finder.checkin))
               && !quickRepliesHidden
