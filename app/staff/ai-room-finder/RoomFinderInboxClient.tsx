@@ -67,12 +67,11 @@ function stayLine(conversation: RoomFinderInboxConversation) {
   return parts.join(" · ");
 }
 
-type Status = { label: string; tone: "live" | "lead" | "done" | "none" | "idle" };
+type Status = { label: string; tone: "live" | "lead" | "none" | "idle" };
 
 function statusOf(conversation: RoomFinderInboxConversation): Status {
   if (conversation.active) return { label: "Live", tone: "live" };
-  if (conversation.enquirySentAt) return { label: "Αίτημα", tone: "lead" };
-  if (conversation.currentStep === "complete") return { label: "Ολοκλήρωσε", tone: "done" };
+  if (conversation.enquirySentAt) return { label: "Ολοκλήρωσε", tone: "lead" };
   if (conversation.currentStep === "unavailable") return { label: "Χωρίς διαθεσιμότητα", tone: "none" };
   return { label: "Σταμάτησε", tone: "idle" };
 }
@@ -80,7 +79,6 @@ function statusOf(conversation: RoomFinderInboxConversation): Status {
 const toneClass: Record<Status["tone"], string> = {
   live: "bg-emerald-50 text-emerald-700 ring-emerald-200",
   lead: "bg-amber-50 text-amber-800 ring-amber-200",
-  done: "bg-sky-50 text-sky-700 ring-sky-200",
   none: "bg-rose-50 text-rose-700 ring-rose-200",
   idle: "bg-[#f4f7fa] text-[#5b6b80] ring-[#e3e9f0]",
 };
