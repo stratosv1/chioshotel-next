@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { EX_HELP } from "./help";
 import { M } from "./MathText";
 import { PRACTICE_STEPS, type Step } from "./steps-trapeza";
 import { describeSrc } from "./source";
@@ -57,11 +58,15 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
   const mc = p.options && p.correct !== undefined;
   const answered = picked !== null;
   const lv = LEVEL[levelOf(p)];
-  const steps = p.steps ?? PRACTICE_STEPS[p.src];
+  const help = EX_HELP[p.src];
+  const [hint, setHint] = useState(false);
+  /** Πόσες πράξεις της λύσης φαίνονται. */
+  const [shown, setShown] = useState(1);
+  const steps = p.steps ?? PRACTICE_STEPS[p.src] ?? help?.steps;
   const info = describeSrc(p.src);
   const others = siblings.filter((q) => q !== p);
   return (
-    <li className="rounded-2xl border border-black/10 bg-white px-4 py-3">
+    <li className="list-none rounded-2xl border border-black/10 bg-white px-4 py-3">
       <div className="flex flex-wrap items-center gap-1.5 text-xs font-bold">
         <span className="uppercase tracking-[0.08em]" style={{ color: accent }}>
           Άσκηση {n}
@@ -74,7 +79,16 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
       <p className="mt-1 text-xs text-[#5b6577]">
         <b>Πηγή:</b> {info.from} · <b>Αριθμός:</b> {info.num}
       </p>
+      {help?.later ? <p className="mt-1.5 rounded-xl bg-[#eef3fc] px-3 py-2 text-sm leading-5 text-[#24487f]">⏭ {help.later}</p> : null}
       <p className="mt-1 text-[15px] leading-6 text-[#2c2825]"><M t={p.text} /></p>
+      {help && !open ? (
+        <div className="mt-2">
+          <button type="button" aria-expanded={hint} onClick={() => setHint(!hint)} className="min-h-10 rounded-full border border-[#c9822f] bg-white px-4 py-1.5 text-sm font-semibold text-[#8a5417]">
+            {hint ? "Κρύψε την υπόδειξη" : "💡 Υπόδειξη"}
+          </button>
+          {hint ? <p className="mt-2 rounded-xl bg-[#fdf3e6] px-3 py-2 text-[15px] leading-6"><M t={help.hint} /></p> : null}
+        </div>
+      ) : null}
       {mc ? (
         <div className="mt-2 grid gap-1.5 sm:grid-cols-2">
           {p.options!.map((o, i) => {
@@ -110,12 +124,19 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
           {picked === p.correct ? "Σωστά! ✓" : `Όχι. Σωστή είναι η (${LETTERS[p.correct!]}).`}
         </p>
       ) : null}
+      {answered && picked !== p.correct && help?.wrong?.[picked!] ? (
+        <div className="mt-1 rounded-xl bg-[#fcecea] px-3 py-2 text-[15px] leading-6 text-[#7c1d17]">
+          <p><b>Τι πήγε στραβά:</b> <M t={help.wrong[picked!]} /></p>
+          {help.read ? <p className="mt-1"><a href={help.read.href} className="font-semibold underline underline-offset-2">📖 {help.read.label}</a></p> : null}
+        </div>
+      ) : null}
       {open ? (
         <div className="mt-2 rounded-xl bg-[#ecf7f0] px-3 py-2 text-sm leading-7 text-[#245c3d]">
           <p className="font-semibold"><M t={p.answer} /></p>
+          {help?.road ? <p className="mt-1 text-[#2c2825]"><b>Γιατί αυτόν τον δρόμο:</b> <M t={help.road} /></p> : null}
           {steps ? (
             <ol className="mt-2 space-y-1.5 text-[#2c2825]">
-              {steps.map((st, i) => (
+              {steps.slice(0, shown).map((st, i) => (
                 <li key={i} className="flex gap-2">
                   <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[#1f9d55] text-[11px] font-bold text-white">{i + 1}</span>
                   <span>
@@ -126,6 +147,11 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
             </ol>
           ) : p.why ? (
             <p className="mt-1 font-normal text-[#2c2825]"><M t={p.why} /></p>
+          ) : null}
+          {steps && shown < steps.length ? (
+            <button type="button" onClick={() => setShown(shown + 1)} className="mt-2 min-h-10 rounded-full border-2 border-[#c9822f] bg-white px-4 py-1 font-semibold text-[#8a5417]">
+              Επόμενη πράξη ({shown + 1} / {steps.length})
+            </button>
           ) : null}
         </div>
       ) : (
@@ -166,9 +192,12 @@ export function PracticeList({
   worked?: Worked;
 }) {
   const [open, setOpen] = useState(false);
+  const [cur, setCur] = useState(0);
   if (!items.length) return null;
   // Από τις εύκολες προς τις δύσκολες, με σταθερή σειρά μέσα σε κάθε επίπεδο.
-  const sorted = items.map((p, i) => ({ p, i })).sort((a, b) => levelOf(a.p) - levelOf(b.p) || a.i - b.i).map((x) => x.p);
+  // Όσες χρειάζονται ύλη που δεν έχει διδαχθεί μπαίνουν τελευταίες.
+  const wait = (p: Practice) => (EX_HELP[p.src]?.later ? 1 : 0);
+  const sorted = items.map((p, i) => ({ p, i })).sort((a, b) => wait(a.p) - wait(b.p) || levelOf(a.p) - levelOf(b.p) || a.i - b.i).map((x) => x.p);
   const counts = [1, 2, 3].map((l) => sorted.filter((p) => levelOf(p) === l).length);
   return (
     <div className="rounded-3xl border border-black/10 bg-[#fbf8f3] p-3 sm:p-4">
@@ -186,11 +215,27 @@ export function PracticeList({
         </span>
       </button>
       {open ? (
-        <ol className="mt-3 space-y-2.5">
-          {sorted.map((p, i) => (
-            <PracticeItem key={p.src + i} p={p} n={i + 1} accent={accent} siblings={sorted} worked={worked} />
-          ))}
-        </ol>
+        <>
+          {/* Μία άσκηση τη φορά. Οι άλλες μένουν κρυφές, για να μη χάνονται οι απαντήσεις. */}
+          <ol className="mt-3">
+            {sorted.map((p, i) => (
+              <div key={p.src + i} className={i === cur ? "contents" : "hidden"}>
+                <PracticeItem p={p} n={i + 1} accent={accent} siblings={sorted} worked={worked} />
+              </div>
+            ))}
+          </ol>
+          <div className="mt-3 flex items-center justify-between gap-2">
+            <button type="button" disabled={cur === 0} onClick={() => setCur(cur - 1)} className="min-h-11 rounded-2xl border-2 border-black/15 bg-white px-4 py-2 font-semibold disabled:opacity-40">
+              ◀ Πίσω
+            </button>
+            <span className="font-semibold text-[#5b6577]">
+              {cur + 1} / {sorted.length}
+            </span>
+            <button type="button" disabled={cur === sorted.length - 1} onClick={() => setCur(cur + 1)} className="min-h-11 rounded-2xl bg-[#c9822f] px-4 py-2 font-semibold text-white disabled:opacity-40">
+              Επόμενη ▶
+            </button>
+          </div>
+        </>
       ) : null}
     </div>
   );

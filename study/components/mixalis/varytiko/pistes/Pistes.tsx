@@ -11,7 +11,6 @@ import { Drills } from "../Drills";
 import { EKFONISEIS } from "../ekfoniseis";
 import { MBlock } from "../MathText";
 import { Pagides } from "../Pagides";
-import { BANK } from "../quiz/bank";
 import { QuizBank } from "../quiz/QuizBank";
 import { STORIES, type Scene } from "../stories/data";
 import { SceneVis } from "../stories/Stories";
@@ -21,7 +20,7 @@ import { SECTIONS } from "../VarytikoAnimations";
 import { SomeCases } from "../VarytikoCases";
 import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
-import { QUIZ_EXTRA } from "./extra";
+import { Battle, type BattleMemory } from "./Battle";
 import { Scenarios } from "./Scenarios";
 import { FallStep } from "./FallStep";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
@@ -31,7 +30,6 @@ type Tab = "th" | "ex" | "battle" | "ask";
 type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
 
 const STARS_KEY = "mixalis-varytiko-pistes-v1";
-const ALL_Q = [...BANK.easy, ...BANK.medium, ...BANK.hard, ...QUIZ_EXTRA];
 const FINAL_INDEX = PISTES.length;
 const STUDY = { lesson: "varytiko", path: "/mixalis/varytiko-pistes" };
 
@@ -73,6 +71,17 @@ function locate(hash: string): Spot | null {
   if (/^vivlio/.test(id)) return { p: FINAL_INDEX, tab: "th", anchor: "voithimata" };
   if (id === "tests") return { p: FINAL_INDEX, tab: "ask", anchor: id };
   if (id === "pagides") return { p: FINAL_INDEX, tab: "battle", anchor: id };
+  return null;
+}
+
+/** Σύνδεσμος προς βήμα θεωρίας: #vima-<ιστορία>-<σκηνή>. */
+function locateStep(hash: string): { p: number; beat: number } | null {
+  const m = /^#?vima-(\d+)-(\d+)$/.exec(hash);
+  if (!m) return null;
+  for (let p = 0; p < PISTES.length; p++) {
+    const beat = beatsOf(PISTES[p]).findIndex((x) => x.story.n === Number(m[1]) && x.i === Number(m[2]));
+    if (beat >= 0) return { p, beat };
+  }
   return null;
 }
 
@@ -244,97 +253,6 @@ function Examples({ ns }: { ns: number[] }) {
 
 /* ------------------------------------------------ μάχη */
 
-function Battle({ p, stars, onStars }: { p: Pista; stars: number; onStars: (n: number) => void }) {
-  const qs = p.quiz.map((id) => ALL_Q.find((q) => q.id === id)!).filter(Boolean);
-  const [i, setI] = useState(0);
-  const [picked, setPicked] = useState<number | null>(null);
-  const [ok, setOk] = useState(0);
-  const [sol, setSol] = useState(false);
-  const reset = () => {
-    setI(0);
-    setOk(0);
-    setPicked(null);
-    setSol(false);
-  };
-  if (i >= qs.length) {
-    const share = ok / qs.length;
-    const got = share >= 0.9 ? 3 : share >= 0.7 ? 2 : share >= 0.5 ? 1 : 0;
-    return (
-      <div className="mx-auto max-w-2xl rounded-3xl bg-[#fbf8f3] p-8 text-center">
-        <p className="text-4xl tracking-widest text-[#e0a100]">{"★".repeat(got) + "☆".repeat(3 - got)}</p>
-        <p className="mt-3 text-xl font-semibold">
-          {ok} στις {qs.length} σωστές
-        </p>
-        <p className="mt-1 text-[#5c534c]">{got === 3 ? "Η πίστα είναι δική σου!" : "Ξαναδές τη θεωρία και δοκίμασε πάλι για 3 αστέρια."}</p>
-        <button type="button" onClick={reset} className="mt-5 rounded-2xl bg-[#2c2825] px-6 py-3 font-semibold text-white">
-          Ξανά η μάχη
-        </button>
-      </div>
-    );
-  }
-  const q = qs[i];
-  const pick = (k: number) => {
-    if (picked !== null) return;
-    setPicked(k);
-    if (k === q.ok) setOk(ok + 1);
-  };
-  const next = () => {
-    if (i + 1 >= qs.length) {
-      const share = ok / qs.length;
-      onStars(Math.max(stars, share >= 0.9 ? 3 : share >= 0.7 ? 2 : share >= 0.5 ? 1 : 0));
-    }
-    setI(i + 1);
-    setPicked(null);
-    setSol(false);
-  };
-  return (
-    <div className="mx-auto max-w-3xl">
-      <p className="text-sm font-semibold text-[#857261]">
-        Ερώτηση {i + 1} από {qs.length} · {q.topic}
-      </p>
-      <p className="mt-3 text-[19px] leading-8">
-        <Rich t={q.stem} />
-      </p>
-      <div className="mt-4 grid gap-2">
-        {q.opts.map((t, k) => (
-          <button
-            key={k}
-            type="button"
-            onClick={() => pick(k)}
-            disabled={picked !== null}
-            className={`flex gap-3 rounded-2xl border-2 px-4 py-3 text-left text-[16px] leading-7 ${
-              picked === null ? "border-black/10 bg-white hover:border-[#c9822f]" : k === q.ok ? "border-[#1f8a70] bg-[#e9f6f1]" : k === picked ? "border-[#d9342b] bg-[#fcecea]" : "border-black/5 opacity-60"
-            }`}
-          >
-            <b>{["α", "β", "γ"][k]}</b>
-            <span>
-              <Rich t={t} />
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="mt-5 flex flex-wrap gap-3">
-        <button type="button" onClick={() => setSol(!sol)} aria-expanded={sol} className="rounded-2xl border-2 border-[#c9822f] px-5 py-3 font-semibold text-[#8a5417]">
-          {sol ? "Κρύψε τη λύση" : "Δείξε τη λύση"}
-        </button>
-        {picked !== null && (
-          <button type="button" onClick={next} className="rounded-2xl bg-[#c9822f] px-5 py-3 font-semibold text-white">
-            {i + 1 < qs.length ? "Επόμενη ▶" : "Τα αστέρια μου ▶"}
-          </button>
-        )}
-      </div>
-      {sol && (
-        <ol className="mt-5 list-decimal space-y-3 rounded-2xl bg-[#f6f2ec] py-4 pl-9 pr-4 text-[16px] leading-7">
-          {q.sol.map((t, k) => (
-            <li key={k}>
-              <Rich t={t} />
-            </li>
-          ))}
-        </ol>
-      )}
-    </div>
-  );
-}
 
 /* ------------------------------------------------ ασκήσεις */
 
@@ -384,6 +302,12 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   const [level, setLevel] = useState<Level | null>(null);
   const [stars, setStars] = useState<Record<string, number>>({});
   const main = useRef<HTMLDivElement>(null);
+  /** Πού σταμάτησε κάθε μάχη, για να μη χάνεται όταν πάει στη θεωρία και γυρίσει. */
+  const battleMemory = useRef<Record<string, BattleMemory>>({});
+  /** Από πού ήρθε στη θεωρία (Μάχη ή Ασκήσεις), για το κουμπί επιστροφής. */
+  const [back, setBack] = useState<{ p: number; tab: Tab; level: Level | null } | null>(null);
+  const here = useRef<{ tab: Tab; level: Level | null }>({ tab: "th", level: null });
+  here.current = { tab, level };
   const final = p === FINAL_INDEX;
   const L = final ? null : PISTES[p];
   const current = useRef(p);
@@ -396,11 +320,26 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
     setTab(t);
     setBeat(0);
     setLevel(null);
+    setBack(null);
   }, []);
+
+  /** Πηγαίνει σε ένα βήμα της θεωρίας και θυμάται από πού έφυγε. */
+  const readStep = useCallback(
+    (k: number, b: number) => {
+      const from = { p: current.current, ...here.current };
+      open(k);
+      setBeat(b);
+      if (from.tab !== "th") setBack(from);
+      setTimeout(() => main.current?.scrollIntoView({ behavior: "smooth" }), 50);
+    },
+    [open],
+  );
 
   /** Ανοίγει τη σωστή πίστα και καρτέλα για έναν σύνδεσμο και κυλά ως εκεί. */
   const jump = useCallback(
     (hash: string) => {
+      const step = locateStep(hash);
+      if (step) return readStep(step.p, step.beat);
       const spot = locate(hash);
       if (!spot) return;
       open(spot.p, spot.tab);
@@ -415,7 +354,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
       };
       setTimeout(find, 50);
     },
-    [open],
+    [open, readStep],
   );
 
   useEffect(() => {
@@ -423,7 +362,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
     const onClick = (e: MouseEvent) => {
       const href = (e.target as Element | null)?.closest?.("a")?.getAttribute("href") ?? "";
       const at = href.indexOf("#");
-      if (at < 0 || !locate(href.slice(at))) return;
+      if (at < 0 || !(locate(href.slice(at)) || locateStep(href.slice(at)))) return;
       // Και οι σύνδεσμοι προς τη θεωρία της παλιάς σελίδας μένουν εδώ, μέσα στις πίστες.
       e.preventDefault();
       jump(href.slice(at));
@@ -525,7 +464,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
         </div>
         <div role="tablist" className="mt-2 flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden border-b-2 border-black/10 lg:mt-0 lg:border-b-0">
           {tabs.map(([k, name]) => (
-            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`-mb-0.5 shrink-0 border-b-4 px-3 py-2 font-bold ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
+            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setBack(null); }} className={`-mb-0.5 shrink-0 border-b-4 px-3 py-2 font-bold ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
               {name}
             </button>
           ))}
@@ -535,6 +474,19 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
         <div key={`${p}-${tab}`} className="space-y-8 pt-3">
           {L && tab === "th" && (
             <>
+              {back ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    open(back.p, back.tab);
+                    setLevel(back.level);
+                    main.current?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="mb-3 rounded-full bg-[#2c2825] px-5 py-2.5 font-semibold text-white"
+                >
+                  ← Πίσω {back.tab === "battle" ? "στη Μάχη" : back.tab === "ask" ? "στις Ασκήσεις" : "στα Παραδείγματα"}
+                </button>
+              ) : null}
               <Learn p={L} beat={beat} setBeat={setBeat} onDone={toNext} />
               {L.cards.length > 0 && (
                 <>
@@ -545,7 +497,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
             </>
           )}
           {L && tab === "ex" && <Examples ns={L.types} />}
-          {L && tab === "battle" && <Battle key={L.id} p={L} stars={stars[L.id] ?? 0} onStars={(n) => saveStars(L.id, n)} />}
+          {L && tab === "battle" && <Battle key={L.id} p={L} stars={stars[L.id] ?? 0} onStars={(n) => saveStars(L.id, n)} memory={battleMemory.current} onRead={(b) => readStep(p, b)} />}
           {L && tab === "ask" && <Exercises p={L} level={level} setLevel={setLevel} />}
 
           {final && tab === "th" && (

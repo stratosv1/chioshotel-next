@@ -3,6 +3,7 @@
 import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
 import type { ECase } from "@/components/mixalis/pedio/kitE";
 import { PracticeList, type Practice } from "./Practice";
+import { EX_HELP } from "./help";
 import { EKFONISEIS } from "./ekfoniseis";
 import { describeSrc, workedSrc } from "./source";
 import { THEORY_CASES } from "./cases-theoria";
@@ -35,7 +36,7 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
       </nav>
       {cases.map(({ c, practice }) => (
         <div key={c.n} className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <AnimCard data={c} statement={EKFONISEIS[c.n]} source={sourceOf(c)} accent={accent} study={STUDY} />
+          <AnimCard data={c} statement={EKFONISEIS[c.n]} source={sourceOf(c)} accent={accent} study={STUDY} hint={EX_HELP[`k${c.n}`]?.hint} />
           <PracticeList items={practice} accent={accent} worked={{ badge: c.badge, src: workedSrc(c.given), href: `#k${c.n}` }} />
         </div>
       ))}

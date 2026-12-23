@@ -89,6 +89,7 @@ export function AnimCard({
   source,
   accent,
   study,
+  hint,
 }: {
   data: ECase;
   /** Πλήρης εκφώνηση: μπαίνει πρώτη στην κάρτα και αντικαθιστά το «Ζητάμε». */
@@ -97,7 +98,10 @@ export function AnimCard({
   source?: string;
   accent: string;
   study?: { lesson: string; path: string };
+  /** Υπόδειξη πριν από τη λύση. */
+  hint?: string;
 }) {
+  const [showHint, setShowHint] = useState(false);
   const [playing, setPlaying] = usePlaying(!data.think);
   const [slow, setSlow] = useState(false);
   // "step": each phase plays once and waits, so there is time to read. "loop": plays non-stop.
@@ -230,6 +234,14 @@ export function AnimCard({
             </ul>
           ) : null}
           {guided && source ? <p className="mt-2 text-xs text-[#5b6577]">Πηγή: {source}</p> : null}
+          {hint ? (
+            <div className="mt-2">
+              <button type="button" aria-expanded={showHint} onClick={() => setShowHint(!showHint)} className="min-h-10 rounded-full border border-[#c9822f] bg-white px-4 py-1.5 text-sm font-semibold text-[#8a5417]">
+                {showHint ? "Κρύψε την υπόδειξη" : "💡 Υπόδειξη"}
+              </button>
+              {showHint ? <p className="mt-2 rounded-xl bg-[#fdf3e6] px-3 py-2 text-[15px] leading-6"><M t={hint} /></p> : null}
+            </div>
+          ) : null}
         </section>
       ) : null}
 

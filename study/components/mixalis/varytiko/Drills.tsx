@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
+import { EX_HELP } from "./help";
 import { M } from "./MathText";
 
 /**
@@ -196,6 +197,8 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
   const [value, setValue] = useState("");
   const [state, setState] = useState<"idle" | "ok" | "wrong" | "bad">("idle");
   const [steps, setSteps] = useState(false);
+  const [hint, setHint] = useState(false);
+  const help = EX_HELP[d.id];
   const check = () => {
     const got = parseAnswer(value);
     if (got === null) return setState("bad");
@@ -253,13 +256,20 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
             <button type="button" onClick={check} className="rounded-lg bg-[#2c2825] px-3 py-1.5 text-xs font-semibold text-white">
               Έλεγχος
             </button>
+            {help ? (
+              <button type="button" aria-expanded={hint} onClick={() => setHint(!hint)} className="rounded-lg border border-[#c9822f] px-3 py-1.5 text-xs font-semibold text-[#8a5417]">
+                {hint ? "Κρύψε την υπόδειξη" : "💡 Υπόδειξη"}
+              </button>
+            ) : null}
             <button type="button" onClick={() => setSteps(!steps)} className="text-xs font-semibold text-[#857261] underline underline-offset-2">
               {steps ? "Κρύψε τη λύση" : "Δείξε τη λύση"}
             </button>
           </div>
+          {help && hint ? <p className="mt-2 rounded-xl bg-[#fdf3e6] px-3 py-2 text-[15px] leading-6"><M t={help.hint} /></p> : null}
           {state === "ok" ? <p className="mt-1.5 text-sm font-semibold text-[#2e8b57]">Σωστά! ✓</p> : null}
-          {state === "wrong" ? <p className="mt-1.5 text-sm text-[#c0392b]">Όχι ακόμα. Έλεγξε το r (από το κέντρο!), τις μονάδες και το πρόσημο.</p> : null}
+          {state === "wrong" ? <p className="mt-1.5 text-sm text-[#c0392b]">{help?.check ? <M t={help.check} /> : "Όχι ακόμα. Έλεγξε το r (από το κέντρο!), τις μονάδες και το πρόσημο."}{help?.read ? <> <a href={help.read.href} className="font-semibold underline underline-offset-2">📖 {help.read.label}</a></> : null}</p> : null}
           {state === "bad" ? <p className="mt-1.5 text-sm text-[#c0392b]">Γράψε έναν αριθμό, π.χ. 2,5 ή −6,4e7 ή 12800π.</p> : null}
+          {steps && help?.road ? <p className="mt-2 text-[15px] leading-6"><b>Γιατί αυτόν τον δρόμο:</b> <M t={help.road} /></p> : null}
           {steps ? (
             <ol className="mt-2 space-y-1">
               {d.steps.map((s, i) => (
