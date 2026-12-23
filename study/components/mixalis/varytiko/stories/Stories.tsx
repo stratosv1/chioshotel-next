@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState, type ReactNode, useRef } from "react";
+import { useCallback, useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
@@ -67,7 +67,7 @@ function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number; x2: n
   );
 }
 
-function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
+function SpaceView({ r, K, path, live, air }: { r: number; K: number; path: Path; live?: boolean; air?: number }) {
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {
     // Γη στην εστία: r_Π = 2R (50 px), r_Α = 6R (150 px), R = 25 px
@@ -154,6 +154,12 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
         <circle cx={160} cy={ground + 170} r={170} fill="#3d7fd6" />
         <ellipse cx={120} cy={ground + 24} rx={40} ry={14} fill="#7fb36a" opacity={0.85} />
       </g>
+      {air && <circle cx={160} cy={ground + 170} r={170 + reach(air) * (ground - top)} fill="#9cc7ee" opacity={0.3} />}
+      {air && (
+        <text x={24} y={ground - reach(air) * (ground - top) + 6} fontSize="11" fill="#3d7fd6" fontWeight="700">
+          αέρας
+        </text>
+      )}
       <line x1={160} y1={ground} x2={160} y2={top - 6} stroke="#c8bfb3" strokeDasharray="4 5" />
       {[2, 4].map((rr) => (
         <g key={rr}>
@@ -169,9 +175,12 @@ function SpaceView({ r, K, path }: { r: number; K: number; path: Path }) {
       <text x={atInf ? 176 : 152} y={atInf ? top + 22 : top - 10} fontSize="16" fill="#857261" fontWeight="700">
         ∞{atInf ? "  (g = 0: δεν το τραβάει)" : ""}
       </text>
-      <g style={{ transform: `translate(160px, ${y}px)`, transition: T }}>
-        {dir !== 0 && v > 0.01 && <Arrow x1={0} y1={0} x2={0} y2={dir * (12 + 70 * v)} color="#1f8a70" />}
-        {!atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
+      <g style={{ transform: `translate(160px, ${y}px)`, transition: live ? "none" : T }}>
+        {/* Στην κίνηση τα βέλη καταλήγουν στο ύψος του σώματος, για να μη χάνονται κάτω από το έδαφος. */}
+        {live && v > 0.01 && <Arrow x1={20} y1={-(12 + 70 * v)} x2={20} y2={0} color="#1f8a70" />}
+        {live && <Arrow x1={-22} y1={-Math.max(10, 44 / (r * r))} x2={-22} y2={0} color="#d9342b" w={2.5} />}
+        {!live && dir !== 0 && v > 0.01 && <Arrow x1={0} y1={0} x2={0} y2={dir * (12 + 70 * v)} color="#1f8a70" />}
+        {!live && !atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
         <circle r={8} fill="#2c2825" />
         {v < 0.01 && (
           <text x={-70} y={4} fontSize="13" fontWeight="700" fill="#2c2825">
@@ -232,7 +241,7 @@ function Readouts({ rows }: { rows: [string, string][] }) {
 }
 
 /** Τρεις κάθετες μπάρες με λέξεις: κινητική (πάνω από το 0), δυναμική (κάτω από το 0), ολική. */
-function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say }: { K: number; U: number; showVerdict?: boolean; H?: number; scale?: number; say?: string }) {
+function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say, live }: { K: number; U: number; showVerdict?: boolean; H?: number; scale?: number; say?: string; live?: boolean }) {
   const E = K + U;
   const max = scale ?? Math.max(1, Math.abs(K), Math.abs(U), Math.abs(E));
   const cols = [
@@ -265,12 +274,12 @@ function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say }: { K: nu
                   background: c.color,
                   height: h,
                   top: c.v >= 0 ? H + 10 - h : H + 10,
-                  transition: "all 0.9s cubic-bezier(.4,.1,.2,1)",
+                  transition: live ? "none" : "all 0.9s cubic-bezier(.4,.1,.2,1)",
                 }}
               />
               <span
                 className="absolute text-center text-[15px] font-bold"
-                style={{ left: -10, right: -10, color: c.color, top: c.v >= 0 ? H + 10 - h - 22 : H + 14 + h, transition: "all 0.9s cubic-bezier(.4,.1,.2,1)" }}
+                style={{ left: -10, right: -10, color: c.color, top: c.v >= 0 ? H + 10 - h - 22 : H + 14 + h, transition: live ? "none" : "all 0.9s cubic-bezier(.4,.1,.2,1)" }}
               >
                 {frac(c.v)}
               </span>
@@ -293,6 +302,70 @@ function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say }: { K: nu
   );
 }
 
+const FALL_MS = 4500;
+const HOLD_MS = 1200;
+
+/** Η πτώση από την αρχική θέση ως το έδαφος, με Play/Pause. Ο χρόνος βγαίνει από το dt = dr/υ. */
+function FallAnim({ from, to }: { from: Snap; to: Snap }) {
+  const E0 = from.K - (from.r >= 50 ? 0 : 1 / from.r);
+  const air = to.K - 1 / to.r < E0 - 0.01 ? from.r : undefined; // η ολική μειώθηκε: πέρασε από αέρα
+  const r0 = air ? 3 : Math.min(from.r, 8); // το «πολύ μακριά» ξεκινά από το πάνω μέρος του σχήματος
+  const Kat = useCallback(
+    (r: number) => {
+      if (!air) return from.K + 1 / r - (from.r >= 50 ? 0 : 1 / from.r);
+      if (r >= air) return from.K + 1 / r - 1 / air; // πριν μπει στον αέρα
+      return to.K + ((from.K - to.K) * (r - 1)) / (air - 1);
+    },
+    [air, from, to],
+  );
+  const samples = useMemo(() => {
+    const out = [{ t: 0, r: r0 }];
+    const N = 300;
+    const at = (s: number) => r0 - (r0 - 1) * s * s;
+    for (let k = 1; k <= N; k++) {
+      const a = at((k - 1) / N);
+      const b = at(k / N);
+      out.push({ t: out[k - 1].t + (a - b) / Math.sqrt(2 * Math.max(Kat((a + b) / 2), 1e-6)), r: b });
+    }
+    return out;
+  }, [r0, Kat]);
+  const [ms, setMs] = useState(0);
+  const [playing, setPlaying] = useState(true);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+  }, []);
+  useEffect(() => {
+    if (!playing) return;
+    let id = 0;
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = now - last;
+      last = now;
+      setMs((m) => (m + dt) % (FALL_MS + HOLD_MS));
+      id = requestAnimationFrame(tick);
+    };
+    id = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(id);
+  }, [playing]);
+  const t = Math.min(ms / FALL_MS, 1) * samples[samples.length - 1].t;
+  const j = Math.max(1, samples.findIndex((p) => p.t >= t));
+  const a = samples[j - 1];
+  const b = samples[j] ?? a;
+  const r = ms >= FALL_MS ? 1 : a.r + ((b.r - a.r) * (t - a.t)) / (b.t - a.t || 1);
+  const K = Math.max(Kat(r), 0);
+  return (
+    <div>
+      <SpaceView r={r} K={K} path="down" live air={air} />
+      <div className="mb-3 mt-6 flex justify-center">
+        <button type="button" onClick={() => setPlaying((p) => !p)} className="rounded-2xl border-2 border-[#2c2825] bg-white px-5 py-2 text-sm font-semibold">
+          {playing ? "❚❚ Pause" : "▶ Play"}
+        </button>
+      </div>
+      <EnergyColumns K={K} U={-1 / r} H={55} showVerdict={false} live />
+    </div>
+  );
+}
+
 function EnergyVis({ r, K, path, note, snaps, say }: { r: number; K: number; path: Path; note?: string; snaps?: Snap[]; say?: string }) {
   const snapMax = snaps ? Math.max(1, ...snaps.flatMap((sn) => { const u = sn.r >= 50 ? 0 : -1 / sn.r; return [Math.abs(sn.K), Math.abs(u), Math.abs(sn.K + u)]; })) : 1;
   const inf = note === "∞";
@@ -304,7 +377,11 @@ function EnergyVis({ r, K, path, note, snaps, say }: { r: number; K: number; pat
       <div className="grid gap-3 sm:grid-cols-2">
         <figure className="rounded-2xl bg-[#fbf8f3] p-2">
           <figcaption className="px-2 pt-1 text-xs font-semibold uppercase tracking-wider text-[#857261]">Τι κάνει το σώμα</figcaption>
-          <SpaceView r={rr} K={inf ? Math.max(K - 1 / 6, 0) : K} path={path} />
+          {path === "down" && snaps?.length === 2 ? (
+            <FallAnim key={`${snaps[0].label}-${snaps[1].label}`} from={snaps[0]} to={snaps[1]} />
+          ) : (
+            <SpaceView r={rr} K={inf ? Math.max(K - 1 / 6, 0) : K} path={path} />
+          )}
           <p className="px-2 pb-1 text-xs text-[#5c534c]">
             <b className="text-[#1f8a70]">Πράσινο:</b> ταχύτητα · <b className="text-[#d9342b]">κόκκινο:</b> βάρος, προς το κέντρο (μικραίνει όσο απομακρύνεται)
           </p>

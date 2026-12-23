@@ -28,6 +28,8 @@ export type Scene = {
   changes: Change[];
   whyQ: string;
   whyA: string;
+  /** Ο νόμος του βήματος, πότε ισχύει και ποιες ενέργειες συγκρίνονται. */
+  law?: { name: string; when: string; compare: string[] };
   write: string;
   trap?: string;
   cases: string[];

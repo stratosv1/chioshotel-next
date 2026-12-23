@@ -166,6 +166,27 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
               <Rich t={s.whyA} />
             </p>
           </div>
+          {s.law && (
+            <div className="mt-5">
+              {label("Ποιον νόμο χρησιμοποιώ")}
+              <div className="mt-2 rounded-2xl bg-[#e8f4f0] px-4 py-3 text-[16px] leading-7">
+                <p className="text-[17px] font-bold">
+                  <Rich t={s.law.name} />
+                </p>
+                <p className="mt-1">
+                  <Rich t={s.law.when} />
+                </p>
+                <p className="mt-3 font-semibold">Τι συγκρίνω:</p>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  {s.law.compare.map((t) => (
+                    <li key={t}>
+                      <Rich t={t} />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          )}
           <div className="mt-5">
             {label("Τι γράφω στην άσκηση")}
             <div className="mt-2 rounded-2xl bg-[#eef3fc] px-4 py-3 text-center text-[17px] font-semibold">
