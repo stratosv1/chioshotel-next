@@ -1,30 +1,16 @@
 // Βοήθεια για κάθε άσκηση: υπόδειξη, γιατί διαλέγω αυτόν τον δρόμο, ποια σκέψη οδηγεί σε κάθε λάθος
 // και σε ποιο βήμα της θεωρίας να ξαναδιαβάσει ο μαθητής. Κλειδί: το src της άσκησης, «k101» για
 // τις λυμένες περιπτώσεις, «d1» για τις απλές ασκήσεις.
-import type { Step } from "./steps-trapeza";
+import { ref, type ExHelp } from "./kit";
 
-export type StepRef = { href: string; label: string };
-export type ExHelp = {
-  hint: string;
-  road?: string;
-  /** Για κάθε λάθος επιλογή (0 = α): η σκέψη που οδηγεί εκεί. */
-  wrong?: Record<number, string>;
-  /** Μήνυμα όταν ο αριθμός που έγραψε είναι λάθος. */
-  check?: string;
-  read?: StepRef;
-  /** Τι χρειάζεται που δεν έχει διδαχθεί ακόμα. */
-  later?: string;
-  steps?: Step[];
-};
-
-const at = (scene: number, label: string): StepRef => ({ href: `/mixalis/varytiko-pistes#vima-5-${scene}`, label });
+const at = (scene: number, label: string) => ref(5, scene, label);
 const A = at(0, "Πίστα 1, βήμα Α: Δύο σώματα τραβιούνται");
 const B = at(1, "Πίστα 1, βήμα Β: Ανάμεσα σε δύο μάζες");
 const C = at(2, "Πίστα 1, βήμα Γ: Τρεις μάζες σε τρίγωνο");
 const POT = "Χρειάζεται και το δυναμικό. Θα το μάθεις στην Πίστα 2, άφησέ την για μετά.";
 const ENERGY = "Το ερώτημα (α) λύνεται τώρα. Τα υπόλοιπα χρειάζονται δυναμικό και δυναμική ενέργεια, που είναι στην Πίστα 2.";
 
-export const EX_HELP: Record<string, ExHelp> = {
+export const EX_1: Record<string, ExHelp> = {
   d1: {
     hint: "Ψάχνεις τη δύναμη και ξέρεις τις δύο μάζες και την απόσταση. Γράψε τον νόμο του Newton και μην ξεχάσεις το τετράγωνο στην απόσταση: 0,5² = 0,25.",
     road: "Ο νόμος του Newton είναι ο μόνος τύπος που συνδέει δύναμη, μάζες και απόσταση. Όλα τα άλλα είναι γνωστά, άρα κάνω απευθείας αντικατάσταση.",

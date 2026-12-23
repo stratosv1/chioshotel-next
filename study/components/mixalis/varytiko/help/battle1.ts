@@ -1,19 +1,8 @@
 // Μάχη: για κάθε ερώτηση, ποια σκέψη οδηγεί σε κάθε λάθος, εξήγηση με άλλον τρόπο,
 // πού να ξαναδιαβάσει, και μία νέα παρόμοια ερώτηση.
-import type { BankQ } from "../quiz/bank";
+import type { BattleHelp } from "./kit";
 
-export type Twin = Pick<BankQ, "stem" | "opts" | "ok" | "sol"> & { wrong: Record<number, string> };
-export type BattleHelp = {
-  wrong: Record<number, string>;
-  /** Η ίδια ιδέα με άλλον τρόπο. */
-  again: string;
-  /** Βήμα της θεωρίας (0 = πρώτο) και το όνομά του. */
-  beat: number;
-  read: string;
-  twin: Twin;
-};
-
-export const BATTLE_HELP: Record<string, BattleHelp> = {
+export const BATTLE_1: Record<string, BattleHelp> = {
   E1: {
     wrong: {
       0: "Σκέφτηκες «επί 3 και διά 3, άρα δεν αλλάζει». Η απόσταση όμως είναι στο τετράγωνο: δεν διαιρεί με 3, διαιρεί με 3² = 9.",

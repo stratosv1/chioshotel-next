@@ -6,7 +6,7 @@ import { STEPS_3 } from "./steps3";
 import { STEPS_5 } from "./steps5";
 import { STEPS_6 } from "./steps6";
 import { STEPS_7 } from "./steps7";
-import { DRILLS_FALL, DRILLS_SCALE } from "./extra";
+import { DRILLS_FALL, DRILLS_MANY, DRILLS_SCALE } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
@@ -84,7 +84,7 @@ export const PISTES: Pista[] = [
     id: "p3", steps: STEPS_3, short: "Διαφυγή", title: "Το πετάω προς τα πάνω: γυρίζει ή φεύγει;",
     goal: "Διατήρηση της ενέργειας, μέγιστο ύψος και ταχύτητα διαφυγής.",
     beats: [[2, [0, 1, 2, 3, 4, 5, 6, 7]]], cards: ["vivlio-12"], types: [10, 12, 13],
-    quiz: ["E10", "M5", "M12", "M13", "D5", "D6", "D11"], drills: [12],
+    quiz: ["E10", "M5", "M12", "M13", "D5", "D6", "D11", "A4"], drills: [12],
     intro: "Πετάμε ένα σώμα κατακόρυφα προς τα πάνω, χωρίς αέρα. Η ερώτηση είναι πάντα: θα γυρίσει ή θα φύγει; Την απάντηση τη δίνει η ολική ενέργεια. Αρνητική: γυρίζει. Μηδέν ή θετική: φεύγει για πάντα.", theory: [107, 108], problems: [205, 206, 207],
   },
   {
@@ -100,7 +100,7 @@ export const PISTES: Pista[] = [
     short: "Δορυφόροι", title: "Δορυφόροι: ταχύτητα, περίοδος, ενέργεια",
     goal: "Βάρος = κεντρομόλος, Kepler, αλλαγή τροχιάς, γεωστατικός, έλλειψη.",
     beats: [[4, [0, 1, 2, 3, 4, 5, 6, 7, 8]]], cards: ["vivlio-10", "vivlio-11"], types: [14, 15, 16, 17, 18],
-    quiz: ["E9", "E12", "E13", "M6", "M7", "M14", "D2", "D3", "D7", "D8", "D12"], drills: [14, 15, 16], theory: [109, 110, 112, 115], problems: [209, 210, 216, 217, 230],
+    quiz: ["E9", "E12", "E13", "M6", "M7", "M14", "D2", "D3", "D7", "D8", "D12", "A5", "A6", "A7"], drills: [14, 15, 16], theory: [109, 110, 112, 115], problems: [209, 210, 216, 217, 230],
   },
   {
     id: "p6", steps: STEPS_6,
@@ -108,7 +108,7 @@ export const PISTES: Pista[] = [
     short: "Πολλά σώματα", title: "Σώματα ελεύθερα, έκρηξη, κρούση, διπλός αστέρας",
     goal: "Δυναμικό και ενέργεια πολλών μαζών, και η διατήρηση της ορμής.",
     beats: [[5, [1, 2, 3, 4]], [3, [5]], [5, [5]]], cards: ["vivlio-7"], types: [],
-    quiz: ["E7", "M8", "M9", "M1", "M10", "D9"], drills: [], theory: [], problems: [201, 203, 208, 211, 212, 213],
+    quiz: ["E7", "M8", "M9", "M1", "M10", "D9", "A2", "A3"], drills: [], extraDrills: DRILLS_MANY, theory: [], problems: [201, 203, 208, 211, 212, 213],
     edit: {
       "5.1": {
         when: "Το δυναμικό ανάμεσα σε δύο μάζες",
@@ -131,7 +131,7 @@ export const PISTES: Pista[] = [
     short: "Ζυγαριά", title: "Βάρος, φαινόμενο βάρος, αβαρία",
     goal: "Τι δείχνει η ζυγαριά στο ασανσέρ, στον δορυφόρο και στον ισημερινό.",
     beats: [[6, [0, 1, 2, 3, 4, 5]]], cards: [], types: [],
-    quiz: ["Z1", "Z2", "Z3", "Z4", "Z5"], drills: [], extraDrills: DRILLS_SCALE, theory: [114], problems: [215],
+    quiz: ["Z1", "Z2", "Z3", "A8", "Z4", "Z5"], drills: [], extraDrills: DRILLS_SCALE, theory: [114], problems: [215],
   },
 ];
 

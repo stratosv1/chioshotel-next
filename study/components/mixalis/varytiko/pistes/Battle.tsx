@@ -5,7 +5,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import { BANK, type BankQ } from "../quiz/bank";
 import { Rich } from "../thema2/Thema2Gym";
-import { BATTLE_HELP, type BattleHelp } from "./battleHelp";
+import { BATTLE_HELP, type BattleHelp } from "../help";
 import { QUIZ_EXTRA } from "./extra";
 import type { Pista } from "./plan";
 
