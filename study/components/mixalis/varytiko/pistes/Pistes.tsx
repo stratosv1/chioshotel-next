@@ -22,8 +22,10 @@ import { SomeCases } from "../VarytikoCases";
 import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
 import { QUIZ_EXTRA } from "./extra";
+import { Scenarios } from "./Scenarios";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
+type Level = "src" | "easy" | "mid" | "hard";
 type Tab = "th" | "ex" | "battle" | "ask";
 type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
 
@@ -125,7 +127,7 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
           <h3 className="mt-1 text-2xl font-semibold leading-snug tracking-tight">
             <Rich t={heading(s.when)} />
           </h3>
-          {i === p.beats.find(([n]) => n === story.n)![1][0] && (
+          {b === 0 && (
             <p className="mt-2 rounded-2xl bg-[#fbf8f3] px-4 py-3 text-[16px] leading-7 text-[#4d4138]">
               <Rich t={p.intro ?? story.intro} />
             </p>
@@ -320,10 +322,10 @@ function Battle({ p, stars, onStars }: { p: Pista; stars: number; onStars: (n: n
 
 /* ------------------------------------------------ ασκήσεις */
 
-const LEVEL_NAMES = { easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
+const LEVEL_NAMES = { src: "📚 Σενάρια από τα βοηθήματα", easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
 
-function Exercises({ p, level, setLevel }: { p: Pista; level: "easy" | "mid" | "hard" | null; setLevel: (l: "easy" | "mid" | "hard") => void }) {
-  const have = (["easy", "mid", "hard"] as const).filter((l) => (l === "easy" ? p.drills.length + (p.extraDrills?.length ?? 0) : l === "mid" ? p.theory.length : p.problems.length));
+function Exercises({ p, level, setLevel }: { p: Pista; level: Level | null; setLevel: (l: Level) => void }) {
+  const have = (["src", "easy", "mid", "hard"] as const).filter((l) => (l === "src" ? p.groups?.length : l === "easy" ? p.drills.length + (p.extraDrills?.length ?? 0) : l === "mid" ? p.theory.length : p.problems.length));
   if (!have.length) return <p className="text-[#5c534c]">Αυτή η πίστα εξασκείται με το παράδειγμα και τη μάχη.</p>;
   const cur = level && have.includes(level) ? level : have[0];
   return (
@@ -335,6 +337,7 @@ function Exercises({ p, level, setLevel }: { p: Pista; level: "easy" | "mid" | "
           </button>
         ))}
       </div>
+      {cur === "src" && <Scenarios groups={p.groups!} />}
       {cur === "easy" && <Drills only={p.drills} extra={p.extraDrills} />}
       {cur === "mid" && <SomeCases ns={p.theory} kind="theory" />}
       {cur === "hard" && <SomeCases ns={p.problems} kind="problem" />}
@@ -362,7 +365,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   const [p, setP] = useState(0);
   const [tab, setTab] = useState<Tab>("th");
   const [beat, setBeat] = useState(0);
-  const [level, setLevel] = useState<"easy" | "mid" | "hard" | null>(null);
+  const [level, setLevel] = useState<Level | null>(null);
   const [stars, setStars] = useState<Record<string, number>>({});
   const main = useRef<HTMLDivElement>(null);
   const final = p === FINAL_INDEX;

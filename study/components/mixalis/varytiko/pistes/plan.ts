@@ -1,6 +1,7 @@
 import type { Drill } from "../Drills";
 import type { Scene } from "../stories/data";
 import { DRILLS_FALL, DRILLS_SCALE } from "./extra";
+import { FALL_GROUPS, type ScenarioGroup } from "./falls";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
 // beats: [ιστορία, σκηνές]. types: οι τύποι με κίνηση. drills: ποιοι τύποι έχουν εύκολη άσκηση.
@@ -24,6 +25,8 @@ export type Pista = {
   intro?: string;
   edit?: Record<string, SceneEdit>;
   extraDrills?: Drill[];
+  /** Ομάδες σεναρίων από τα βοηθήματα. */
+  groups?: ScenarioGroup[];
 };
 
 export const PISTES: Pista[] = [
@@ -74,7 +77,7 @@ export const PISTES: Pista[] = [
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",
     goal: "Η δυναμική ενέργεια γίνεται κινητική: από ψηλά, από το άπειρο, μέσα στον αέρα.",
-    beats: [[3, [0, 1, 2, 3, 4, 5]]], cards: [], types: [11],
+    beats: [[3, [0, 1, 2, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS,
     intro: "Είναι η προηγούμενη πίστα ανάποδα. Το σώμα ξεκινά ακίνητο ψηλά (ή έρχεται από πολύ μακριά) και η Γη το τραβάει προς τα κάτω. Η δυναμική ενέργεια γίνεται κινητική.",
     quiz: ["D4", "F1", "F2", "F3", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },
@@ -87,7 +90,7 @@ export const PISTES: Pista[] = [
   {
     id: "p6", short: "Πολλά σώματα", title: "Σώματα ελεύθερα, έκρηξη, κρούση, διπλός αστέρας",
     goal: "Δυναμικό και ενέργεια πολλών μαζών, και η διατήρηση της ορμής.",
-    beats: [[5, [1, 2, 3, 4, 5]]], cards: ["vivlio-7"], types: [],
+    beats: [[5, [1, 2, 3, 4]], [3, [5]], [5, [5]]], cards: ["vivlio-7"], types: [],
     quiz: ["E7", "M8", "M9", "M1", "M10", "D9"], drills: [], theory: [], problems: [201, 203, 208, 211, 212, 213],
     edit: {
       "5.1": {
