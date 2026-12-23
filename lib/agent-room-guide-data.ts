@@ -103,7 +103,6 @@ const AMENITY_ORDER = [
   "air_condition",
   "free_wifi",
   "flat_screen_tv",
-  "private_bathroom",
   "heating",
   "hairdryer",
   "insect_screens",
@@ -155,8 +154,8 @@ function fallbackRoom(input: FallbackRoomInput): AgentRoom {
     displayName: `Room ${input.roomNumber}`,
     sizeLabel: null,
     outdoorSpace: input.hasBalcony ? "private_balcony" : null,
-    entranceSteps: input.noStairs ? 0 : 14,
-    hasHandrail: false,
+    entranceSteps: input.noStairs ? 0 : input.roomType === "apartment" ? 5 : 14,
+    hasHandrail: !input.noStairs,
     wheelchairAccessible: false,
     kitchenType: input.hasFullKitchen ? "full" : input.hasKitchenette ? "kitchenette" : "none",
     gallery: ROOM_GALLERIES[input.roomNumber] || [],
@@ -171,9 +170,9 @@ const FALLBACK_ROOMS: AgentRoom[] = [
   fallbackRoom({ roomNumber: 5, roomType: "room", floor: "ground", maxGuests: 3, standardCapacity: 3, isEconomy: false, noStairs: true, hasFullKitchen: false, hasKitchenette: false, hasBalcony: false, sizeM2: 32, spaceLayout: "one_space", bedSetup: { double_bed: 1, sofa_bed: 1 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
   fallbackRoom({ roomNumber: 6, roomType: "room", floor: "ground", maxGuests: 2, standardCapacity: 2, isEconomy: true, noStairs: true, hasFullKitchen: false, hasKitchenette: false, hasBalcony: false, sizeM2: 16, spaceLayout: "one_space", bedSetup: { double_bed: 1 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
   fallbackRoom({ roomNumber: 7, roomType: "room", floor: "ground", maxGuests: 3, standardCapacity: 3, isEconomy: false, noStairs: true, hasFullKitchen: false, hasKitchenette: false, hasBalcony: false, sizeM2: 32, spaceLayout: "one_space", bedSetup: { sofa_bed: 1, double_bed: 1 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
-  fallbackRoom({ roomNumber: 8, roomType: "apartment", floor: "ground", maxGuests: 4, standardCapacity: 4, isEconomy: false, noStairs: true, hasFullKitchen: true, hasKitchenette: false, hasBalcony: true, sizeM2: 40, spaceLayout: "two_spaces", bedSetup: { double_bed: 1, single_bed: 2 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
-  fallbackRoom({ roomNumber: 9, roomType: "apartment", floor: "ground", maxGuests: 4, standardCapacity: 4, isEconomy: false, noStairs: true, hasFullKitchen: true, hasKitchenette: false, hasBalcony: true, sizeM2: 40, spaceLayout: "two_spaces", bedSetup: { double_bed: 1, single_bed: 2 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
-  fallbackRoom({ roomNumber: 10, roomType: "apartment", floor: "ground", maxGuests: 5, standardCapacity: 4, isEconomy: false, noStairs: true, hasFullKitchen: true, hasKitchenette: false, hasBalcony: true, sizeM2: 45, spaceLayout: "two_spaces", bedSetup: { double_bed: 1, double_sofa_bed: 1 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: true }),
+  fallbackRoom({ roomNumber: 8, roomType: "apartment", floor: "ground", maxGuests: 4, standardCapacity: 4, isEconomy: false, noStairs: false, hasFullKitchen: true, hasKitchenette: false, hasBalcony: true, sizeM2: 40, spaceLayout: "two_spaces", bedSetup: { double_bed: 1, single_bed: 2 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
+  fallbackRoom({ roomNumber: 9, roomType: "apartment", floor: "ground", maxGuests: 4, standardCapacity: 4, isEconomy: false, noStairs: false, hasFullKitchen: true, hasKitchenette: false, hasBalcony: true, sizeM2: 40, spaceLayout: "two_spaces", bedSetup: { double_bed: 1, single_bed: 2 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: false }),
+  fallbackRoom({ roomNumber: 10, roomType: "apartment", floor: "ground", maxGuests: 5, standardCapacity: 4, isEconomy: false, noStairs: false, hasFullKitchen: true, hasKitchenette: false, hasBalcony: true, sizeM2: 45, spaceLayout: "two_spaces", bedSetup: { double_bed: 1, double_sofa_bed: 1 }, hasUpperFloorView: false, hasGardenView: true, extraBedAvailable: true }),
 ];
 
 function fallbackGuideData() {
@@ -233,8 +232,6 @@ export const getAgentRoomGuideData = unstable_cache(
 
       const rooms: AgentRoom[] = roomRows.map((row) => {
         const roomNumber = Number(row.room_number);
-        const isStepFreeApartment = roomNumber >= 8 && roomNumber <= 10;
-
         return {
           roomNumber,
           displayName: row.display_name,
@@ -243,7 +240,7 @@ export const getAgentRoomGuideData = unstable_cache(
           maxGuests: Number(row.max_guests),
           standardCapacity: Number(row.standard_capacity),
           isEconomy: Boolean(row.is_economy),
-          noStairs: isStepFreeApartment || Boolean(row.no_stairs),
+          noStairs: Boolean(row.no_stairs),
           hasFullKitchen: Boolean(row.has_full_kitchen),
           hasKitchenette: Boolean(row.has_kitchenette),
           hasBalcony: Boolean(row.has_balcony),
@@ -251,7 +248,7 @@ export const getAgentRoomGuideData = unstable_cache(
           sizeLabel: row.size_label,
           spaceLayout: row.space_layout,
           outdoorSpace: row.outdoor_space,
-          entranceSteps: isStepFreeApartment ? 0 : Number(row.entrance_steps),
+          entranceSteps: Number(row.entrance_steps),
           hasHandrail: Boolean(row.has_handrail),
           wheelchairAccessible: Boolean(row.wheelchair_accessible),
           kitchenType: row.kitchen_type,
@@ -276,6 +273,6 @@ export const getAgentRoomGuideData = unstable_cache(
       return fallbackGuideData();
     }
   },
-  ["agent-room-guide-neon-v4"],
+  ["agent-room-guide-neon-v5"],
   { revalidate: 3600 },
 );

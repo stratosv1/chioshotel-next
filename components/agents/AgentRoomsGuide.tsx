@@ -135,6 +135,11 @@ function floorText(room: AgentRoom, copy: AgentRoomGuideCopy) {
   return copy.labels.firstFloor;
 }
 
+function accessText(room: AgentRoom, copy: AgentRoomGuideCopy) {
+  if (room.noStairs) return copy.labels.noStairs;
+  return room.roomType === "apartment" ? copy.labels.entranceSteps : copy.labels.stairsRequired;
+}
+
 function bedLabel(key: string, count: number, copy: AgentRoomGuideCopy) {
   const labels = copy.beds[key] || [key.replaceAll("_", " "), key.replaceAll("_", " ")];
   return `${count} ${count === 1 ? labels[0] : labels[1]}`;
@@ -213,6 +218,7 @@ function outdoorText(room: AgentRoom, copy: AgentRoomGuideCopy, extras: AgentRoo
     room.hasBalcony ? copy.labels.privateBalcony : null,
     room.hasGardenView ? copy.labels.gardenView : null,
     room.hasUpperFloorView ? copy.labels.upperFloorView : null,
+    room.outdoorSpace === "shared_terrace_access" ? copy.labels.sharedTerrace : null,
   ].filter(Boolean);
   return parts.length ? parts.join(" · ") : extras.overview.none;
 }
@@ -459,7 +465,7 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
                     {room.standardCapacity < room.maxGuests ? `${room.standardCapacity}–${room.maxGuests}` : room.maxGuests}
                   </td>
                   <td className="px-3 py-2.5">{bedsText(room, copy)}</td>
-                  <td className="px-3 py-2.5">{floorText(room, copy)} · {room.noStairs ? copy.labels.noStairs : copy.labels.stairsRequired}</td>
+                  <td className="px-3 py-2.5">{floorText(room, copy)} · {accessText(room, copy)}</td>
                   <td className="px-3 py-2.5">{kitchenText(room, copy, extras)}</td>
                   <td className="px-3 py-2.5">{outdoorText(room, copy, extras)}</td>
                   <td className="px-4 py-2.5 text-right">
@@ -506,13 +512,14 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
             const chips = [
               { icon: "users", label: capacityText },
               { icon: "size", label: `${room.sizeM2} m²` },
-              { icon: room.noStairs ? "floor" : "stairs", label: `${floorText(room, copy)} · ${room.noStairs ? copy.labels.noStairs : copy.labels.stairsRequired}` },
+              { icon: room.noStairs ? "floor" : "stairs", label: `${floorText(room, copy)} · ${accessText(room, copy)}` },
               { icon: "bed", label: spacesText(room.spaceLayout, copy) },
               room.hasFullKitchen ? { icon: "kitchen", label: copy.labels.fullKitchen } : null,
               room.hasKitchenette ? { icon: "kitchen", label: copy.labels.kitchenette } : null,
               room.hasBalcony ? { icon: "balcony", label: copy.labels.privateBalcony } : null,
               room.hasUpperFloorView ? { icon: "view", label: copy.labels.upperFloorView } : null,
               room.hasGardenView ? { icon: "view", label: copy.labels.gardenView } : null,
+              room.outdoorSpace === "shared_terrace_access" ? { icon: "view", label: copy.labels.sharedTerrace } : null,
             ].filter(Boolean) as { icon: string; label: string }[];
             const note = room.roomNumber === 1 ? copy.labels.roomOneNote : room.roomNumber === 10 ? copy.labels.roomTenNote : null;
 

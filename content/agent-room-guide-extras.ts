@@ -67,11 +67,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "How many rooms and guests can Voulamandis House host?",
-        answer: "Voulamandis House in Kambos, Chios has {units} units: {rooms} rooms and {apartments} apartments, for up to {guests} guests in total when every unit is booked.",
+        answer: "Voulamandis House in Kambos, Chios has {units} units: {rooms} rooms and {apartments} apartments, for up to {guests} guests in total when every unit is booked. A 5th guest in Apartment 10 is possible by prior agreement.",
       },
       {
         question: "Which rooms are step-free?",
-        answer: "Units {stepFree} are on the ground floor and need no stairs. The other rooms are on the first floor and are reached by stairs.",
+        answer: "Only units {stepFree} need no stairs. Apartments 8, 9 and 10 are on the ground floor but have 4–5 entrance steps with a handrail. First-floor rooms are reached by 14 stairs with a handrail.",
       },
       {
         question: "Which units have a kitchen?",
@@ -116,11 +116,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "Πόσα δωμάτια και πόσα άτομα φιλοξενεί το Voulamandis House;",
-        answer: "Το Voulamandis House στον Κάμπο της Χίου έχει {units} καταλύματα: {rooms} δωμάτια και {apartments} διαμερίσματα, για έως {guests} άτομα συνολικά όταν κλειστούν όλα.",
+        answer: "Το Voulamandis House στον Κάμπο της Χίου έχει {units} καταλύματα: {rooms} δωμάτια και {apartments} διαμερίσματα, για έως {guests} άτομα συνολικά όταν κλειστούν όλα. Ένα 5ο άτομο στο διαμέρισμα 10 είναι δυνατό κατόπιν συνεννόησης.",
       },
       {
         question: "Ποια δωμάτια δεν έχουν σκαλιά;",
-        answer: "Τα καταλύματα {stepFree} είναι ισόγεια και δεν χρειάζονται σκαλιά. Τα υπόλοιπα δωμάτια είναι στον πρώτο όροφο, με πρόσβαση από σκάλα.",
+        answer: "Χωρίς σκαλιά είναι μόνο τα καταλύματα {stepFree}. Τα διαμερίσματα 8, 9 και 10 είναι ισόγεια αλλά έχουν 4–5 σκαλιά με κουπαστή στην είσοδο. Στα δωμάτια του πρώτου ορόφου ανεβαίνετε 14 σκαλιά με κουπαστή.",
       },
       {
         question: "Ποια καταλύματα έχουν κουζίνα;",
@@ -165,11 +165,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "Combien de chambres et de voyageurs Voulamandis House peut-il accueillir ?",
-        answer: "Voulamandis House, à Kambos (Chios), compte {units} logements : {rooms} chambres et {apartments} appartements, pour {guests} voyageurs au maximum lorsque tous les logements sont réservés.",
+        answer: "Voulamandis House, à Kambos (Chios), compte {units} logements : {rooms} chambres et {apartments} appartements, pour {guests} voyageurs au maximum lorsque tous les logements sont réservés. Un 5e voyageur est possible dans l’appartement 10 sur accord préalable.",
       },
       {
         question: "Quelles chambres sont sans marches ?",
-        answer: "Les logements {stepFree} sont au rez-de-chaussée, sans marches. Les autres chambres sont au premier étage et accessibles par un escalier.",
+        answer: "Seuls les logements {stepFree} sont sans marches. Les appartements 8, 9 et 10 sont au rez-de-chaussée mais ont 4–5 marches avec rampe à l’entrée. Les chambres du premier étage sont accessibles par 14 marches avec rampe.",
       },
       {
         question: "Quels logements ont une cuisine ?",
@@ -214,11 +214,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "Wie viele Zimmer und Gäste bietet Voulamandis House?",
-        answer: "Voulamandis House in Kambos auf Chios hat {units} Einheiten: {rooms} Zimmer und {apartments} Apartments, für insgesamt bis zu {guests} Gäste, wenn alle Einheiten gebucht sind.",
+        answer: "Voulamandis House in Kambos auf Chios hat {units} Einheiten: {rooms} Zimmer und {apartments} Apartments, für insgesamt bis zu {guests} Gäste, wenn alle Einheiten gebucht sind. Ein 5. Gast ist in Apartment 10 nach vorheriger Absprache möglich.",
       },
       {
         question: "Welche Zimmer sind stufenlos erreichbar?",
-        answer: "Die Einheiten {stepFree} liegen im Erdgeschoss und sind ohne Treppen erreichbar. Die übrigen Zimmer liegen im ersten Stock und werden über eine Treppe erreicht.",
+        answer: "Nur die Einheiten {stepFree} sind stufenlos. Die Apartments 8, 9 und 10 liegen im Erdgeschoss, haben aber 4–5 Stufen mit Handlauf zum Eingang. Die Zimmer im ersten Stock erreicht man über 14 Stufen mit Handlauf.",
       },
       {
         question: "Welche Einheiten haben eine Küche?",
@@ -263,11 +263,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "Quante camere e quanti ospiti può accogliere Voulamandis House?",
-        answer: "Voulamandis House a Kambos, Chios, ha {units} unità: {rooms} camere e {apartments} appartamenti, per un massimo di {guests} ospiti in totale quando tutte le unità sono prenotate.",
+        answer: "Voulamandis House a Kambos, Chios, ha {units} unità: {rooms} camere e {apartments} appartamenti, per un massimo di {guests} ospiti in totale quando tutte le unità sono prenotate. Un 5° ospite nell’appartamento 10 è possibile previo accordo.",
       },
       {
         question: "Quali camere sono senza gradini?",
-        answer: "Le unità {stepFree} sono al piano terra e non hanno gradini. Le altre camere sono al primo piano e si raggiungono con le scale.",
+        answer: "Solo le unità {stepFree} sono senza gradini. Gli appartamenti 8, 9 e 10 sono al piano terra ma hanno 4–5 gradini con corrimano all’ingresso. Le camere al primo piano si raggiungono con 14 gradini con corrimano.",
       },
       {
         question: "Quali unità hanno una cucina?",
@@ -312,11 +312,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "¿Cuántas habitaciones y huéspedes puede alojar Voulamandis House?",
-        answer: "Voulamandis House, en Kambos (Quíos), tiene {units} alojamientos: {rooms} habitaciones y {apartments} apartamentos, para un máximo de {guests} huéspedes en total cuando se reservan todos.",
+        answer: "Voulamandis House, en Kambos (Quíos), tiene {units} alojamientos: {rooms} habitaciones y {apartments} apartamentos, para un máximo de {guests} huéspedes en total cuando se reservan todos. Es posible un 5.º huésped en el apartamento 10 previo acuerdo.",
       },
       {
         question: "¿Qué habitaciones no tienen escalones?",
-        answer: "Los alojamientos {stepFree} están en planta baja y no tienen escalones. Las demás habitaciones están en la primera planta y se accede por escalera.",
+        answer: "Solo los alojamientos {stepFree} no tienen escalones. Los apartamentos 8, 9 y 10 están en planta baja, pero tienen 4–5 escalones de entrada con pasamanos. A las habitaciones de la primera planta se sube por 14 escalones con pasamanos.",
       },
       {
         question: "¿Qué alojamientos tienen cocina?",
@@ -361,11 +361,11 @@ export const agentRoomGuideExtras: Record<LanguageCode, AgentRoomGuideExtras> = 
     faq: [
       {
         question: "Voulamandis House kaç oda ve kaç misafir ağırlayabilir?",
-        answer: "Sakız Adası Kambos’taki Voulamandis House’ta {units} birim vardır: {rooms} oda ve {apartments} daire; tüm birimler rezerve edildiğinde toplam {guests} misafire kadar.",
+        answer: "Sakız Adası Kambos’taki Voulamandis House’ta {units} birim vardır: {rooms} oda ve {apartments} daire; tüm birimler rezerve edildiğinde toplam {guests} misafire kadar. 10 numaralı dairede 5. misafir önceden anlaşmayla mümkündür.",
       },
       {
         question: "Hangi odalarda basamak yok?",
-        answer: "{stepFree} numaralı birimler zemin kattadır ve basamak gerektirmez. Diğer odalar birinci kattadır ve merdivenle çıkılır.",
+        answer: "Yalnızca {stepFree} numaralı birimlerde basamak yoktur. 8, 9 ve 10 numaralı daireler zemin kattadır ancak girişlerinde tırabzanlı 4–5 basamak vardır. Birinci kattaki odalara tırabzanlı 14 basamakla çıkılır.",
       },
       {
         question: "Hangi birimlerde mutfak var?",
@@ -394,7 +394,7 @@ export type AgentGuideStats = {
 type StatsRoom = {
   roomNumber: number;
   roomType: string;
-  maxGuests: number;
+  standardCapacity: number;
   noStairs: boolean;
   hasFullKitchen: boolean;
   hasKitchenette: boolean;
@@ -407,7 +407,7 @@ export function computeAgentGuideStats(rooms: StatsRoom[]): AgentGuideStats {
     units: rooms.length,
     rooms: rooms.filter((room) => room.roomType !== "apartment").length,
     apartments: rooms.filter((room) => room.roomType === "apartment").length,
-    guests: rooms.reduce((sum, room) => sum + room.maxGuests, 0),
+    guests: rooms.reduce((sum, room) => sum + room.standardCapacity, 0),
     stepFree: rooms.filter((room) => room.noStairs).map((room) => room.roomNumber),
     kitchens: rooms.filter((room) => room.hasFullKitchen).map((room) => room.roomNumber),
     kitchenettes: rooms.filter((room) => room.hasKitchenette).map((room) => room.roomNumber),
