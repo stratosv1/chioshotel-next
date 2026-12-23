@@ -156,7 +156,7 @@ function Escape({ p }: { p: P }) {
       <circle cx={cx} cy={cy} r={2 * k} fill="none" stroke={PURPLE} strokeDasharray="5 5" />
       <polyline points={Array.from({ length: 40 }, (_, n) => at((n / 39) * 1.76).join()).join(" ")} fill="none" stroke={GREEN} strokeDasharray="6 5" strokeWidth={2} />
       <T x={150} y={18} c={GREEN} a="start">προς το ∞</T>
-      <Arrow x1={x} y1={y} x2={x - L * Math.sin(p.nu / 2)} y2={y - L * Math.cos(p.nu / 2)} color={GREEN} />
+      {p.K > 0.01 && <Arrow x1={x} y1={y} x2={x - L * Math.sin(p.nu / 2)} y2={y - L * Math.cos(p.nu / 2)} color={GREEN} />}
       <circle cx={x} cy={y} r={7} fill={DARK} />
     </Svg>
   );
@@ -164,7 +164,7 @@ function Escape({ p }: { p: P }) {
 
 /** Δύο δορυφόροι σε αντίθετη φορά. s: 0–1 πλησιάζουν, 1 συγκρούονται, 1–2 πέφτουν μαζί. */
 function Crash({ p }: { p: P }) {
-  const [cx, cy] = [160, 165];
+  const [cx, cy] = [160, 140];
   const th = Math.min(p.s, 1) * (Math.PI / 2);
   const y = cy - 100 + 50 * Math.max(p.s - 1, 0) ** 2;
   return (
@@ -300,7 +300,7 @@ function Scale({ p, where }: { p: P; where: "lift" | "orbit" | "equator" }) {
   const free = p.N < 1 && where !== "equator" ? 1 : 0;
   const cut = where === "lift" && p.cut;
   const spin = p.turn ?? 0;
-  const R = where === "orbit" ? 40 : 28;
+  const R = where === "orbit" ? 34 : 28;
   return (
     <Svg label="Άνθρωπος πάνω σε ζυγαριά">
       {where === "lift" &&
@@ -312,7 +312,7 @@ function Scale({ p, where }: { p: P; where: "lift" | "orbit" | "equator" }) {
       {where === "lift" && <line x1={163} x2={163} y1={0} y2={cut ? 9 : 24} stroke={GREY} strokeWidth={2} />}
       {where !== "lift" && (
         <>
-          <Earth cx={44} cy={60} r={28} />
+          <Earth cx={44} cy={60} r={where === "orbit" ? 24 : 28} />
           {where === "orbit" && <circle cx={44} cy={60} r={R} fill="none" stroke={PURPLE} strokeDasharray="4 4" />}
           <circle cx={44 + R * Math.cos(spin)} cy={60 - R * Math.sin(spin)} r={6} fill={DARK} />
         </>

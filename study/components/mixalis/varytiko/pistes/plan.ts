@@ -3,6 +3,9 @@ import type { Scene } from "../stories/data";
 import { STEPS_1 } from "./steps1";
 import { STEPS_2 } from "./steps2";
 import { STEPS_3 } from "./steps3";
+import { STEPS_5 } from "./steps5";
+import { STEPS_6 } from "./steps6";
+import { STEPS_7 } from "./steps7";
 import { DRILLS_FALL, DRILLS_SCALE } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 
@@ -92,13 +95,17 @@ export const PISTES: Pista[] = [
     quiz: ["D4", "F1", "F2", "F5", "F6", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },
   {
-    id: "p5", short: "Δορυφόροι", title: "Δορυφόροι: ταχύτητα, περίοδος, ενέργεια",
+    id: "p5", steps: STEPS_5,
+    intro: "Ένας δορυφόρος δεν έχει μηχανές αναμμένες. Γυρίζει μόνο επειδή τρέχει στο πλάι και το βάρος του τον στρίβει. Θα δούμε με πόση ταχύτητα γυρίζει, πόση ενέργεια έχει, και τι γίνεται όταν αλλάζει τροχιά.",
+    short: "Δορυφόροι", title: "Δορυφόροι: ταχύτητα, περίοδος, ενέργεια",
     goal: "Βάρος = κεντρομόλος, Kepler, αλλαγή τροχιάς, γεωστατικός, έλλειψη.",
     beats: [[4, [0, 1, 2, 3, 4, 5, 6, 7, 8]]], cards: ["vivlio-10", "vivlio-11"], types: [14, 15, 16, 17, 18],
     quiz: ["E9", "E12", "E13", "M6", "M7", "M14", "D2", "D3", "D7", "D8", "D12"], drills: [14, 15, 16], theory: [109, 110, 112, 115], problems: [209, 210, 216, 217, 230],
   },
   {
-    id: "p6", short: "Πολλά σώματα", title: "Σώματα ελεύθερα, έκρηξη, κρούση, διπλός αστέρας",
+    id: "p6", steps: STEPS_6,
+    intro: "Ως τώρα η Γη ήταν τεράστια και ακίνητη. Εδώ έχουμε δύο ή περισσότερα σώματα που έλκονται και μπορούν να κινηθούν όλα. Θα χρειαστούμε και τη διατήρηση της ορμής.",
+    short: "Πολλά σώματα", title: "Σώματα ελεύθερα, έκρηξη, κρούση, διπλός αστέρας",
     goal: "Δυναμικό και ενέργεια πολλών μαζών, και η διατήρηση της ορμής.",
     beats: [[5, [1, 2, 3, 4]], [3, [5]], [5, [5]]], cards: ["vivlio-7"], types: [],
     quiz: ["E7", "M8", "M9", "M1", "M10", "D9"], drills: [], theory: [], problems: [201, 203, 208, 211, 212, 213],
@@ -119,7 +126,9 @@ export const PISTES: Pista[] = [
     },
   },
   {
-    id: "p7", short: "Ζυγαριά", title: "Βάρος, φαινόμενο βάρος, αβαρία",
+    id: "p7", steps: STEPS_7,
+    intro: "Ανεβαίνουμε σε μια ζυγαριά σε διάφορα μέρη. Θα δούμε γιατί δείχνει άλλοτε περισσότερο, άλλοτε λιγότερο και άλλοτε μηδέν, ενώ το βάρος μας δεν εξαφανίζεται ποτέ.",
+    short: "Ζυγαριά", title: "Βάρος, φαινόμενο βάρος, αβαρία",
     goal: "Τι δείχνει η ζυγαριά στο ασανσέρ, στον δορυφόρο και στον ισημερινό.",
     beats: [[6, [0, 1, 2, 3, 4, 5]]], cards: [], types: [],
     quiz: ["Z1", "Z2", "Z3", "Z4", "Z5"], drills: [], extraDrills: DRILLS_SCALE, theory: [114], problems: [215],
