@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { BATTLE_HELP } from "../help";
 import { BANK, LEVELS, type BankLevel } from "./bank";
 import { Rich } from "../thema2/Thema2Gym";
 
@@ -202,6 +203,25 @@ export function QuizBank() {
               )}
             </p>
           )}
+
+          {checked && picked !== null && picked !== q.ok && BATTLE_HELP[q.id] ? (
+            <div className="mt-3 grid items-start gap-3 text-[16px] leading-7 lg:grid-cols-2">
+              <div className="rounded-2xl bg-[#fcecea] px-4 py-3 text-[#7c1d17]">
+                <p className="font-bold">Τι πήγε στραβά</p>
+                <p className="mt-1">
+                  <Rich t={BATTLE_HELP[q.id].wrong[picked]} />
+                </p>
+              </div>
+              <div className="rounded-2xl bg-[#eef3fc] px-4 py-3">
+                <p className="font-bold">Δες το αλλιώς</p>
+                {BATTLE_HELP[q.id].again.split("\n").map((x) => (
+                  <p key={x} className="mt-1">
+                    <Rich t={x} />
+                  </p>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div className="mt-6 flex flex-wrap gap-3">
             {!checked && (
