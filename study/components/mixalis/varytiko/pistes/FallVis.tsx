@@ -222,9 +222,9 @@ export function useFall(fall: Fall, numbers: boolean) {
                 </button>
               </div>
             ) : (
-              <ol className="mt-3 space-y-3">
+              <ol className="mt-2 space-y-2">
                 {stop.rows.map((row) => (
-                  <li key={row.q} className="border-t border-black/10 pt-2">
+                  <li key={row.q} className="border-t border-black/10 pt-1">
                     <p className="text-[15px] font-bold text-[#8a5417]">{row.q}</p>
                     {row.lines.map((line, k) => (
                       <p key={line} className={`text-[16px] leading-7 ${k === row.lines.length - 1 && row.lines.length > 1 ? "font-semibold" : ""}`}>

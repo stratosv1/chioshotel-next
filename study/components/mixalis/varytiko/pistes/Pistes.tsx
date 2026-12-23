@@ -114,7 +114,7 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
       data-back-label={`θεωρία, βήμα ${b + 1}`}
       className="scroll-mt-4"
     >
-      <div className="mb-4 flex gap-1" aria-hidden>
+      <div className="mb-3 flex gap-1" aria-hidden>
         {beats.map((_, k) => (
           <button key={k} type="button" tabIndex={-1} onClick={() => setBeat(k)} className={`h-2 flex-1 rounded-full ${k <= b ? "bg-[#c9822f]" : "bg-[#e9e0d5]"}`} />
         ))}
@@ -477,27 +477,27 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   return (
     <div>
       <BackToStory />
-      <header className="bg-gradient-to-b from-[#fbeadf] to-white px-4 pb-3 pt-5 sm:px-8">
+      <header className="bg-gradient-to-b from-[#fbeadf] to-white px-4 pb-1 pt-3 sm:px-8">
         <div className="mx-auto max-w-6xl">
           <a href="/mixalis" className="text-sm font-semibold text-[#857261]">
             ← Τα μαθήματά μου
           </a>
-          <div className="mt-2 flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <h1 className="text-3xl font-semibold tracking-tight sm:text-5xl">Το Βαρυτικό πεδίο</h1>
+          <div className="mt-1 flex flex-wrap items-end justify-between gap-3">
+            <div className="lg:flex lg:items-baseline lg:gap-4">
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Το Βαρυτικό πεδίο</h1>
               <p className="mt-1 text-[#5c534c]">Φυσική Β΄ Λυκείου · {PISTES.length} πίστες και μία τελική μάχη. Πήγαινε με τη σειρά.</p>
             </div>
             <p className="text-lg font-bold">
               <span className="text-[#e0a100]">★</span> {total} / {battles.length * 3}
             </p>
           </div>
-          <nav aria-label="Χάρτης με τις πίστες" className="mt-4 overflow-x-auto pb-1">
+          <nav aria-label="Χάρτης με τις πίστες" className="mt-2 overflow-x-auto">
             <ol className="relative flex min-w-max justify-between gap-2 lg:min-w-0">
-              <span aria-hidden className="absolute left-8 right-8 top-6 h-1 rounded-full bg-[#eccdb4]" />
+              <span aria-hidden className="absolute left-8 right-8 top-[18px] h-1 rounded-full bg-[#eccdb4]" />
               {nodes.map((n, k) => (
                 <li key={n.id} className="relative w-24 lg:w-auto lg:flex-1">
-                  <button type="button" aria-current={k === p ? "step" : undefined} onClick={() => open(k)} className="flex w-full flex-col items-center gap-1">
-                    <span className={`grid h-12 w-12 place-items-center rounded-full border-4 border-[#c2551f] text-lg font-bold ${k === p ? "bg-[#c2551f] text-white" : "bg-white text-[#c2551f]"}`}>
+                  <button type="button" aria-current={k === p ? "step" : undefined} onClick={() => open(k)} className="flex w-full flex-col items-center">
+                    <span className={`grid h-10 w-10 place-items-center rounded-full border-[3px] border-[#c2551f] text-base font-bold ${k === p ? "bg-[#c2551f] text-white" : "bg-white text-[#c2551f]"}`}>
                       {k === FINAL_INDEX ? "♛" : k + 1}
                     </span>
                     <span className="text-sm font-semibold">{n.short}</span>
@@ -511,20 +511,22 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
       </header>
 
       <div ref={main} className="mx-auto max-w-6xl scroll-mt-2 px-4 pb-16 sm:px-8">
-        <div className="pt-4">
-          <p className="font-bold text-[#c2551f]">{final ? "Τελική μάχη" : `Πίστα ${p + 1}`}</p>
-          <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{final ? FINAL.title : L!.title}</h2>
+        <div className="border-black/10 lg:flex lg:items-end lg:justify-between lg:gap-6 lg:border-b-2">
+        <div className="pt-2 lg:pb-2">
+          <p className="sr-only">{final ? "Τελική μάχη" : `Πίστα ${p + 1}`}</p>
+          <h2 className="text-2xl font-semibold tracking-tight">{final ? FINAL.title : `${p + 1}. ${L!.title}`}</h2>
           <p className="text-[15px] text-[#5c534c]">{final ? "Σύνοψη, παγίδες, 40 ερωτήσεις και τεστ με χρονόμετρο." : L!.goal}</p>
         </div>
-        <div role="tablist" className="mt-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b-2 border-black/10">
+        <div role="tablist" className="mt-2 flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden border-b-2 border-black/10 lg:mt-0 lg:border-b-0">
           {tabs.map(([k, name]) => (
-            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`-mb-0.5 shrink-0 border-b-4 px-4 py-3 font-bold ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
+            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`-mb-0.5 shrink-0 border-b-4 px-3 py-2 font-bold ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
               {name}
             </button>
           ))}
         </div>
+        </div>
 
-        <div key={`${p}-${tab}`} className="space-y-8 pt-6">
+        <div key={`${p}-${tab}`} className="space-y-8 pt-3">
           {L && tab === "th" && (
             <>
               <Learn p={L} beat={beat} setBeat={setBeat} onDone={toNext} />
