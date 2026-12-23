@@ -14,7 +14,7 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="el" className="overflow-x-hidden scroll-smooth">
-      <body className="m-0 overflow-x-hidden bg-[linear-gradient(180deg,#faf6f0_0%,#f6f0e8_100%)] font-sans leading-normal text-[#2f261f] antialiased [-webkit-text-size-adjust:100%]">
+      <body className="m-0 overflow-x-clip bg-[linear-gradient(180deg,#faf6f0_0%,#f6f0e8_100%)] font-sans leading-normal text-[#2f261f] antialiased [-webkit-text-size-adjust:100%]">
         {children}
       </body>
     </html>

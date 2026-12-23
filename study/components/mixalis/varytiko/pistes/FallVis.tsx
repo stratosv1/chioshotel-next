@@ -113,12 +113,13 @@ function EnergyBars({ K, U, max, unit, show }: { K: number; U: number; max: numb
           </span>
         ))}
       </div>
-      <p className="mt-2 text-center text-[13px] text-[#5c534c]">{show ? `σε ${unit}, για σώμα 1 kg` : "κινείται…"}</p>
+      <p className="mt-2 text-center text-[13px] text-[#5c534c]">{show ? `σε ${unit}, για σώμα 1 kg` : "\u00a0"}</p>
     </div>
   );
 }
 
-export function FallVis({ fall }: { fall: Fall }) {
+/** numbers: δείχνει αριθμούς στις μπάρες μόνο όταν δίπλα φαίνονται οι υπολογισμοί τους. */
+export function useFall(fall: Fall, numbers: boolean) {
   const track = useMemo(() => (fall.k === "far" ? farTrack(fall) : nearTrack(fall)), [fall]);
   const stops = fall.stops;
   const [at, setAt] = useState(0); // η τελευταία στάση που φτάσαμε
@@ -165,7 +166,7 @@ export function FallVis({ fall }: { fall: Fall }) {
   const hide = !!stop.ask && !open;
   const max = Math.max(...stops.flatMap((_, k) => { const p = track(k, 0); return [Math.abs(p.K), Math.abs(p.U)]; }));
 
-  return (
+  const graph = (
     <div>
       <div className="grid grid-cols-2 gap-3">
         <figure className={BOX}>
@@ -177,7 +178,7 @@ export function FallVis({ fall }: { fall: Fall }) {
           </figcaption>
         </figure>
         <figure className={BOX}>
-          <EnergyBars K={K} U={U} max={max} unit={fall.k === "far" ? "εκατ. J" : "J"} show={rest && !hide} />
+          <EnergyBars K={K} U={U} max={max} unit={fall.k === "far" ? "εκατ. J" : "J"} show={numbers && rest && !hide} />
         </figure>
       </div>
 
@@ -193,8 +194,10 @@ export function FallVis({ fall }: { fall: Fall }) {
           {playing ? "❚❚ Pause" : last ? "↺ Από την αρχή" : "▶ Play"}
         </button>
       </div>
-
-      <div className={`${BOX} min-h-40`} aria-live="polite">
+    </div>
+  );
+  const calc = (
+      <div aria-live="polite">
         {!rest ? (
           <p className="py-4 text-center text-[16px] leading-7 text-[#5c534c]">
             {fall.k === "far" && fall.air && at === 1 ? "Μέσα στον αέρα τον φρενάρει η τριβή. Κοίτα τη μαύρη μπάρα: η ολική ενέργεια μικραίνει." : "Κοίτα τις μπάρες: η δυναμική μικραίνει, η κινητική μεγαλώνει, η ολική μένει ίδια."}
@@ -235,6 +238,6 @@ export function FallVis({ fall }: { fall: Fall }) {
           </>
         )}
       </div>
-    </div>
   );
+  return { graph, calc, name: rest ? `Στάση ${at + 1}` : null };
 }
