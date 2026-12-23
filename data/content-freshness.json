@@ -7,8 +7,8 @@
       "modified": "2026-12-15"
     },
     "/agents/rooms/": {
-      "hash": "6e543b5b0ccb734ed62c",
-      "modified": "2026-11-08"
+      "hash": "edd7cb936da152674910",
+      "modified": "2026-12-23"
     },
     "/ai-assistant/": {
       "hash": "2c2729175659502a339b",
@@ -259,8 +259,8 @@
       "modified": "2026-12-15"
     },
     "/de/agents/rooms/": {
-      "hash": "1441a94e7fe9f229f23c",
-      "modified": "2026-11-08"
+      "hash": "6e746320660b6a333836",
+      "modified": "2026-12-23"
     },
     "/de/ai-assistant/": {
       "hash": "1614a8c5ea5023828e5b",
@@ -539,8 +539,8 @@
       "modified": "2026-12-15"
     },
     "/el/agents/rooms/": {
-      "hash": "de510f3bce58293b0f07",
-      "modified": "2026-11-08"
+      "hash": "8222e5fead55bddf8084",
+      "modified": "2026-12-23"
     },
     "/el/ai-assistant/": {
       "hash": "f123b5703fd9fdcf6d3d",
@@ -823,8 +823,8 @@
       "modified": "2026-11-08"
     },
     "/es/agents/rooms/": {
-      "hash": "190d5ef7e04f9ff8f0fe",
-      "modified": "2026-11-08"
+      "hash": "5c88e41e964bd1a69dd0",
+      "modified": "2026-12-23"
     },
     "/es/ai-assistant/": {
       "hash": "e462c3a81f138242efdf",
@@ -1107,8 +1107,8 @@
       "modified": "2026-11-08"
     },
     "/fr/agents/rooms/": {
-      "hash": "0d9e75d79610d039d4c0",
-      "modified": "2026-11-08"
+      "hash": "322f230663b6f7af88d1",
+      "modified": "2026-12-23"
     },
     "/fr/ai-assistant/": {
       "hash": "fe8acce553327baa97b9",
@@ -1391,8 +1391,8 @@
       "modified": "2026-12-15"
     },
     "/it/agents/rooms/": {
-      "hash": "a1239702ebb6eb12b29b",
-      "modified": "2026-11-08"
+      "hash": "899fe373af24d500f485",
+      "modified": "2026-12-23"
     },
     "/it/ai-assistant/": {
       "hash": "af860b5fb0e9ab5c513e",
@@ -1719,8 +1719,8 @@
       "modified": "2026-12-15"
     },
     "/tr/agents/rooms/": {
-      "hash": "e1286cc132080fea3c74",
-      "modified": "2026-11-08"
+      "hash": "fd80d08b9333525e872e",
+      "modified": "2026-12-23"
     },
     "/tr/ai-assistant/": {
       "hash": "723de58df7f9486acb57",
