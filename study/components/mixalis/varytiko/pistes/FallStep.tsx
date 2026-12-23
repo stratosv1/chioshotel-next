@@ -173,7 +173,7 @@ export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; 
         </ol>,
       ],
     },
-    { id: "ex", label: s.examples!.length > 1 ? "Παραδείγματα" : "Παράδειγμα", pages: s.examples!.flatMap(examplePages) },
+    ...(s.examples?.length ? [{ id: "ex", label: s.examples.length > 1 ? "Παραδείγματα" : "Παράδειγμα", pages: s.examples.flatMap(examplePages) }] : []),
     {
       id: "trap",
       label: "Πρόσεξε",
@@ -216,7 +216,7 @@ export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; 
         {k !== 2 && name && (
           <p className="text-center">
             <button type="button" onClick={() => show(2)} className="py-2 text-[15px] font-semibold text-[#2f5d8a] underline underline-offset-4">
-              {name}: δες πώς υπολογίζονται οι ενέργειες
+              {name}: δες τους υπολογισμούς
             </button>
           </p>
         )}

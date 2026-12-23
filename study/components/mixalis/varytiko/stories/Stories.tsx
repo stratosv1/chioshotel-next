@@ -67,7 +67,7 @@ export function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number
   );
 }
 
-export function SpaceView({ r, K, path, live, air }: { r: number; K: number; path: Path; live?: boolean; air?: number }) {
+export function SpaceView({ r, K, path, live, air, still }: { r: number; K: number; path: Path; live?: boolean; air?: number; still?: boolean }) {
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {
     // Γη στην εστία: r_Π = 2R (50 px), r_Α = 6R (150 px), R = 25 px
@@ -177,12 +177,12 @@ export function SpaceView({ r, K, path, live, air }: { r: number; K: number; pat
       </text>
       <g style={{ transform: `translate(160px, ${y}px)`, transition: live ? "none" : T }}>
         {/* Στην κίνηση τα βέλη καταλήγουν στο ύψος του σώματος, για να μη χάνονται κάτω από το έδαφος. */}
-        {live && v > 0.01 && <Arrow x1={-16} y1={-(12 + 45 * v)} x2={-16} y2={0} color="#1f8a70" />}
+        {live && v > 0.01 && (dir < 0 ? <Arrow x1={-16} y1={0} x2={-16} y2={-(10 + 24 * v)} color="#1f8a70" /> : <Arrow x1={-16} y1={-(12 + 45 * v)} x2={-16} y2={0} color="#1f8a70" />)}
         {live && !atInf && <Arrow x1={-32} y1={-Math.max(10, 44 / (r * r))} x2={-32} y2={0} color="#d9342b" w={2.5} />}
         {!live && dir !== 0 && v > 0.01 && <Arrow x1={0} y1={0} x2={0} y2={dir * (12 + 70 * v)} color="#1f8a70" />}
         {!live && !atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
         <circle r={8} fill="#2c2825" />
-        {v < 0.01 && (
+        {v < 0.01 && !still && (
           <text x={live ? -90 : -70} y={4} fontSize={live ? 16 : 13} fontWeight="700" fill="#2c2825">
             υ = 0
           </text>

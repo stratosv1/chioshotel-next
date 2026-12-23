@@ -2,10 +2,11 @@
 
 // Πτώση με στάσεις. Όσο κινείται το σώμα φαίνονται μόνο βέλη και μπάρες, χωρίς αριθμούς.
 // Σε κάθε στάση γράφεται η ερώτηση, ο τύπος, η αντικατάσταση και το αποτέλεσμα.
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Rich } from "../thema2/Thema2Gym";
 import type { Fall } from "../stories/data";
 import { Arrow, SpaceView } from "../stories/Stories";
+import { blend, STAGES, type Col, type P } from "./stages";
 
 const BOX = "rounded-2xl bg-[#fbf8f3] p-3";
 const SEG_MS = 3000;
@@ -76,15 +77,9 @@ function NearView({ y, h, v }: { y: number; h: number; v: number }) {
 }
 
 /** Μπάρες ενέργειας. Οι αριθμοί φαίνονται μόνο όταν το σώμα είναι σε στάση. */
-function EnergyBars({ K, U, max, unit, show }: { K: number; U: number; max: number; unit: string; show: boolean }) {
-  const signed = U < -1e-9 || K + U < -1e-9 || unit !== "J";
+function Bars({ cols, max, signed, unit, show }: { cols: Col[]; max: number; signed: boolean; unit: string; show: boolean }) {
   const H = signed ? 62 : 124;
-  const cols = [
-    { name: "Κινητική K", v: K, color: "#1f8a70" },
-    { name: "Δυναμική U", v: U, color: "#6a4c93" },
-    { name: "Ολική E", v: K + U, color: "#2c2825" },
-  ];
-  const text = (v: number) => (Math.abs(v) < 0.05 ? "0" : v.toFixed(1).replace(/\.0$/, "").replace(".", ",").replace("-", "−"));
+  const text = (v: number) => (Math.abs(v) < 0.05 ? "0" : (Math.abs(v) < 2 ? v.toFixed(2).replace(/0$/, "") : v.toFixed(1)).replace(/\.0$/, "").replace(".", ",").replace("-", "−"));
   return (
     <div>
       <div className="relative flex justify-around" style={{ height: 176 }}>
@@ -104,23 +99,58 @@ function EnergyBars({ K, U, max, unit, show }: { K: number; U: number; max: numb
           );
         })}
       </div>
-      <div className="mt-2 grid grid-cols-3 text-center text-[11px] font-bold leading-4 sm:text-[13px]">
+      <div className="mt-2 flex text-center text-[11px] font-bold leading-4 sm:text-[13px]">
         {cols.map((c) => (
-          <span key={c.name} style={{ color: c.color }}>
-            {c.name.slice(0, -2)}
+          <span key={c.name} className="flex-1 px-0.5" style={{ color: c.color }}>
+            {c.name.slice(0, c.name.lastIndexOf(" "))}
             <br />
-            {c.name.slice(-1)}
+            {c.name.slice(c.name.lastIndexOf(" ") + 1)}
           </span>
         ))}
       </div>
-      <p className="mt-2 text-center text-[13px] text-[#5c534c]">{show ? `σε ${unit}, για σώμα 1 kg` : "\u00a0"}</p>
+      <p className="mt-2 text-center text-[13px] text-[#5c534c]">{show ? `σε ${unit}` : "\u00a0"}</p>
     </div>
   );
 }
 
+const BIG = "Δεδομένα: σώμα 1 kg, g₀ = 10 m/s², R = 6.400 km = 6.400.000 m. Γράφω «εκατ. J» για τα εκατομμύρια Joule.";
+const FALLING = "Κοίτα τις μπάρες: η δυναμική μικραίνει, η κινητική μεγαλώνει, η ολική μένει ίδια.";
+
+/** Ό,τι χρειάζεται η σελίδα από μια κίνηση: σχήμα και μπάρες για κάθε στιγμή, μονάδα, υπόμνημα, κείμενα. */
+function sceneOf(fall: Fall): { at: (seg: number, t: number) => { figure: ReactNode; cols: Col[] }; unit: string; legend: [string, string, string][]; data?: string; moving: (seg: number) => string } {
+  if (fall.k === "stage") {
+    const st = STAGES[fall.stage];
+    const ps = fall.stops.map((s) => s.p as P);
+    return {
+      at: (seg, t) => {
+        const p = t <= 0 ? ps[seg] : t >= 1 ? ps[seg + 1] : (st.mix ?? blend)(ps[seg], ps[seg + 1], t);
+        return { figure: st.draw(p), cols: st.cols?.(p) ?? [] };
+      },
+      unit: fall.unit ?? "εκατ. J, για σώμα 1 kg",
+      legend: st.legend,
+      data: fall.data ?? (st.cols && !fall.unit ? BIG : undefined),
+      moving: (seg) => fall.moving?.[seg] ?? fall.moving?.[0] ?? "Κοίτα τι αλλάζει στο σχήμα.",
+    };
+  }
+  const track = fall.k === "far" ? farTrack(fall) : nearTrack(fall);
+  return {
+    at: (seg, t) => {
+      const { r, K, U } = track(seg, t);
+      return {
+        figure: fall.k === "far" ? <SpaceView r={r} K={K / 64} path="down" live air={fall.air?.r} /> : <NearView y={r} h={fall.stops[0].r!} v={Math.sqrt(2 * K)} />,
+        cols: STAGES.vertical.cols!({ K, U }),
+      };
+    },
+    unit: fall.k === "far" ? "εκατ. J, για σώμα 1 kg" : "J, για σώμα 1 kg",
+    legend: STAGES.vertical.legend,
+    data: fall.k === "far" ? BIG : "Δεδομένα: σώμα 1 kg, g = 10 m/s².",
+    moving: (seg) => (fall.k === "far" && fall.air && seg === 1 ? "Μέσα στον αέρα τον φρενάρει η τριβή. Κοίτα τη μαύρη μπάρα: η ολική ενέργεια μικραίνει." : FALLING),
+  };
+}
+
 /** numbers: δείχνει αριθμούς στις μπάρες μόνο όταν δίπλα φαίνονται οι υπολογισμοί τους. */
 export function useFall(fall: Fall, numbers: boolean) {
-  const track = useMemo(() => (fall.k === "far" ? farTrack(fall) : nearTrack(fall)), [fall]);
+  const scene = useMemo(() => sceneOf(fall), [fall]);
   const stops = fall.stops;
   const [at, setAt] = useState(0); // η τελευταία στάση που φτάσαμε
   const [t, setT] = useState(0); // 0 = σε στάση, 0–1 = στον δρόμο για την επόμενη
@@ -133,21 +163,23 @@ export function useFall(fall: Fall, numbers: boolean) {
     if (!playing) return;
     let id = 0;
     let prev = performance.now();
+    let x = t; // συνεχίζει από εκεί που σταμάτησε με Pause
     const tick = (now: number) => {
-      const dt = Math.min(now - prev, 100) / ms;
+      x += Math.min(now - prev, 100) / ms;
       prev = now;
-      setT((x) => Math.min(x + dt, 1));
+      if (x >= 1) {
+        setPlaying(false);
+        setAt((a) => a + 1);
+        setT(0);
+        return;
+      }
+      setT(x);
       id = requestAnimationFrame(tick);
     };
     id = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- το t διαβάζεται μόνο όταν πατηθεί Play
   }, [playing, ms]);
-  useEffect(() => {
-    if (t < 1) return;
-    setPlaying(false);
-    setAt((a) => a + 1);
-    setT(0);
-  }, [t]);
 
   const goTo = (k: number) => {
     setPlaying(false);
@@ -160,26 +192,31 @@ export function useFall(fall: Fall, numbers: boolean) {
     if (!playing && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return goTo(at + 1);
     setPlaying(!playing);
   };
-  const { r, K, U } = track(at, t);
+  const now = scene.at(at, t);
   const rest = t === 0 && !playing;
   const stop = stops[at];
   const hide = !!stop.ask && !open;
-  const max = Math.max(...stops.flatMap((_, k) => { const p = track(k, 0); return [Math.abs(p.K), Math.abs(p.U)]; }));
+  const all = stops.flatMap((_, k) => scene.at(k, 0).cols.map((c) => c.v));
+  const max = Math.max(...all.map(Math.abs), 1e-9);
 
   const graph = (
     <div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className={`grid gap-3 ${now.cols.length ? "grid-cols-2" : ""}`}>
         <figure className={BOX}>
-          {fall.k === "far" ? <SpaceView r={r} K={K / 64} path="down" live air={fall.air?.r} /> : <NearView y={r} h={stops[0].r} v={Math.sqrt(2 * K)} />}
+          {now.figure}
           <figcaption className="mt-1 text-[13px] leading-5 text-[#5c534c]">
-            <b className="text-[#1f8a70]">Πράσινο:</b> ταχύτητα
-            <br />
-            <b className="text-[#d9342b]">Κόκκινο:</b> βάρος
+            {scene.legend.map(([color, word, what]) => (
+              <span key={word} className="block">
+                <b style={{ color }}>{word}:</b> {what}
+              </span>
+            ))}
           </figcaption>
         </figure>
-        <figure className={BOX}>
-          <EnergyBars K={K} U={U} max={max} unit={fall.k === "far" ? "εκατ. J" : "J"} show={numbers && rest && !hide} />
-        </figure>
+        {now.cols.length > 0 && (
+          <figure className={BOX}>
+            <Bars cols={now.cols} max={max} signed={all.some((v) => v < -1e-9)} unit={scene.unit} show={numbers && rest && !hide} />
+          </figure>
+        )}
       </div>
 
       <div className="my-3 flex flex-wrap items-center justify-center gap-3">
@@ -200,7 +237,7 @@ export function useFall(fall: Fall, numbers: boolean) {
       <div aria-live="polite">
         {!rest ? (
           <p className="py-4 text-center text-[16px] leading-7 text-[#5c534c]">
-            {fall.k === "far" && fall.air && at === 1 ? "Μέσα στον αέρα τον φρενάρει η τριβή. Κοίτα τη μαύρη μπάρα: η ολική ενέργεια μικραίνει." : "Κοίτα τις μπάρες: η δυναμική μικραίνει, η κινητική μεγαλώνει, η ολική μένει ίδια."}
+            {scene.moving(at)}
             <br />
             Στην επόμενη στάση θα υπολογίσουμε πόσο.
           </p>
@@ -209,9 +246,9 @@ export function useFall(fall: Fall, numbers: boolean) {
             <p className="text-[18px] font-bold">
               Στάση {at + 1}: <Rich t={stop.name} />
             </p>
-            {at === 0 && (
+            {at === 0 && scene.data && (
               <p className="mt-1 text-[15px] leading-6 text-[#5c534c]">
-                <Rich t={fall.k === "far" ? "Δεδομένα: σώμα 1 kg, g₀ = 10 m/s², R = 6.400 km = 6.400.000 m. Γράφω «εκατ. J» για τα εκατομμύρια Joule." : "Δεδομένα: σώμα 1 kg, g = 10 m/s²."} />
+                <Rich t={scene.data} />
               </p>
             )}
             {stop.ask && <p className="mt-1 text-[16px] leading-7">{stop.ask}</p>}

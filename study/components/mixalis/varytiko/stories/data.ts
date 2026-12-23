@@ -20,9 +20,9 @@ export type Vis =
 export type Change = { q: string; d: "up" | "down" | "same" | "zero"; t: string };
 
 /** Μία στάση της πτώσης. r: απόσταση σε R (ή ύψος σε m κοντά στο έδαφος). ask: πρώτα δοκιμάζει ο μαθητής. */
-export type FallStop = { r: number; name: string; rows: { q: string; lines: string[] }[]; ask?: string; ms?: number };
+export type FallStop = { r?: number; p?: Record<string, number>; name: string; rows: { q: string; lines: string[] }[]; ask?: string; ms?: number };
 /** Πτώση με στάσεις. K0: αρχική κινητική σε εκατ. J για 1 kg. air: ως πού φτάνει ο αέρας και η K στο έδαφος. */
-export type Fall = { k: "far"; K0: number; air?: { r: number; K: number }; stops: FallStop[] } | { k: "near"; stops: FallStop[] };
+export type Fall = { k: "far"; K0: number; air?: { r: number; K: number }; stops: FallStop[] } | { k: "near"; stops: FallStop[] } | { k: "stage"; stage: string; unit?: string; data?: string; moving?: string[]; stops: FallStop[] };
 
 /** Λυμένο παράδειγμα: εκφώνηση, τι ψάχνω, τι σημαίνει κάθε γράμμα, γιατί κάνω κάθε πράξη, απάντηση με λόγια. */
 export type Example = { title?: string; given: string; find: string; symbols: [string, string][]; steps: { why: string; f: string[] }[]; answer: string };

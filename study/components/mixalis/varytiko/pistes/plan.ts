@@ -1,5 +1,8 @@
 import type { Drill } from "../Drills";
 import type { Scene } from "../stories/data";
+import { STEPS_1 } from "./steps1";
+import { STEPS_2 } from "./steps2";
+import { STEPS_3 } from "./steps3";
 import { DRILLS_FALL, DRILLS_SCALE } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 
@@ -8,6 +11,7 @@ import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./fall
 // theory / problems: τα n των περιπτώσεων (101+ = Θ, 201+ = Π, 230 = Π18).
 
 type SceneEdit = Partial<Scene>;
+export type Step = Scene & { at: [number, number] };
 
 export type Pista = {
   id: string;
@@ -27,13 +31,15 @@ export type Pista = {
   extraDrills?: Drill[];
   /** Ομάδες σεναρίων από τα βοηθήματα. */
   groups?: ScenarioGroup[];
+  /** Ολόκληρη η θεωρία της πίστας, όταν είναι γραμμένη με τον οδηγό. Το at δείχνει την ιστορία και τη σκηνή από όπου προέρχεται. */
+  steps?: Step[];
   /** Βήματα θεωρίας μόνο των πιστών, που μπαίνουν μετά τη σκηνή του κλειδιού. */
   add?: Record<string, Scene[]>;
 };
 
 export const PISTES: Pista[] = [
   {
-    id: "p1", short: "Η έλξη", title: "Δύο μάζες τραβιούνται",
+    id: "p1", steps: STEPS_1, short: "Η έλξη", title: "Δύο μάζες τραβιούνται",
     goal: "Ο νόμος του Newton, τι είναι το πεδίο και η ένταση, και πού μηδενίζεται.",
     beats: [[5, [0, 1, 2]]], cards: ["vivlio-1", "vivlio-2", "vivlio-3"], types: [1, 2, 3],
     quiz: ["E1", "E2", "E3", "E14", "D1"], drills: [1], theory: [101, 104], problems: [202],
@@ -65,16 +71,18 @@ export const PISTES: Pista[] = [
     },
   },
   {
-    id: "p2", short: "Πεδίο Γης", title: "Το πεδίο της Γης: ένταση και δυναμικό",
+    id: "p2", steps: STEPS_2, short: "Πεδίο Γης", title: "Το πεδίο της Γης: ένταση και δυναμικό",
     goal: "Όσο ανεβαίνεις, τι γίνεται το g και το V, και πόσο έργο κάνει το πεδίο.",
     beats: [[1, [0, 1, 2, 3, 4, 5]]], cards: ["vivlio-6", "vivlio-4", "vivlio-5", "vivlio-8", "vivlio-9"], types: [4, 5, 6, 7, 8, 9],
-    quiz: ["E4", "E5", "E6", "E8", "E11", "M2", "M3", "M4", "M11", "D10"], drills: [4, 6, 7, 8, 9], theory: [102, 103, 105, 106, 113], problems: [204, 214],
+    quiz: ["E4", "E5", "E6", "E8", "E11", "M2", "M3", "M4", "M11", "D10"], drills: [4, 6, 7, 8, 9],
+    intro: "Η Γη δημιουργεί γύρω της ένα πεδίο: όπου κι αν βάλεις ένα σώμα, το τραβάει. Θα το περιγράψουμε με δύο αριθμούς για κάθε σημείο: την ένταση g (πόσο δυνατά τραβάει κάθε κιλό) και το δυναμικό V (πόση δυναμική ενέργεια έχει κάθε κιλό).", theory: [102, 103, 105, 106, 113], problems: [204, 214],
   },
   {
-    id: "p3", short: "Διαφυγή", title: "Το πετάω προς τα πάνω: γυρίζει ή φεύγει;",
+    id: "p3", steps: STEPS_3, short: "Διαφυγή", title: "Το πετάω προς τα πάνω: γυρίζει ή φεύγει;",
     goal: "Διατήρηση της ενέργειας, μέγιστο ύψος και ταχύτητα διαφυγής.",
     beats: [[2, [0, 1, 2, 3, 4, 5, 6, 7]]], cards: ["vivlio-12"], types: [10, 12, 13],
-    quiz: ["E10", "M5", "M12", "M13", "D5", "D6", "D11"], drills: [12], theory: [107, 108], problems: [205, 206, 207],
+    quiz: ["E10", "M5", "M12", "M13", "D5", "D6", "D11"], drills: [12],
+    intro: "Πετάμε ένα σώμα κατακόρυφα προς τα πάνω, χωρίς αέρα. Η ερώτηση είναι πάντα: θα γυρίσει ή θα φύγει; Την απάντηση τη δίνει η ολική ενέργεια. Αρνητική: γυρίζει. Μηδέν ή θετική: φεύγει για πάντα.", theory: [107, 108], problems: [205, 206, 207],
   },
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",

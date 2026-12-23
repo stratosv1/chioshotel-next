@@ -35,7 +35,8 @@ const ALL_Q = [...BANK.easy, ...BANK.medium, ...BANK.hard, ...QUIZ_EXTRA];
 const FINAL_INDEX = PISTES.length;
 const STUDY = { lesson: "varytiko", path: "/mixalis/varytiko-pistes" };
 
-const beatsOf = (p: Pista) =>
+const beatsOf = (p: Pista): { scene: Scene; story: (typeof STORIES)[number]; i: number }[] =>
+  p.steps?.map((s) => ({ scene: s, story: STORIES.find((x) => x.n === s.at[0])!, i: s.at[1] })) ??
   p.beats.flatMap(([n, idx]) => {
     const story = STORIES.find((s) => s.n === n)!;
     return idx.flatMap((i) => {
