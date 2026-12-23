@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Flashcards } from "@/components/sideris/vocab/Flashcards";
+import { getDeckReads, readsLabel } from "@/lib/sideris/deck-reads";
 import { getLrnTopic, LRN_GLOSSARIES } from "@/lib/sideris/lrn";
 import { glossaryTestSlug } from "@/lib/sideris/lrn-glossary-tests";
 
@@ -8,6 +9,8 @@ export default async function LrnVocabTopicPage({ params }: { params: Promise<{ 
   const { topic: slug } = await params;
   const topic = getLrnTopic(slug);
   if (!topic) notFound();
+  const isGlossary = LRN_GLOSSARIES.some((g) => g.slug === topic.slug);
+  const reads = isGlossary ? await getDeckReads() : null;
 
   return (
     <main className="min-h-screen bg-[#f3efe8] px-4 py-5 text-[#2c2825] sm:px-8 sm:py-8">
@@ -20,8 +23,9 @@ export default async function LrnVocabTopicPage({ params }: { params: Promise<{ 
           <h1 className="mt-1 text-3xl font-semibold tracking-tight">{topic.title}</h1>
           <p className="mt-1 text-sm text-[#857a70]">
             {topic.greek} · {topic.words.length} λέξεις
+            {reads ? ` · ${readsLabel(reads[topic.slug] ?? 0)}` : ""}
           </p>
-          {LRN_GLOSSARIES.some((g) => g.slug === topic.slug) ? (
+          {isGlossary ? (
             <Link
               href={`/sideris/agglika/lrn/multiple-choice/${glossaryTestSlug(topic.slug)}`}
               prefetch={false}
@@ -37,6 +41,7 @@ export default async function LrnVocabTopicPage({ params }: { params: Promise<{ 
           storageKey={`sideris:lrn:vocab:${topic.slug}`}
           speechLang="en-GB"
           termLabel="English"
+          readsSlug={isGlossary ? topic.slug : undefined}
           accent="bg-[#2f5d8a] text-white"
         />
       </div>

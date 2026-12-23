@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { readStore, shuffle, speak, writeStore } from "./speak";
 
 type Word = { id: string; term: string; meaning: string; note: string; example: string };
@@ -15,12 +16,14 @@ export function Flashcards({
   speechLang,
   termLabel,
   accent,
+  readsSlug,
 }: {
   words: Word[];
   storageKey: string;
   speechLang: string;
   termLabel: string;
   accent: string;
+  readsSlug?: string; // όταν δοθεί, μετράμε κάθε ολοκληρωμένο διάβασμα του πακέτου
 }) {
   const [marks, setMarks] = useState<Marks>({});
   const [reverse, setReverse] = useState(false); // false: ξένη λέξη → ελληνικά
@@ -58,6 +61,7 @@ export function Flashcards({
   }, []);
 
   const start = (list: Word[], mix: boolean) => {
+    countedRef.current = false;
     setDeck(mix ? shuffle(list) : list);
     setIndex(0);
     setFlipped(false);
@@ -67,6 +71,29 @@ export function Flashcards({
   const toReview = useMemo(() => words.filter((w) => marks[w.id] !== "known"), [words, marks]);
   const card = deck[index];
   const done = index >= deck.length;
+
+  // Ένα διάβασμα = φτάνεις στο τέλος ολόκληρου του πακέτου. Το «Back» από το τέλος δεν μετράει δεύτερη φορά.
+  const router = useRouter();
+  const countedRef = useRef(false);
+  const fullRead = done && words.length > 0 && deck.length === words.length;
+
+  useEffect(() => {
+    if (!readsSlug || !fullRead || countedRef.current) return;
+    countedRef.current = true;
+    fetch("/sideris/api/vocab/reads/", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ slug: readsSlug }),
+      keepalive: true,
+    })
+      .then((response) => {
+        if (response.ok) router.refresh();
+        else countedRef.current = false;
+      })
+      .catch(() => {
+        countedRef.current = false;
+      });
+  }, [readsSlug, fullRead, router]);
 
   useEffect(() => {
     function onKey(e: KeyboardEvent) {

@@ -1,8 +1,11 @@
 import Link from "next/link";
 import { LRN_CLASS_NOTES, LRN_GLOSSARIES, LRN_TOPICS, type LrnTopic } from "@/lib/sideris/lrn";
+import { getDeckReads, readsLabel } from "@/lib/sideris/deck-reads";
 import { glossaryTestSlug } from "@/lib/sideris/lrn-glossary-tests";
 
-function DeckList({ decks, withTest = false }: { decks: LrnTopic[]; withTest?: boolean }) {
+type Reads = Record<string, number> | null;
+
+function DeckList({ decks, reads = null, withTest = false }: { decks: LrnTopic[]; reads?: Reads; withTest?: boolean }) {
   return (
     <ul className="grid gap-3 sm:grid-cols-2">
       {decks.map((t) => (
@@ -16,6 +19,11 @@ function DeckList({ decks, withTest = false }: { decks: LrnTopic[]; withTest?: b
             <span className="text-sm font-medium text-[#2f5d8a]">{t.greek}</span>
             <span className="mt-2 text-sm text-[#6f665f]">{t.summary}</span>
             <span className="mt-3 text-sm font-semibold text-[#24496d]">{t.words.length} flashcards →</span>
+            {reads ? (
+              <span className="mt-2 self-start rounded-full bg-[#f3efe8] px-3 py-1 text-sm font-semibold text-[#5f5045]">
+                {readsLabel(reads[t.slug] ?? 0)}
+              </span>
+            ) : null}
           </Link>
           {withTest ? (
             <Link
@@ -32,7 +40,8 @@ function DeckList({ decks, withTest = false }: { decks: LrnTopic[]; withTest?: b
   );
 }
 
-export default function LrnVocabPage() {
+export default async function LrnVocabPage() {
+  const reads = await getDeckReads();
   const count = (decks: LrnTopic[]) => decks.reduce((n, t) => n + t.words.length, 0);
 
   return (
@@ -69,7 +78,7 @@ export default function LrnVocabPage() {
           <p className="mt-1 mb-4 text-sm text-[#6f665f]">
             Οι λέξεις του βιβλίου για κάθε τεστ · {count(LRN_GLOSSARIES)} λέξεις. Μάθε τες πριν λύσεις το τεστ.
           </p>
-          <DeckList decks={LRN_GLOSSARIES} withTest />
+          <DeckList decks={LRN_GLOSSARIES} reads={reads} withTest />
         </section>
 
         <section id="themata" className="scroll-mt-6">
