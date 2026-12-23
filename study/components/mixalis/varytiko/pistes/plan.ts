@@ -1,7 +1,7 @@
 import type { Drill } from "../Drills";
 import type { Scene } from "../stories/data";
 import { DRILLS_FALL, DRILLS_SCALE } from "./extra";
-import { FALL_GROUPS, type ScenarioGroup } from "./falls";
+import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
 // beats: [ιστορία, σκηνές]. types: οι τύποι με κίνηση. drills: ποιοι τύποι έχουν εύκολη άσκηση.
@@ -27,6 +27,8 @@ export type Pista = {
   extraDrills?: Drill[];
   /** Ομάδες σεναρίων από τα βοηθήματα. */
   groups?: ScenarioGroup[];
+  /** Βήματα θεωρίας μόνο των πιστών, που μπαίνουν μετά τη σκηνή του κλειδιού. */
+  add?: Record<string, Scene[]>;
 };
 
 export const PISTES: Pista[] = [
@@ -77,9 +79,9 @@ export const PISTES: Pista[] = [
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",
     goal: "Η δυναμική ενέργεια γίνεται κινητική: από ψηλά, από το άπειρο, μέσα στον αέρα.",
-    beats: [[3, [0, 1, 2, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS,
-    intro: "Είναι η προηγούμενη πίστα ανάποδα. Το σώμα ξεκινά ακίνητο ψηλά (ή έρχεται από πολύ μακριά) και η Γη το τραβάει προς τα κάτω. Η δυναμική ενέργεια γίνεται κινητική.",
-    quiz: ["D4", "F1", "F2", "F3", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
+    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS, add: FALL_SCENES, edit: FALL_EDITS,
+    intro: "Η Γη τραβάει το σώμα προς τα κάτω. Η ερώτηση είναι σχεδόν πάντα η ίδια: με πόση ταχύτητα φτάνει; Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς με την ίδια σειρά στις ασκήσεις.",
+    quiz: ["D4", "F1", "F2", "F5", "F6", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },
   {
     id: "p5", short: "Δορυφόροι", title: "Δορυφόροι: ταχύτητα, περίοδος, ενέργεια",

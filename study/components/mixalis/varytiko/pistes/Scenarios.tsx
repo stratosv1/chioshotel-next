@@ -20,10 +20,23 @@ function Card({ s, n }: { s: Scenario; n: number }) {
       </button>
       {open && (
         <div className="mt-3 rounded-2xl bg-[#f6f2ec] px-4 py-3">
-          <p className="text-[16px] leading-7">
-            <b>Πώς το σκέφτομαι: </b>
-            <Rich t={s.think} />
-          </p>
+          <dl className="space-y-2 text-[16px] leading-7">
+            {(
+              [
+                ["👀 Τι βλέπω", s.think.see],
+                ["✏️ Τι κάνω", s.think.act],
+                ["⚠️ Πρόσεξε", s.think.watch],
+              ] as const
+            ).map(([k, v]) => (
+              <div key={k}>
+                <dt className="font-bold">{k}</dt>
+                <dd>
+                  <Rich t={v} />
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 border-t border-black/10 pt-2 font-bold">🔢 Με αριθμούς</p>
           <div className="mt-2 text-center text-[16px]">
             {s.steps.map((t) => (
               <span key={t} className="block py-1">

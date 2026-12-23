@@ -37,11 +37,13 @@ const STUDY = { lesson: "varytiko", path: "/mixalis/varytiko-pistes" };
 const beatsOf = (p: Pista) =>
   p.beats.flatMap(([n, idx]) => {
     const story = STORIES.find((s) => s.n === n)!;
-    return idx.map((i) => {
+    return idx.flatMap((i) => {
       const scene = { ...(story.scenes[i] as Scene), ...p.edit?.[`${n}.${i}`] };
       // Στις πίστες δεν υπάρχουν «ιστορίες» με αριθμό: η παραπομπή γίνεται στην αντίστοιχη πίστα.
       scene.whyA = scene.whyA.replace("(ιστορία 3)", "(Πίστα 4)").replace("(ιστορία 4)", "(Πίστα 5)");
-      return { scene, story, i };
+      // Τα πρόσθετα βήματα παίρνουν δικό τους i (≥ 100) για να μη συγκρούονται με τις σκηνές της ιστορίας.
+      const extra = (p.add?.[`${n}.${i}`] ?? []).map((s, k) => ({ scene: s, story, i: 100 + i * 10 + k }));
+      return [{ scene, story, i }, ...extra];
     });
   });
 
