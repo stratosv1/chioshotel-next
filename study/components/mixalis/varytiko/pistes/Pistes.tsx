@@ -489,7 +489,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
           <h2 className="text-2xl font-semibold tracking-tight sm:text-3xl">{final ? FINAL.title : L!.title}</h2>
           <p className="text-[15px] text-[#5c534c]">{final ? "Σύνοψη, παγίδες, 40 ερωτήσεις και τεστ με χρονόμετρο." : L!.goal}</p>
         </div>
-        <div role="tablist" className="mt-4 flex gap-1 overflow-x-auto border-b-2 border-black/10">
+        <div role="tablist" className="mt-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b-2 border-black/10">
           {tabs.map(([k, name]) => (
             <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)} className={`-mb-0.5 shrink-0 border-b-4 px-4 py-3 font-bold ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
               {name}
