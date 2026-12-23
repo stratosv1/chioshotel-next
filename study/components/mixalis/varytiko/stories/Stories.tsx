@@ -156,7 +156,7 @@ export function SpaceView({ r, K, path, live, air }: { r: number; K: number; pat
       </g>
       {air && <circle cx={160} cy={ground + 170} r={170 + reach(air) * (ground - top)} fill="#9cc7ee" opacity={0.3} />}
       {air && (
-        <text x={24} y={ground - reach(air) * (ground - top) + 6} fontSize="11" fill="#3d7fd6" fontWeight="700">
+        <text x={24} y={ground - reach(air) * (ground - top) + 6} fontSize="15" fill="#3d7fd6" fontWeight="700">
           αέρας
         </text>
       )}
@@ -164,12 +164,12 @@ export function SpaceView({ r, K, path, live, air }: { r: number; K: number; pat
       {[2, 4].map((rr) => (
         <g key={rr}>
           <line x1={150} x2={170} y1={ground - reach(rr) * (ground - top)} y2={ground - reach(rr) * (ground - top)} stroke="#c8bfb3" />
-          <text x={176} y={ground - reach(rr) * (ground - top) + 4} fontSize="11" fill="#857261">
+          <text x={176} y={ground - reach(rr) * (ground - top) + 4} fontSize={live ? 15 : 11} fill="#857261">
             r = {rr}R
           </text>
         </g>
       ))}
-      <text x={176} y={ground + 4} fontSize="11" fill="#857261">
+      <text x={176} y={live ? ground - 8 : ground + 4} fontSize={live ? 15 : 11} fill="#857261">
         r = R
       </text>
       <text x={atInf ? 176 : 152} y={atInf ? top + 22 : top - 10} fontSize="16" fill="#857261" fontWeight="700">
@@ -183,7 +183,7 @@ export function SpaceView({ r, K, path, live, air }: { r: number; K: number; pat
         {!live && !atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
         <circle r={8} fill="#2c2825" />
         {v < 0.01 && (
-          <text x={live ? -90 : -70} y={4} fontSize="13" fontWeight="700" fill="#2c2825">
+          <text x={live ? -90 : -70} y={4} fontSize={live ? 16 : 13} fontWeight="700" fill="#2c2825">
             υ = 0
           </text>
         )}

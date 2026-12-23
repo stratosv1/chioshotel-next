@@ -475,7 +475,12 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   };
 
   return (
-    <div>
+    <div className="pistes-root">
+      {/* Σε μεγάλες οθόνες μεγαλώνουν όλα μαζί, ώστε να γεμίζει η οθόνη χωρίς παραπάνω κύλιση. */}
+      <style>{`@media (min-width: 1700px) and (min-height: 880px) { .pistes-root { zoom: 1.15; } }
+@media (min-width: 2000px) and (min-height: 960px) { .pistes-root { zoom: 1.2; } }
+@media (min-width: 2300px) and (min-height: 1100px) { .pistes-root { zoom: 1.45; } }
+@media (min-width: 2300px) and (min-height: 1240px) { .pistes-root { zoom: 1.6; } }`}</style>
       <BackToStory />
       <header className="bg-gradient-to-b from-[#fbeadf] to-white px-4 pb-1 pt-3 sm:px-8">
         <div className="mx-auto max-w-6xl">
@@ -501,7 +506,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
                       {k === FINAL_INDEX ? "♛" : k + 1}
                     </span>
                     <span className="text-sm font-semibold">{n.short}</span>
-                    <span className="h-4 text-sm leading-4 text-[#e0a100]">{"★".repeat(stars[n.id] ?? 0)}</span>
+                    <span className="min-h-1 text-sm leading-4 text-[#e0a100]">{"★".repeat(stars[n.id] ?? 0)}</span>
                   </button>
                 </li>
               ))}
@@ -515,7 +520,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
         <div className="pt-2 lg:pb-2">
           <p className="sr-only">{final ? "Τελική μάχη" : `Πίστα ${p + 1}`}</p>
           <h2 className="text-2xl font-semibold tracking-tight">{final ? FINAL.title : `${p + 1}. ${L!.title}`}</h2>
-          <p className="text-[15px] text-[#5c534c]">{final ? "Σύνοψη, παγίδες, 40 ερωτήσεις και τεστ με χρονόμετρο." : L!.goal}</p>
+          <p className="text-[15px] text-[#5c534c] lg:text-[13px]">{final ? "Σύνοψη, παγίδες, 40 ερωτήσεις και τεστ με χρονόμετρο." : L!.goal}</p>
         </div>
         <div role="tablist" className="mt-2 flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden border-b-2 border-black/10 lg:mt-0 lg:border-b-0">
           {tabs.map(([k, name]) => (
