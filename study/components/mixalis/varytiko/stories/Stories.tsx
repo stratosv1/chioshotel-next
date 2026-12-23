@@ -458,7 +458,7 @@ function FieldVis({ r, planet }: { r: number; planet?: boolean }) {
 
 /* ----------------------------- δύο μάζες ----------------------------- */
 
-function TwoVis({ d, mode, K1 = 0, K2 = 0, U }: { d: number; mode: string; K1?: number; K2?: number; U: number }) {
+function TwoVis({ d, mode, K1 = 0, K2 = 0, U, forces }: { d: number; mode: string; K1?: number; K2?: number; U: number; forces?: boolean }) {
   const cx = 160;
   const half = Math.min(125, 55 + 45 * d);
   const x1 = cx - half * (mode === "fall" ? 1 : 1);
@@ -524,9 +524,9 @@ function TwoVis({ d, mode, K1 = 0, K2 = 0, U }: { d: number; mode: string; K1?: 
                 <text x={(x1 + x2) / 2 - 60} y={45} fontSize="12" fill="#1f6fd1" fontWeight="700">
                   g₁ ← · → g₂ (αφαιρούνται)
                 </text>
-                <text x={(x1 + x2) / 2 - 70} y={150} fontSize="12" fill="#6a4c93" fontWeight="700">
+                {!forces && (<text x={(x1 + x2) / 2 - 70} y={150} fontSize="12" fill="#6a4c93" fontWeight="700">
                   V = V₁ + V₂ (προστίθενται)
-                </text>
+                </text>)}
               </g>
             )}
             {mode === "apart" && (
@@ -548,6 +548,7 @@ function TwoVis({ d, mode, K1 = 0, K2 = 0, U }: { d: number; mode: string; K1?: 
           </text>
         )}
       </svg>
+      {!forces && (
       <div className="mt-2">
         <Bars
           items={[
@@ -563,6 +564,7 @@ function TwoVis({ d, mode, K1 = 0, K2 = 0, U }: { d: number; mode: string; K1?: 
         />
         <p className="mt-2 text-xs text-[#857261]">Ενέργειες σε μονάδες G·m₁·m₂/d (d = αρχική απόσταση{mode === "three" ? "· εδώ G·m²/α" : ""}).</p>
       </div>
+      )}
     </div>
   );
 }
@@ -615,7 +617,7 @@ function ScaleVis({ mode, N }: { mode: string; N: number }) {
 export function SceneVis({ vis }: { vis: Vis }) {
   if (vis.k === "energy") return <EnergyVis r={vis.r} K={vis.K} path={vis.path} note={vis.note} snaps={vis.snaps} say={vis.say} />;
   if (vis.k === "field") return <FieldVis r={vis.r} planet={vis.planet} />;
-  if (vis.k === "two") return <TwoVis d={vis.d} mode={vis.mode} K1={vis.K1} K2={vis.K2} U={vis.U} />;
+  if (vis.k === "two") return <TwoVis d={vis.d} mode={vis.mode} K1={vis.K1} K2={vis.K2} U={vis.U} forces={vis.forces} />;
   return <ScaleVis mode={vis.mode} N={vis.N} />;
 }
 

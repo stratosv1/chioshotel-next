@@ -21,20 +21,26 @@ import { SECTIONS } from "../VarytikoAnimations";
 import { SomeCases } from "../VarytikoCases";
 import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
+import { QUIZ_EXTRA } from "./extra";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
 type Tab = "th" | "ex" | "battle" | "ask";
 type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
 
 const STARS_KEY = "mixalis-varytiko-pistes-v1";
-const ALL_Q = [...BANK.easy, ...BANK.medium, ...BANK.hard];
+const ALL_Q = [...BANK.easy, ...BANK.medium, ...BANK.hard, ...QUIZ_EXTRA];
 const FINAL_INDEX = PISTES.length;
 const STUDY = { lesson: "varytiko", path: "/mixalis/varytiko-pistes" };
 
 const beatsOf = (p: Pista) =>
   p.beats.flatMap(([n, idx]) => {
     const story = STORIES.find((s) => s.n === n)!;
-    return idx.map((i) => ({ scene: story.scenes[i] as Scene, story, i }));
+    return idx.map((i) => {
+      const scene = { ...(story.scenes[i] as Scene), ...p.edit?.[`${n}.${i}`] };
+      // Στις πίστες δεν υπάρχουν «ιστορίες» με αριθμό: η παραπομπή γίνεται στην αντίστοιχη πίστα.
+      scene.whyA = scene.whyA.replace("(ιστορία 3)", "(Πίστα 4)").replace("(ιστορία 4)", "(Πίστα 5)");
+      return { scene, story, i };
+    });
   });
 
 /** «Στάδιο 3: φτάνουμε…» → «Φτάνουμε…» */
@@ -121,7 +127,7 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
           </h3>
           {i === p.beats.find(([n]) => n === story.n)![1][0] && (
             <p className="mt-2 rounded-2xl bg-[#fbf8f3] px-4 py-3 text-[16px] leading-7 text-[#4d4138]">
-              <Rich t={story.intro} />
+              <Rich t={p.intro ?? story.intro} />
             </p>
           )}
           <p className="mt-3 text-[17px] leading-8 text-[#1c2433]">
@@ -317,7 +323,7 @@ function Battle({ p, stars, onStars }: { p: Pista; stars: number; onStars: (n: n
 const LEVEL_NAMES = { easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
 
 function Exercises({ p, level, setLevel }: { p: Pista; level: "easy" | "mid" | "hard" | null; setLevel: (l: "easy" | "mid" | "hard") => void }) {
-  const have = (["easy", "mid", "hard"] as const).filter((l) => (l === "easy" ? p.drills.length : l === "mid" ? p.theory.length : p.problems.length));
+  const have = (["easy", "mid", "hard"] as const).filter((l) => (l === "easy" ? p.drills.length + (p.extraDrills?.length ?? 0) : l === "mid" ? p.theory.length : p.problems.length));
   if (!have.length) return <p className="text-[#5c534c]">Αυτή η πίστα εξασκείται με το παράδειγμα και τη μάχη.</p>;
   const cur = level && have.includes(level) ? level : have[0];
   return (
@@ -329,7 +335,7 @@ function Exercises({ p, level, setLevel }: { p: Pista; level: "easy" | "mid" | "
           </button>
         ))}
       </div>
-      {cur === "easy" && <Drills only={p.drills} />}
+      {cur === "easy" && <Drills only={p.drills} extra={p.extraDrills} />}
       {cur === "mid" && <SomeCases ns={p.theory} kind="theory" />}
       {cur === "hard" && <SomeCases ns={p.problems} kind="problem" />}
     </div>
@@ -361,6 +367,8 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   const main = useRef<HTMLDivElement>(null);
   const final = p === FINAL_INDEX;
   const L = final ? null : PISTES[p];
+  const current = useRef(p);
+  current.current = p;
 
   useEffect(() => setStars(loadStars()), []);
 
@@ -405,7 +413,8 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
     const onBack = (e: Event) => {
       const d = (e as CustomEvent<{ id: string; scene: number }>).detail;
       const n = STORIES.find((s) => s.id === d.id)?.n;
-      for (let k = 0; k < PISTES.length; k++) {
+      const order = [current.current, ...PISTES.keys()].filter((k) => k < PISTES.length);
+      for (const k of order) {
         const b = beatsOf(PISTES[k]).findIndex((x) => x.story.n === n && x.i === d.scene);
         if (b >= 0) {
           open(k);
@@ -439,7 +448,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
 
   const tabs: [Tab, string][] = final
     ? [["th", "📖 Σύνοψη"], ["battle", "⚔️ Παγίδες & Quiz"], ["ask", "⏱️ Τεστ"]]
-    : ([["th", "📖 Θεωρία"], L!.types.length && ["ex", "🎬 Παραδείγματα"], L!.quiz.length && ["battle", "⚔️ Μάχη"], (L!.drills.length + L!.theory.length + L!.problems.length) && ["ask", "✏️ Ασκήσεις"]].filter(Boolean) as [Tab, string][]);
+    : ([["th", "📖 Θεωρία"], L!.types.length && ["ex", "🎬 Παραδείγματα"], L!.quiz.length && ["battle", "⚔️ Μάχη"], (L!.drills.length + (L!.extraDrills?.length ?? 0) + L!.theory.length + L!.problems.length) && ["ask", "✏️ Ασκήσεις"]].filter(Boolean) as [Tab, string][]);
   const nextTab = tabs[tabs.findIndex(([k]) => k === tab) + 1];
   const toNext = () => {
     if (nextTab) setTab(nextTab[0]);

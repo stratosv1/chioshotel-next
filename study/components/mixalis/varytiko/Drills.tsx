@@ -8,7 +8,7 @@ import { M } from "./MathText";
  * Ενότητα 2 · Απλές, εύκολες ασκήσεις. Μία για κάθε τύπο του κεφαλαίου,
  * κάθε φορά με διαφορετικό ζητούμενο. Ο έλεγχος γίνεται αμέσως.
  */
-type Drill = {
+export type Drill = {
   id: string;
   /** Ποιον τύπο εξασκεί. */
   tag: string;
@@ -217,7 +217,9 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
             <span className=" text-[#c9822f]">Τύπος: <M t={d.tag} /></span>
           </div>
           <p className="mt-1 text-xs text-[#5b6577]">
-            <b>Πηγή:</b> δική μας άσκηση εξάσκησης · <b>Αριθμός:</b> {d.id.replace("d", "Α")} ·{" "}
+            <b>Πηγή:</b> δική μας άσκηση εξάσκησης · <b>Αριθμός:</b> {d.id.replace("d", "Α")} {d.box ? (
+              <>
+                ·{" "}
             <b>Παρόμοιες:</b>{" "}
             <a href={`#k${d.box}`} className="underline underline-offset-2">
               τύπος {d.box} με κίνηση
@@ -226,6 +228,8 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
               const same = DRILLS.filter((x) => x.box === d.box && x.id !== d.id).map((x) => x.id.replace("d", "Α"));
               return same.length ? ` · ασκήσεις ${same.join(", ")} αυτής της ενότητας` : "";
             })()}
+              </>
+            ) : null}
           </p>
           <p className="mt-1 text-[15px] leading-6 text-[#2c2825]"><M t={d.text} /></p>
           <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -272,8 +276,8 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
   );
 }
 
-export function Drills({ only }: { only?: number[] } = {}) {
-  const list = only ? DRILLS.filter((d) => only.includes(d.box)) : DRILLS;
+export function Drills({ only, extra = [] }: { only?: number[]; extra?: Drill[] } = {}) {
+  const list = [...(only ? DRILLS.filter((d) => only.includes(d.box)) : DRILLS), ...extra];
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
     try {
