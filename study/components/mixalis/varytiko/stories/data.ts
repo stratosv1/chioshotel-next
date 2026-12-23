@@ -19,6 +19,9 @@ export type Vis =
 /** up = μεγαλώνει, down = μικραίνει, same = μένει ίδιο, zero = γίνεται μηδέν. */
 export type Change = { q: string; d: "up" | "down" | "same" | "zero"; t: string };
 
+/** Κίνηση πτώσης για τα βήματα των πιστών. far: από μεγάλο ύψος (r σε R), near: από μικρό ύψος h σε m. */
+export type Fall = { k: "far"; from: Snap; to: Snap; air?: number; say: string } | { k: "near"; h: number };
+
 export type Scene = {
   when: string;
   vis: Vis;
@@ -30,6 +33,9 @@ export type Scene = {
   whyA: string;
   /** Ο νόμος του βήματος, πότε ισχύει και ποιες ενέργειες συγκρίνονται. */
   law?: { name: string; when: string; compare: string[] };
+  /** Παράδειγμα με αριθμούς και μονάδες, μία γραμμή ανά βήμα. */
+  example?: string[];
+  fall?: Fall;
   write: string;
   trap?: string;
   cases: string[];

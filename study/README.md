@@ -1,5 +1,7 @@
 # Χώροι μελέτης (mathimata)
 
+**Πριν φτιάξεις ή αλλάξεις μάθημα, διάβασε το [ODIGOS-MATHIMATON.md](ODIGOS-MATHIMATON.md).**
+
 Ανεξάρτητη εφαρμογή Next.js μέσα στο repo, σε δικό της project στο Vercel (Root Directory: `study`).
 
 - `mixalis.chioshotel.gr` → `/mixalis/...` (Μιχάλης, Β΄ Λυκείου)

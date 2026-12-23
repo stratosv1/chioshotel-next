@@ -14,7 +14,7 @@ const CASES: TypCase[] = (TYPOLOGIO_CASES.groups as { cases: TypCase[] }[]).flat
 const CASE_BY_ID = new Map(CASES.map((c) => [c.id, c]));
 
 /** 0,75 → «3/4», −0,25 → «−1/4», 0,0758 → «0,08». */
-function frac(x: number): string {
+export function frac(x: number): string {
   if (Math.abs(x) < 1e-9) return "0";
   const sign = x < 0 ? "−" : "";
   const a = Math.abs(x);
@@ -26,7 +26,7 @@ function frac(x: number): string {
 }
 
 /** 1 → «g₀», −1 → «−GM/R», 1/4 → «1/4·g₀». */
-function times(x: number, unit: string): string {
+export function times(x: number, unit: string): string {
   const f = frac(x);
   if (f === "0") return "0";
   if (f === "1") return unit;
@@ -35,13 +35,13 @@ function times(x: number, unit: string): string {
 }
 
 /** Ταχύτητα σε σχέση με την υ_δ: 1 → «υ_δ», 0 → «0». */
-function speed(v: number): string {
+export function speed(v: number): string {
   if (v < 0.005) return "0";
   if (Math.abs(v - 1) < 0.005) return "υ_δ";
   return `${num(v)}·υ_δ`;
 }
 
-function num(x: number, digits = 2): string {
+export function num(x: number, digits = 2): string {
   return x.toFixed(digits).replace(".", ",").replace(/,?0+$/, "") || "0";
 }
 
@@ -52,7 +52,7 @@ const T = "transform 0.9s cubic-bezier(.4,.1,.2,1)";
 
 /* ----------------------------- σκηνή ενέργειας ----------------------------- */
 
-function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number; x2: number; y2: number; color: string; w?: number }) {
+export function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number; x2: number; y2: number; color: string; w?: number }) {
   const len = Math.hypot(x2 - x1, y2 - y1);
   if (len < 3) return null;
   const ux = (x2 - x1) / len;
@@ -67,7 +67,7 @@ function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number; x2: n
   );
 }
 
-function SpaceView({ r, K, path, live, air }: { r: number; K: number; path: Path; live?: boolean; air?: number }) {
+export function SpaceView({ r, K, path, live, air }: { r: number; K: number; path: Path; live?: boolean; air?: number }) {
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {
     // Γη στην εστία: r_Π = 2R (50 px), r_Α = 6R (150 px), R = 25 px
@@ -177,13 +177,13 @@ function SpaceView({ r, K, path, live, air }: { r: number; K: number; path: Path
       </text>
       <g style={{ transform: `translate(160px, ${y}px)`, transition: live ? "none" : T }}>
         {/* Στην κίνηση τα βέλη καταλήγουν στο ύψος του σώματος, για να μη χάνονται κάτω από το έδαφος. */}
-        {live && v > 0.01 && <Arrow x1={20} y1={-(12 + 70 * v)} x2={20} y2={0} color="#1f8a70" />}
-        {live && <Arrow x1={-22} y1={-Math.max(10, 44 / (r * r))} x2={-22} y2={0} color="#d9342b" w={2.5} />}
+        {live && v > 0.01 && <Arrow x1={-16} y1={-(12 + 45 * v)} x2={-16} y2={0} color="#1f8a70" />}
+        {live && <Arrow x1={-32} y1={-Math.max(10, 44 / (r * r))} x2={-32} y2={0} color="#d9342b" w={2.5} />}
         {!live && dir !== 0 && v > 0.01 && <Arrow x1={0} y1={0} x2={0} y2={dir * (12 + 70 * v)} color="#1f8a70" />}
         {!live && !atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
         <circle r={8} fill="#2c2825" />
         {v < 0.01 && (
-          <text x={-70} y={4} fontSize="13" fontWeight="700" fill="#2c2825">
+          <text x={live ? -90 : -70} y={4} fontSize="13" fontWeight="700" fill="#2c2825">
             υ = 0
           </text>
         )}
@@ -225,7 +225,7 @@ function Bars({ items }: { items: { label: string; v: number; color: string }[] 
   );
 }
 
-function Readouts({ rows }: { rows: [string, string][] }) {
+export function Readouts({ rows }: { rows: [string, string][] }) {
   return (
     <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1 text-[14px] sm:grid-cols-4">
       {rows.map(([k, v]) => (
@@ -241,7 +241,7 @@ function Readouts({ rows }: { rows: [string, string][] }) {
 }
 
 /** Τρεις κάθετες μπάρες με λέξεις: κινητική (πάνω από το 0), δυναμική (κάτω από το 0), ολική. */
-function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say, live }: { K: number; U: number; showVerdict?: boolean; H?: number; scale?: number; say?: string; live?: boolean }) {
+export function EnergyColumns({ K, U, showVerdict = true, H = 90, scale, say, live }: { K: number; U: number; showVerdict?: boolean; H?: number; scale?: number; say?: string; live?: boolean }) {
   const E = K + U;
   const max = scale ?? Math.max(1, Math.abs(K), Math.abs(U), Math.abs(E));
   const cols = [

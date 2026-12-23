@@ -23,6 +23,7 @@ import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
 import { QUIZ_EXTRA } from "./extra";
 import { Scenarios } from "./Scenarios";
+import { FallVis } from "./FallVis";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
 type Level = "src" | "easy" | "mid" | "hard";
@@ -93,6 +94,15 @@ function SectionTitle({ children, text }: { children: ReactNode; text?: string }
 
 /* ------------------------------------------------ θεωρία βήμα βήμα */
 
+function More({ title, children }: { title: ReactNode; children: ReactNode }) {
+  return (
+    <details className="rounded-2xl border-2 border-[#e9e0d5] px-4 py-3">
+      <summary className="cursor-pointer text-[17px] font-semibold">{title}</summary>
+      <div className="mt-2 text-[16px] leading-7">{children}</div>
+    </details>
+  );
+}
+
 function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: (b: number) => void; onDone: () => void }) {
   const beats = beatsOf(p);
   const b = Math.min(beat, beats.length - 1);
@@ -120,7 +130,7 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
       </div>
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-10">
         <div className="lg:sticky lg:top-3">
-          <SceneVis vis={s.vis} />
+          {s.fall ? <FallVis key={s.when} fall={s.fall} /> : <SceneVis vis={s.vis} />}
         </div>
         <div>
           <p className="text-sm font-semibold text-[#857261]">
@@ -158,6 +168,7 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
               ))}
             </ul>
           </div>
+          {!s.law && (
           <div className="mt-5 rounded-2xl border-2 border-[#2c2825] p-4">
             <p className="text-[17px] font-semibold">
               <Rich t={s.whyQ} />
@@ -166,6 +177,7 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
               <Rich t={s.whyA} />
             </p>
           </div>
+          )}
           {s.law && (
             <div className="mt-5">
               {label("Ποιον νόμο χρησιμοποιώ")}
@@ -197,7 +209,28 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
               ))}
             </div>
           </div>
-          {s.trap && (
+          {s.law && (
+            <div key={s.when} className="mt-5 space-y-2">
+              {s.example && (
+                <More title="🔢 Παράδειγμα με αριθμούς">
+                  {s.example.map((t) => (
+                    <p key={t} className="py-1">
+                      <Rich t={t} />
+                    </p>
+                  ))}
+                </More>
+              )}
+              <More title={<Rich t={s.whyQ} />}>
+                <Rich t={s.whyA} />
+              </More>
+              {s.trap && (
+                <More title="⚠️ Παγίδα">
+                  <Rich t={s.trap} />
+                </More>
+              )}
+            </div>
+          )}
+          {s.trap && !s.law && (
             <p className="mt-4 rounded-2xl bg-[#fcecea] px-4 py-3 text-[16px] leading-7 text-[#7c1d17]">
               <b>⚠️ Παγίδα: </b>
               <Rich t={s.trap} />
