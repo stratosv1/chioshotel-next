@@ -612,7 +612,7 @@ function ScaleVis({ mode, N }: { mode: string; N: number }) {
   );
 }
 
-function SceneVis({ vis }: { vis: Vis }) {
+export function SceneVis({ vis }: { vis: Vis }) {
   if (vis.k === "energy") return <EnergyVis r={vis.r} K={vis.K} path={vis.path} note={vis.note} snaps={vis.snaps} say={vis.say} />;
   if (vis.k === "field") return <FieldVis r={vis.r} planet={vis.planet} />;
   if (vis.k === "two") return <TwoVis d={vis.d} mode={vis.mode} K1={vis.K1} K2={vis.K2} U={vis.U} />;

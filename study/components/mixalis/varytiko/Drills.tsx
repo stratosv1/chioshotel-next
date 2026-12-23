@@ -272,7 +272,8 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
   );
 }
 
-export function Drills() {
+export function Drills({ only }: { only?: number[] } = {}) {
+  const list = only ? DRILLS.filter((d) => only.includes(d.box)) : DRILLS;
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {
     try {
@@ -292,18 +293,18 @@ export function Drills() {
       }
       return next;
     });
-  const count = DRILLS.filter((d) => done[d.id]).length;
+  const count = list.filter((d) => done[d.id]).length;
   return (
     <div className="space-y-4">
       <div className="rounded-2xl border border-black/10 bg-[#fbf8f3] p-4">
         <div className="flex items-baseline justify-between text-sm">
           <span className="font-semibold text-[#4d4138]">Πρόοδος</span>
           <span className="font-mono font-semibold text-[#2e8b57]">
-            {count} / {DRILLS.length}
+            {count} / {list.length}
           </span>
         </div>
         <div className="mt-2 h-2.5 overflow-hidden rounded-full bg-[#e9e0d5]">
-          <div className="h-full rounded-full bg-[#2e8b57] transition-all" style={{ width: `${(count / DRILLS.length) * 100}%` }} />
+          <div className="h-full rounded-full bg-[#2e8b57] transition-all" style={{ width: `${(count / list.length) * 100}%` }} />
         </div>
         <p className="mt-2 text-xs leading-5 text-[#857261]">
           Μονάδες S.I. εκτός αν λέει αλλιώς. Δέχεται κόμμα, π, √ και δυνάμεις (π.χ. <span className="font-mono">6,4e7</span>,{" "}
@@ -311,7 +312,7 @@ export function Drills() {
         </p>
       </div>
       <ol className="grid gap-3 lg:grid-cols-2">
-        {DRILLS.map((d, i) => (
+        {list.map((d, i) => (
           <DrillCard key={d.id} d={d} n={i + 1} done={!!done[d.id]} onDone={() => mark(d.id)} />
         ))}
       </ol>

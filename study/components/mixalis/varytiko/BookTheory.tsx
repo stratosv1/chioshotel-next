@@ -807,6 +807,38 @@ function Method({ m }: { m: (typeof METHODS)[number] }) {
 
 /* ------------------------------------------------------------ η ενότητα */
 
+/** Οι κάρτες θεωρίας με τα id που ζητάει μια πίστα. */
+export function BookCards({ ids }: { ids: string[] }) {
+  const [done, setDone] = useState<Record<string, boolean>>({});
+  useEffect(() => {
+    try {
+      setDone(JSON.parse(window.localStorage.getItem(KEY) || "{}"));
+    } catch {
+      // τίποτα
+    }
+  }, []);
+  const onDone = (id: string, ok: boolean) => {
+    setDone((d) => {
+      const next = { ...d, [id]: ok || d[id] || false };
+      try {
+        window.localStorage.setItem(KEY, JSON.stringify(next));
+      } catch {
+        // ιδιωτική περιήγηση
+      }
+      return next;
+    });
+  };
+  return (
+    <div className="grid gap-4 lg:grid-cols-2">
+      {ids.map((id) => {
+        const ch = CHAPTERS.find((c) => c.cards.some((k) => k.id === id));
+        const card = ch?.cards.find((k) => k.id === id);
+        return ch && card ? <TheoryCard key={id} card={card} ch={ch} onDone={onDone} ok={!!done[id]} /> : null;
+      })}
+    </div>
+  );
+}
+
 export function BookTheory() {
   const [done, setDone] = useState<Record<string, boolean>>({});
   useEffect(() => {

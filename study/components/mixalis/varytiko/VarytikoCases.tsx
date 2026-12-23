@@ -43,6 +43,12 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
   );
 }
 
+/** Μόνο όσες περιπτώσεις ζητηθούν (με το n τους), για τις πίστες. */
+export function SomeCases({ ns, kind }: { ns: number[]; kind: "theory" | "problem" }) {
+  const all = kind === "theory" ? THEORY_CASES : PROBLEM_CASES;
+  return <CaseList cases={all.filter(({ c }) => ns.includes(c.n))} accent={kind === "theory" ? "#6a4c93" : "#1f6fd1"} />;
+}
+
 export function TheoryCases() {
   return <CaseList cases={THEORY_CASES} accent="#6a4c93" />;
 }
