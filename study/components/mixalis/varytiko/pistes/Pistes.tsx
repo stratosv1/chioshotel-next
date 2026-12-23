@@ -22,11 +22,13 @@ import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
 import { Battle, type BattleMemory } from "./Battle";
 import { Scenarios } from "./Scenarios";
+import { OneAtATime, showItem } from "../OneAtATime";
+import { Diagnosi, diagnosiDone } from "./Diagnosi";
 import { FallStep } from "./FallStep";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
 type Level = "src" | "easy" | "mid" | "hard";
-type Tab = "th" | "ex" | "battle" | "ask";
+type Tab = "diag" | "th" | "ex" | "battle" | "ask";
 type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
 
 const STARS_KEY = "mixalis-varytiko-pistes-v1";
@@ -238,11 +240,18 @@ function Examples({ ns }: { ns: number[] }) {
         return (
           <section key={s.title} className="space-y-4">
             <SectionTitle text={s.intro}>{s.title}</SectionTitle>
-            <div className="grid gap-5 lg:grid-cols-2">
-              {cases.map((c) => (
-                <AnimCard key={c.n} data={c} statement={EKFONISEIS[c.n]} accent={s.color} study={STUDY} />
-              ))}
-            </div>
+            <OneAtATime
+              color={s.color}
+              items={cases.map((c) => ({
+                id: `k${c.n}`,
+                label: c.title,
+                node: (
+                  <div className="mx-auto max-w-3xl">
+                    <AnimCard data={c} statement={EKFONISEIS[c.n]} source="δικό μας παράδειγμα" accent={s.color} study={STUDY} />
+                  </div>
+                ),
+              }))}
+            />
             {quiz && <QuickCheck items={quiz} color={s.color} />}
           </section>
         );
@@ -313,7 +322,10 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   const current = useRef(p);
   current.current = p;
 
+  /** Στην πρώτη επίσκεψη προτείνουμε τη διάγνωση. */
+  const [askDiag, setAskDiag] = useState(false);
   useEffect(() => setStars(loadStars()), []);
+  useEffect(() => setAskDiag(!diagnosiDone()), [tab]);
 
   const open = useCallback((k: number, t: Tab = "th") => {
     setP(k);
@@ -349,7 +361,8 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
       let tries = 0;
       const find = () => {
         const el = spot.anchor ? document.getElementById(spot.anchor) : null;
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (el && spot.anchor) showItem(spot.anchor);
+        if (el) setTimeout(() => el.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
         else if (tries++ < 20) setTimeout(find, 100);
       };
       setTimeout(find, 50);
@@ -406,7 +419,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
 
   const tabs: [Tab, string][] = final
     ? [["th", "📖 Σύνοψη"], ["battle", "⚔️ Παγίδες & Quiz"], ["ask", "⏱️ Τεστ"]]
-    : ([["th", "📖 Θεωρία"], L!.types.length && ["ex", "🎬 Παραδείγματα"], L!.quiz.length && ["battle", "⚔️ Μάχη"], (L!.drills.length + (L!.extraDrills?.length ?? 0) + L!.theory.length + L!.problems.length) && ["ask", "✏️ Ασκήσεις"]].filter(Boolean) as [Tab, string][]);
+    : ([p === 0 && ["diag", "🧭 Διάγνωση"], ["th", "📖 Θεωρία"], L!.types.length && ["ex", "🎬 Παραδείγματα"], L!.quiz.length && ["battle", "⚔️ Μάχη"], (L!.drills.length + (L!.extraDrills?.length ?? 0) + L!.theory.length + L!.problems.length) && ["ask", "✏️ Ασκήσεις"]].filter(Boolean) as [Tab, string][]);
   const nextTab = tabs[tabs.findIndex(([k]) => k === tab) + 1];
   const toNext = () => {
     if (nextTab) setTab(nextTab[0]);
@@ -472,8 +485,14 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
         </div>
 
         <div key={`${p}-${tab}`} className="space-y-8 pt-3">
+          {L && tab === "diag" && <Diagnosi onStart={(k) => { open(k); main.current?.scrollIntoView({ behavior: "smooth" }); }} />}
           {L && tab === "th" && (
             <>
+              {p === 0 && askDiag && !back ? (
+                <button type="button" onClick={() => setTab("diag")} className="mb-3 w-full rounded-2xl bg-[#eef3fc] px-4 py-2.5 text-left font-semibold text-[#24487f]">
+                  🧭 Πρώτη φορά εδώ; Κάνε 8 σύντομες ερωτήσεις για να δεις από πού να ξεκινήσεις ▶
+                </button>
+              ) : null}
               {back ? (
                 <button
                   type="button"
@@ -538,7 +557,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
             </>
           )}
 
-          {!(L && tab === "th") && !(final && tab === "ask") && (
+          {!(L && (tab === "th" || tab === "diag")) && !(final && tab === "ask") && (
             <div className="flex justify-end">
               <button type="button" onClick={toNext} className="rounded-2xl bg-[#2c2825] px-6 py-3 font-semibold text-white">
                 {nextTab ? `Συνέχεια: ${nextTab[1]} ▶` : "Επόμενη πίστα ▶"}

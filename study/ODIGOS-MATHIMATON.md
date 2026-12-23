@@ -151,3 +151,5 @@
 **Πού βρίσκεται στον κώδικα:** η θεωρία της Πίστας 4 στο `components/mixalis/varytiko/pistes/`. `FallStep.tsx` η διάταξη, `FallVis.tsx` το σχήμα με στάσεις, `fallStops.ts` οι υπολογισμοί, `fallExamples.ts` τα παραδείγματα.
 
 **Εξηγήσεις και υποδείξεις:** στο `components/mixalis/varytiko/help/`. `battle*.ts` για τη Μάχη, `pista*.ts` για τις ασκήσεις.
+
+**Διάγνωση:** στο `components/mixalis/varytiko/pistes/Diagnosi.tsx`. Πρώτα η προηγούμενη ύλη που χρειάζεται, μετά λίγες ερωτήσεις από το κεφάλαιο. Υπάρχει πάντα το «Δεν ξέρω». Στο τέλος λέει από ποια πίστα να ξεκινήσει.

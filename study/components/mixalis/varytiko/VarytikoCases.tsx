@@ -3,6 +3,7 @@
 import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
 import type { ECase } from "@/components/mixalis/pedio/kitE";
 import { PracticeList, type Practice } from "./Practice";
+import { OneAtATime } from "./OneAtATime";
 import { EX_HELP } from "./help";
 import { EKFONISEIS } from "./ekfoniseis";
 import { describeSrc, workedSrc } from "./source";
@@ -16,6 +17,15 @@ function sourceOf(c: ECase): string | undefined {
   if (!src) return undefined;
   const { from, num } = describeSrc(src);
   return `${from}, ${num}`;
+}
+
+function CaseRow({ c, practice, accent }: { c: ECase; practice: Practice[]; accent: string }) {
+  return (
+    <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
+      <AnimCard data={c} statement={EKFONISEIS[c.n]} source={sourceOf(c)} accent={accent} study={STUDY} hint={EX_HELP[`k${c.n}`]?.hint} />
+      <PracticeList items={practice} accent={accent} worked={{ badge: c.badge, src: workedSrc(c.given), href: `#k${c.n}` }} />
+    </div>
+  );
 }
 
 function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }[]; accent: string }) {
@@ -35,10 +45,7 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
         ))}
       </nav>
       {cases.map(({ c, practice }) => (
-        <div key={c.n} className="grid items-start gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <AnimCard data={c} statement={EKFONISEIS[c.n]} source={sourceOf(c)} accent={accent} study={STUDY} hint={EX_HELP[`k${c.n}`]?.hint} />
-          <PracticeList items={practice} accent={accent} worked={{ badge: c.badge, src: workedSrc(c.given), href: `#k${c.n}` }} />
-        </div>
+        <CaseRow key={c.n} c={c} practice={practice} accent={accent} />
       ))}
     </div>
   );
@@ -47,7 +54,9 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
 /** Μόνο όσες περιπτώσεις ζητηθούν (με το n τους), για τις πίστες. */
 export function SomeCases({ ns, kind }: { ns: number[]; kind: "theory" | "problem" }) {
   const all = kind === "theory" ? THEORY_CASES : PROBLEM_CASES;
-  return <CaseList cases={all.filter(({ c }) => ns.includes(c.n))} accent={kind === "theory" ? "#6a4c93" : "#1f6fd1"} />;
+  const accent = kind === "theory" ? "#6a4c93" : "#1f6fd1";
+  const cases = all.filter(({ c }) => ns.includes(c.n));
+  return <OneAtATime key={kind} color={accent} items={cases.map(({ c, practice }) => ({ id: `k${c.n}`, label: `${c.badge} · ${c.kind}`, node: <CaseRow c={c} practice={practice} accent={accent} /> }))} />;
 }
 
 export function TheoryCases() {
