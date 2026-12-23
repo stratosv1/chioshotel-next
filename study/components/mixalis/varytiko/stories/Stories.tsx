@@ -173,12 +173,12 @@ export function SpaceView({ r, K, path, live, air }: { r: number; K: number; pat
         r = R
       </text>
       <text x={atInf ? 176 : 152} y={atInf ? top + 22 : top - 10} fontSize="16" fill="#857261" fontWeight="700">
-        ∞{atInf ? "  (g = 0: δεν το τραβάει)" : ""}
+        ∞{atInf && !live ? "  (g = 0: δεν το τραβάει)" : ""}
       </text>
       <g style={{ transform: `translate(160px, ${y}px)`, transition: live ? "none" : T }}>
         {/* Στην κίνηση τα βέλη καταλήγουν στο ύψος του σώματος, για να μη χάνονται κάτω από το έδαφος. */}
         {live && v > 0.01 && <Arrow x1={-16} y1={-(12 + 45 * v)} x2={-16} y2={0} color="#1f8a70" />}
-        {live && <Arrow x1={-32} y1={-Math.max(10, 44 / (r * r))} x2={-32} y2={0} color="#d9342b" w={2.5} />}
+        {live && !atInf && <Arrow x1={-32} y1={-Math.max(10, 44 / (r * r))} x2={-32} y2={0} color="#d9342b" w={2.5} />}
         {!live && dir !== 0 && v > 0.01 && <Arrow x1={0} y1={0} x2={0} y2={dir * (12 + 70 * v)} color="#1f8a70" />}
         {!live && !atInf && <Arrow x1={-22} y1={-6} x2={-22} y2={-6 + Math.max(10, 44 / (r * r))} color="#d9342b" w={2.5} />}
         <circle r={8} fill="#2c2825" />

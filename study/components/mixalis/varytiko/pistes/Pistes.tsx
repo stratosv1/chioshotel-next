@@ -2,7 +2,7 @@
 
 // Το βαρυτικό πεδίο σε πίστες, με το ίδιο flow όπως η «Ευθεία»: χάρτης πάνω, μία πίστα ανοιχτή,
 // Θεωρία βήμα βήμα (σχήμα δίπλα στην εξήγηση) → Παραδείγματα → Μάχη → Ασκήσεις.
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
 import { QuickCheck } from "@/components/mixalis/pedio/PedioExtras";
 import { BackToStory, STORY_GOTO_EVENT } from "../BackToStory";
@@ -13,7 +13,7 @@ import { MBlock } from "../MathText";
 import { Pagides } from "../Pagides";
 import { BANK } from "../quiz/bank";
 import { QuizBank } from "../quiz/QuizBank";
-import { STORIES, type Scene } from "../stories/data";
+import { STORIES, type Example, type Scene } from "../stories/data";
 import { SceneVis } from "../stories/Stories";
 import { Tests } from "../Tests";
 import { Rich, Thema2Gym } from "../thema2/Thema2Gym";
@@ -100,6 +100,66 @@ function More({ title, children }: { title: ReactNode; children: ReactNode }) {
       <summary className="cursor-pointer text-[17px] font-semibold">{title}</summary>
       <div className="mt-2 text-[16px] leading-7">{children}</div>
     </details>
+  );
+}
+
+function Paras({ t }: { t: string }) {
+  return (
+    <div className="space-y-2">
+      {t.split("\n").map((p) => (
+        <p key={p}>
+          <Rich t={p} />
+        </p>
+      ))}
+    </div>
+  );
+}
+
+function Worked({ e }: { e: Example }) {
+  const head = (t: string) => <p className="mt-4 text-[15px] font-bold text-[#8a5417]">{t}</p>;
+  return (
+    <div>
+      {head("Τι έγινε")}
+      <p>
+        <Rich t={e.given} />
+      </p>
+      {head("Τι ψάχνω")}
+      <p className="font-semibold">
+        <Rich t={e.find} />
+      </p>
+      {head("Τι σημαίνει κάθε γράμμα")}
+      <dl className="mt-1 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+        {e.symbols.map(([k, v]) => (
+          <Fragment key={k}>
+            <dt className="font-bold">
+              <Rich t={k} />
+            </dt>
+            <dd>
+              <Rich t={v} />
+            </dd>
+          </Fragment>
+        ))}
+      </dl>
+      {head("Πώς το λύνω")}
+      <ol className="mt-1 space-y-3">
+        {e.steps.map((st, k) => (
+          <li key={st.why}>
+            <p>
+              <b>{k + 1}.</b> <Rich t={st.why} />
+            </p>
+            {st.f.map((f) => (
+              <p key={f} className="mt-1 rounded-lg bg-[#fbf8f3] px-3 py-1.5 font-semibold">
+                <Rich t={f} />
+              </p>
+            ))}
+          </li>
+        ))}
+      </ol>
+      {head("Τι βρήκα")}
+      <p>
+        <Rich t={e.answer} />
+      </p>
+    </div>
   );
 }
 
@@ -201,6 +261,20 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
           )}
           <div className="mt-5">
             {label("Τι γράφω στην άσκηση")}
+            {s.writeSteps ? (
+              <ol className="mt-2 space-y-4 rounded-2xl bg-[#eef3fc] px-4 py-4">
+                {s.writeSteps.map((w, k) => (
+                  <li key={w.f}>
+                    <p className="text-[16px] leading-7">
+                      <b>{k + 1}.</b> <Rich t={w.say} />
+                    </p>
+                    <p className="mt-1 text-center text-[17px] font-semibold">
+                      <MBlock t={w.f} />
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            ) : (
             <div className="mt-2 rounded-2xl bg-[#eef3fc] px-4 py-3 text-center text-[17px] font-semibold">
               {s.write.split(" · ").map((w, k) => (
                 <span key={k} className="block py-1">
@@ -208,24 +282,21 @@ function Learn({ p, beat, setBeat, onDone }: { p: Pista; beat: number; setBeat: 
                 </span>
               ))}
             </div>
+            )}
           </div>
           {s.law && (
             <div key={s.when} className="mt-5 space-y-2">
-              {s.example && (
-                <More title="🔢 Παράδειγμα με αριθμούς">
-                  {s.example.map((t) => (
-                    <p key={t} className="py-1">
-                      <Rich t={t} />
-                    </p>
-                  ))}
+              {s.examples?.map((e) => (
+                <More key={e.given} title={<>🔢 {e.title ?? "Παράδειγμα με αριθμούς"}</>}>
+                  <Worked e={e} />
                 </More>
-              )}
+              ))}
               <More title={<Rich t={s.whyQ} />}>
-                <Rich t={s.whyA} />
+                <Paras t={s.whyA} />
               </More>
               {s.trap && (
                 <More title="⚠️ Παγίδα">
-                  <Rich t={s.trap} />
+                  <Paras t={s.trap} />
                 </More>
               )}
             </div>

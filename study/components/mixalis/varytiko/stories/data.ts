@@ -19,8 +19,15 @@ export type Vis =
 /** up = μεγαλώνει, down = μικραίνει, same = μένει ίδιο, zero = γίνεται μηδέν. */
 export type Change = { q: string; d: "up" | "down" | "same" | "zero"; t: string };
 
-/** Κίνηση πτώσης για τα βήματα των πιστών. far: από μεγάλο ύψος (r σε R), near: από μικρό ύψος h σε m. */
-export type Fall = { k: "far"; from: Snap; to: Snap; air?: number; say: string } | { k: "near"; h: number };
+/** Μία στάση της πτώσης. r: απόσταση σε R (ή ύψος σε m κοντά στο έδαφος). ask: πρώτα δοκιμάζει ο μαθητής. */
+export type FallStop = { r: number; name: string; rows: { q: string; lines: string[] }[]; ask?: string; ms?: number };
+/** Πτώση με στάσεις. K0: αρχική κινητική σε εκατ. J για 1 kg. air: ως πού φτάνει ο αέρας και η K στο έδαφος. */
+export type Fall = { k: "far"; K0: number; air?: { r: number; K: number }; stops: FallStop[] } | { k: "near"; stops: FallStop[] };
+
+/** Λυμένο παράδειγμα: εκφώνηση, τι ψάχνω, τι σημαίνει κάθε γράμμα, γιατί κάνω κάθε πράξη, απάντηση με λόγια. */
+export type Example = { title?: string; given: string; find: string; symbols: [string, string][]; steps: { why: string; f: string[] }[]; answer: string };
+/** Μία γραμμή του «τι γράφω»: πρώτα με λόγια, μετά ο τύπος. */
+export type WriteStep = { say: string; f: string };
 
 export type Scene = {
   when: string;
@@ -33,8 +40,8 @@ export type Scene = {
   whyA: string;
   /** Ο νόμος του βήματος, πότε ισχύει και ποιες ενέργειες συγκρίνονται. */
   law?: { name: string; when: string; compare: string[] };
-  /** Παράδειγμα με αριθμούς και μονάδες, μία γραμμή ανά βήμα. */
-  example?: string[];
+  examples?: Example[];
+  writeSteps?: WriteStep[];
   fall?: Fall;
   write: string;
   trap?: string;
