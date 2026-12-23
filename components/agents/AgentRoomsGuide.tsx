@@ -2,13 +2,14 @@
 
 import Image from "next/image";
 import type React from "react";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUp,
   Bath,
   BedDouble,
   Building2,
   Check,
+  ChevronDown,
   ChevronRight,
   CircleCheck,
   Copy,
@@ -229,9 +230,31 @@ function kitchenText(room: AgentRoom, copy: AgentRoomGuideCopy, extras: AgentRoo
   return extras.overview.none;
 }
 
+function GuestStepper({
+  room,
+  guests,
+  label,
+  onChange,
+}: {
+  room: AgentRoom;
+  guests: number;
+  label: string;
+  onChange: (value: number) => void;
+}) {
+  const value = guests || 1;
+  return (
+    <div className="flex h-11 shrink-0 items-center rounded-xl border border-[#cfc4b7] bg-white" role="group" aria-label={`${label} (${room.roomNumber})`}>
+      <button type="button" onClick={() => onChange(value - 1)} className="h-full w-9 text-lg font-bold text-[#5d5144] disabled:opacity-30" disabled={value <= 1} aria-label="−">−</button>
+      <span className="min-w-[2.25rem] whitespace-nowrap text-center text-sm font-bold text-[#40362e]">
+        {value}<span className="text-[11px] font-medium text-[#8a7e72]">/{room.maxGuests}</span>
+      </span>
+      <button type="button" onClick={() => onChange(value + 1)} className="h-full w-9 text-lg font-bold text-[#5d5144] disabled:opacity-30" disabled={value >= room.maxGuests} aria-label="+">+</button>
+    </div>
+  );
+}
+
 export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras, stats, faq }: Props) {
-  const carouselRef = useRef<HTMLDivElement>(null);
-  const [activeRoom, setActiveRoom] = useState<number>(rooms[0]?.roomNumber ?? 1);
+  const [openRoom, setOpenRoom] = useState<number | null>(null);
   const [selectedRooms, setSelectedRooms] = useState<number[]>([]);
   const [guestCounts, setGuestCounts] = useState<Record<number, string>>({});
   const [activePhotos, setActivePhotos] = useState<Record<number, number>>({});
@@ -283,7 +306,7 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
         });
         return current.filter((number) => number !== room.roomNumber);
       }
-      setGuestCounts((counts) => ({ ...counts, [room.roomNumber]: "1" }));
+      setGuestCounts((counts) => ({ ...counts, [room.roomNumber]: String(room.standardCapacity) }));
       return [...current, room.roomNumber].sort((a, b) => a - b);
     });
   }
@@ -299,41 +322,24 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
     setGuestCounts((current) => ({ ...current, [room.roomNumber]: String(clamped) }));
   }
 
-  function isCarousel() {
-    const carousel = carouselRef.current;
-    return Boolean(carousel && carousel.scrollWidth > carousel.clientWidth + 4);
-  }
-
-  function showRoom(roomNumber: number) {
-    const carousel = carouselRef.current;
-    const target = document.getElementById(`room-${roomNumber}`);
-    if (!carousel || !target) return;
-    carousel.scrollTo({ left: target.offsetLeft - carousel.offsetLeft - 16, behavior: "smooth" });
-    setActiveRoom(roomNumber);
-  }
-
-  function onCarouselScroll() {
-    const carousel = carouselRef.current;
-    if (!carousel || !isCarousel()) return;
-    const cards = Array.from(carousel.querySelectorAll<HTMLElement>("[data-room]"));
-    const center = carousel.scrollLeft + carousel.clientWidth / 2;
-    let best = cards[0];
-    for (const card of cards) {
-      if (Math.abs(card.offsetLeft - carousel.offsetLeft + card.offsetWidth / 2 - center) < Math.abs(best.offsetLeft - carousel.offsetLeft + best.offsetWidth / 2 - center)) best = card;
-    }
-    if (best) setActiveRoom(Number(best.dataset.room));
-  }
+  // Links to #room-N (photo strip, shared links) open that room in the mobile list.
+  useEffect(() => {
+    const openFromHash = () => {
+      const match = window.location.hash.match(/^#room-(\d+)$/);
+      if (match) setOpenRoom(Number(match[1]));
+    };
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, []);
 
   function goToRoom(event: React.MouseEvent<HTMLAnchorElement>, roomNumber: number) {
     const target = document.getElementById(`room-${roomNumber}`);
     if (!target) return;
     event.preventDefault();
-    if (isCarousel()) showRoom(roomNumber);
-    const anchor = isCarousel() && carouselRef.current ? carouselRef.current : target;
-    window.scrollTo({ top: anchor.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
+    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - 140, behavior: "smooth" });
     window.history.replaceState(null, "", `#room-${roomNumber}`);
   }
-
 
   async function copyAllocation() {
     if (!allocationText) return;
@@ -359,7 +365,7 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
   return (
     <main className={`min-h-screen bg-[#f7f4ef] text-[#332d27] ${selected.length ? "pb-36 lg:pb-24" : ""}`}>
       <section className="border-b border-[#ded5c9] bg-[#eee7de]">
-        <div className="mx-auto max-w-[1500px] px-4 py-8 sm:px-6 md:py-11 lg:px-8">
+        <div className="mx-auto max-w-[1500px] px-4 py-6 sm:px-6 md:py-9 lg:px-8">
           <div className="grid gap-7 lg:grid-cols-[minmax(0,1.35fr)_minmax(320px,.65fr)] lg:items-end">
             <div className="max-w-3xl">
               <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#796b5b]">{copy.hero.kicker}</p>
@@ -376,65 +382,14 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
             </div>
           </div>
 
-          <div className="mt-8 grid gap-6 border-t border-[#d8cec1] pt-6 lg:grid-cols-[1.2fr_.8fr] lg:gap-10">
-            <div>
-              <div className="flex items-center gap-2 text-sm font-bold text-[#40372f]">
-                <CircleCheck className="h-4 w-4 text-[#756553]" />
-                {copy.labels.includedEveryRoom}
-              </div>
-              <p className="mt-1 text-xs text-[#756b61]">{copy.labels.includedEveryRoomText}</p>
-              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
-                {commonAmenities.map((amenity) => (
-                  <span key={amenity.key} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5d5348]">
-                    <FeatureIcon type={amenity.key} className="h-3.5 w-3.5 text-[#847563]" />
-                    {copy.amenities[amenity.key] || amenity.label}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="text-sm font-bold text-[#40372f]">{copy.how.title}</p>
-              <ol className="mt-3 grid gap-2.5">
-                {copy.how.steps.map((step, index) => (
-                  <li key={step} className="flex items-start gap-2.5 text-xs leading-5 text-[#665d53]">
-                    <span className="font-bold text-[#6e5f50]">0{index + 1}</span>
-                    <span>{step}</span>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
         </div>
-      </section>
-
-      <ChiosCollectionImageGallery
-        kind="rooms"
-        language={language}
-        priorityFirst
-        items={heroRooms.map((room) => ({
-          image: room.gallery[0],
-          imageAlt: photoAlt(room, copy, extras, 0),
-          title: `${roomName(room, copy)} · ${roomCategory(room, copy)}`,
-          href: `#room-${room.roomNumber}`,
-        }))}
-      />
-
-      <section className="mx-auto max-w-[1180px] px-4 pt-6 md:px-6" aria-label={extras.overview.title}>
-        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
-          {statTiles.map((tile) => (
-            <div key={tile.label} className="flex flex-col rounded-2xl border border-[#e2d9ce] bg-white px-4 py-3 shadow-[0_6px_18px_rgba(77,64,49,0.05)]">
-              <dt className="order-2 text-[11px] font-semibold leading-4 text-[#7a6c5d]">{tile.label}</dt>
-              <dd className="text-xl font-bold text-[#3d342c] md:text-2xl">{tile.value}</dd>
-            </div>
-          ))}
-        </dl>
       </section>
 
       <section className="mx-auto hidden max-w-[1500px] px-4 pt-8 md:block md:px-6 lg:px-8" aria-labelledby="agent-overview-title">
         <h2 id="agent-overview-title" className="text-lg font-bold text-[#3d352e] md:text-xl">{extras.overview.title}</h2>
         <p className="mt-1 text-xs leading-5 text-[#7a7066] md:text-sm">{extras.overview.intro}</p>
         <div className="mt-4 overflow-x-auto rounded-2xl border border-[#ded5c9] bg-white shadow-[0_8px_26px_rgba(77,64,49,0.06)]">
-          <table className="w-full min-w-[860px] border-collapse text-left text-xs text-[#4f453b]">
+          <table className="w-full min-w-[1040px] border-collapse text-left text-xs text-[#4f453b]">
             <thead className="bg-[#f2ece4] text-[11px] uppercase tracking-[0.08em] text-[#6f6152]">
               <tr>
                 <th scope="col" className="px-4 py-3 font-bold">{extras.overview.unit}</th>
@@ -445,12 +400,13 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
                 <th scope="col" className="px-3 py-3 font-bold">{extras.overview.floor}</th>
                 <th scope="col" className="px-3 py-3 font-bold">{extras.overview.kitchen}</th>
                 <th scope="col" className="px-3 py-3 font-bold">{extras.overview.outdoor}</th>
+                <th scope="col" className="px-3 py-3 font-bold">{copy.labels.guestsStaying}</th>
                 <th scope="col" className="px-4 py-3"><span className="sr-only">{extras.overview.view}</span></th>
               </tr>
             </thead>
             <tbody>
               {rooms.map((room) => (
-                <tr key={room.roomNumber} className="border-t border-[#eee7df] align-middle">
+                <tr key={room.roomNumber} className={`border-t border-[#eee7df] align-middle ${selectedRooms.includes(room.roomNumber) ? "bg-[#f7f1e8]" : ""}`}>
                   <th scope="row" className="px-4 py-2.5">
                     <a href={`#room-${room.roomNumber}`} onClick={(event) => goToRoom(event, room.roomNumber)} className="flex items-center gap-3 font-bold text-[#3d342c] hover:text-[#6e5f50]">
                       <span className="relative h-10 w-14 shrink-0 overflow-hidden rounded-lg bg-stone-100">
@@ -468,6 +424,23 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
                   <td className="px-3 py-2.5">{floorText(room, copy)} · {accessText(room, copy)}</td>
                   <td className="px-3 py-2.5">{kitchenText(room, copy, extras)}</td>
                   <td className="px-3 py-2.5">{outdoorText(room, copy, extras)}</td>
+                  <td className="px-3 py-2">
+                    <div className="flex items-center gap-1.5">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => toggleRoom(room)}
+                        aria-pressed={selectedRooms.includes(room.roomNumber)}
+                        aria-label={`${copy.labels.selectRoom}: ${roomName(room, copy)}`}
+                        className={`h-11 shrink-0 rounded-xl text-xs font-bold ${selectedRooms.includes(room.roomNumber) ? "w-11 border-[#6e5f50] bg-[#6e5f50] p-0 text-white hover:bg-[#5d5043] hover:text-white" : "border-[#cfc3b5] bg-white px-3 text-[#554a3f]"}`}
+                      >
+                        {selectedRooms.includes(room.roomNumber) ? <Check className="h-4 w-4" /> : copy.labels.selectRoom}
+                      </Button>
+                      {selectedRooms.includes(room.roomNumber) ? (
+                        <GuestStepper room={room} guests={Number(guestCounts[room.roomNumber] || 0)} label={copy.labels.guestsStaying} onChange={(value) => updateGuests(room, String(value))} />
+                      ) : null}
+                    </div>
+                  </td>
                   <td className="px-4 py-2.5 text-right">
                     <a href={`#room-${room.roomNumber}`} onClick={(event) => goToRoom(event, room.roomNumber)} className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#d4c8ba] px-3 py-1.5 text-[11px] font-bold text-[#5d5144] hover:border-[#8d7965]">
                       {extras.overview.view}
@@ -484,27 +457,11 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
       <section className="mx-auto max-w-[1500px] px-4 py-8 md:px-6 md:py-10 lg:px-8" aria-labelledby="agent-rooms-title">
         <h2 id="agent-rooms-title" className="text-lg font-bold text-[#3d352e] md:text-xl">{copy.labels.roomsTitle}</h2>
 
-        <p className="mt-0.5 text-xs text-[#7a7066] sm:hidden">{copy.labels.swipe}</p>
-        <div className="mt-3 flex gap-1.5 overflow-x-auto pb-1 [scrollbar-width:none] sm:hidden [&::-webkit-scrollbar]:hidden">
-          {rooms.map((room) => (
-            <button
-              type="button"
-              key={room.roomNumber}
-              onClick={() => showRoom(room.roomNumber)}
-              className={`min-h-10 shrink-0 rounded-full border px-3 py-1.5 text-xs font-bold ${activeRoom === room.roomNumber ? "border-[#6e5f50] bg-[#6e5f50] text-white" : selectedRooms.includes(room.roomNumber) ? "border-[#8b765f] bg-[#f2ece4] text-[#4f4336]" : "border-[#d4c8ba] bg-white text-[#5d5144]"}`}
-            >
-              {roomName(room, copy)}
-            </button>
-          ))}
-        </div>
-        <div
-          ref={carouselRef}
-          onScroll={onCarouselScroll}
-          className="-mx-4 mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:mt-4 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 xl:grid-cols-3 [&::-webkit-scrollbar]:hidden"
-        >
+        <div className="mt-3 grid gap-2.5 md:mt-4 md:grid-cols-2 md:gap-4 xl:grid-cols-3">
           {rooms.map((room) => {
             const isSelected = selectedRooms.includes(room.roomNumber);
             const assigned = Number(guestCounts[room.roomNumber] || 0);
+            const isOpen = openRoom === room.roomNumber;
             const needsExtraBed = room.extraBedAvailable && assigned > room.standardCapacity;
             const capacityText = room.standardCapacity < room.maxGuests
               ? format(copy.labels.standardMax, { standard: room.standardCapacity, max: room.maxGuests })
@@ -528,8 +485,45 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
                 key={room.roomNumber}
                 id={`room-${room.roomNumber}`}
                 data-room={room.roomNumber}
-                className={`flex w-[86vw] max-w-[380px] shrink-0 snap-center self-start sm:self-auto scroll-mt-24 flex-col overflow-hidden rounded-[22px] sm:w-auto sm:max-w-none border bg-white p-0 transition ${isSelected ? "border-[#8b765f] shadow-[0_12px_36px_rgba(89,72,54,0.14)] ring-1 ring-[#8b765f]/25" : "border-[#ded5c9] shadow-[0_8px_26px_rgba(77,64,49,0.06)]"}`}
+                className={`flex min-w-0 scroll-mt-24 flex-col gap-0 overflow-hidden rounded-[18px] md:rounded-[22px] border bg-white p-0 transition ${isSelected ? "border-[#8b765f] shadow-[0_12px_36px_rgba(89,72,54,0.14)] ring-1 ring-[#8b765f]/25" : "border-[#ded5c9] shadow-[0_8px_26px_rgba(77,64,49,0.06)]"}`}
               >
+                <div className="p-3 md:hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenRoom(isOpen ? null : room.roomNumber)}
+                    aria-expanded={isOpen}
+                    aria-controls={`room-${room.roomNumber}-details`}
+                    className="flex w-full items-start gap-3 text-left"
+                  >
+                    <span className="relative h-[72px] w-20 shrink-0 overflow-hidden rounded-xl bg-stone-100">
+                      {room.gallery[0] ? <Image src={room.gallery[0]} alt="" fill sizes="80px" className="object-cover" /> : null}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-2 text-sm font-bold text-[#342d27]">
+                        {roomName(room, copy)}
+                        <ChevronDown className={`h-4 w-4 shrink-0 text-[#857463] transition-transform ${isOpen ? "rotate-180" : ""}`} aria-hidden="true" />
+                      </span>
+                      <span className="mt-0.5 block text-xs font-semibold leading-4 text-[#3f3730]">{bedsText(room, copy)}</span>
+                      <span className="mt-0.5 block text-[11px] leading-4 text-[#756858]">{floorText(room, copy)} · {accessText(room, copy)}</span>
+                    </span>
+                  </button>
+                  <div className="mt-2.5 flex items-center gap-2">
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => toggleRoom(room)}
+                      aria-pressed={isSelected}
+                      className={`h-11 min-w-0 flex-1 rounded-xl px-3 text-sm font-bold ${isSelected ? "border-[#6e5f50] bg-[#6e5f50] text-white hover:bg-[#5d5043] hover:text-white" : "border-[#cfc3b5] bg-transparent text-[#554a3f]"}`}
+                    >
+                      {isSelected ? <Check className="h-4 w-4 shrink-0" /> : <CircleCheck className="h-4 w-4 shrink-0" />}
+                      <span className="truncate">{isSelected ? copy.labels.roomSelected : `${copy.labels.selectRoom} · ${capacityText}`}</span>
+                    </Button>
+                    {isSelected ? <GuestStepper room={room} guests={assigned} label={copy.labels.guestsStaying} onChange={(value) => updateGuests(room, String(value))} /> : null}
+                  </div>
+                  {needsExtraBed ? <p className="mt-2 border-l-2 border-[#cdb58f] pl-3 text-[11px] font-semibold leading-4 text-[#69563d]">{copy.labels.extraBedRequired}</p> : null}
+                </div>
+
+                <div id={`room-${room.roomNumber}-details`} className={`${isOpen ? "flex" : "hidden"} flex-1 flex-col border-t border-[#eee7df] md:flex md:border-t-0`}>
                 <PhotoGallery
                   room={room}
                   copy={copy}
@@ -562,7 +556,7 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
                     ))}
                   </ul>
 
-                  <div className="mt-auto flex items-center gap-2 border-t border-[#eee7df] pt-4">
+                  <div className="mt-auto hidden items-center gap-2 border-t border-[#eee7df] pt-4 md:flex">
                     <Button
                       type="button"
                       variant={isSelected ? "default" : "outline"}
@@ -573,22 +567,68 @@ export function AgentRoomsGuide({ language, copy, rooms, commonAmenities, extras
                       {isSelected ? <Check className="h-4 w-4 shrink-0" /> : <CircleCheck className="h-4 w-4 shrink-0" />}
                       <span className="truncate">{isSelected ? copy.labels.roomSelected : copy.labels.selectRoom}</span>
                     </Button>
-                    {isSelected ? (
-                      <div className="flex h-11 shrink-0 items-center rounded-xl border border-[#cfc4b7] bg-white" role="group" aria-label={copy.labels.guestsStaying}>
-                        <button type="button" onClick={() => updateGuests(room, String(Math.max(1, (assigned || 1) - 1)))} className="h-full w-8 text-lg font-bold text-[#5d5144] disabled:opacity-30" disabled={assigned <= 1} aria-label="−">−</button>
-                        <span className="min-w-[2.25rem] whitespace-nowrap text-center text-sm font-bold text-[#40362e]">
-                          {assigned || 1}<span className="text-[11px] font-medium text-[#8a7e72]">/{room.maxGuests}</span>
-                        </span>
-                        <button type="button" onClick={() => updateGuests(room, String(Math.min(room.maxGuests, (assigned || 1) + 1)))} className="h-full w-8 text-lg font-bold text-[#5d5144] disabled:opacity-30" disabled={assigned >= room.maxGuests} aria-label="+">+</button>
-                      </div>
-                    ) : null}
+                    {isSelected ? <GuestStepper room={room} guests={assigned} label={copy.labels.guestsStaying} onChange={(value) => updateGuests(room, String(value))} /> : null}
                   </div>
-                  {needsExtraBed ? <p className="mt-2 border-l-2 border-[#cdb58f] pl-3 text-[11px] font-semibold leading-4 text-[#69563d]">{copy.labels.extraBedRequired}</p> : null}
+                  {needsExtraBed ? <p className="mt-2 hidden border-l-2 border-[#cdb58f] pl-3 text-[11px] font-semibold leading-4 text-[#69563d] md:block">{copy.labels.extraBedRequired}</p> : null}
+                </div>
                 </div>
               </Card>
             );
           })}
         </div>
+      </section>
+
+      <section className="mx-auto max-w-[1180px] px-4 pb-8 md:px-6">
+          <div className="grid gap-6 rounded-2xl border border-[#ded5c9] bg-white p-5 lg:grid-cols-[1.2fr_.8fr] lg:gap-10">
+            <div>
+              <div className="flex items-center gap-2 text-sm font-bold text-[#40372f]">
+                <CircleCheck className="h-4 w-4 text-[#756553]" />
+                {copy.labels.includedEveryRoom}
+              </div>
+              <p className="mt-1 text-xs text-[#756b61]">{copy.labels.includedEveryRoomText}</p>
+              <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                {commonAmenities.map((amenity) => (
+                  <span key={amenity.key} className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5d5348]">
+                    <FeatureIcon type={amenity.key} className="h-3.5 w-3.5 text-[#847563]" />
+                    {copy.amenities[amenity.key] || amenity.label}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-bold text-[#40372f]">{copy.how.title}</p>
+              <ol className="mt-3 grid gap-2.5">
+                {copy.how.steps.map((step, index) => (
+                  <li key={step} className="flex items-start gap-2.5 text-xs leading-5 text-[#665d53]">
+                    <span className="font-bold text-[#6e5f50]">0{index + 1}</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+      </section>
+
+      <ChiosCollectionImageGallery
+        kind="rooms"
+        language={language}
+        items={heroRooms.map((room) => ({
+          image: room.gallery[0],
+          imageAlt: photoAlt(room, copy, extras, 0),
+          title: `${roomName(room, copy)} · ${roomCategory(room, copy)}`,
+          href: `#room-${room.roomNumber}`,
+        }))}
+      />
+
+      <section className="mx-auto max-w-[1180px] px-4 pt-6 pb-8 md:px-6" aria-label={extras.overview.title}>
+        <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5">
+          {statTiles.map((tile) => (
+            <div key={tile.label} className="flex flex-col rounded-2xl border border-[#e2d9ce] bg-white px-4 py-3 shadow-[0_6px_18px_rgba(77,64,49,0.05)]">
+              <dt className="order-2 text-[11px] font-semibold leading-4 text-[#7a6c5d]">{tile.label}</dt>
+              <dd className="text-xl font-bold text-[#3d342c] md:text-2xl">{tile.value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
       <section className="mx-auto max-w-[1180px] px-4 pb-10 md:px-6" aria-labelledby="agent-contact-title">
