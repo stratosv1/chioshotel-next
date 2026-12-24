@@ -131,13 +131,14 @@ export const roomTours: Record<string, RoomTour> = {
     first: "room",
     scenes: {
       room: {
-        src: "/images/panoramas/room-6-economy-double-chios-360.webp",
-        srcSmall: "/images/panoramas/room-6-economy-double-chios-360-4096.webp",
+        src: "/images/panoramas/room-6-economy-double-bed-chios-360.webp",
+        srcSmall: "/images/panoramas/room-6-economy-double-bed-chios-360-4096.webp",
         fov: 88,
-        start: { yaw: 34, pitch: -5 },
+        start: { yaw: 31, pitch: -7 },
+        startTall: { yaw: 20, pitch: -8 },
         back: { yaw: -100, pitch: -4 },
         marks: [
-          { yaw: 19, pitch: -25, title: { en: "Double bed", el: "Διπλό κρεβάτι", fr: "Lit double", de: "Doppelbett", it: "Letto matrimoniale", es: "Cama doble", tr: "Çift kişilik yatak", pl: "Łóżko dwuosobowe" } },
+          { yaw: 19, pitch: -25, title: { en: "Double bed", el: "Διπλό κρεβάτι", fr: "Lit double", de: "Doppelbett", it: "Letto matrimoniale", es: "Cama doble", tr: "Çift kişilik yatak", pl: "Łóżko dwuosobowe" }, text: { en: "1.6 × 2 m", el: "1,6 × 2 μ.", fr: "1,6 × 2 m", de: "1,6 × 2 m", it: "1,6 × 2 m", es: "1,6 × 2 m", tr: "1,6 × 2 m", pl: "1,6 × 2 m" } },
           { yaw: 50, pitch: 17.5, title: names.airConditioning },
           { yaw: 128, pitch: -22, title: names.desk },
           { yaw: 177, pitch: -8.5, title: names.kettle },
