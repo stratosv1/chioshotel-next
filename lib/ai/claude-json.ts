@@ -75,6 +75,17 @@ export async function askClaudeForJson(input: {
     throw error;
   }
 
+  // Token counts only, never the message: shows the real cost per request.
+  console.info(JSON.stringify({
+    level: "info",
+    msg: "claude_usage",
+    model: response.model,
+    input: response.usage.input_tokens,
+    cacheWrite: response.usage.cache_creation_input_tokens,
+    cacheRead: response.usage.cache_read_input_tokens,
+    output: response.usage.output_tokens,
+  }));
+
   if (response.stop_reason !== "end_turn") {
     // A refusal would be refused again; the other stops can succeed on a retry.
     throw new ClaudeJsonError(`Claude returned no usable answer (${response.stop_reason})`, response.stop_reason === "refusal" ? 422 : 502);
