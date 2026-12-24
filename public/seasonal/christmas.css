@@ -47,10 +47,14 @@ html.vh-xmas a.vh-book { background: #8f1d1d; background-image: none; color: #ff
 .vh-ai-fx { position: absolute; left: 0; right: 0; bottom: 0; overflow: hidden; pointer-events: none; }
 .vh-ai-fx .vh-flake { background: #d9c7a8; }
 .vh-ai-snow { z-index: 0; }
-.vh-ai-lights { bottom: auto; height: 40px; z-index: 2; }
+/* Behind the messages and room cards; below the dates bar once it appears (57px high). */
+.vh-ai-lights { bottom: auto; height: 40px; z-index: 0; }
+.vh-ai-shell:has([data-room-finder-summary]) .vh-ai-lights { margin-top: 57px; }
 html.vh-xmas .vh-ai-shell > header,
-html.vh-xmas .vh-ai-shell > [data-room-finder-feed] { position: relative; z-index: 1; }
-html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div { padding-top: 60px; }
+html.vh-xmas .vh-ai-shell > [data-room-finder-summary],
+html.vh-xmas .vh-ai-shell > [data-room-finder-body] { position: relative; z-index: 1; }
+html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div,
+html.vh-xmas .vh-ai-shell [data-room-finder-rooms-panel] > div { padding-top: 60px; }
 @media (max-width: 767px) {
   .vh-ai-lights { height: 28px; }
   html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div { padding-top: 40px; }

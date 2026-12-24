@@ -1,5 +1,6 @@
 "use client";
 
+import { CalendarDays } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { RoomFinderLanguage } from "./room-finder-copy";
 
@@ -161,7 +162,7 @@ export function DatePickReply({
         onClick={() => setOpen(current => !current)}
         className="flex min-h-12 items-center gap-2 rounded-2xl border border-[#d8cec1] bg-white px-4 text-[15px] font-bold text-[#4a4339] shadow-[0_4px_14px_rgba(70,55,35,.06)] transition hover:border-[#bda991] hover:bg-[#fffaf4] active:scale-[.97]"
       >
-        <span aria-hidden="true">📅</span>
+        <CalendarDays className="h-[18px] w-[18px] shrink-0 text-[#8a6a4e]" aria-hidden="true" />
         {label}
       </button>
 

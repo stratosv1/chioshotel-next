@@ -277,10 +277,10 @@ export function ChatMessage({ message }:{ message:ChatItem }) {
   </div>;
 }
 
-export function IconReplies({ values, icon, label, onSelect }:{ values:number[]; icon:string; label:(n:number)=>string; onSelect:(n:number)=>void }) {
+export function IconReplies({ values, icon, label, onSelect }:{ values:number[]; icon:ReactNode; label:(n:number)=>string; onSelect:(n:number)=>void }) {
   // Compact chips: all options fit on one row on a 360px phone without
   // sideways scrolling, in every language. The question above already names
   // the unit, so each chip shows icon + number; the full label stays as the
   // accessible name and tooltip.
-  return <div className="msg ml-10 flex gap-2">{values.map((value) => <button key={value} type="button" onClick={() => onSelect(value)} aria-label={label(value)} title={label(value)} className="flex min-h-12 min-w-0 max-w-24 flex-1 items-center justify-center gap-1 rounded-2xl border border-[#d8cec1] bg-white px-1 text-center shadow-[0_4px_14px_rgba(70,55,35,.06)] transition hover:border-[#bda991] hover:bg-[#fffaf4] active:scale-[.97]"><span className="text-base leading-none" aria-hidden>{icon}</span><span className="text-[17px] font-black leading-none [font-variant-numeric:tabular-nums]" aria-hidden>{value}</span></button>)}</div>;
+  return <div className="msg ml-10 flex gap-2">{values.map((value) => <button key={value} type="button" onClick={() => onSelect(value)} aria-label={label(value)} title={label(value)} className="flex min-h-12 min-w-0 max-w-24 flex-1 items-center justify-center gap-1 rounded-2xl border border-[#d8cec1] bg-white px-1 text-center shadow-[0_4px_14px_rgba(70,55,35,.06)] transition hover:border-[#bda991] hover:bg-[#fffaf4] active:scale-[.97]"><span className="text-[#8a6a4e]" aria-hidden>{icon}</span><span className="text-[17px] font-black leading-none [font-variant-numeric:tabular-nums]" aria-hidden>{value}</span></button>)}</div>;
 }
