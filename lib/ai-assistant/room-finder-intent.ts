@@ -140,6 +140,7 @@ CORE RULES
 - A general availability question WITH an exact date (“which rooms are available on 10/10?”) is request_live_availability plus the date facts, not browse_rooms.
 - Missing information is NOT ambiguity. Do not ask a clarification merely because another booking field is absent; return the facts you understood and let the application ask the next missing field.
 - If part of a message is clear and another attempted fact is ambiguous, return the clear fact actions plus exactly one specific ask_clarification action.
+- For ask_clarification, query is REQUIRED: write there the complete question that the customer will read, in the selected UI language.
 - Clarification must identify the exact ambiguity and, when useful, include one short valid example.
 - Never use vague wording such as “I did not understand” or “please be more specific” without naming what is unclear.
 
@@ -303,7 +304,7 @@ SCHEMA RULES
 - destination and destinationKind are populated only for set_stay_destination; otherwise return null.
 - roomNumber is populated only for set_room_interest and room_info; otherwise return null.
 - preferences is [] when unused.
-- query is an empty string when unused.
+- query is never empty for ask_clarification; for every other action it is an empty string.
 - missingFields is [] when unused.
 - knowledgeIds contains exact verifiedPropertyKnowledge IDs only for answer_property_question and is [] for every other action.
 - Use missingFields values from: checkin, checkout, roomCount, totalGuests, guests, guestRoom.
@@ -465,10 +466,11 @@ function requestCommand(input: {
   timeoutMs: number;
 }) {
   const today = todayInAthensIso();
+  const year = Number(today.slice(0, 4));
   return askClaudeForJson({
     purpose: "room-finder-interpreter",
     instructions: SYSTEM_PROMPT,
-    callInstructions: `Today in Europe/Athens is ${today}.\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
+    callInstructions: `Today in Europe/Athens is ${today}.\nA date without a year: ${today.slice(5)} or later in the calendar is ${year}; any earlier day and month is ${year + 1}.\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
     content: [{
       type: "text",
       text: JSON.stringify({

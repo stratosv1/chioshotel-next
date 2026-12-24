@@ -58,8 +58,9 @@ export async function askClaudeForJson(input: {
       ],
       messages: [{ role: "user", content: input.content }],
       output_config: {
-        // Mapping text to a small contract does not need deep reasoning.
-        effort: "low",
+        // At "low" Haiku skipped rules of the long prompt, such as which year
+        // a date without one belongs to.
+        effort: "medium",
         format: { type: "json_schema", schema: jsonSchemaOutputFormat(input.schema as any).schema },
       },
     }, { signal: controller.signal });
