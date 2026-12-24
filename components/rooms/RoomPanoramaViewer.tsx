@@ -1,212 +1,291 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { PanoramaLanguage } from "@/content/room-panoramas";
+import { roomTours, tourLabels, type TourMark, type TourScene } from "@/content/room-tours";
 
 /**
- * Lightweight 360° viewer for equirectangular (2:1) panoramas, e.g. Insta360 exports.
- * Dependency-free WebGL: one full-screen quad, the fragment shader maps each pixel to a
- * viewing direction and samples the panorama. Loaded on demand via next/dynamic, so it
- * adds nothing to the room page until a guest opens it.
+ * Full-screen 360° tour for equirectangular (2:1) panoramas, e.g. Insta360 exports.
+ * Dependency-free WebGL 2: one full-screen triangle, the fragment shader maps each pixel to
+ * a viewing direction and samples the panorama. Loaded on demand via next/dynamic, so it
+ * adds nothing to the page until a guest opens it.
+ *
+ * The guest turns the photo (drag, touch, arrow keys). There is no zoom, on purpose.
  */
 
-export type RoomPanoramaViewerLabels = {
-  title: string;
-  /** Text on the slider handle, e.g. "360° view". */
-  open: string;
-  hint: string;
-  close: string;
-  loading: string;
-  unsupported: string;
-};
-
 type RoomPanoramaViewerProps = {
-  src: string;
-  initialYawDeg?: number;
-  labels: RoomPanoramaViewerLabels;
+  roomId: string;
+  language: PanoramaLanguage;
   onClose: () => void;
 };
 
-const VERTEX_SHADER = `
-attribute vec2 aPos;
-void main() { gl_Position = vec4(aPos, 0.0, 1.0); }
+type View = { yaw: number; pitch: number };
+
+const VERTEX_SHADER = `#version 300 es
+in vec2 aPos;
+out vec2 vPos;
+void main() { vPos = aPos; gl_Position = vec4(aPos, 0.0, 1.0); }
 `;
 
-const FRAGMENT_SHADER = `
-#ifdef GL_FRAGMENT_PRECISION_HIGH
+const FRAGMENT_SHADER = `#version 300 es
 precision highp float;
-#else
-precision mediump float;
-#endif
-uniform sampler2D uTex;
-uniform vec2 uRes;
+in vec2 vPos;
+out vec4 outColor;
+uniform sampler2D uPhoto;
+uniform sampler2D uText;
+uniform vec2 uScale;
 uniform float uYaw;
 uniform float uPitch;
-uniform float uTanHalfFov;
-const float PI = 3.14159265358979;
+uniform float uWallYaw;
+uniform vec4 uWall; // x, y, width, height on the wall plane; width 0 = no text
+const float PI = 3.14159265359;
 void main() {
-  vec2 p = (gl_FragCoord.xy / uRes) * 2.0 - 1.0;
-  vec3 d = normalize(vec3(p.x * uTanHalfFov * (uRes.x / uRes.y), p.y * uTanHalfFov, -1.0));
-  float cp = cos(uPitch); float sp = sin(uPitch);
-  d = vec3(d.x, d.y * cp - d.z * sp, d.y * sp + d.z * cp);
-  float cy = cos(uYaw); float sy = sin(uYaw);
-  d = vec3(d.x * cy - d.z * sy, d.y, d.x * sy + d.z * cy);
-  float lon = atan(d.x, -d.z);
-  float lat = asin(clamp(d.y, -1.0, 1.0));
-  vec2 uv = vec2(fract(lon / (2.0 * PI) + 0.5), 0.5 - lat / PI);
-  gl_FragColor = texture2D(uTex, uv);
+  vec3 d = normalize(vec3(vPos * uScale, 1.0));
+  float c = cos(uPitch); float s = sin(uPitch);
+  d = vec3(d.x, d.y * c + d.z * s, d.z * c - d.y * s);
+  vec2 uv = vec2(fract((atan(d.x, d.z) + uYaw) / (2.0 * PI) + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / PI);
+  outColor = vec4(textureLod(uPhoto, uv, 0.0).rgb, 1.0);
+
+  float turn = uYaw - uWallYaw;
+  float depth = d.z * cos(turn) - d.x * sin(turn);
+  float side = d.x * cos(turn) + d.z * sin(turn);
+  vec2 onWall = (vec2(side, d.y) / max(depth, 0.001) - uWall.xy) / vec2(max(uWall.z, 0.001), -max(uWall.w, 0.001));
+  float ink = texture(uText, onWall).a;
+  if (uWall.z > 0.0 && depth > 0.05 && all(greaterThan(onWall, vec2(0.0))) && all(lessThan(onWall, vec2(1.0)))) {
+    outColor.rgb *= mix(vec3(1.0), vec3(0.36, 0.35, 0.25), ink * 0.93);
+  }
 }
 `;
 
-const MIN_FOV = (35 * Math.PI) / 180;
-const MAX_FOV = (100 * Math.PI) / 180;
-const MAX_PITCH = (85 * Math.PI) / 180;
-const AUTO_ROTATE_SPEED = 0.06; // radians per second
-const TWO_PI = Math.PI * 2;
-const SLIDER_KEY_STEP = (10 * Math.PI) / 180;
+const RAD = Math.PI / 180;
+const MAX_PITCH = 85;
+const KEY_STEP = 6;
+const AUTO_ROTATE_SPEED = 3.5; // degrees per second, until the guest takes over
+const HINT_DURATION = 7000;
 
-type ViewerControls = {
-  /** Set the horizontal direction from a 0–1 slider position (0 = starting view, 1 = full turn). */
-  setTurn: (fraction: number) => void;
-  /** Rotate by a number of radians (keyboard on the slider). */
-  turnBy: (radians: number) => void;
-};
+// GFS Didot has no Turkish or Polish letters, so those two languages use a similar face.
+const wallFonts = {
+  didot: [
+    ["/fonts/gfs-didot-greek.woff2", "U+0370-03FF,U+1F00-1FFF"],
+    ["/fonts/gfs-didot-latin.woff2", "U+0000-00FF,U+2000-206F"],
+  ],
+  oldStandard: [
+    ["/fonts/old-standard-latin.woff2", "U+0000-00FF,U+0131,U+2000-206F"],
+    ["/fonts/old-standard-latin-ext.woff2", "U+0100-0130,U+0132-024F"],
+  ],
+} as const;
 
-function compileShader(gl: WebGLRenderingContext, type: number, source: string) {
-  const shader = gl.createShader(type);
-  if (!shader) return null;
-  gl.shaderSource(shader, source);
-  gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    gl.deleteShader(shader);
-    return null;
+async function loadWallFont(language: PanoramaLanguage, sample: string) {
+  const name = language === "tr" || language === "pl" ? "oldStandard" : "didot";
+  const family = `room-tour-${name}`;
+  if (![...document.fonts].some((face) => face.family.replace(/["']/g, "") === family)) {
+    for (const [url, unicodeRange] of wallFonts[name]) {
+      document.fonts.add(new FontFace(family, `url(${url}) format("woff2")`, { unicodeRange }));
+    }
   }
-  return shader;
+  await document.fonts.load(`80px "${family}"`, sample).catch(() => undefined);
+  return family;
 }
 
-function fitImageToTexture(image: HTMLImageElement, maxSize: number): TexImageSource {
-  const scale = Math.min(1, maxSize / image.naturalWidth, maxSize / image.naturalHeight);
-  if (scale >= 1) return image;
+function drawWallText(title: string, paragraphs: string[], family: string) {
   const canvas = document.createElement("canvas");
-  canvas.width = Math.floor(image.naturalWidth * scale);
-  canvas.height = Math.floor(image.naturalHeight * scale);
+  canvas.width = 2048;
+  canvas.height = 1536;
+  const context = canvas.getContext("2d");
+  if (!context) return canvas;
+
+  const wrap = (text: string) => {
+    const lines: string[] = [];
+    let line = "";
+    for (const word of text.split(" ")) {
+      const next = line ? `${line} ${word}` : word;
+      if (line && context.measureText(next).width > 1960) {
+        lines.push(line);
+        line = word;
+      } else line = next;
+    }
+    return [...lines, line];
+  };
+
+  context.font = `168px "${family}", serif`;
+  context.fillText(title, 30, 170);
+  context.fillRect(34, 285, 240, 5);
+  context.font = `85px "${family}", serif`;
+  let y = 410;
+  for (const paragraph of paragraphs) {
+    for (const line of wrap(paragraph)) {
+      context.fillText(line, 30, y);
+      y += 112;
+    }
+    y += 48;
+  }
+  return canvas;
+}
+
+function createProgram(gl: WebGL2RenderingContext) {
+  const program = gl.createProgram();
+  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX_SHADER], [gl.FRAGMENT_SHADER, FRAGMENT_SHADER]] as const) {
+    const shader = gl.createShader(type);
+    if (!shader || !program) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  if (!program) return null;
+  gl.bindAttribLocation(program, 0, "aPos");
+  gl.linkProgram(program);
+  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
+}
+
+function fitToTexture(image: HTMLImageElement, maxSize: number): TexImageSource {
+  if (image.naturalWidth <= maxSize) return image;
+  const canvas = document.createElement("canvas");
+  canvas.width = maxSize;
+  canvas.height = Math.floor((image.naturalHeight * maxSize) / image.naturalWidth);
   canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
   return canvas;
 }
 
-export default function RoomPanoramaViewer({ src, initialYawDeg = 0, labels, onClose }: RoomPanoramaViewerProps) {
+export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPanoramaViewerProps) {
+  const tour = roomTours[roomId];
+  const text = tourLabels[language];
   const dialogRef = useRef<HTMLDialogElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const backRef = useRef<HTMLButtonElement>(null);
+  const markRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const markPoints = useRef<({ x: number; y: number } | null)[]>([]);
+  const viewRef = useRef<View>({ ...tour.scenes[tour.first].start });
+  const closeTimer = useRef(0);
+  const pointerKind = useRef("");
+  const holdRef = useRef(false);
+
+  const [sceneId, setSceneId] = useState(tour.first);
   const [status, setStatus] = useState<"loading" | "ready" | "unsupported">("loading");
-  const trackRef = useRef<HTMLDivElement>(null);
-  const thumbRef = useRef<HTMLDivElement>(null);
-  const controlsRef = useRef<ViewerControls | null>(null);
-  const thumbGrabOffsetRef = useRef<number | null>(null);
+  const [openMark, setOpenMark] = useState<{ index: number; left: boolean } | null>(null);
+  const [touched, setTouched] = useState(false);
+  const touchedRef = useRef(false);
+  const [mouse, setMouse] = useState(false);
+
+  const scene: TourScene = tour.scenes[sceneId];
+
+  // The photo stands still while a box is open, so that it can be read.
+  useEffect(() => {
+    holdRef.current = openMark !== null;
+  }, [openMark]);
+
+  function takeOver() {
+    if (touchedRef.current) return;
+    touchedRef.current = true;
+    setTouched(true);
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (!dialog.open) dialog.showModal();
+    canvasRef.current?.focus({ preventScroll: true });
+    setMouse(window.matchMedia("(pointer: fine)").matches);
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previousOverflow;
+      window.clearTimeout(closeTimer.current);
     };
   }, []);
+
+  const [hintOver, setHintOver] = useState(false);
+  useEffect(() => {
+    if (status !== "ready") return;
+    const timer = window.setTimeout(() => setHintOver(true), HINT_DURATION);
+    return () => window.clearTimeout(timer);
+  }, [status]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl", { antialias: false, alpha: false });
-    if (!gl || gl.isContextLost()) {
+    const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
+    const program = gl && !gl.isContextLost() ? createProgram(gl) : null;
+    if (!gl || !program) {
       setStatus("unsupported");
       return;
     }
 
-    const vertex = compileShader(gl, gl.VERTEX_SHADER, VERTEX_SHADER);
-    const fragment = compileShader(gl, gl.FRAGMENT_SHADER, FRAGMENT_SHADER);
-    const program = gl.createProgram();
-    if (!vertex || !fragment || !program) {
-      setStatus("unsupported");
-      return;
-    }
-    gl.attachShader(program, vertex);
-    gl.attachShader(program, fragment);
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-      setStatus("unsupported");
-      return;
-    }
-    gl.useProgram(program);
-
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
-    const posLocation = gl.getAttribLocation(program, "aPos");
-    gl.enableVertexAttribArray(posLocation);
-    gl.vertexAttribPointer(posLocation, 2, gl.FLOAT, false, 0, 0);
-
-    const uRes = gl.getUniformLocation(program, "uRes");
-    const uYaw = gl.getUniformLocation(program, "uYaw");
-    const uPitch = gl.getUniformLocation(program, "uPitch");
-    const uTanHalfFov = gl.getUniformLocation(program, "uTanHalfFov");
-
-    const view = {
-      yaw: (initialYawDeg * Math.PI) / 180,
-      pitch: 0,
-      fov: canvas.clientWidth < canvas.clientHeight ? (95 * Math.PI) / 180 : (75 * Math.PI) / 180,
-    };
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let autoRotate = !reducedMotion;
-    let textureReady = false;
-    let texture: WebGLTexture | null = null;
+    let disposed = false;
+    let ready = false;
     let frame = 0;
     let lastTime = 0;
-    let disposed = false;
-    const startYaw = view.yaw;
-    let lastSliderDegrees = -1;
+    const view = viewRef.current;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Keep the slider handle in step with the view (auto-rotate, dragging the photo, keyboard).
-    function syncSlider() {
-      const track = trackRef.current;
-      const thumb = thumbRef.current;
-      if (!track || !thumb) return;
-      const fraction = ((((view.yaw - startYaw) % TWO_PI) + TWO_PI) % TWO_PI) / TWO_PI;
-      const travel = Math.max(0, track.clientWidth - thumb.offsetWidth - 12);
-      thumb.style.transform = `translateX(${fraction * travel}px)`;
-      const degrees = Math.round(fraction * 360) % 360;
-      if (degrees !== lastSliderDegrees) {
-        lastSliderDegrees = degrees;
-        thumb.setAttribute("aria-valuenow", String(degrees));
-        thumb.setAttribute("aria-valuetext", `${degrees}°`);
-      }
-    }
+    gl.useProgram(program);
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0);
+    gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    function resize() {
-      if (!canvas || !gl) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
-      if (canvas.width !== width || canvas.height !== height) {
-        canvas.width = width;
-        canvas.height = height;
-      }
-      gl.viewport(0, 0, width, height);
+    const uniform = (name: string) => gl.getUniformLocation(program, name);
+    const uScale = uniform("uScale");
+    const uYaw = uniform("uYaw");
+    const uPitch = uniform("uPitch");
+    const uWall = uniform("uWall");
+    gl.uniform1i(uniform("uPhoto"), 0);
+    gl.uniform1i(uniform("uText"), 1);
+    gl.uniform4f(uWall, 0, 0, 0, 0);
+
+    const photoTexture = gl.createTexture();
+    const textTexture = gl.createTexture();
+    gl.activeTexture(gl.TEXTURE1);
+    gl.bindTexture(gl.TEXTURE_2D, textTexture);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    gl.generateMipmap(gl.TEXTURE_2D);
+
+    function placeMarks(width: number, height: number) {
+      const focal = Math.max(width, height) / 2 / Math.tan((scene.fov * RAD) / 2);
+      const cosPitch = Math.cos(view.pitch * RAD);
+      const sinPitch = Math.sin(view.pitch * RAD);
+      scene.marks.forEach((mark, index) => {
+        const element = markRefs.current[index];
+        if (!element) return;
+        const a = (mark.yaw - view.yaw) * RAD;
+        const b = mark.pitch * RAD;
+        const dx = Math.cos(b) * Math.sin(a);
+        const dy = Math.sin(b);
+        const dz = Math.cos(b) * Math.cos(a);
+        const depth = dy * sinPitch + dz * cosPitch;
+        const x = width / 2 + (dx / depth) * focal;
+        const y = height / 2 - ((dy * cosPitch - dz * sinPitch) / depth) * focal;
+        const visible = ready && depth > 0.15 && x > 0 && x < width && y > 0 && y < height;
+        element.style.visibility = visible ? "visible" : "hidden";
+        markPoints.current[index] = visible ? { x, y } : null;
+        if (visible) element.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      });
     }
 
     function draw(time: number) {
       if (disposed || !gl || !canvas) return;
       const delta = lastTime ? Math.min((time - lastTime) / 1000, 0.1) : 0;
       lastTime = time;
-      if (autoRotate) view.yaw += AUTO_ROTATE_SPEED * delta;
-      resize();
-      if (textureReady) {
-        gl.uniform2f(uRes, canvas.width, canvas.height);
-        gl.uniform1f(uYaw, view.yaw);
-        gl.uniform1f(uPitch, view.pitch);
-        gl.uniform1f(uTanHalfFov, Math.tan(view.fov / 2));
-        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      if (ready && !touchedRef.current && !holdRef.current && !reducedMotion) view.yaw += AUTO_ROTATE_SPEED * delta;
+
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+      const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
       }
-      syncSlider();
+      if (ready) {
+        const half = Math.tan((scene.fov * RAD) / 2);
+        const longest = Math.max(width, height);
+        gl.viewport(0, 0, width, height);
+        gl.uniform2f(uScale, (half * width) / longest, (half * height) / longest);
+        gl.uniform1f(uYaw, view.yaw * RAD);
+        gl.uniform1f(uPitch, view.pitch * RAD);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      }
+      placeMarks(canvas.clientWidth, canvas.clientHeight);
       frame = requestAnimationFrame(draw);
     }
 
@@ -214,231 +293,258 @@ export default function RoomPanoramaViewer({ src, initialYawDeg = 0, labels, onC
     image.decoding = "async";
     image.onload = () => {
       if (disposed) return;
-      texture = gl.createTexture();
-      gl.bindTexture(gl.TEXTURE_2D, texture);
-      gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false);
-      const maxSize = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE) as number, 8192);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, fitImageToTexture(image, maxSize));
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, photoTexture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, fitToTexture(image, gl.getParameter(gl.MAX_TEXTURE_SIZE) as number));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
-      textureReady = true;
+      ready = true;
       setStatus("ready");
+      if (sceneId !== tour.first) backRef.current?.focus({ preventScroll: true });
     };
     image.onerror = () => {
       if (!disposed) setStatus("unsupported");
     };
-    image.src = src;
+    image.src = Math.max(window.innerWidth, window.innerHeight) < 1000 ? scene.srcSmall : scene.src;
+
+    const wall = scene.wall;
+    if (wall) {
+      const title = wall.title[language];
+      const paragraphs = wall.text[language];
+      void loadWallFont(language, `${title} ${paragraphs.join(" ")}`).then((family) => {
+        if (disposed) return;
+        gl.activeTexture(gl.TEXTURE1);
+        gl.bindTexture(gl.TEXTURE_2D, textTexture);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, drawWallText(title, paragraphs, family));
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+        gl.generateMipmap(gl.TEXTURE_2D);
+        gl.uniform1f(uniform("uWallYaw"), wall.yaw * RAD);
+        gl.uniform4f(uWall, wall.x, wall.y, wall.width, wall.height);
+      });
+    }
+
     frame = requestAnimationFrame(draw);
-
-    // Interaction: drag to look around, wheel / pinch to zoom, arrow keys and +/- for keyboard users.
-    const pointers = new Map<number, { x: number; y: number }>();
-    let pinchDistance = 0;
-
-    function stopAutoRotate() {
-      autoRotate = false;
-    }
-
-    controlsRef.current = {
-      setTurn(fraction) {
-        stopAutoRotate();
-        view.yaw = startYaw + Math.min(1, Math.max(0, fraction)) * TWO_PI;
-      },
-      turnBy(radians) {
-        stopAutoRotate();
-        view.yaw += radians;
-      },
-    };
-
-    function radiansPerPixel() {
-      return view.fov / Math.max(1, canvas?.clientHeight ?? 1);
-    }
-
-    function onPointerDown(event: PointerEvent) {
-      stopAutoRotate();
-      canvas?.setPointerCapture(event.pointerId);
-      pointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
-      if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        pinchDistance = Math.hypot(a.x - b.x, a.y - b.y);
-      }
-    }
-
-    function onPointerMove(event: PointerEvent) {
-      const previous = pointers.get(event.pointerId);
-      if (!previous) return;
-      const current = { x: event.clientX, y: event.clientY };
-      pointers.set(event.pointerId, current);
-      if (pointers.size === 1) {
-        const k = radiansPerPixel();
-        view.yaw -= (current.x - previous.x) * k;
-        view.pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, view.pitch + (current.y - previous.y) * k));
-      } else if (pointers.size === 2) {
-        const [a, b] = [...pointers.values()];
-        const distance = Math.hypot(a.x - b.x, a.y - b.y);
-        if (pinchDistance > 0) view.fov = Math.max(MIN_FOV, Math.min(MAX_FOV, view.fov * (pinchDistance / distance)));
-        pinchDistance = distance;
-      }
-    }
-
-    function onPointerUp(event: PointerEvent) {
-      pointers.delete(event.pointerId);
-      if (pointers.size < 2) pinchDistance = 0;
-    }
-
-    function onWheel(event: WheelEvent) {
-      event.preventDefault();
-      stopAutoRotate();
-      view.fov = Math.max(MIN_FOV, Math.min(MAX_FOV, view.fov * Math.exp(event.deltaY * 0.001)));
-    }
-
-    function onKeyDown(event: KeyboardEvent) {
-      const step = 0.15;
-      if (event.key === "ArrowLeft") view.yaw -= step;
-      else if (event.key === "ArrowRight") view.yaw += step;
-      else if (event.key === "ArrowUp") view.pitch = Math.min(MAX_PITCH, view.pitch + step);
-      else if (event.key === "ArrowDown") view.pitch = Math.max(-MAX_PITCH, view.pitch - step);
-      else if (event.key === "+" || event.key === "=") view.fov = Math.max(MIN_FOV, view.fov * 0.9);
-      else if (event.key === "-") view.fov = Math.min(MAX_FOV, view.fov / 0.9);
-      else return;
-      event.preventDefault();
-      stopAutoRotate();
-    }
-
-    canvas.addEventListener("pointerdown", onPointerDown);
-    canvas.addEventListener("pointermove", onPointerMove);
-    canvas.addEventListener("pointerup", onPointerUp);
-    canvas.addEventListener("pointercancel", onPointerUp);
-    canvas.addEventListener("wheel", onWheel, { passive: false });
-    canvas.addEventListener("keydown", onKeyDown);
 
     return () => {
       disposed = true;
-      controlsRef.current = null;
       cancelAnimationFrame(frame);
       image.onload = null;
       image.onerror = null;
-      canvas.removeEventListener("pointerdown", onPointerDown);
-      canvas.removeEventListener("pointermove", onPointerMove);
-      canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
-      canvas.removeEventListener("wheel", onWheel);
-      canvas.removeEventListener("keydown", onKeyDown);
-      // Free GPU resources but keep the context: React may re-run this effect on the same canvas.
-      gl.deleteTexture(texture);
+      // Free GPU resources but keep the context: the next scene uses the same canvas.
+      gl.deleteTexture(photoTexture);
+      gl.deleteTexture(textTexture);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
-      gl.deleteShader(vertex);
-      gl.deleteShader(fragment);
     };
-  }, [src, initialYawDeg]);
+  }, [scene, sceneId, language, tour.first]);
 
-  function sliderFractionAt(clientX: number) {
-    const track = trackRef.current;
-    const thumb = thumbRef.current;
-    if (!track || !thumb) return 0;
-    const rect = track.getBoundingClientRect();
-    const grab = thumbGrabOffsetRef.current ?? thumb.offsetWidth / 2;
-    const travel = Math.max(1, rect.width - thumb.offsetWidth - 12);
-    return (clientX - rect.left - 6 - grab) / travel;
+  function look(yaw: number, pitch: number) {
+    takeOver();
+    const view = viewRef.current;
+    view.yaw += yaw;
+    view.pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, view.pitch + pitch));
   }
 
-  function onSliderPointerDown(event: React.PointerEvent<HTMLDivElement>) {
-    const thumb = thumbRef.current;
-    if (!thumb) return;
+  const dragRef = useRef<{ id: number; x: number; y: number } | null>(null);
+
+  function onPointerDown(event: React.PointerEvent<HTMLCanvasElement>) {
+    takeOver();
+    setOpenMark(null);
+    if (dragRef.current) return; // a second finger does nothing: no zoom
     event.currentTarget.setPointerCapture(event.pointerId);
-    const thumbRect = thumb.getBoundingClientRect();
-    const onThumb = event.clientX >= thumbRect.left && event.clientX <= thumbRect.right;
-    thumbGrabOffsetRef.current = onThumb ? event.clientX - thumbRect.left : null;
-    controlsRef.current?.setTurn(sliderFractionAt(event.clientX));
-    if (!onThumb) thumbGrabOffsetRef.current = thumb.offsetWidth / 2;
-    thumb.focus({ preventScroll: true });
+    dragRef.current = { id: event.pointerId, x: event.clientX, y: event.clientY };
   }
 
-  function onSliderPointerMove(event: React.PointerEvent<HTMLDivElement>) {
-    if (thumbGrabOffsetRef.current === null || !event.currentTarget.hasPointerCapture(event.pointerId)) return;
-    controlsRef.current?.setTurn(sliderFractionAt(event.clientX));
+  function onPointerMove(event: React.PointerEvent<HTMLCanvasElement>) {
+    const drag = dragRef.current;
+    if (!drag || drag.id !== event.pointerId) return;
+    const canvas = event.currentTarget;
+    const degrees = scene.fov / Math.max(canvas.clientWidth, canvas.clientHeight);
+    look((drag.x - event.clientX) * degrees, (event.clientY - drag.y) * degrees);
+    drag.x = event.clientX;
+    drag.y = event.clientY;
   }
 
-  function onSliderPointerUp() {
-    thumbGrabOffsetRef.current = null;
+  function onPointerEnd(event: React.PointerEvent<HTMLCanvasElement>) {
+    if (dragRef.current?.id === event.pointerId) dragRef.current = null;
   }
 
-  function onSliderKeyDown(event: React.KeyboardEvent<HTMLDivElement>) {
-    if (event.key === "ArrowLeft" || event.key === "ArrowDown") controlsRef.current?.turnBy(-SLIDER_KEY_STEP);
-    else if (event.key === "ArrowRight" || event.key === "ArrowUp") controlsRef.current?.turnBy(SLIDER_KEY_STEP);
-    else if (event.key === "Home") controlsRef.current?.setTurn(0);
-    else if (event.key === "End") controlsRef.current?.setTurn(359 / 360);
-    else return;
+  function onKeyDown(event: React.KeyboardEvent<HTMLCanvasElement>) {
+    const step = { ArrowLeft: [-KEY_STEP, 0], ArrowRight: [KEY_STEP, 0], ArrowUp: [0, KEY_STEP], ArrowDown: [0, -KEY_STEP] }[event.key];
+    if (!step) return;
     event.preventDefault();
+    look(step[0], step[1]);
   }
+
+  function goTo(target: string) {
+    takeOver();
+    window.clearTimeout(closeTimer.current);
+    const next = tour.scenes[target];
+    Object.assign(viewRef.current, next.back ?? next.start);
+    setOpenMark(null);
+    setStatus("loading");
+    setSceneId(target);
+  }
+
+  // The box opens to the side where it fits and covers no other mark.
+  function showMark(index: number) {
+    window.clearTimeout(closeTimer.current);
+    if (openMark?.index === index) return;
+    const point = markPoints.current[index];
+    const width = canvasRef.current?.clientWidth ?? 0;
+    const cardWidth = markRefs.current[index]?.querySelector<HTMLElement>("[data-card]")?.offsetWidth ?? 0;
+    const cost = (left: boolean) => {
+      if (!point) return 0;
+      const from = left ? point.x - cardWidth : point.x;
+      const to = from + cardWidth;
+      const covered = markPoints.current.filter((other, i) => other && i !== index && i < scene.marks.length && other.x > from - 10 && other.x < to + 10 && Math.abs(other.y - point.y) < 32).length;
+      return Math.max(0, 8 - from, to - width + 8) * 50 + covered * 100;
+    };
+    setOpenMark({ index, left: cost(true) < cost(false) });
+  }
+
+  function onMarkClick(mark: TourMark, index: number) {
+    const kind = pointerKind.current;
+    pointerKind.current = "";
+    if (kind === "mouse") {
+      if (mark.goTo) goTo(mark.goTo);
+      else showMark(index);
+    } else if (openMark?.index === index) setOpenMark(null);
+    else showMark(index);
+  }
+
+  const title = `${tour.scenes[tour.first].wall?.title[language] ?? ""} · 360°`;
+  const showHint = status === "ready" && !touched && !hintOver;
 
   return (
     <dialog
       ref={dialogRef}
-      aria-label={labels.title}
+      aria-label={title}
       onClose={onClose}
       onCancel={(event) => {
         event.preventDefault();
-        onClose();
+        if (openMark) setOpenMark(null);
+        else onClose();
       }}
       className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-[#1c1611] p-0 text-white backdrop:bg-black/80"
     >
       <canvas
         ref={canvasRef}
         tabIndex={0}
-        aria-label={`${labels.title}. ${labels.hint}`}
-        className="block h-full w-full bg-[#1c1611] cursor-grab touch-none select-none outline-none active:cursor-grabbing focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amber-400"
+        aria-label={`${title}. ${text.hint}`}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerEnd}
+        onPointerCancel={onPointerEnd}
+        onKeyDown={onKeyDown}
+        className="block h-full w-full cursor-grab touch-none select-none bg-[#1c1611] outline-none active:cursor-grabbing focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-amber-400"
       />
+      {scene.wall ? <p className="sr-only">{scene.wall.title[language]}. {scene.wall.text[language].join(" ")}</p> : null}
 
-      <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 bg-gradient-to-b from-black/60 to-transparent p-4 pb-10">
-        <p className="rounded-full bg-white/95 px-3 py-1.5 text-[11px] font-black uppercase tracking-[0.12em] text-amber-900 shadow-sm">{labels.title}</p>
+      <div className={`pointer-events-none absolute inset-0 overflow-hidden ${status === "ready" ? "" : "hidden"}`}>
+        {scene.marks.map((mark, index) => {
+          const open = openMark?.index === index;
+          const left = open && openMark.left;
+          const markTitle = mark.title[language];
+          const box = (
+            <>
+              <b className="block text-[15px] font-semibold">{markTitle}</b>
+              {mark.text ? <span className={mark.goTo ? "text-amber-300 underline underline-offset-4" : ""}>{mark.text[language]}</span> : null}
+            </>
+          );
+          const boxClass = "block w-max max-w-[158px] rounded-md bg-[#2b211a]/90 px-3.5 py-2 text-left text-sm leading-tight text-white sm:max-w-none sm:whitespace-nowrap";
+          return (
+            <div
+              key={`${sceneId}-${index}`}
+              ref={(element) => { markRefs.current[index] = element; }}
+              className={`invisible absolute left-0 top-0 h-0 w-0 ${open ? "z-10" : ""}`}
+              onPointerEnter={(event) => { if (event.pointerType === "mouse") showMark(index); }}
+              onPointerLeave={(event) => {
+                if (event.pointerType !== "mouse") return;
+                window.clearTimeout(closeTimer.current);
+                closeTimer.current = window.setTimeout(() => setOpenMark(null), 180);
+              }}
+            >
+              <button
+                type="button"
+                aria-label={`${text.info}: ${markTitle}`}
+                aria-expanded={open}
+                onPointerDown={(event) => { pointerKind.current = event.pointerType; takeOver(); }}
+                onClick={() => onMarkClick(mark, index)}
+                className="pointer-events-auto absolute z-10 -left-[22px] -top-[22px] flex h-11 w-11 touch-manipulation items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                {mark.goTo === "bathroom" ? (
+                  <>
+                    <span aria-hidden="true" className="absolute h-7 w-7 animate-ping rounded-full bg-[#f0a04b]/80 motion-reduce:animate-none" />
+                    <span aria-hidden="true" className="relative h-[22px] w-[22px] rounded-full bg-[#f0a04b] shadow-[0_0_0_2.5px_#fff,0_0_0_4px_rgba(43,33,26,0.4)]" />
+                  </>
+                ) : (
+                  <span aria-hidden="true" className={`relative h-3.5 w-3.5 rounded-full shadow-[0_0_0_1.5px_rgba(43,33,26,0.6),0_0_0_5px_rgba(255,255,255,0.35)] ${mark.goTo ? "bg-[#f0a04b]" : "bg-white"}`} />
+                )}
+              </button>
+              <div
+                data-card=""
+                className={`absolute top-0 flex -translate-y-1/2 items-center transition-opacity duration-150 motion-reduce:transition-none ${left ? "right-0 flex-row-reverse pr-3.5" : "left-0 pl-3.5"} ${open ? "opacity-100" : "invisible opacity-0"} ${open && mark.goTo ? "pointer-events-auto" : ""}`}
+              >
+                <svg aria-hidden="true" viewBox="0 0 38 14" className={`h-3.5 w-[38px] flex-none fill-none stroke-white drop-shadow-[0_0_1.5px_#2b211a] ${left ? "-scale-x-100" : ""}`} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M37 7H2M7 2L2 7l5 5" /></svg>
+                {mark.goTo ? <button type="button" onClick={() => goTo(mark.goTo as string)} className={`${boxClass} cursor-pointer hover:bg-[#2b211a]`}>{box}</button> : <div className={boxClass}>{box}</div>}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center transition-opacity duration-500 motion-reduce:transition-none ${showHint ? "opacity-100" : "opacity-0"}`}
+      >
+        <div className="flex flex-col items-center gap-3 rounded-2xl bg-[#1c1611]/75 px-7 py-5 text-center">
+          <span className="flex items-center gap-3">
+            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+            {mouse ? (
+              <svg viewBox="0 0 24 24" className="h-11 w-11 fill-none stroke-white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="6" /><path d="M12 2.5v7M6 9.5h12" /></svg>
+            ) : (
+              <svg viewBox="0 0 24 24" className="h-11 w-11 fill-none stroke-white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11.5V4.75a1.75 1.75 0 0 1 3.5 0V10M12.5 10V8.75a1.75 1.75 0 0 1 3.5 0V11M16 11v-.75a1.75 1.75 0 0 1 3.5 0V15a6.5 6.5 0 0 1-6.5 6.5h-.8a6 6 0 0 1-4.6-2.15L4.4 15.5a1.7 1.7 0 0 1 2.5-2.3L9 15.2v-3.7" /></svg>
+            )}
+            <svg viewBox="0 0 24 24" className="h-6 w-6 fill-none stroke-white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 5l7 7-7 7" /></svg>
+          </span>
+          <span className="max-w-[230px] text-base font-semibold leading-snug">{mouse ? text.hintMouse : text.hint}</span>
+        </div>
+      </div>
+
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4">
+        {sceneId === tour.first ? (
+          <p className="rounded-full bg-[#2b211a]/85 px-4 py-2 text-sm font-semibold">{title}</p>
+        ) : (
+          <button
+            ref={backRef}
+            type="button"
+            onClick={() => goTo(tour.first)}
+            className="pointer-events-auto inline-flex min-h-11 items-center gap-2 rounded-full bg-white/95 px-4 text-sm font-semibold text-[#2f261f] shadow-lg transition hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M15 5l-7 7 7 7" /></svg>
+            {text.back}
+          </button>
+        )}
         <button
           type="button"
           onClick={onClose}
           className="pointer-events-auto flex h-11 w-11 flex-none items-center justify-center rounded-full bg-white/95 text-[#2f261f] shadow-lg transition hover:bg-white focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400"
-          aria-label={labels.close}
+          aria-label={text.close}
         >
           <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 fill-none stroke-current" strokeWidth="2.4" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
       </div>
 
       {status === "loading" ? (
-        <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-sm font-bold text-white/85" role="status">{labels.loading}</p>
+        <p className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#1c1611] text-sm font-bold text-white/85" role="status">{text.loading}</p>
       ) : null}
       {status === "unsupported" ? (
-        <p className="absolute inset-0 flex items-center justify-center px-8 text-center text-sm font-bold text-white/85" role="alert">{labels.unsupported}</p>
-      ) : null}
-      {status === "ready" ? (
-        <div className="absolute inset-x-0 bottom-[max(1.5rem,env(safe-area-inset-bottom))] flex justify-center px-4">
-          <div
-            ref={trackRef}
-            onPointerDown={onSliderPointerDown}
-            onPointerMove={onSliderPointerMove}
-            onPointerUp={onSliderPointerUp}
-            onPointerCancel={onSliderPointerUp}
-            className="relative w-full max-w-[420px] cursor-pointer touch-none select-none rounded-full bg-[#efe6d9]/95 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.28)]"
-          >
-            <span aria-hidden="true" className="pointer-events-none absolute inset-x-6 top-1/2 h-px -translate-y-1/2 bg-[#2f261f]/20" />
-            <div
-              ref={thumbRef}
-              role="slider"
-              tabIndex={0}
-              aria-label={`${labels.title}. ${labels.hint}`}
-              aria-valuemin={0}
-              aria-valuemax={359}
-              aria-valuenow={0}
-              aria-valuetext="0°"
-              onKeyDown={onSliderKeyDown}
-              className="relative inline-flex h-11 cursor-grab items-center gap-3 rounded-full bg-white px-4 text-[15px] font-bold text-[#2f261f] shadow-[0_2px_8px_rgba(47,38,31,0.18)] will-change-transform active:cursor-grabbing focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400"
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M15 6l-6 6 6 6" /></svg>
-              <span className="whitespace-nowrap">{labels.open}</span>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-4 w-4 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 6l6 6-6 6" /></svg>
-            </div>
-          </div>
-        </div>
+        <p className="absolute inset-0 flex items-center justify-center bg-[#1c1611] px-8 text-center text-sm font-bold text-white/85" role="alert">{text.unsupported}</p>
       ) : null}
     </dialog>
   );

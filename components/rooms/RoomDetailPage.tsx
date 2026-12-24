@@ -3,18 +3,15 @@
 import { MarkerText } from "@/components/effects/MarkerText";
 import { ScrollEffects } from "@/components/effects/ScrollEffects";
 import Image from "next/image";
-import dynamic from "next/dynamic";
 import { useState } from "react";
 import { MobileAvailabilityBar } from "@/components/rooms/MobileAvailabilityBar";
 import { TopicBadges } from "@/components/seo/TopicBadges";
 import { ChiosCollectionImageGallery } from "@/components/chios/ChiosCollectionImageGallery";
 import type { IndividualRoomData, RoomDetailData } from "@/content/room-details";
 import { roomFinderHrefForLanguage } from "@/lib/room-finder-cta-routing";
-import { roomPanoramas } from "@/content/room-panoramas";
-import type { RoomPanoramaViewerLabels } from "@/components/rooms/RoomPanoramaViewer";
-
-// Loaded only when a guest opens a 360° view, so it adds nothing to the initial page.
-const RoomPanoramaViewer = dynamic(() => import("@/components/rooms/RoomPanoramaViewer"), { ssr: false });
+import { RoomPanoramaButton } from "@/components/rooms/RoomPanoramaButton";
+import { RoomPanoramaFeature } from "@/components/rooms/RoomPanoramaFeature";
+import { getPanoramaLanguage, roomPanoramas, type PanoramaLanguage } from "@/content/room-panoramas";
 
 type RoomDetailPageProps = { data: RoomDetailData; fromPriceLabel?: string | null };
 type RoomLanguage = "en" | "el" | "fr" | "de" | "it" | "es" | "tr";
@@ -54,16 +51,6 @@ const labels: Record<RoomLanguage, RoomUiLabels> = {
   it: { checkAvailability: "Verifica disponibilità", bookOnline: "Prenota online", upToGuests: (count) => `Fino a ${count} ospiti`, faqKicker: "Domande", faqTitle: "FAQ della camera", nextRoom: "Camera successiva", swipe: "Scorri per vedere altre camere", photos: "Foto", highlights: "Caratteristiche della camera", keyDetails: "Dettagli principali", propertyLocation: "Voulamandis House, Chios", priceNote: "Prezzo diretto più basso per 2 ospiti, sconto diretto incluso" },
   es: { checkAvailability: "Consultar disponibilidad", bookOnline: "Reservar online", upToGuests: (count) => `Hasta ${count} personas`, faqKicker: "Preguntas", faqTitle: "Preguntas frecuentes", nextRoom: "Habitación siguiente", swipe: "Desliza para ver más habitaciones", photos: "Fotos", highlights: "Características de la habitación", keyDetails: "Datos principales", propertyLocation: "Voulamandis House, Chios", priceNote: "Precio directo más bajo para 2 personas, con descuento directo" },
   tr: { checkAvailability: "Müsaitliği kontrol et", bookOnline: "Online rezervasyon", upToGuests: (count) => `${count} kişiye kadar`, faqKicker: "Sorular", faqTitle: "Oda SSS", nextRoom: "Sonraki oda", swipe: "Daha fazla oda için kaydırın", photos: "Fotoğraflar", highlights: "Oda özellikleri", keyDetails: "Temel oda bilgileri", propertyLocation: "Voulamandis House, Sakız Adası", priceNote: "2 kişi için en düşük direkt fiyat, direkt rezervasyon indirimi dahil" },
-};
-
-const panoramaLabels: Record<RoomLanguage, Omit<RoomPanoramaViewerLabels, "title">> = {
-  en: { open: "360° view", hint: "Drag to look around", close: "Close 360° view", loading: "Loading 360° view…", unsupported: "Your browser can’t display the 360° view." },
-  el: { open: "Περιήγηση 360°", hint: "Σύρετε για να δείτε γύρω", close: "Κλείσιμο περιήγησης 360°", loading: "Φόρτωση περιήγησης 360°…", unsupported: "Ο browser σας δεν μπορεί να εμφανίσει την περιήγηση 360°." },
-  fr: { open: "Visite 360°", hint: "Faites glisser pour regarder autour", close: "Fermer la visite 360°", loading: "Chargement de la visite 360°…", unsupported: "Votre navigateur ne peut pas afficher la visite 360°." },
-  de: { open: "360°-Ansicht", hint: "Ziehen, um sich umzusehen", close: "360°-Ansicht schließen", loading: "360°-Ansicht wird geladen…", unsupported: "Ihr Browser kann die 360°-Ansicht nicht anzeigen." },
-  it: { open: "Vista 360°", hint: "Trascina per guardarti intorno", close: "Chiudi vista 360°", loading: "Caricamento vista 360°…", unsupported: "Il tuo browser non può mostrare la vista 360°." },
-  es: { open: "Vista 360°", hint: "Arrastra para mirar alrededor", close: "Cerrar vista 360°", loading: "Cargando vista 360°…", unsupported: "Tu navegador no puede mostrar la vista 360°." },
-  tr: { open: "360° görünüm", hint: "Etrafa bakmak için sürükleyin", close: "360° görünümü kapat", loading: "360° görünüm yükleniyor…", unsupported: "Tarayıcınız 360° görünümü gösteremiyor." },
 };
 
 const bookingPathByLanguage: Record<RoomLanguage, string> = {
@@ -242,13 +229,11 @@ const cardIconProps = {
   viewBox: "0 0 24 24",
 };
 
-function RoomVisualCard({ room, language }: { room: IndividualRoomData; language: RoomLanguage }) {
+function RoomVisualCard({ room, language, panoramaLanguage }: { room: IndividualRoomData; language: RoomLanguage; panoramaLanguage: PanoramaLanguage }) {
   const images = room.images.slice(0, 4);
   const [activeIndex, setActiveIndex] = useState(0);
   const activeImage = images[activeIndex] ?? images[0];
-  const [panoramaOpen, setPanoramaOpen] = useState(false);
   const panorama = roomPanoramas[room.id];
-  const panoramaText = panoramaLabels[language];
   const roomName = localizeName(room.name, language);
   const ui = unitUi[language];
   const visibleBeds = room.beds.slice(0, 2);
@@ -290,26 +275,17 @@ function RoomVisualCard({ room, language }: { room: IndividualRoomData; language
           </span>
         ) : null}
         {panorama ? (
-          <button
-            type="button"
-            onClick={() => setPanoramaOpen(true)}
+          <RoomPanoramaButton
+            roomId={room.id}
+            language={panoramaLanguage}
+            label={`${panorama.copy[panoramaLanguage].open} – ${roomName}`}
             className="absolute right-3 top-3 inline-flex min-h-9 touch-manipulation items-center gap-1.5 rounded-full bg-[#2f261f]/90 px-3 text-xs font-semibold text-white shadow-lg transition hover:bg-[#2f261f] focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400"
-            aria-label={`${panoramaText.open} – ${roomName}`}
           >
             <svg {...cardIconProps} width="15" height="15" strokeWidth={2}><ellipse cx="12" cy="12" rx="9" ry="4" /><path d="M12 3a4 9 0 0 1 0 18M12 3a4 9 0 0 0 0 18" /></svg>
-            {panoramaText.open}
-          </button>
+            {panorama.copy[panoramaLanguage].open}
+          </RoomPanoramaButton>
         ) : null}
       </div>
-      {panorama && panoramaOpen ? (
-        <RoomPanoramaViewer
-          src={panorama.src}
-          initialYawDeg={panorama.initialYawDeg}
-          labels={{ ...panoramaText, title: `${roomName} · 360°` }}
-          onClose={() => setPanoramaOpen(false)}
-        />
-      ) : null}
-
       {images.length > 1 ? (
         <div className="flex gap-1.5 px-0.5 pt-2" aria-label={`${roomName} ${labels[language].photos}`}>
           {images.map((image, index) => (
@@ -377,7 +353,7 @@ function RoomVisualCard({ room, language }: { room: IndividualRoomData; language
   );
 }
 
-function FloorRoomGroup({ title, text, rooms, language }: { title: string; text: string; rooms: IndividualRoomData[]; language: RoomLanguage }) {
+function FloorRoomGroup({ title, text, rooms, language, panoramaLanguage }: { title: string; text: string; rooms: IndividualRoomData[]; language: RoomLanguage; panoramaLanguage: PanoramaLanguage }) {
   if (!rooms.length) return null;
 
   return (
@@ -393,7 +369,7 @@ function FloorRoomGroup({ title, text, rooms, language }: { title: string; text:
       </header>
       <div className="relative">
         <div className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pr-0 ${rooms.length <= 2 ? "md:mx-auto md:w-full md:max-w-5xl" : "xl:grid-cols-3"}`}>
-          {rooms.map((room) => <RoomVisualCard room={room} language={language} key={room.id} />)}
+          {rooms.map((room) => <RoomVisualCard room={room} language={language} panoramaLanguage={panoramaLanguage} key={room.id} />)}
         </div>
       </div>
     </section>
@@ -403,6 +379,7 @@ function FloorRoomGroup({ title, text, rooms, language }: { title: string; text:
 function IndividualRoomsSection({ data, language }: { data: RoomDetailData; language: RoomLanguage }) {
   if (!data.individualRooms.rooms.length) return null;
   const localizedSectionLabels = sectionLabels[language];
+  const panoramaLanguage = getPanoramaLanguage(data.seo.canonicalPath);
   const sectionDescription = localizeRoomText(data.individualRooms.description, language);
 
   if (shouldGroupRoomsByFloor(data)) {
@@ -419,9 +396,9 @@ function IndividualRoomsSection({ data, language }: { data: RoomDetailData; lang
             <p className="mt-5 max-w-[760px] text-base leading-8 text-stone-600 md:text-lg">{sectionDescription}</p>
           </header>
           <div className="space-y-10">
-            <FloorRoomGroup title={localizedSectionLabels.groundTitle} text={localizedSectionLabels.groundText} rooms={groundFloorRooms} language={language} />
-            <FloorRoomGroup title={localizedSectionLabels.firstTitle} text={localizedSectionLabels.firstText} rooms={firstFloorRooms} language={language} />
-            {otherRooms.length ? <FloorRoomGroup title={data.individualRooms.title} text={sectionDescription} rooms={otherRooms} language={language} /> : null}
+            <FloorRoomGroup title={localizedSectionLabels.groundTitle} text={localizedSectionLabels.groundText} rooms={groundFloorRooms} language={language} panoramaLanguage={panoramaLanguage} />
+            <FloorRoomGroup title={localizedSectionLabels.firstTitle} text={localizedSectionLabels.firstText} rooms={firstFloorRooms} language={language} panoramaLanguage={panoramaLanguage} />
+            {otherRooms.length ? <FloorRoomGroup title={data.individualRooms.title} text={sectionDescription} rooms={otherRooms} language={language} panoramaLanguage={panoramaLanguage} /> : null}
           </div>
         </div>
       </section>
@@ -441,7 +418,7 @@ function IndividualRoomsSection({ data, language }: { data: RoomDetailData; lang
         </header>
         <div className="relative">
           <div className={`flex snap-x snap-mandatory gap-4 overflow-x-auto pb-5 pr-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:grid md:grid-cols-2 md:overflow-visible md:pr-0 ${data.individualRooms.rooms.length <= 2 ? "md:mx-auto md:w-full md:max-w-5xl" : "xl:grid-cols-3"}`}>
-            {data.individualRooms.rooms.map((room) => <RoomVisualCard room={room} language={language} key={room.id} />)}
+            {data.individualRooms.rooms.map((room) => <RoomVisualCard room={room} language={language} panoramaLanguage={panoramaLanguage} key={room.id} />)}
           </div>
         </div>
       </div>
@@ -524,6 +501,10 @@ export function RoomDetailPage({ data, fromPriceLabel }: RoomDetailPageProps) {
       />
 
       <IndividualRoomsSection data={data} language={language} />
+
+      {data.individualRooms.rooms.map((room) => roomPanoramas[room.id] ? (
+        <RoomPanoramaFeature key={room.id} roomId={room.id} language={getPanoramaLanguage(data.seo.canonicalPath)} />
+      ) : null)}
 
       {data.comparison ? (
         <section className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8" aria-labelledby="rd-compare-title">

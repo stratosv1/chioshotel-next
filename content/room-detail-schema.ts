@@ -2,6 +2,7 @@ import type {
   IndividualRoomData,
   RoomDetailData,
 } from "@/content/room-details";
+import { getPanoramaLanguage, roomPanoramas } from "@/content/room-panoramas";
 import {
   absoluteUrl,
   getCanonicalUrl,
@@ -287,6 +288,31 @@ function buildRoomImageObjectSchemas(data: RoomDetailData): SchemaObject[] {
   }));
 }
 
+/** Cover photo and description of each room's 360° tour, as shown on the page. */
+function buildPanoramaImageSchemas(data: RoomDetailData): SchemaObject[] {
+  const canonicalPath = data.seo.canonicalPath;
+  const language = getPanoramaLanguage(canonicalPath);
+
+  return data.individualRooms.rooms.flatMap((room) => {
+    const panorama = roomPanoramas[room.id];
+    if (!panorama) return [];
+    const copy = panorama.copy[language];
+    const url = absoluteUrl(panorama.cover.src);
+    return [{
+      "@type": "ImageObject",
+      "@id": schemaId(canonicalPath, `${room.id}-360`),
+      url,
+      contentUrl: url,
+      width: panorama.cover.width,
+      height: panorama.cover.height,
+      name: copy.alt,
+      caption: `${copy.kicker}: ${copy.title}`,
+      description: copy.text,
+      inLanguage: language,
+    }];
+  });
+}
+
 function getRoomImageReferences(data: RoomDetailData): SchemaObject[] {
   const canonicalPath = data.seo.canonicalPath;
 
@@ -355,7 +381,10 @@ function buildIndividualRoomSchema(
     alternateName: localizeRoomSchemaText(room.type, language),
     url: roomUrl,
     description: localizeRoomSchemaText(room.description, language),
-    image: room.images.map((image) => absoluteUrl(image.src)),
+    image: [
+      ...(roomPanoramas[room.id] ? [{ "@id": schemaId(canonicalPath, `${room.id}-360`) }] : []),
+      ...room.images.map((image) => absoluteUrl(image.src)),
+    ],
     containedInPlace: {
       "@id": schemaId(canonicalPath, "room"),
     },
@@ -492,6 +521,7 @@ export function buildRoomDetailSchema(data: RoomDetailData) {
       canonicalPath,
     ),
     ...buildRoomImageObjectSchemas(data),
+    ...buildPanoramaImageSchemas(data),
     buildRoomWebPageSchema(data),
     buildRoomSchema(data),
     ...data.individualRooms.rooms.map((room) =>
