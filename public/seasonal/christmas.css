@@ -52,9 +52,8 @@ html.vh-xmas a.vh-book { background: #8f1d1d; background-image: none; color: #ff
 .vh-ai-shell:has([data-room-finder-summary]) .vh-ai-lights { margin-top: 57px; }
 html.vh-xmas .vh-ai-shell > header,
 html.vh-xmas .vh-ai-shell > [data-room-finder-summary],
-html.vh-xmas .vh-ai-shell > [data-room-finder-body] { position: relative; z-index: 1; }
-html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div,
-html.vh-xmas .vh-ai-shell [data-room-finder-rooms-panel] > div { padding-top: 60px; }
+html.vh-xmas .vh-ai-shell > [data-room-finder-feed] { position: relative; z-index: 1; }
+html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div { padding-top: 60px; }
 @media (max-width: 767px) {
   .vh-ai-lights { height: 28px; }
   html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div { padding-top: 40px; }

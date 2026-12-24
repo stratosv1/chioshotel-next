@@ -74,8 +74,9 @@ function isTouchKeyboardDevice() {
     && window.matchMedia("(pointer: coarse)").matches;
 }
 
-// From this width the results get their own panel next to the chat.
-const ROOMS_PANEL_QUERY = "(min-width: 1180px)";
+// From this width the result cards sit in a grid inside the chat, so the page
+// keeps one column and one scrollbar.
+const ROOMS_GRID_QUERY = "(min-width: 768px)";
 
 const BREAKFAST_PRICE_COPY: Record<RoomFinderLanguage, { perPerson: string; total: string }> = {
   el: { perPerson: "το άτομο την ημέρα", total: "Σύνολο" },
@@ -355,10 +356,9 @@ export function RoomFinderProduction({
   const shellRef = useRef<HTMLElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
-  const roomsPanelRef = useRef<HTMLElement>(null);
   const [isWide, setIsWide] = useState(false);
   useEffect(() => {
-    const query = window.matchMedia(ROOMS_PANEL_QUERY);
+    const query = window.matchMedia(ROOMS_GRID_QUERY);
     const sync = () => setIsWide(query.matches);
     sync();
     query.addEventListener("change", sync);
@@ -509,7 +509,7 @@ export function RoomFinderProduction({
     // continues below the cards, so the feed follows it down again.
     const resultsAnchorIndex = finder.messages.map(message => message.kind).lastIndexOf("offers");
     const conversationAfterResults = resultsAnchorIndex >= 0 && resultsAnchorIndex < finder.messages.length - 1;
-    if (!isWide && !conversationAfterResults
+    if (!conversationAfterResults
       && (finder.step === "searching" || (finder.step === "selecting" && finder.visibleOffers.length > 0 && !finder.resultsHeld))) {
       return;
     }
@@ -529,7 +529,7 @@ export function RoomFinderProduction({
       feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior: "smooth" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [finder.messages, finder.step, finder.typing, finder.choices, finder.visibleOffers.length, finder.resultsHeld, sendStatus, isWide]);
+  }, [finder.messages, finder.step, finder.typing, finder.choices, finder.visibleOffers.length, finder.resultsHeld, sendStatus]);
 
   useEffect(() => {
     if (finder.step !== "searching") return;
@@ -541,12 +541,6 @@ export function RoomFinderProduction({
   useEffect(() => {
     if (finder.visibleOffers.length === 0 || !["searching", "selecting"].includes(finder.step)) return;
     if (finder.resultsHeld) return;
-
-    // Desktop: the cards have their own panel, so the chat keeps following.
-    if (isWide) {
-      roomsPanelRef.current?.scrollTo({ top: 0 });
-      return;
-    }
 
     if (isTouchKeyboardDevice()) composerInputRef.current?.blur();
     stickToBottomRef.current = false;
@@ -933,8 +927,7 @@ export function RoomFinderProduction({
     && finder.roomCount > 1
     && !finder.visibleOffers.some(offer => Boolean(offer.recoveryType));
 
-  const roomsPanelVisible = isWide && roomResultsVisible;
-  const roomResultsContent = (
+  const roomResults = (
     <>
       {roomResultsVisible && (
         <div ref={resultsRef} data-room-results-start="true" className="space-y-3.5 scroll-mt-2">
@@ -957,7 +950,7 @@ export function RoomFinderProduction({
             money={money}
             selectingOfferKey={finder.selectingOfferKey}
             selectionGuests={multiRoomSelectionVisible ? finder.groups[finder.activeGroup] || undefined : undefined}
-            layout={roomsPanelVisible ? "grid" : "chat"}
+            layout={isWide ? "grid" : "chat"}
             onDetails={openRoomDetail}
             onSelect={offer => void finder.selectOffer(offer)}
           />
@@ -976,17 +969,6 @@ export function RoomFinderProduction({
       )}
     </>
   );
-  // Opening or closing the panel changes the chat's width: stay on the latest message.
-  useLayoutEffect(() => {
-    const feed = feedRef.current;
-    if (!isWide || !feed) return;
-    stickToBottomRef.current = true;
-    setHasUnseenMessages(false);
-    feed.scrollTop = feed.scrollHeight;
-  }, [roomsPanelVisible]);
-  // In the chat under the results message, or in the desktop panel beside it.
-  const roomResults = roomsPanelVisible ? null : roomResultsContent;
-
   return (
     <main
       ref={shellRef}
@@ -1030,7 +1012,7 @@ export function RoomFinderProduction({
       `}</style>
 
       <header className="shrink-0 border-b border-[#ded5c9] bg-[#fbf8f3]/95 pt-[env(safe-area-inset-top)] shadow-[0_3px_14px_rgba(70,55,35,.05)]">
-        <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-1.5 px-2.5 min-[1180px]:max-w-[1440px] min-[1180px]:px-5">
+        <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-1.5 px-2.5">
           <a
             href={homeHref}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#625b52] transition hover:bg-white active:scale-[.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9d8268]"
@@ -1139,11 +1121,6 @@ export function RoomFinderProduction({
         {finder.typing ? CHAT_UI_LABELS[language].typing : latestAssistantText}
       </div>
 
-      <div
-        data-room-finder-body="true"
-        className={`flex min-h-0 w-full flex-1 ${roomsPanelVisible ? "mx-auto max-w-[1440px]" : ""}`}
-      >
-      <div className={`flex min-h-0 min-w-0 flex-col ${roomsPanelVisible ? "w-[400px] shrink-0 border-r border-[#e2d9cd]" : "flex-1"}`}>
       <div
         ref={feedRef}
         data-room-finder-feed="true"
@@ -1636,20 +1613,6 @@ export function RoomFinderProduction({
           </button>
         </div>
       </form>
-      </div>
-
-      {roomsPanelVisible && (
-        <aside
-          ref={roomsPanelRef}
-          data-room-finder-rooms-panel="true"
-          aria-label={latestAssistantText.split("\n")[0]}
-          className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain"
-        >
-          <div className="px-5 pb-8 pt-5 [&_.msg]:ml-0!">{roomResultsContent}</div>
-        </aside>
-      )}
-      </div>
-
       {detail && (
         <div
           className="fixed inset-0 z-50 flex items-end bg-black/35 p-3 sm:items-center sm:justify-center"
