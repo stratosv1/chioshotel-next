@@ -20,6 +20,8 @@ const ALLOWED_ACTIONS = new Set([
   "restart_search",
   "ask_clarification",
   "acknowledge_contact",
+  "price_concern",
+  "not_ready",
   "answer_property_question",
   "request_live_availability",
   "browse_rooms",
@@ -327,6 +329,31 @@ async function roomTypeRegression() {
   return { durationMs };
 }
 
+// The reason a guest does not go ahead, in their own words.
+async function hesitationRegression() {
+  const booking = {
+    currentStep: "selecting", checkin: "2027-09-10", checkout: "2027-09-14",
+    roomCount: 1, totalGuests: 2, groups: [2],
+  };
+  const cases = [
+    ["el", "μας πέφτει λίγο βαρύ για την τσέπη μας", "price_concern"],
+    ["en", "Hmm, that's more than we wanted to spend", "price_concern"],
+    ["de", "Das übersteigt leider unsere Möglichkeiten", "price_concern"],
+    ["el", "πρέπει πρώτα να μιλήσω με τη γυναίκα μου", "not_ready"],
+    ["fr", "Je dois d'abord en parler à mon mari", "not_ready"],
+    ["it", "Qual è la camera più economica?", undefined],
+  ];
+  let durationMs = 0;
+  for (const [language, message, expected] of cases) {
+    const result = await interpret(message, { language, ...booking });
+    durationMs += result.durationMs;
+    const types = result.command.actions.map((action) => action.type);
+    const found = types.find((type) => type === "price_concern" || type === "not_ready");
+    assert(found === expected, `${language} "${message}" returned ${types.join(", ")} instead of ${expected}`);
+  }
+  return { durationMs };
+}
+
 // Real guest messages that used to repeat the check-in question (ref 1).
 async function noDatesRoomOverviewRegression() {
   const cases = [
@@ -432,6 +459,7 @@ async function main() {
   await check(noDatesRoomOverviewRegression, (r) => `no-dates / room-overview messages show the room types (${r.durationMs}ms)`);
 
   await check(roomTypeRegression, (r) => `requested room types (${r.durationMs}ms)`);
+  await check(hesitationRegression, (r) => `price or time as the reason (${r.durationMs}ms)`);
 
   if (failures) throw new Error(`${failures} check(s) failed`);
 }

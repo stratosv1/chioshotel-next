@@ -26,6 +26,8 @@ const ACTION_TYPES = [
   "restart_search",
   "ask_clarification",
   "acknowledge_contact",
+  "price_concern",
+  "not_ready",
   "answer_property_question",
   "request_live_availability",
   "browse_rooms",
@@ -122,6 +124,8 @@ You may return only these actions:
 - restart_search: customer clearly wants to start over.
 - ask_clarification: only for a value the customer attempted to provide but which is genuinely ambiguous/contradictory.
 - acknowledge_contact: the customer says they will call, message, write to or otherwise contact the property/reception, now or later.
+- price_concern: the customer finds the stay too expensive or over their budget, or is about to leave because of the price, however indirectly they say it. A wish for the cheapest room is only the budget preference; a question about what something costs is not a concern.
+- not_ready: the customer is not ready to decide yet: wants to think about it, ask someone else first or come back later. Not knowing the travel dates is browse_rooms, not not_ready.
 - answer_property_question: a question about Voulamandis House whose answer is present in verifiedPropertyKnowledge. Select only the exact supporting knowledgeIds; never write or invent the answer yourself.
 - request_live_availability: the customer asks about current room availability or a room/stay price. The application, not you, will collect missing booking facts and query live inventory.
 - room_info: the customer asks for details, photos, facilities or a description of one numbered room or apartment (roomNumber). The application answers from the owner-confirmed room catalog with the room's photos, then continues the booking.
@@ -314,6 +318,12 @@ REFERENCE EXAMPLES
 
 29) “Οποιοδήποτε δωμάτιο μας κάνει”.
 => set_room_type(roomType=null).
+
+30) Context currentStep=selecting. Customer: “μας πέφτει λίγο βαρύ για την τσέπη μας”.
+=> price_concern. Do not return no_change or set_preferences.
+
+31) Context currentStep=selecting. Customer: “πρέπει να το συζητήσω πρώτα με τον άντρα μου”.
+=> not_ready.
 
 SCHEMA RULES
 - For irrelevant nullable fields return null.

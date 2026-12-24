@@ -162,6 +162,25 @@ for (const language of ["el", "en", "de", "fr", "it", "es", "tr"]) {
 }
 
 const hookSource = fs.readFileSync(hookPath, "utf8");
+// After the options (owner, 2026-12-24): one question at a time, no price promise in the chat.
+const followUp = executeCommonJs(transpile(path.join(root, "components/ai/room-finder-follow-up.ts")));
+for (const text of ["είναι ακριβό", "too expensive for us", "das ist zu teuer", "c’est trop cher", "è troppo caro", "es muy caro", "çok pahalı"]) {
+  assert(followUp.saysTooExpensive(text), `price concern was not recognised: ${text}`);
+}
+for (const text of ["ποια είναι η ακριβής τιμή;", "δεν είναι ακριβό", "is breakfast expensive?", "το πιο φθηνό δωμάτιο"]) {
+  assert(!followUp.saysTooExpensive(text), `wrongly read as a price concern: ${text}`);
+}
+for (const text of ["θα το σκεφτώ", "I'm not ready yet", "ich muss es mir überlegen", "je vais réfléchir", "devo pensarci", "lo pensaré", "henüz karar vermedim"]) {
+  assert(followUp.saysUndecided(text), `an undecided guest was not recognised: ${text}`);
+}
+assert(!followUp.saysUndecided("θέλω να το δω"), "asking to see the room was read as undecided");
+for (const language of ["el", "en", "de", "fr", "it", "es", "tr"]) {
+  for (const copy of [followUp.PROCEED_QUESTION, followUp.CHOOSE_QUESTION, followUp.HOLD_QUESTION]) {
+    assert(/[?;]/.test(copy[language]), `a follow-up step is not a question in ${language}`);
+  }
+  assert(!/[%€\d]/.test(followUp.LEAD_MODE_MESSAGE.price[language]), `the price answer names an amount in ${language}`);
+}
+
 assert(hookSource.includes("/api/ai-room-finder/alternatives"), "production hook does not call nearby-date availability fallback");
 assert(hookSource.includes("languageRef.current !== language"), "language-change state preservation guard is missing");
 assert(hookSource.includes("INVENTORY_UNAVAILABLE[language]"), "technical inventory failure is not separated from no-availability copy");

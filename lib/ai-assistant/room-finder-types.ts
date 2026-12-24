@@ -36,6 +36,8 @@ export type RoomFinderActionType =
   | "restart_search"
   | "ask_clarification"
   | "acknowledge_contact"
+  | "price_concern"
+  | "not_ready"
   | "answer_property_question"
   | "request_live_availability"
   | "browse_rooms"

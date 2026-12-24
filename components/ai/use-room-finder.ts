@@ -41,6 +41,24 @@ import {
   type StayQuestion,
 } from "./room-finder-fixed-dates";
 import {
+  CHOOSE_QUESTION,
+  FOLLOW_UP_ANSWERS,
+  FOLLOW_UP_CLOSED,
+  FOLLOW_UP_LABELS,
+  HOLD_QUESTION,
+  LEAD_MODE_MESSAGE,
+  LEAD_MODE_STAFF,
+  NOT_READY_REPLY,
+  OTHER_QUESTION,
+  PROCEED_QUESTION,
+  REASON_QUESTION,
+  saysTooExpensive,
+  saysUndecided,
+  type FollowUpAnswer,
+  type FollowUpStage,
+  type LeadMode,
+} from "./room-finder-follow-up";
+import {
   feasibleOffersForGroup,
   groupOffersByRoom,
   hasDistinctOfferPlan,
@@ -612,6 +630,7 @@ export type RoomFinderConversationState = {
   heldResults: { content: string; staffContent: string; nights: number } | null;
   stayPlan: StayPlan | null;
   nearbyStay: MissingNights | null;
+  followUpStage?: FollowUpStage;
 };
 
 /** What to offer when the guest cannot use the nearby dates that are on screen. */
@@ -672,6 +691,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
   const [stayPlan, setStayPlan] = useState<StayPlan | null>(null);
   // Reception is asked to find nearby accommodation for these nights.
   const [nearbyStay, setNearbyStay] = useState<MissingNights | null>(null);
+  const [followUpStage, setFollowUpStage] = useState<FollowUpStage>("proceed");
   const declinedExtensionKey = useRef<string | null>(null);
   // Internal note attached to the next assistant message in the staff inbox
   // only (never shown to the guest), e.g. why a turn used the fallback.
@@ -697,6 +717,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     heldResults,
     stayPlan,
     nearbyStay,
+    followUpStage,
   };
 
   useEffect(() => {
@@ -706,7 +727,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     saveRoomFinderSnapshot({ language, sessionId: getRoomFinderSessionId(), state: conversationState });
   }, [flow, messages, offers, activeGroup, choices, preferences, arrivalTime, children, pendingYearFix,
     preferredRoomNumber, breakfast, failedSearch, unavailableSearch, focusRooms, stayExtension, heldResults,
-    stayPlan, nearbyStay, typing, language]);
+    stayPlan, nearbyStay, followUpStage, typing, language]);
 
   function applyConversationState(state: RoomFinderConversationState) {
     turnLocked.current = false;
@@ -729,6 +750,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     setHeldResults(state.heldResults || null);
     setStayPlan(state.stayPlan || null);
     setNearbyStay(state.nearbyStay || null);
+    setFollowUpStage(state.followUpStage || "proceed");
     setSelectingOfferKey(null);
     setTyping(false);
   }
@@ -791,6 +813,12 @@ export function useRoomFinder(language: RoomFinderLanguage) {
   const stayQuestion = stayPlan?.question && step === (stayPlan.question === "nearby" ? "unavailable" : "selecting")
     ? stayPlan.question
     : null;
+
+  // Real options are on screen (or one is chosen), so price and time can be discussed.
+  const optionsSeen = !extensionPending && !stayQuestion
+    && ["selecting", "breakfast", "complete"].includes(step)
+    && (choices.length > 0 || visibleOffers.length > 0);
+  const followUpOpen = optionsSeen && step === "selecting";
 
   // Layout effect: runs before the chat messages' tracking effects of the same
   // render, so a message is stored together with the facts it produced.
@@ -879,6 +907,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     setHeldResults(null);
     setStayPlan(null);
     setNearbyStay(null);
+    setFollowUpStage("proceed");
     setOffers([]);
     setActiveGroup(0);
     setChoices([]);
@@ -1209,6 +1238,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
   }
 
   function showStayOffers(plan: StayPlan, content: string) {
+    setFollowUpStage("proceed");
     setStayPlan({ ...plan, question: null });
     add(
       "assistant",
@@ -1277,6 +1307,87 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     } finally {
       endUserTurn();
     }
+  }
+
+  // The follow-up after the options: see room-finder-follow-up.ts.
+  function openLeadForm(mode: LeadMode) {
+    const seen = choices.length
+      ? choices.map(choice => choice.offer)
+      : groupOffersByRoom(visibleOffers).map(([offer]) => offer);
+    const facts = seen.slice(0, 10).map(offer => [
+      offer.roomNumber ? `Δωμάτιο ${offer.roomNumber}` : offer.name,
+      offer.alternativeCheckin && offer.alternativeCheckout
+        ? ` (${stayLabel(offer.alternativeCheckin, offer.alternativeCheckout)})`
+        : "",
+      `: ${euros(Number(offer.directTotal), "el")}`,
+    ].join(""));
+    setFollowUpStage("done");
+    setMessages(current => [...current, {
+      id: rid(),
+      role: "assistant",
+      content: LEAD_MODE_MESSAGE[mode][language],
+      staffContent: `${LEAD_MODE_MESSAGE[mode][language]}\n\n[staff] ${LEAD_MODE_STAFF[mode].subject}`,
+      kind: "lead",
+      leadMode: mode,
+      leadFacts: facts.length ? [`${choices.length ? "Επέλεξε" : "Τιμές που είδε"}: ${facts.join(", ")}`] : [],
+    }]);
+  }
+
+  function askToHoldRoom() {
+    setFollowUpStage("hold");
+    add("assistant", HOLD_QUESTION[language]);
+  }
+
+  async function answerFollowUp(answer: FollowUpAnswer, typed?: string) {
+    if (turnLocked.current) return;
+    // The first question is shown under the cards; it joins the chat with its answer.
+    if (followUpOpen && followUpStage === "proceed") add("assistant", PROCEED_QUESTION[language]);
+    if (!await beginUserTurn(typed || FOLLOW_UP_LABELS[language][answer])) return;
+    try {
+      if (answer === "price") openLeadForm("price");
+      else if (answer === "undecided") askToHoldRoom();
+      else if (answer === "other") {
+        setFollowUpStage("other");
+        add("assistant", OTHER_QUESTION[language]);
+      } else if (followUpStage === "hold") {
+        if (answer === "yes") {
+          openLeadForm("hold");
+        } else {
+          setFollowUpStage("done");
+          add("assistant", FOLLOW_UP_CLOSED[language]);
+        }
+      } else if (answer === "yes") {
+        const rooms = groupOffersByRoom(visibleOffers);
+        if (rooms.length === 1 && rooms[0].length === 1) {
+          await commitOfferSelection(rooms[0][0]);
+        } else {
+          setFollowUpStage("choose");
+          add("assistant", CHOOSE_QUESTION[language]);
+        }
+      } else if (followUpStage === "reason") {
+        setFollowUpStage("done");
+        add("assistant", FOLLOW_UP_CLOSED[language]);
+      } else {
+        setFollowUpStage("reason");
+        add("assistant", REASON_QUESTION[language]);
+      }
+    } finally {
+      endUserTurn();
+    }
+  }
+
+  /** A typed answer to the open follow-up question, or null when it is something else. */
+  function typedFollowUpAnswer(value: string): FollowUpAnswer | null {
+    if (!optionsSeen) return null;
+    if (saysTooExpensive(value)) return "price";
+    if (!followUpOpen) return null;
+    const asked = followUpStage === "reason" || followUpStage === "other";
+    if (asked && detectSupportIntent(value) === "better_price") return "price";
+    if (saysUndecided(value)) return "undecided";
+    if (detectSmallTalk(value) || !["proceed", "hold", "reason"].includes(followUpStage)) return null;
+    const answer = typedStayAnswer("room_change", value);
+    if (answer === null || (answer && followUpStage === "reason")) return null;
+    return answer ? "yes" : "no";
   }
 
   async function findSalesRecoveryOffers(searchDraft: BookingDraft) {
@@ -1710,7 +1821,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     }
   }
 
-  async function applyCommand(command: RoomFinderCommand, guestText = "") {
+  async function applyCommand(command: RoomFinderCommand, guestText = "", reasonAsked = false) {
     const hasIncomingDates = command.actions.some(action => action.checkin || action.checkout);
     const datesKnown = Boolean(flow.draft.checkin) || hasIncomingDates;
     // Ref 9: a room price question without dates gets the indicative "from"
@@ -1756,6 +1867,23 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       }
     }
     if (!executableActions.length) return;
+
+    // Price or time as the reason, in the guest's own words. New booking facts
+    // in the same message matter more: they start a new search.
+    const hesitation = executableActions.find(action => action.type === "price_concern" || action.type === "not_ready");
+    if (hesitation && executableActions.every(action => ["price_concern", "not_ready", "no_change"].includes(action.type))) {
+      if (hesitation.type === "price_concern" && optionsSeen) {
+        openLeadForm("price");
+      } else if (hesitation.type === "price_concern") {
+        add("assistant", supportMessage(language, "better_price", await fetchDirectDiscounts(language), datesKnown));
+        repromptCurrentStep();
+      } else if (step === "selecting" && optionsSeen) {
+        askToHoldRoom();
+      } else {
+        add("assistant", NOT_READY_REPLY[language]);
+      }
+      return;
+    }
 
     const executableCommand = { ...command, actions: executableActions };
     const liveAvailabilityRequested = executableActions.some(action =>
@@ -1938,6 +2066,10 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         return;
       }
       if (roomInterestNumber || roomTypeChanged || preferenceAck || arrivalAck || childrenAck) return;
+      if (reasonAsked && !preferenceAction) {
+        openLeadForm("reason");
+        return;
+      }
       add("assistant", preferenceAction ? PREFERENCE_APPLIED[language] : NO_BOOKING_CHANGE[language]);
       return;
     }
@@ -2029,6 +2161,16 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       await answerStayQuestion(false, value);
       return;
     }
+
+    const followUpAnswer = typedFollowUpAnswer(value);
+    if (followUpAnswer) {
+      await answerFollowUp(followUpAnswer, value);
+      return;
+    }
+    // The reason was asked and the guest wrote something else: answer it, then
+    // offer the request again.
+    const reasonAsked = followUpOpen && (followUpStage === "reason" || followUpStage === "other");
+    if (reasonAsked) setFollowUpStage("proceed");
 
     if (failedSearch && current === "unavailable" && RETRY_WORDS.test(value)) {
       const retry = failedSearch;
@@ -2206,7 +2348,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     }
 
     try {
-      await applyCommand(result.command, value);
+      await applyCommand(result.command, value, reasonAsked);
     } catch (error) {
       // A bug while applying an understood command is not an interpreter
       // failure: log it separately so it can be found and fixed.
@@ -2445,6 +2587,21 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     stayExtensionDeclineLabel: heldResults ? stayExtensionDecline(language, heldResults.nights) : "",
     stayQuestionAnswers: stayQuestion ? STAY_ANSWERS[stayQuestion][language] : null,
     answerStayQuestion,
+    followUp: !followUpOpen ? null : followUpStage === "choose" ? {
+      stage: followUpStage,
+      question: "",
+      answers: groupOffersByRoom(visibleOffers).slice(0, 6).map(([offer]) => ({
+        label: `${offerLabel(offer)} · ${euros(Number(offer.directTotal), language)}`,
+        run: () => selectOffer(offer),
+      })),
+    } : FOLLOW_UP_ANSWERS[followUpStage] ? {
+      stage: followUpStage,
+      question: followUpStage === "proceed" ? PROCEED_QUESTION[language] : "",
+      answers: FOLLOW_UP_ANSWERS[followUpStage]!.map(answer => ({
+        label: FOLLOW_UP_LABELS[language][answer],
+        run: () => answerFollowUp(answer),
+      })),
+    } : null,
     nearbyStayNote: nearbyStay && step === "unavailable" ? nearbyStayStaffNote(nearbyStay) : "",
     resultActions: RESULT_ACTIONS[language],
     unavailableSearch: step === "unavailable" ? unavailableSearch : null,

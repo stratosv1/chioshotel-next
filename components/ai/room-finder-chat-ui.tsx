@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ROOM_FINDER_COPY, type RoomFinderLanguage } from "./room-finder-copy";
+import type { LeadMode } from "./room-finder-follow-up";
 
 export type Reaction = "👍" | "❤️";
 export type MessageKind = "date" | "room" | "guest" | "normal" | "contact" | "lead" | "offers" | "room_types" | "room_info";
@@ -14,6 +15,9 @@ export type ChatItem = {
   reaction?: Reaction;
   /** The room a "room_info" answer is about. */
   roomNumber?: number;
+  /** A "lead" form opened after the options: why, and what the guest saw. */
+  leadMode?: LeadMode;
+  leadFacts?: string[];
   /** Repeat guard: the question as the flow first wanted to ask it. */
   promptKey?: string;
   /** Repeat guard: how many times in a row it was asked again. */

@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { trackLead } from "@/lib/analytics/lead";
 import { getRoomFinderSessionId } from "./room-finder-chat-ui";
 import type { RoomFinderLanguage } from "./room-finder-copy";
+import { LEAD_MODE_FORM, LEAD_MODE_STAFF, type LeadMode } from "./room-finder-follow-up";
 
 // Shown under assistant messages that end the automated flow (no
 // availability, 4+ rooms, very large groups, interpreter failure), so a guest
@@ -210,6 +211,8 @@ type LeadCardProps = {
   collapsed?: boolean;
   /** No availability: offer the cancellation alert for these dates in the form. */
   watch?: { checkin: string; checkout: string; groups: number[] } | null;
+  /** Opened after the options: the price needs a phone, a hold needs an e-mail. */
+  mode?: LeadMode;
 };
 
 const INPUT_CLASS = "h-12 w-full min-w-0 rounded-2xl border border-[#d8cec1] bg-white px-3.5 text-[16px]";
@@ -229,8 +232,10 @@ export function RoomFinderLeadCard({
   showForm,
   collapsed = false,
   watch = null,
+  mode,
 }: LeadCardProps) {
-  const copy = LEAD_COPY[language];
+  const form = mode === "price" || mode === "hold" ? LEAD_MODE_FORM[mode][language] : null;
+  const copy = form ? { ...LEAD_COPY[language], ...form, needContact: form.help } : LEAD_COPY[language];
   const extra = LEAD_EXTRA[language];
   const id = useId();
   const [open, setOpen] = useState(!collapsed);
@@ -241,8 +246,13 @@ export function RoomFinderLeadCard({
   const [email, setEmail] = useState("");
   const [note, setNote] = useState("");
   const [privacyAccepted, setPrivacyAccepted] = useState(false);
-  const hasContact = Boolean(phone.trim() || email.trim());
-  const watchMissingEmail = Boolean(watch && watchWanted && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim()));
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  const hasContact = mode === "price"
+    ? phone.replace(/\D/g, "").length >= 7
+    : mode === "hold"
+      ? emailValid
+      : Boolean(phone.trim() || email.trim());
+  const watchMissingEmail = Boolean(watch && watchWanted && !emailValid);
   const canSend = Boolean(name.trim() && hasContact && privacyAccepted && !watchMissingEmail && status !== "sending");
 
   async function saveWatch(privacyAcceptedAt: string) {
@@ -276,7 +286,7 @@ export function RoomFinderLeadCard({
     const privacyAcceptedAt = new Date().toISOString();
     const lines = [
       "Ο επισκέπτης ζήτησε να επικοινωνήσει μαζί του η reception από το AI Room Finder.",
-      `Αιτία: ${reason}`,
+      `Αιτία: ${mode ? LEAD_MODE_STAFF[mode].reason : reason}`,
       "",
       ...(bookingFacts.length ? ["Στοιχεία αναζήτησης:", ...bookingFacts.map(fact => `• ${fact}`), ""] : []),
       ...(guestMessages.length ? ["Τι έγραψε ο επισκέπτης:", ...guestMessages.map(message => `• ${message}`), ""] : []),
@@ -295,7 +305,7 @@ export function RoomFinderLeadCard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           source: "ai-room-finder",
-          subject: `AI Room Finder — Επικοινωνία: ${name.trim()}`,
+          subject: `AI Room Finder — ${mode ? LEAD_MODE_STAFF[mode].subject : "Επικοινωνία"}: ${name.trim()}`,
           message: lines.join("\n"),
           guest: {
             name: name.trim(),
@@ -395,7 +405,7 @@ export function RoomFinderLeadCard({
                   autoComplete="tel"
                   value={phone}
                   onChange={event => setPhone(event.target.value)}
-                  placeholder={copy.phone}
+                  placeholder={mode === "price" ? `${copy.phone} *` : copy.phone}
                   className={INPUT_CLASS}
                 />
               </div>
@@ -409,7 +419,7 @@ export function RoomFinderLeadCard({
                   autoComplete="email"
                   value={email}
                   onChange={event => setEmail(event.target.value)}
-                  placeholder={copy.email}
+                  placeholder={mode === "hold" ? `${copy.email} *` : copy.email}
                   className={INPUT_CLASS}
                 />
               </div>

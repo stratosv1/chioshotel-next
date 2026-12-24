@@ -742,7 +742,7 @@ function testPreferencesAreConfirmed() {
   assert(!mentionsEveryRoomAmenity("With kitchen"), "kitchen alone was treated as an every-room amenity");
 
   const hook = fs.readFileSync(hookPath, "utf8");
-  assert(/applyCommand\(result\.command, value\)/.test(hook), "the guest text does not reach the preference confirmation");
+  assert(/applyCommand\(result\.command, value, reasonAsked\)/.test(hook), "the guest text does not reach the preference confirmation");
 }
 
 // Ref 5: a calendar button under the check-in / check-out question; the
