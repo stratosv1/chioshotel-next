@@ -34,17 +34,22 @@ out vec4 outColor;
 uniform sampler2D uPhoto;
 uniform sampler2D uText;
 uniform vec2 uScale;
+uniform float uWide; // 0 = ordinary lens, 1 = Pannini
+uniform float uLod;
 uniform float uYaw;
 uniform float uPitch;
 uniform float uWallYaw;
 uniform vec4 uWall; // x, y, width, height on the wall plane; width 0 = no text
 const float PI = 3.14159265359;
 void main() {
-  vec3 d = normalize(vec3(vPos * uScale, 1.0));
+  vec2 p = vPos * uScale;
+  float k = p.x * p.x / ((uWide + 1.0) * (uWide + 1.0));
+  float cosLon = (sqrt(max(0.0, k * k * uWide * uWide - (k + 1.0) * (k * uWide * uWide - 1.0))) - k * uWide) / (k + 1.0);
+  vec3 d = normalize(vec3(p * (uWide + cosLon) / (uWide + 1.0), cosLon));
   float c = cos(uPitch); float s = sin(uPitch);
   d = vec3(d.x, d.y * c + d.z * s, d.z * c - d.y * s);
   vec2 uv = vec2(fract((atan(d.x, d.z) + uYaw) / (2.0 * PI) + 0.5), 0.5 - asin(clamp(d.y, -1.0, 1.0)) / PI);
-  outColor = vec4(textureLod(uPhoto, uv, 0.0).rgb, 1.0);
+  outColor = vec4(textureLod(uPhoto, uv, uLod).rgb, 1.0);
 
   float turn = uYaw - uWallYaw;
   float depth = d.z * cos(turn) - d.x * sin(turn);
@@ -122,6 +127,17 @@ function drawWallText(title: string, paragraphs: string[], family: string) {
   return canvas;
 }
 
+function sceneFov(scene: TourScene, width: number, height: number) {
+  return (height > width && scene.fovTall) || scene.fov;
+}
+
+/** Half of the longest screen side, on the projection plane. */
+function halfExtent(scene: TourScene, width: number, height: number) {
+  const angle = (sceneFov(scene, width, height) * RAD) / 2;
+  const wide = scene.wide ?? 0;
+  return height > width ? Math.tan(angle) : ((wide + 1) * Math.sin(angle)) / (wide + Math.cos(angle));
+}
+
 function createProgram(gl: WebGL2RenderingContext) {
   const program = gl.createProgram();
   for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX_SHADER], [gl.FRAGMENT_SHADER, FRAGMENT_SHADER]] as const) {
@@ -138,7 +154,7 @@ function createProgram(gl: WebGL2RenderingContext) {
   return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
 }
 
-function fitToTexture(image: HTMLImageElement, maxSize: number): TexImageSource {
+function fitToTexture(image: HTMLImageElement, maxSize: number): HTMLImageElement | HTMLCanvasElement {
   if (image.naturalWidth <= maxSize) return image;
   const canvas = document.createElement("canvas");
   canvas.width = maxSize;
@@ -229,6 +245,9 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
     const uScale = uniform("uScale");
     const uYaw = uniform("uYaw");
     const uPitch = uniform("uPitch");
+    const uLod = uniform("uLod");
+    gl.uniform1f(uniform("uWide"), scene.wide ?? 0);
+    let photoWidth = 0;
     const uWall = uniform("uWall");
     gl.uniform1i(uniform("uPhoto"), 0);
     gl.uniform1i(uniform("uText"), 1);
@@ -242,7 +261,8 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
     gl.generateMipmap(gl.TEXTURE_2D);
 
     function placeMarks(width: number, height: number) {
-      const focal = Math.max(width, height) / 2 / Math.tan((scene.fov * RAD) / 2);
+      const focal = Math.max(width, height) / 2 / halfExtent(scene, width, height);
+      const wide = scene.wide ?? 0;
       const cosPitch = Math.cos(view.pitch * RAD);
       const sinPitch = Math.sin(view.pitch * RAD);
       scene.marks.forEach((mark, index) => {
@@ -254,8 +274,10 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
         const dy = Math.sin(b);
         const dz = Math.cos(b) * Math.cos(a);
         const depth = dy * sinPitch + dz * cosPitch;
-        const x = width / 2 + (dx / depth) * focal;
-        const y = height / 2 - ((dy * cosPitch - dz * sinPitch) / depth) * focal;
+        const flat = Math.hypot(dx, depth);
+        const spread = (wide + 1) / (wide + depth / flat);
+        const x = width / 2 + (dx / flat) * spread * focal;
+        const y = height / 2 - ((dy * cosPitch - dz * sinPitch) / flat) * spread * focal;
         const visible = ready && depth > 0.15 && x > 0 && x < width && y > 0 && y < height;
         element.style.visibility = visible ? "visible" : "hidden";
         markPoints.current[index] = visible ? { x, y } : null;
@@ -277,10 +299,12 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
         canvas.height = height;
       }
       if (ready) {
-        const half = Math.tan((scene.fov * RAD) / 2);
+        const half = halfExtent(scene, width, height);
         const longest = Math.max(width, height);
         gl.viewport(0, 0, width, height);
         gl.uniform2f(uScale, (half * width) / longest, (half * height) / longest);
+        // Smaller copy of the photo when it has more detail than the screen, so that fine lines do not flicker.
+        gl.uniform1f(uLod, Math.max(0, Math.log2((photoWidth / (2 * Math.PI)) / (longest / 2 / half)) - 0.4));
         gl.uniform1f(uYaw, view.yaw * RAD);
         gl.uniform1f(uPitch, view.pitch * RAD);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -293,13 +317,16 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
     image.decoding = "async";
     image.onload = () => {
       if (disposed) return;
+      const photo = fitToTexture(image, gl.getParameter(gl.MAX_TEXTURE_SIZE) as number);
+      photoWidth = photo.width;
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, photoTexture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, fitToTexture(image, gl.getParameter(gl.MAX_TEXTURE_SIZE) as number));
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, photo);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.generateMipmap(gl.TEXTURE_2D);
       ready = true;
       setStatus("ready");
       if (sceneId !== tour.first) backRef.current?.focus({ preventScroll: true });
@@ -363,7 +390,7 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
     const drag = dragRef.current;
     if (!drag || drag.id !== event.pointerId) return;
     const canvas = event.currentTarget;
-    const degrees = scene.fov / Math.max(canvas.clientWidth, canvas.clientHeight);
+    const degrees = sceneFov(scene, canvas.clientWidth, canvas.clientHeight) / Math.max(canvas.clientWidth, canvas.clientHeight);
     look((drag.x - event.clientX) * degrees, (event.clientY - drag.y) * degrees);
     drag.x = event.clientX;
     drag.y = event.clientY;
@@ -384,7 +411,7 @@ export default function RoomPanoramaViewer({ roomId, language, onClose }: RoomPa
     takeOver();
     window.clearTimeout(closeTimer.current);
     const next = tour.scenes[target];
-    Object.assign(viewRef.current, next.back ?? next.start);
+    Object.assign(viewRef.current, next.back ?? ((window.innerHeight > window.innerWidth && next.startTall) || next.start));
     setOpenMark(null);
     setStatus("loading");
     setSceneId(target);

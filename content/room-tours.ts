@@ -23,7 +23,13 @@ export type TourScene = {
   srcSmall: string;
   /** Fixed on purpose: guests turn the photo but cannot zoom. */
   fov: number;
+  /** Angle for portrait screens, when it differs. */
+  fovTall?: number;
+  /** 0 or none = ordinary lens. 1 = Pannini projection, which fits a small space in one view without stretching its sides. */
+  wide?: number;
   start: { yaw: number; pitch: number };
+  /** First view on portrait screens, when it differs. */
+  startTall?: { yaw: number; pitch: number };
   /** View when coming back from another scene. */
   back?: { yaw: number; pitch: number };
   marks: TourMark[];
@@ -80,10 +86,13 @@ export const roomTours: Record<string, RoomTour> = {
         },
       },
       bathroom: {
-        src: "/images/panoramas/room-2-bathroom-chios-360.webp",
-        srcSmall: "/images/panoramas/room-2-bathroom-chios-360-4096.webp",
-        fov: 100,
-        start: { yaw: 146, pitch: -8 },
+        src: "/images/panoramas/room-2-bathroom-wide-chios-360.webp",
+        srcSmall: "/images/panoramas/room-2-bathroom-wide-chios-360-4096.webp",
+        fov: 165,
+        fovTall: 118,
+        wide: 1,
+        start: { yaw: 172, pitch: -3 },
+        startTall: { yaw: 154, pitch: -5 },
         marks: [
           { yaw: 31, pitch: -8, goTo: "room", title: { en: "Room", el: "Δωμάτιο", fr: "Chambre", de: "Zimmer", it: "Camera", es: "Habitación", tr: "Oda", pl: "Pokój" }, text: { en: "Go back", el: "Επιστροφή", fr: "Retour", de: "Zurück", it: "Torna indietro", es: "Volver", tr: "Geri dön", pl: "Powrót" } },
         ],
