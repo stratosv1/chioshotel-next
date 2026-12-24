@@ -9,6 +9,8 @@ export type RoomFinderPreference =
   | "budget"
   | "family";
 
+export type RoomFinderRoomType = "economy" | "first_floor" | "ground_floor" | "apartment";
+
 export type RoomFinderDestinationKind = "property" | "island" | "other";
 
 export type RoomFinderConversationStep =
@@ -29,10 +31,13 @@ export type RoomFinderActionType =
   | "set_room_count"
   | "set_guest_count"
   | "set_room_interest"
+  | "set_room_type"
   | "set_preferences"
   | "restart_search"
   | "ask_clarification"
   | "acknowledge_contact"
+  | "price_concern"
+  | "not_ready"
   | "answer_property_question"
   | "request_live_availability"
   | "browse_rooms"
@@ -48,6 +53,8 @@ export type RoomFinderAction = {
   nights?: number;
   roomCount?: number;
   roomNumber?: number;
+  /** Only for set_room_type; null when any type is fine again. */
+  roomType?: RoomFinderRoomType | null;
   totalGuests?: number;
   guests?: number;
   guestRoom?: number;

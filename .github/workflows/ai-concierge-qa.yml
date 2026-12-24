@@ -11,6 +11,7 @@ on:
       - 'components/ai/room-finder-*.ts'
       - 'components/ai/room-finder-*.tsx'
       - 'components/ai/use-room-finder.ts'
+      - 'lib/ai/claude-json.ts'
       - 'lib/ai-assistant/room-finder-*.ts'
       - 'scripts/qa-room-finder-flow.cjs'
       - 'scripts/qa-room-finder-mobile-chat.cjs'
@@ -27,6 +28,7 @@ on:
       - 'components/ai/room-finder-*.ts'
       - 'components/ai/room-finder-*.tsx'
       - 'components/ai/use-room-finder.ts'
+      - 'lib/ai/claude-json.ts'
       - 'lib/ai-assistant/room-finder-*.ts'
       - 'scripts/qa-room-finder-flow.cjs'
       - 'scripts/qa-room-finder-mobile-chat.cjs'
@@ -37,10 +39,15 @@ on:
   workflow_dispatch:
     inputs:
       run_live_ai:
-        description: 'Run live OpenAI interpreter regression suite'
+        description: 'Run live AI interpreter regression suite'
         required: false
         default: false
         type: boolean
+      base_url:
+        description: 'Site to test, for example a preview deployment'
+        required: false
+        default: 'https://chioshotel.gr'
+        type: string
 
 permissions:
   contents: read
@@ -77,6 +84,10 @@ jobs:
     needs: deterministic-room-finder
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [booking, wishes]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -87,6 +98,7 @@ jobs:
         run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Live semantic interpreter regression QA
         env:
-          AI_QA_BASE_URL: https://chioshotel.gr
+          AI_QA_BASE_URL: ${{ inputs.base_url }}
           AI_QA_TIMEOUT_MS: 30000
+          AI_QA_PART: ${{ matrix.part }}
         run: npm run qa:room-finder-interpreter

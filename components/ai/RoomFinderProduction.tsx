@@ -514,13 +514,13 @@ export function RoomFinderProduction({
       return;
     }
 
-    if (!stickToBottomRef.current) {
+    // The open contact form is taller than the screen: keep the reply above it in view.
+    const formOpened = finder.messages.at(-1)?.kind === "lead"
+      && (Boolean(finder.nearbyStayNote) || Boolean(finder.messages.at(-1)?.leadMode));
+    if (!stickToBottomRef.current && !formOpened) {
       setHasUnseenMessages(true);
       return;
     }
-
-    // The open contact form is taller than the screen: keep the reply above it in view.
-    const formOpened = Boolean(finder.nearbyStayNote) && finder.messages.at(-1)?.kind === "lead";
     const frame = requestAnimationFrame(() => {
       if (formOpened) {
         [...(feedRef.current?.querySelectorAll("[data-chat-message]") ?? [])].at(-1)?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -818,6 +818,11 @@ export function RoomFinderProduction({
   const latestLeadMessageId = [...finder.messages]
     .reverse()
     .find(message => message.kind === "lead")?.id;
+  const latestLeadMode = finder.messages.find(message => message.id === latestLeadMessageId)?.leadMode;
+  // A form with its own reason (price, hold) is a new request, even after an earlier one was sent.
+  useEffect(() => {
+    if (latestLeadMode) setLeadStatus("idle");
+  }, [latestLeadMessageId, latestLeadMode]);
   const guestMessages = finder.messages
     .filter(message => message.role === "user")
     .slice(-6)
@@ -927,6 +932,35 @@ export function RoomFinderProduction({
     && finder.roomCount > 1
     && !finder.visibleOffers.some(offer => Boolean(offer.recoveryType));
 
+  // Right under the cards at first; below the chat once it has moved on.
+  const followUpUnderCards = roomResultsVisible && finder.messages.at(-1)?.kind === "offers";
+  const followUp = finder.followUp && !finder.typing ? (
+    <div data-room-finder-follow-up={finder.followUp.stage} className="space-y-3">
+      {finder.followUp.question && (
+        <ChatMessage message={{ id: "follow-up", role: "assistant", content: finder.followUp.question }} />
+      )}
+      <div className="msg ml-10 flex flex-wrap gap-2">
+        {finder.followUp.answers.map((answer, index) => (
+          <button
+            key={answer.label}
+            type="button"
+            onClick={() => {
+              stickToBottomRef.current = true;
+              void answer.run();
+            }}
+            className={`min-h-12 min-w-[88px] rounded-full px-5 py-2.5 text-[15px] font-bold shadow-sm transition active:scale-[.97] ${
+              index === 0 && finder.followUp?.answers.length === 2
+                ? "bg-[#66714f] text-white hover:bg-[#59633f]"
+                : "border border-[#d8cec1] bg-white text-[#4a4339] hover:bg-[#fffaf4]"
+            }`}
+          >
+            {answer.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  ) : null;
+
   const roomResults = (
     <>
       {roomResultsVisible && (
@@ -954,6 +988,7 @@ export function RoomFinderProduction({
             onDetails={openRoomDetail}
             onSelect={offer => void finder.selectOffer(offer)}
           />
+          {followUpUnderCards && followUp}
           {finder.step === "selecting" && resultActions(true)}
           <section className="msg ml-10 flex flex-col items-stretch gap-3 rounded-[20px] border border-[#dfd6ca] bg-white px-4 py-3 shadow-sm min-[420px]:flex-row min-[420px]:items-center">
             <p className="min-w-0 flex-1 text-sm font-semibold leading-5">{copy.whatsappHelp}</p>
@@ -1175,6 +1210,7 @@ export function RoomFinderProduction({
                       finder.childrenNote ? `${childrenLabel(language)}: ${finder.childrenNote}` : "",
                       roomSummary,
                       finder.nearbyStayNote,
+                      ...(message.leadFacts || []),
                     ].filter(Boolean)}
                     guestMessages={guestMessages}
                     reason={message.content}
@@ -1184,6 +1220,7 @@ export function RoomFinderProduction({
                     showForm={message.id === latestLeadMessageId}
                     collapsed={Boolean(finder.unavailableSearch) && finder.step === "unavailable" && !finder.nearbyStayNote}
                     watch={finder.step === "unavailable" ? finder.unavailableSearch : null}
+                    mode={message.leadMode}
                   />
                 )}
                 {message.kind === "contact" && (
@@ -1315,6 +1352,8 @@ export function RoomFinderProduction({
             )}
 
             {!resultsAnchorMessageId && roomResults}
+
+            {!followUpUnderCards && followUp}
 
             {finder.step === "breakfast" && (
               <>

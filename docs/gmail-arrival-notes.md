@@ -12,7 +12,7 @@ Flow:
    vhouse.reservations@gmail.com. It runs every 10 minutes, finds new messages
    in those threads and reads the booking id(s) from the subject.
 2. `app/api/gmail/arrival-notes/route.ts`: removes the quoted original email,
-   stores the message for the CRM, summarises it with OpenAI (only pleasantries
+   stores the message for the CRM, summarises it with Claude (only pleasantries
    means nothing is written) and appends one line to the booking's Notes, e.g.
    `Email πελάτη 23/09: 2/10 17:20 αεροπλάνο από Αθήνα, ταξί`.
    Existing notes are kept, and the same note is not added twice.
@@ -30,7 +30,7 @@ script's `doPost` web app. Its URL is stored in
 
 1. **Vercel**: add the environment variable `ARRIVAL_NOTES_SECRET` (a long
    random string) to Production and redeploy. The endpoint also uses the
-   existing `OPENAI_API_KEY`, `BEDS24_API_TOKEN` and `BEDS24_REFRESH_TOKEN`.
+   existing `ANTHROPIC_API_KEY`, `BEDS24_API_TOKEN` and `BEDS24_REFRESH_TOKEN`.
 2. **Apps Script**: signed in as vhouse.reservations@gmail.com, open
    https://script.google.com, create a new project and paste the contents of
    `docs/gmail-arrival-notes.gs`.
