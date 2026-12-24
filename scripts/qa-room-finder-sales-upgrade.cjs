@@ -46,6 +46,7 @@ const hookPath = path.join(root, "components/ai/use-room-finder.ts");
 const productionPath = path.join(root, "components/ai/RoomFinderProduction.tsx");
 const carouselPath = path.join(root, "components/ai/room-finder-carousel.tsx");
 const intentPath = path.join(root, "lib/ai-assistant/room-finder-intent.ts");
+const claudePath = path.join(root, "lib/ai-assistant/claude-json.ts");
 const alternativesPath = path.join(root, "app/api/ai-room-finder/alternatives/route.ts");
 const tonePath = path.join(root, "components/ai/room-finder-tone.ts");
 const catalogPath = path.join(root, "lib/ai-assistant/room-card-catalog.ts");
@@ -170,12 +171,12 @@ assert(!hookSource.includes("propertyKnowledgeAnswer"), "production hook still g
 assert(hookSource.includes("answerRoomPriceQuestion"), "production hook does not answer price questions from live offer context");
 assert(hookSource.includes("setPreferredRoomNumber(roomInterestNumber)"), "typed room interest is not preserved for live ranking");
 assert(hookSource.includes("commitOfferSelection(matchingOffer)"), "typed room interest cannot select an already available live offer");
-assert(hookSource.includes("preferredRoomNumber: preferredRoomNumber || undefined"), "room interest is missing from the next OpenAI conversation context");
-assert(hookSource.includes("38_000"), "browser timeout does not allow the bounded server-side OpenAI retry window to complete");
+assert(hookSource.includes("preferredRoomNumber: preferredRoomNumber || undefined"), "room interest is missing from the next AI conversation context");
+assert(hookSource.includes("38_000"), "browser timeout does not allow the bounded server-side AI retry window to complete");
 
 const interpretRouteSource = fs.readFileSync(interpretRoutePath, "utf8");
 assert(interpretRouteSource.indexOf("fallbackRoomFinderCommand(message, context)") > interpretRouteSource.indexOf("ai_room_finder_interpret_failed"), "deterministic fallback is used before the AI interpreter has failed");
-assert(interpretRouteSource.includes("export const maxDuration = 40"), "interpreter route duration is too short for the bounded OpenAI retry window");
+assert(interpretRouteSource.includes("export const maxDuration = 40"), "interpreter route duration is too short for the bounded AI retry window");
 assert(interpretRouteSource.includes("ai_room_finder_interpret_failed"), "interpreter route is missing structured timeout diagnostics");
 
 const productionSource = fs.readFileSync(productionPath, "utf8");
@@ -187,10 +188,11 @@ assert(carouselSource.includes("Recommended for you"), "recommended-room sales b
 assert(carouselSource.includes("Nearby available dates"), "nearby-date card label is missing");
 
 const intentSource = fs.readFileSync(intentPath, "utf8");
+const claudeSource = fs.readFileSync(claudePath, "utf8");
 assert(intentSource.includes('"set_preferences"'), "AI interpreter preference action is missing");
 assert(intentSource.includes('"set_room_interest"'), "AI interpreter specific-room interest action is missing");
-assert(intentSource.includes("INTERPRETER_ATTEMPT_TIMEOUT_MS = 20_000"), "OpenAI attempt timeout is too short for multi-fact enquiries");
-assert(intentSource.includes('reasoning: { effort: "low" }'), "interpreter does not limit reasoning effort for a JSON-mapping task");
+assert(intentSource.includes("INTERPRETER_ATTEMPT_TIMEOUT_MS = 20_000"), "AI attempt timeout is too short for multi-fact enquiries");
+assert(claudeSource.includes('effort: "low"'), "interpreter does not limit reasoning effort for a JSON-mapping task");
 assert(intentSource.includes("isAbortError(error)) break"), "a timed-out interpreter request is retried and doubles the guest's wait");
 assert(intentSource.includes("Preferences are SOFT ranking signals"), "AI prompt does not protect availability from preference filtering");
 

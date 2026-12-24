@@ -598,7 +598,7 @@ export default function BookerApp() {
     push(assistant(field === "adults" && !withChildren ? "Πόσα άτομα;" : questionFor(field)));
   }
 
-  // Chip / quick-input answers: update the draft locally, no OpenAI call.
+  // Chip / quick-input answers: update the draft locally, no AI call.
   async function applyLocal(patch: Partial<Draft>, label: string) {
     if (interpreting || searching || saving) return;
     push(user(label));

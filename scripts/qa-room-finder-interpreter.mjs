@@ -2,6 +2,13 @@
 
 const BASE_URL = String(process.env.AI_QA_BASE_URL || "https://chioshotel.gr").replace(/\/$/, "");
 const TIMEOUT_MS = Number(process.env.AI_QA_TIMEOUT_MS || 30000);
+// The public route allows 20 messages a minute per visitor.
+const MIN_GAP_MS = 3_200;
+// "10/10" means the next 10 October, so the expected year follows today's date.
+const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date());
+const YEAR = Number(TODAY.slice(0, 4)) + (TODAY.slice(5) > "10-10" ? 1 : 0);
+const OCT_10 = `${YEAR}-10-10`;
+const OCT_12 = `${YEAR}-10-12`;
 const ALLOWED_ACTIONS = new Set([
   "set_stay_destination",
   "set_stay_dates",
@@ -43,7 +50,11 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+let nextRequestAt = 0;
+
 async function interpret(message, context) {
+  await new Promise((resolve) => setTimeout(resolve, Math.max(0, nextRequestAt - Date.now())));
+  nextRequestAt = Date.now() + MIN_GAP_MS;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   const started = Date.now();
@@ -56,6 +67,7 @@ async function interpret(message, context) {
     });
     const payload = await response.json().catch(() => null);
     assert(response.ok, `HTTP ${response.status}: ${payload?.error || "unknown error"}`);
+    assert(!payload?.degraded, `"${message}" was answered by the fallback parser, not by the AI`);
     assert(payload?.command?.actions?.length, "missing interpreter actions");
     assert(
       payload.command.actions.every((action) => ALLOWED_ACTIONS.has(action?.type)),
@@ -91,19 +103,19 @@ function assertNoClarification(actions, label) {
 
 async function exactDateJourney(language) {
   const arrival = await interpret("10/10", { language, currentStep: "checkin" });
-  assert(fact(arrival.command.actions, "checkin") === "2026-10-10", `${language}: 10/10 was not resolved as check-in`);
+  assert(fact(arrival.command.actions, "checkin") === OCT_10, `${language}: 10/10 was not resolved as check-in`);
   assertNoClarification(arrival.command.actions, `${language} numeric check-in`);
 
   const namedArrival = await interpret(TEXT_DATE[language], { language, currentStep: "checkin" });
-  assert(fact(namedArrival.command.actions, "checkin") === "2026-10-10", `${language}: named-month date was not resolved as check-in`);
+  assert(fact(namedArrival.command.actions, "checkin") === OCT_10, `${language}: named-month date was not resolved as check-in`);
   assertNoClarification(namedArrival.command.actions, `${language} named check-in`);
 
   const departure = await interpret("12/10", {
     language,
     currentStep: "checkout",
-    checkin: "2026-10-10",
+    checkin: OCT_10,
   });
-  assert(fact(departure.command.actions, "checkout") === "2026-10-12", `${language}: 12/10 was not resolved as check-out`);
+  assert(fact(departure.command.actions, "checkout") === OCT_12, `${language}: 12/10 was not resolved as check-out`);
   assertNoClarification(departure.command.actions, `${language} numeric check-out`);
 
   return { arrivalMs: arrival.durationMs, namedArrivalMs: namedArrival.durationMs, departureMs: departure.durationMs };
@@ -141,8 +153,8 @@ async function greekFullSentenceRegression() {
     currentStep: "checkin",
   });
   const actions = result.command.actions;
-  assert(fact(actions, "checkin") === "2026-10-10", "Full Greek input did not extract check-in");
-  assert(fact(actions, "checkout") === "2026-10-12", "Full Greek input did not extract check-out");
+  assert(fact(actions, "checkin") === OCT_10, "Full Greek input did not extract check-in");
+  assert(fact(actions, "checkout") === OCT_12, "Full Greek input did not extract check-out");
   assert(Number(fact(actions, "roomCount")) === 1, "Full Greek input did not extract roomCount=1");
   assert(Number(fact(actions, "totalGuests")) === 2, "Full Greek input did not extract totalGuests=2");
   assertNoClarification(actions, "Full Greek input");
@@ -153,7 +165,7 @@ async function greekShortFollowupRegression() {
   const result = await interpret("2 βράδια 3 άτομα", {
     language: "el",
     currentStep: "checkout",
-    checkin: "2026-10-10",
+    checkin: OCT_10,
   });
   const actions = result.command.actions;
   assert(Number(fact(actions, "nights")) === 2, "Greek follow-up did not extract nights=2");
@@ -210,8 +222,8 @@ async function downstreamCorrectionRegression() {
   const result = await interpret("τελικά 3 άτομα", {
     language: "el",
     currentStep: "selecting",
-    checkin: "2026-10-10",
-    checkout: "2026-10-12",
+    checkin: OCT_10,
+    checkout: OCT_12,
     roomCount: 1,
     totalGuests: 2,
     guestGroups: [2],
@@ -226,8 +238,8 @@ async function downstreamBareDateClarificationRegression() {
   const result = await interpret("11/10", {
     language: "el",
     currentStep: "selecting",
-    checkin: "2026-10-10",
-    checkout: "2026-10-12",
+    checkin: OCT_10,
+    checkout: OCT_12,
     roomCount: 1,
     totalGuests: 2,
     guestGroups: [2],
