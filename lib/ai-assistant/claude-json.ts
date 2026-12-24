@@ -32,8 +32,8 @@ type JsonObjectSchema = { readonly type: "object"; readonly [key: string]: unkno
 /** One request to Claude whose answer must match a JSON Schema. */
 export async function askClaudeForJson(input: {
   purpose: string;
-  /** Same text on every call, so it is cached. */
-  instructions: string;
+  /** Texts that stay the same between calls, so each one is cached. */
+  instructions: string[];
   /** Text that changes between calls, such as today's date. */
   callInstructions: string;
   content: Anthropic.ContentBlockParam[];
@@ -53,7 +53,7 @@ export async function askClaudeForJson(input: {
       // Thinking counts toward this limit too.
       max_tokens: 8_000,
       system: [
-        { type: "text", text: input.instructions, cache_control: { type: "ephemeral" } },
+        ...input.instructions.map((text) => ({ type: "text" as const, text, cache_control: { type: "ephemeral" as const } })),
         { type: "text", text: input.callInstructions },
       ],
       messages: [{ role: "user", content: input.content }],
