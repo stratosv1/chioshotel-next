@@ -254,6 +254,10 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
   const badges = computeCardBadges(offers,popularCategory,(offer:RoomOffer) => roomOfferKey(offer));
   // One card per room: nearby periods of the same room are choices inside its card.
   const cards = groupOffersByRoom(offers);
+  // Three or more rooms break out of the narrow chat column on desktop, up to
+  // four per row, so the guest compares them without extra scrolling.
+  const gridColumns = cards.length === 5 || cards.length === 6 ? 3 : Math.min(cards.length,4);
+  const gridWidth = isGrid && gridColumns > 2 ? `min(100vw - 64px, ${gridColumns*300+(gridColumns-1)*16}px)` : null;
   const periodGroupId = useId();
   const [pickedPeriods,setPickedPeriods] = useState<Record<string,string>>({});
 
@@ -309,7 +313,7 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
   // Compact, chat-aligned cards: about three quarters of the chat column wide
   // so the next option peeks in (no arrows needed on phones), image on top,
   // what the guest compares (room type, price per night, total) up front.
-  return <section className={`msg relative ${isGrid ? "sm:ml-10" : layout === "chat" ? "-mr-3.5 sm:ml-10 sm:mr-0" : "-mr-3.5 ml-10 sm:mr-0"}`}>
+  return <section className={`msg relative ${gridWidth ? "" : isGrid ? "sm:ml-10" : layout === "chat" ? "-mr-3.5 sm:ml-10 sm:mr-0" : "-mr-3.5 ml-10 sm:mr-0"}`} style={gridWidth ? { width:gridWidth, marginLeft:`calc(50% - ${gridWidth} / 2)` } : undefined}>
     {staffRequestedUnavailable && <div className="mb-3 mr-3.5 rounded-2xl border border-[#e3cda9] bg-[#fff8ea] px-4 py-3 text-sm font-semibold text-[#765d3b] sm:mr-0">Το Δωμάτιο {staffRequestedUnavailable} που ζήτησες δεν είναι διαθέσιμο για όλη τη διαμονή. Παρακάτω είναι οι διαθέσιμες επιλογές.</div>}
     <div ref={scrollerRef} data-room-finder-results-layout={isGrid ? "grid" : "carousel"} className={isGrid ? "grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4" : "-mb-4 -mt-2 flex items-start snap-x snap-mandatory gap-3 overflow-x-auto pb-6 pr-3.5 pt-2 [scrollbar-width:none] sm:pr-0 [&::-webkit-scrollbar]:hidden"}>
       {cards.map((periods) => {
