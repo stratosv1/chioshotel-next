@@ -76,8 +76,15 @@ type Capability = {
   propertyReady: boolean;
 };
 
-type AwaitingField = "checkin" | "checkout" | "adults" | "children" | "firstName" | "lastName" | "email" | "phone" | "language" | "price" | null;
-type Mode = "collecting" | "rooms" | "details" | "review" | "done";
+type AwaitingField = "checkin" | "checkout" | "adults" | "children" | "firstName" | "lastName" | "email" | "phone" | "language" | "price" | "breakfast" | "breakfastPrice" | "comments" | null;
+type Mode = "collecting" | "rooms" | "confirm" | "details" | "review" | "done";
+
+/** Optional questions that staff already answered, also with "none". */
+type Answered = { email: boolean; phone: boolean; breakfast: boolean; breakfastPrice: boolean; comments: boolean };
+const NOTHING_ANSWERED: Answered = { email: false, phone: false, breakfast: false, breakfastPrice: false, comments: false };
+
+/** What the AI read from a message or screenshot. It enters the booking only when staff accept it (owner, 2026-12-24). */
+type Reading = { draft: Draft; answered: Answered; returnMode: Mode };
 
 // All units, for staff bookings into rooms he closed in Beds24 (owner, 2026-11-19).
 // Same room/unit mapping as app/api/staff/booker/create.
@@ -125,9 +132,6 @@ function requestedRoomNumber(text: string): number | null {
 
 const copy = ROOM_FINDER_COPY.el;
 
-// Customer details are collected in one form card (not one chat question each).
-const CUSTOMER_FIELDS = new Set<AwaitingField>(["firstName", "lastName", "email", "phone", "language", "price"]);
-
 const LANGUAGE_OPTIONS = [
   { code: "el", label: "Ελληνικά" },
   { code: "en", label: "Αγγλικά" },
@@ -157,7 +161,10 @@ function guessLanguageFromPhone(raw: string): string | null {
 }
 
 function parsePrice(value: string) {
-  const number = Number(value.replace(/\s|€/g, "").replace(",", "."));
+  let text = value.replace(/\s|€|ευρώ/gi, "");
+  // Greek thousands: "1.200" and "1.200,50" are not 1.2.
+  if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(text)) text = text.replace(/\./g, "");
+  const number = Number(text.replace(",", "."));
   return value.trim() && Number.isFinite(number) && number >= 0 ? number : null;
 }
 const EMPTY_DRAFT: Draft = {
@@ -267,10 +274,17 @@ function mergeIntake(current: Draft, result: IntakeResult) {
   assignString("checkin", fields.checkin);
   assignString("checkout", fields.checkout);
   assignNumber("nights", fields.nights);
+  // "4 νύχτες" corrects a stay whose check-out is already known.
+  if (fields.nights && !fields.checkout && Number(fields.nights) !== current.nights) next.checkout = "";
   // The interpreter sometimes returns 0 for "not mentioned"; a booking always has ≥1 adult.
   if (fields.totalGuests === null || fields.totalGuests === undefined || Number(fields.totalGuests) >= 1) assignNumber("totalGuests", fields.totalGuests);
   if (fields.adults === null || fields.adults === undefined || Number(fields.adults) >= 1) assignNumber("adults", fields.adults);
   assignNumber("children", fields.children);
+  // "3 άτομα" corrects a party whose adults and children are already known.
+  if (fields.totalGuests && fields.adults === null && fields.children === null && Number(fields.totalGuests) !== current.totalGuests) {
+    next.adults = null;
+    next.children = null;
+  }
   assignString("firstName", fields.firstName);
   assignString("lastName", fields.lastName);
   assignString("email", fields.email);
@@ -302,7 +316,7 @@ function coreChanged(before: Draft, after: Draft) {
     || before.children !== after.children;
 }
 
-function nextMissing(draft: Draft, hasRoom: boolean, emailSkipped: boolean, phoneSkipped: boolean): AwaitingField {
+function nextMissing(draft: Draft, hasRoom: boolean, answered: Answered): AwaitingField {
   if (!draft.checkin) return "checkin";
   if (!draft.checkout) return "checkout";
   if (draft.adults === null) return "adults";
@@ -310,10 +324,13 @@ function nextMissing(draft: Draft, hasRoom: boolean, emailSkipped: boolean, phon
   if (!hasRoom) return null;
   if (!draft.firstName) return "firstName";
   if (!draft.lastName) return "lastName";
-  if (!draft.email && !emailSkipped) return "email";
-  if (!draft.phone && !phoneSkipped) return "phone";
+  if (!draft.email && !answered.email) return "email";
+  if (!draft.phone && !answered.phone) return "phone";
   if (!draft.language) return "language";
   if (draft.totalPrice === null) return "price";
+  if (!draft.breakfast && !answered.breakfast) return "breakfast";
+  if (draft.breakfast && draft.breakfastPrice === null && !answered.breakfastPrice) return "breakfastPrice";
+  if (!draft.comments && !answered.comments) return "comments";
   return null;
 }
 
@@ -328,9 +345,95 @@ function questionFor(field: AwaitingField) {
     email: "Email πελάτη;",
     phone: "Τηλέφωνο πελάτη;",
     language: "Γλώσσα πελάτη;",
-    price: "Συνολική τιμή;",
+    price: "Συνολική τιμή διαμονής, χωρίς πρωινό;",
+    breakfast: "Θα έχει πρωινό;",
+    breakfastPrice: "Συνολική τιμή πρωινού;",
+    comments: "Σχόλια πελάτη; Π.χ. ώρα άφιξης.",
   };
   return field ? questions[field] : "";
+}
+
+type LocalAnswer = { patch?: Partial<Draft>; answered?: Partial<Answered> };
+
+const NONE_ANSWER = /^(όχι|οχι|κανένα|κανενα|τίποτα|τιποτα|no|-|δεν (έχει|εχει|έχω|εχω|υπάρχει|υπαρχει|θέλει|θελει)( (email|e-mail|mail|τηλέφωνο|τηλεφωνο|πρωινό|πρωινο|σχόλια|σχολια))?|(χωρίς|χωρις) (email|e-mail|mail|τηλέφωνο|τηλεφωνο|πρωινό|πρωινο|σχόλια|σχολια|ποσό|ποσο))$/i;
+const CORRECTION_WORDS = /(άλλαξ|αλλαξ|αλλαγ|λάθος|λαθος|διόρθω|διορθω|όχι|οχι|δωμάτι|δωματι|κράτησ|κρατησ|όνομα|ονομα|επώνυμο|επωνυμο)/i;
+
+// A plain typed answer to the current question. Null means "let the AI read it".
+function localAnswer(field: AwaitingField, text: string): LocalAnswer | null {
+  if (field === "firstName" || field === "lastName") {
+    const words = text.split(/\s+/).length;
+    const plain = text.length <= 40 && /^[\p{L}\p{M}'’. -]+$/u.test(text) && !CORRECTION_WORDS.test(text);
+    // Two words as a first name may be the full name, so the AI reads it and staff accept.
+    return plain && words <= (field === "firstName" ? 1 : 3) ? { patch: { [field]: text } } : null;
+  }
+  if (field === "email") {
+    if (NONE_ANSWER.test(text)) return { answered: { email: true } };
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text) ? { patch: { email: text } } : null;
+  }
+  if (field === "phone") {
+    if (NONE_ANSWER.test(text)) return { answered: { phone: true } };
+    return /^\+?[\d\s().-]{7,24}$/.test(text) ? { patch: { phone: text } } : null;
+  }
+  if (field === "language") {
+    const option = LANGUAGE_OPTIONS.find((item) => item.label.toLowerCase() === text.toLowerCase() || item.code === text.toLowerCase());
+    return option ? { patch: { language: option.code } } : null;
+  }
+  if (field === "price") {
+    const price = parsePrice(text);
+    return price !== null ? { patch: { totalPrice: price } } : null;
+  }
+  if (field === "breakfast") {
+    if (NONE_ANSWER.test(text)) return { patch: { breakfast: false, breakfastPrice: null }, answered: { breakfast: true } };
+    return /^(ναι|ναί|με πρωινό|με πρωινο|yes)$/i.test(text) ? { patch: { breakfast: true }, answered: { breakfast: true } } : null;
+  }
+  if (field === "breakfastPrice") {
+    if (NONE_ANSWER.test(text)) return { answered: { breakfastPrice: true } };
+    const price = parsePrice(text);
+    return price ? { patch: { breakfastPrice: price } } : null;
+  }
+  if (field === "comments") {
+    if (NONE_ANSWER.test(text)) return { answered: { comments: true } };
+    return /^(άλλαξ|αλλαξ|λάθος|λαθος|διόρθω|διορθω|όχι|οχι)/i.test(text) ? null : { patch: { comments: text } };
+  }
+  return null;
+}
+
+function guestsText(draft: Draft) {
+  const parts = [
+    draft.adults !== null ? `${draft.adults} ${draft.adults === 1 ? "ενήλικας" : "ενήλικες"}` : "",
+    draft.children !== null ? `${draft.children} ${draft.children === 1 ? "παιδί" : "παιδιά"}` : "",
+  ].filter(Boolean);
+  return parts.length ? parts.join(" · ") : draft.totalGuests ? `${draft.totalGuests} άτομα` : "";
+}
+
+function breakfastText(draft: Draft, answered: Answered) {
+  if (draft.breakfast) return `Ναι${draft.breakfastPrice ? ` · ${money(draft.breakfastPrice)}` : ""}`;
+  return answered.breakfast ? "Χωρίς πρωινό" : "";
+}
+
+type ReadingRow = { label: string; value: string; before: string };
+
+// The booking fields a reading would change, from the actual values and not from the AI's own summary.
+function readingRows(draft: Draft, answered: Answered, reading: Reading): ReadingRow[] {
+  const describe = (value: Draft, done: Answered) => ({
+    "Άφιξη": value.checkin ? prettyDate(value.checkin) : "",
+    "Αναχώρηση": value.checkout ? prettyDate(value.checkout) : "",
+    "Νύχτες": value.nights ? String(value.nights) : "",
+    "Επισκέπτες": guestsText(value),
+    "Όνομα": value.firstName,
+    "Επώνυμο": value.lastName,
+    "Email": value.email || (done.email ? "Χωρίς email" : ""),
+    "Τηλέφωνο": value.phone || (done.phone ? "Χωρίς τηλέφωνο" : ""),
+    "Γλώσσα": value.language ? languageLabel(value.language) : "",
+    "Τιμή διαμονής": value.totalPrice !== null ? money(value.totalPrice) : "",
+    "Πρωινό": breakfastText(value, done),
+    "Σχόλια πελάτη": value.comments || (done.comments ? "Χωρίς σχόλια" : ""),
+    "Εσωτερική σημείωση": value.notes,
+  });
+  const before: Record<string, string> = describe(draft, answered);
+  return Object.entries(describe(reading.draft, reading.answered))
+    .filter(([label, value]) => value !== before[label])
+    .map(([label, value]) => ({ label, value: value || "—", before: before[label] }));
 }
 
 function displayUserText(value: string) {
@@ -442,7 +545,7 @@ function DatePick({ min, onPick, label = "📅 Ημερολόγιο" }: { min: s
 
 type DetailsValues = Pick<Draft, "firstName" | "lastName" | "email" | "phone" | "language" | "totalPrice" | "breakfast" | "breakfastPrice" | "comments">;
 
-function DetailsForm({ draft, suggestedPrice, suggestedBreakfast, summary, canBook, saving, onSubmit }: { draft: Draft; suggestedPrice: number | null; suggestedBreakfast: number | null; summary: string; canBook: boolean; saving: boolean; onSubmit: (values: DetailsValues) => void }) {
+function DetailsForm({ draft, suggestedPrice, suggestedBreakfast, summary, onSubmit }: { draft: Draft; suggestedPrice: number | null; suggestedBreakfast: number | null; summary: string; onSubmit: (values: DetailsValues) => void }) {
   const [firstName, setFirstName] = useState(draft.firstName);
   const [lastName, setLastName] = useState(draft.lastName);
   const [email, setEmail] = useState(draft.email);
@@ -527,10 +630,9 @@ function DetailsForm({ draft, suggestedPrice, suggestedBreakfast, summary, canBo
       )}
       <textarea aria-label="Σχόλια" placeholder="Σχόλια (π.χ. ώρα άφιξης)" rows={2} value={comments} onChange={(event) => setComments(event.target.value)} className={`${input} mt-3 resize-none py-2.5`} />
       <p className="mt-3 rounded-2xl bg-[#f8f5f0] px-3 py-2.5 text-sm font-bold text-[#4a443c]">{summary} · {parsedPrice !== null ? money(parsedPrice) : "—"}{breakfast ? ` + πρωινό ${parsedBreakfast !== null ? money(parsedBreakfast) : "(χωρίς ποσό)"} = ${grandTotal !== null ? money(grandTotal) : "—"}` : ""}</p>
-      <button type="submit" disabled={!ready || !canBook || saving} className="mt-3 min-h-12 w-full rounded-2xl bg-[#66714f] px-5 font-black text-white disabled:bg-[#b8b2a9]">
-        {saving ? "Καταχώρηση…" : "Καταχώρηση στο Beds24"}
+      <button type="submit" disabled={!ready} className="mt-3 min-h-12 w-full rounded-2xl bg-[#66714f] px-5 font-black text-white disabled:bg-[#b8b2a9]">
+        Αποθήκευση και έλεγχος
       </button>
-      {!canBook && <p className="mt-2 text-center text-xs font-semibold text-amber-700">Η σύνδεση με το Beds24 δεν είναι έτοιμη — η καταχώρηση είναι προσωρινά κλειστή.</p>}
     </form>
   );
 }
@@ -548,8 +650,8 @@ export default function BookerApp() {
   const [interpreting, setInterpreting] = useState(false);
   const [searching, setSearching] = useState(false);
   const [saving, setSaving] = useState(false);
-  const [emailSkipped, setEmailSkipped] = useState(false);
-  const [phoneSkipped, setPhoneSkipped] = useState(false);
+  const [answered, setAnswered] = useState<Answered>(NOTHING_ANSWERED);
+  const [reading, setReading] = useState<Reading | null>(null);
   const [withChildren, setWithChildren] = useState(false);
   // Staff-only: book a room even though Booking Core shows it unavailable (closed in Beds24).
   const [overrideRoom, setOverrideRoom] = useState(false);
@@ -564,59 +666,78 @@ export default function BookerApp() {
 
   const nights = useMemo(() => draft.checkin && draft.checkout ? nightsBetween(draft.checkin, draft.checkout) : 0, [draft.checkin, draft.checkout]);
   const totalGuests = (draft.adults ?? 0) + (draft.children ?? 0);
+  // Beds24 is reached only from the final check card.
   const bookingReady = Boolean(
-    selectedOffer
-      && draft.checkin
-      && draft.checkout
-      && draft.adults !== null
-      && draft.children !== null
-      && draft.firstName
-      && draft.lastName
-      && (draft.email || emailSkipped)
-      && (draft.phone || phoneSkipped)
-      && draft.language
-      && draft.totalPrice !== null
+    mode === "review"
+      && !reading
+      && selectedOffer
+      && nextMissing(draft, true, answered) === null
       && capability?.apiReady
       && capability?.propertyReady,
   );
+  // "3 άτομα" is known, but not how many of them are adults.
+  const knownTotal = draft.adults === null && draft.children === null && draft.totalGuests && draft.totalGuests <= 5 ? draft.totalGuests : null;
 
   function push(...items: ChatMessage[]) {
     setMessages((current) => [...current, ...items]);
   }
 
-  // Ask for the next missing field: booking basics as a short chat question
-  // with chips, customer details as a single form card.
-  function ask(field: Exclude<AwaitingField, null>) {
+  // Ask for the next missing field, one short chat question at a time.
+  function ask(field: Exclude<AwaitingField, null>, current: Draft = draft) {
     setAwaiting(field);
-    if (CUSTOMER_FIELDS.has(field)) {
-      if (mode !== "details") push(assistant("Συμπλήρωσε τα στοιχεία του πελάτη."));
-      setDetailsKey((key) => key + 1);
-      setMode("details");
+    setMode("collecting");
+    if (field === "adults" && current.children === null && current.totalGuests && current.totalGuests <= 5) {
+      push(assistant(`${current.totalGuests} άτομα. Πόσοι είναι ενήλικες;`));
       return;
     }
-    setMode("collecting");
     push(assistant(field === "adults" && !withChildren ? "Πόσα άτομα;" : questionFor(field)));
   }
 
+  function showReview() {
+    setAwaiting(null);
+    setMode("review");
+    push(assistant("Έλεγξε τη σύνοψη και πάτησε «Καταχώρηση στο Beds24»."));
+  }
+
   // Chip / quick-input answers: update the draft locally, no AI call.
-  async function applyLocal(patch: Partial<Draft>, label: string) {
+  async function applyLocal(patch: Partial<Draft>, label: string, answeredPatch: Partial<Answered> = {}) {
     if (interpreting || searching || saving) return;
     push(user(label));
     const nextDraft = normalizeDraft({ ...draft, ...patch });
+    const nextAnswered = { ...answered, ...answeredPatch };
     const changed = coreChanged(draft, nextDraft);
     setDraft(nextDraft);
+    setAnswered(nextAnswered);
     setResult(null);
-    await advance(nextDraft, changed, emailSkipped, phoneSkipped);
+    await advance(nextDraft, changed, nextAnswered);
   }
 
   function submitDetails(values: DetailsValues) {
     setDraft((current) => ({ ...current, ...values }));
-    setEmailSkipped(!values.email);
-    setPhoneSkipped(!values.phone);
-    push(user(`${values.firstName} ${values.lastName} · ${languageLabel(values.language)} · ${money(values.totalPrice ?? 0)}${values.breakfast ? ` + πρωινό${values.breakfastPrice ? ` ${money(values.breakfastPrice)}` : ""}` : ""}`));
-    setAwaiting(null);
-    setMode("review");
-    void createBooking(values);
+    setAnswered({ email: true, phone: true, breakfast: true, breakfastPrice: true, comments: true });
+    push(user("Άλλαξα τα στοιχεία πελάτη"));
+    showReview();
+  }
+
+  async function acceptReading() {
+    if (!reading || interpreting || searching || saving) return;
+    const accepted = reading;
+    const changed = coreChanged(draft, accepted.draft);
+    push(user("Σωστά"));
+    setReading(null);
+    setDraft(accepted.draft);
+    setAnswered(accepted.answered);
+    setResult(null);
+    setMode(accepted.returnMode);
+    await advance(accepted.draft, changed, accepted.answered);
+  }
+
+  function discardReading() {
+    if (!reading) return;
+    push(user("Άκυρο"), assistant("Εντάξει, δεν τα πέρασα στην κράτηση."));
+    setReading(null);
+    if (reading.returnMode === "collecting" && awaiting) ask(awaiting);
+    else setMode(reading.returnMode);
   }
 
   useEffect(() => {
@@ -665,8 +786,14 @@ export default function BookerApp() {
       const frame = requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
       return () => cancelAnimationFrame(frame);
     }
-    const frame = requestAnimationFrame(() => feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior: "smooth" }));
-    return () => cancelAnimationFrame(frame);
+    const toEnd = (behavior: ScrollBehavior) => feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior });
+    const frame = requestAnimationFrame(() => toEnd("smooth"));
+    // A smooth scroll can be cut short when answers come quickly, which would hide the next question.
+    const settle = window.setTimeout(() => toEnd("auto"), 450);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(settle);
+    };
   }, [messages, mode, offers.length, interpreting, searching, saving]);
 
   function resetChat() {
@@ -678,8 +805,8 @@ export default function BookerApp() {
     setSelectedOffer(null);
     setDetail(null);
     setComposer("");
-    setEmailSkipped(false);
-    setPhoneSkipped(false);
+    setAnswered(NOTHING_ANSWERED);
+    setReading(null);
     setWithChildren(false);
     setOverrideRoom(false);
     setShowClosedRooms(false);
@@ -748,7 +875,7 @@ export default function BookerApp() {
     push(assistant(`${nextOffers.length} διαθέσιμα. Διάλεξε δωμάτιο.`));
   }
 
-  async function advance(nextDraft: Draft, changedCore: boolean, nextEmailSkipped: boolean, nextPhoneSkipped: boolean) {
+  async function advance(nextDraft: Draft, changedCore: boolean, nextAnswered: Answered) {
     if (nextDraft.checkin && nextDraft.checkout && nextDraft.checkout <= nextDraft.checkin) {
       setAwaiting("checkout");
       setMode("collecting");
@@ -763,13 +890,18 @@ export default function BookerApp() {
       return;
     }
 
-    const missingCore = nextMissing(nextDraft, false, nextEmailSkipped, nextPhoneSkipped);
+    const missingCore = nextMissing(nextDraft, false, nextAnswered);
     if (missingCore && ["checkin", "checkout", "adults", "children"].includes(missingCore)) {
-      ask(missingCore);
+      ask(missingCore, nextDraft);
       return;
     }
 
     if (changedCore) {
+      // The price belonged to the previous stay and room: ask for it again.
+      if (selectedOffer && draft.totalPrice !== null && nextDraft.totalPrice === draft.totalPrice) {
+        setDraft({ ...nextDraft, totalPrice: null, breakfastPrice: null });
+        setAnswered({ ...nextAnswered, breakfastPrice: false });
+      }
       setSelectedOffer(null);
       setOffers([]);
       await findRooms(nextDraft);
@@ -786,15 +918,13 @@ export default function BookerApp() {
       return;
     }
 
-    const missing = nextMissing(nextDraft, true, nextEmailSkipped, nextPhoneSkipped);
+    const missing = nextMissing(nextDraft, true, nextAnswered);
     if (missing) {
-      ask(missing);
+      ask(missing, nextDraft);
       return;
     }
 
-    setAwaiting(null);
-    setMode("review");
-    push(assistant("Έλεγξε τη σύνοψη και πάτησε «Καταχώρηση στο Beds24»."));
+    showReview();
   }
 
   async function submitIntake(message: string, image?: File) {
@@ -802,14 +932,35 @@ export default function BookerApp() {
     const text = message.trim();
     if (!text && !image) return;
 
+    if (!image && reading) {
+      if (/^(ναι|ναί|σωστά|σωστα|ok|οκ|εντάξει|ενταξει|yes)[.!]?$/i.test(text)) {
+        setComposer("");
+        await acceptReading();
+        return;
+      }
+      if (/^(όχι|οχι|λάθος|λαθος|no)[.!]?$/i.test(text)) {
+        setComposer("");
+        push(user(text), assistant("Γράψε μου τι να διορθώσω."));
+        return;
+      }
+    }
+
+    // A plain answer to the question on screen needs no AI; it is shown again in the final check.
+    const plainAnswer = !image && !reading && mode === "collecting" ? localAnswer(awaiting, text) : null;
+    if (plainAnswer) {
+      setComposer("");
+      await applyLocal(plainAnswer.patch || {}, displayUserText(text), plainAnswer.answered);
+      return;
+    }
+
     // A bare number answering the guest-count question needs no AI.
-    if (!image && /^\d{1,2}$/.test(text) && (awaiting === "adults" || awaiting === "children")) {
+    if (!image && !reading && /^\d{1,2}$/.test(text) && (awaiting === "adults" || awaiting === "children")) {
       const count = Number(text);
       if (awaiting === "adults" ? count >= 1 : count >= 0) {
         setComposer("");
         await applyLocal(
           awaiting === "adults"
-            ? (withChildren ? { adults: count } : { adults: count, children: 0 })
+            ? (withChildren || (knownTotal && count <= knownTotal) ? { adults: count } : { adults: count, children: 0 })
             : { children: count },
           text,
         );
@@ -818,7 +969,7 @@ export default function BookerApp() {
     }
 
     // A bare year ("2027") after the past-date warning fixes the year of the dates already given.
-    const bareYear = !image && /^(20\d{2})$/.exec(text);
+    const bareYear = !image && !reading && /^(20\d{2})$/.exec(text);
     if (bareYear && draft.checkin) {
       const year = Number(bareYear[1]);
       const nightsCount = draft.checkout ? nightsBetween(draft.checkin, draft.checkout) : null;
@@ -832,7 +983,7 @@ export default function BookerApp() {
     }
 
     // "Βάλε την κράτηση στο δωμάτιο 6" once dates and guests are known → that room, even if closed.
-    const roomAsked = !image && !selectedOffer ? requestedRoomNumber(text) : null;
+    const roomAsked = !image && !reading && !selectedOffer ? requestedRoomNumber(text) : null;
     if (roomAsked && draft.checkin && draft.checkout && draft.adults !== null && draft.children !== null && (draft.adults + draft.children) >= 1) {
       setComposer("");
       chooseClosedRoom(roomAsked, text);
@@ -840,7 +991,7 @@ export default function BookerApp() {
     }
 
     if (image) {
-      push(user(`📎 Screenshot: ${image.name}`));
+      push(user(`📎 Screenshot: ${image.name}${text ? `\n${displayUserText(text)}` : ""}`));
     } else {
       push(user(displayUserText(text)));
     }
@@ -848,14 +999,17 @@ export default function BookerApp() {
     setComposer("");
     setInterpreting(true);
     const upload = image ? await prepareScreenshot(image) : undefined;
+    // A correction is read on top of what is waiting to be accepted.
+    const baseDraft = reading?.draft ?? draft;
+    const baseAnswered = reading?.answered ?? answered;
     const form = new FormData();
     form.set("message", text);
     form.set("context", JSON.stringify({
-      ...draft,
+      ...baseDraft,
       currentQuestion: awaiting,
       selectedRoomNumber: selectedOffer?.roomNumber ?? null,
-      emailSkipped,
-      phoneSkipped,
+      emailSkipped: baseAnswered.email,
+      phoneSkipped: baseAnswered.phone,
     }));
     if (upload) form.set("image", upload);
 
@@ -885,23 +1039,39 @@ export default function BookerApp() {
       return;
     }
 
-    const nextDraft = mergeIntake(draft, data);
-    const changed = coreChanged(draft, nextDraft);
-    const nextEmailSkipped = data.clearFields?.includes("email") ? true : (nextDraft.email ? false : emailSkipped);
-    const nextPhoneSkipped = data.clearFields?.includes("phone") ? true : (nextDraft.phone ? false : phoneSkipped);
+    const nextDraft = mergeIntake(baseDraft, data);
+    const cleared = (field: IntakeResult["clearFields"][number]) => Boolean(data.clearFields?.includes(field));
+    const nextReading: Reading = {
+      draft: nextDraft,
+      answered: {
+        email: cleared("email") || (!nextDraft.email && baseAnswered.email),
+        phone: cleared("phone") || (!nextDraft.phone && baseAnswered.phone),
+        breakfast: baseAnswered.breakfast || nextDraft.breakfast || typeof data.fields.breakfastIncluded === "boolean",
+        breakfastPrice: baseAnswered.breakfastPrice,
+        comments: cleared("comments") || (!nextDraft.comments && baseAnswered.comments),
+      },
+      returnMode: reading?.returnMode ?? mode,
+    };
 
-    setDraft(nextDraft);
-    setEmailSkipped(nextEmailSkipped);
-    setPhoneSkipped(nextPhoneSkipped);
-    setResult(null);
+    if (readingRows(draft, answered, nextReading).length) {
+      setReading(nextReading);
+      setMode("confirm");
+      push(assistant(data.clarification
+        ? `Αυτά διάβασα. ${data.clarification}`
+        : "Αυτά διάβασα. Είναι σωστά;"));
+      return;
+    }
 
-    if (data.sourceSummary?.trim()) push(assistant(`Κατάλαβα: ${data.sourceSummary.trim()}`));
+    // Nothing new to accept.
+    if (reading) {
+      setReading(null);
+      setMode(reading.returnMode);
+    }
     if (data.clarification) {
       push(assistant(data.clarification));
       return;
     }
-
-    await advance(nextDraft, changed, nextEmailSkipped, nextPhoneSkipped);
+    await advance(draft, false, answered);
   }
 
   function chooseClosedRoom(roomNumber: number, label?: string) {
@@ -920,14 +1090,9 @@ export default function BookerApp() {
     setOffers([]);
     push(user(label || `${offer.name} (κλειστό)`));
     push(assistant(`${offer.name}: θα καταχωρηθεί χωρίς έλεγχο διαθεσιμότητας. Ελέγχω μόνο ζωντανά στο Beds24 ότι δεν υπάρχει ήδη άλλη κράτηση στο ίδιο δωμάτιο.`));
-    const missing = nextMissing(draft, true, emailSkipped, phoneSkipped);
-    if (missing) {
-      ask(missing);
-    } else {
-      setAwaiting(null);
-      setMode("review");
-      push(assistant("Έλεγξε τη σύνοψη και πάτησε «Καταχώρηση στο Beds24»."));
-    }
+    const missing = nextMissing(draft, true, answered);
+    if (missing) ask(missing);
+    else showReview();
   }
 
   function chooseOffer(offer: RoomOffer) {
@@ -937,14 +1102,9 @@ export default function BookerApp() {
     setOffers([]);
     push(user(`${offer.name} · ${money(offer.directTotal)}`));
 
-    const missing = nextMissing(draft, true, emailSkipped, phoneSkipped);
-    if (missing) {
-      ask(missing);
-    } else {
-      setAwaiting(null);
-      setMode("review");
-      push(assistant("Έλεγξε τη σύνοψη και πάτησε «Καταχώρηση στο Beds24»."));
-    }
+    const missing = nextMissing(draft, true, answered);
+    if (missing) ask(missing);
+    else showReview();
   }
 
   function pickCheckin(date: string) {
@@ -962,14 +1122,12 @@ export default function BookerApp() {
 
   function editDetails() {
     setDetailsKey((key) => key + 1);
-    setAwaiting("firstName");
+    setAwaiting(null);
     setMode("details");
   }
 
-  async function createBooking(values?: DetailsValues) {
-    const booking = values ? { ...draft, ...values } : draft;
-    const ready = values ? Boolean(capability?.apiReady && capability?.propertyReady && values.firstName && values.lastName && values.language && values.totalPrice !== null) : bookingReady;
-    if (!ready || !selectedOffer || saving) return;
+  async function createBooking() {
+    if (!bookingReady || !selectedOffer || saving) return;
     setSaving(true);
     push(assistant(overrideRoom
       ? "Καταχωρώ την κράτηση στο Beds24 (κλειστό δωμάτιο, χωρίς έλεγχο διαθεσιμότητας)…"
@@ -984,20 +1142,20 @@ export default function BookerApp() {
         body: JSON.stringify({
           roomId: Number(selectedOffer.roomId),
           unitId: Number(selectedOffer.unitId),
-          arrival: booking.checkin,
-          departure: booking.checkout,
-          firstName: booking.firstName,
-          lastName: booking.lastName,
-          email: booking.email,
-          phone: booking.phone,
-          language: booking.language,
-          adults: booking.adults,
-          children: booking.children,
-          price: booking.totalPrice,
-          breakfast: booking.breakfast,
-          breakfastPrice: booking.breakfast ? booking.breakfastPrice : null,
-          comments: booking.comments,
-          notes: booking.notes,
+          arrival: draft.checkin,
+          departure: draft.checkout,
+          firstName: draft.firstName,
+          lastName: draft.lastName,
+          email: draft.email,
+          phone: draft.phone,
+          language: draft.language,
+          adults: draft.adults,
+          children: draft.children,
+          price: draft.totalPrice,
+          breakfast: draft.breakfast,
+          breakfastPrice: draft.breakfast ? draft.breakfastPrice : null,
+          comments: draft.comments,
+          notes: draft.notes,
           overrideAvailability: overrideRoom,
         }),
       });
@@ -1036,7 +1194,8 @@ export default function BookerApp() {
 
   function handleImage(file?: File | null) {
     if (!file) return;
-    void submitIntake("", file);
+    // Text already typed goes together with the screenshot.
+    void submitIntake(composer, file);
     if (fileRef.current) fileRef.current.value = "";
   }
 
@@ -1046,9 +1205,13 @@ export default function BookerApp() {
     selectedOffer?.name || "",
   ].filter(Boolean).join(" · ");
 
+  const suggestedPrice = selectedOffer && !overrideRoom ? selectedOffer.directTotal : null;
+  const suggestedBreakfast = selectedOffer && !overrideRoom ? Number(selectedOffer.breakfastTotalIfAdded) || null : null;
   const busy = interpreting || searching || saving;
   const today = todayInAthens();
-  const placeholder = mode === "review" || mode === "details"
+  const placeholder = reading
+    ? "Γράψε τι να διορθώσω…"
+    : mode === "review" || mode === "details"
     ? "Γράψε διόρθωση…"
     : "Ή γράψε / επικόλλησε στοιχεία…";
 
@@ -1149,7 +1312,15 @@ export default function BookerApp() {
               </div>
             )}
 
-            {mode === "collecting" && !busy && awaiting === "adults" && (
+            {mode === "collecting" && !busy && awaiting === "adults" && knownTotal && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                {Array.from({ length: knownTotal }, (_, index) => index + 1).map((count) => (
+                  <Chip key={count} label={String(count)} onClick={() => void applyLocal({ adults: count }, `${count} ενήλ.`)} />
+                ))}
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "adults" && !knownTotal && (
               <div className="msg ml-10 flex flex-wrap gap-2">
                 {withChildren
                   ? [1, 2, 3, 4].map((count) => <Chip key={count} label={String(count)} onClick={() => void applyLocal({ adults: count }, `${count} ενήλ.`)} />)
@@ -1168,15 +1339,78 @@ export default function BookerApp() {
               </div>
             )}
 
+            {mode === "collecting" && !busy && awaiting === "email" && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                <Chip label="Χωρίς email" onClick={() => void applyLocal({}, "Χωρίς email", { email: true })} />
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "phone" && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                <Chip label="Χωρίς τηλέφωνο" onClick={() => void applyLocal({}, "Χωρίς τηλέφωνο", { phone: true })} />
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "language" && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                {LANGUAGE_OPTIONS.map((option) => (
+                  <Chip key={option.code} label={option.label} active={guessLanguageFromPhone(draft.phone) === option.code} onClick={() => void applyLocal({ language: option.code }, option.label)} />
+                ))}
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "price" && suggestedPrice !== null && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                <Chip label={`Προτεινόμενη ${money(suggestedPrice)}`} onClick={() => void applyLocal({ totalPrice: suggestedPrice }, money(suggestedPrice))} />
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "breakfast" && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                <Chip label="Χωρίς πρωινό" onClick={() => void applyLocal({ breakfast: false, breakfastPrice: null }, "Χωρίς πρωινό", { breakfast: true })} />
+                <Chip label="Με πρωινό" onClick={() => void applyLocal({ breakfast: true }, "Με πρωινό", { breakfast: true })} />
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "breakfastPrice" && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                {suggestedBreakfast !== null && <Chip label={`Προτεινόμενη ${money(suggestedBreakfast)}`} onClick={() => void applyLocal({ breakfastPrice: suggestedBreakfast }, money(suggestedBreakfast))} />}
+                <Chip label="Χωρίς ποσό" onClick={() => void applyLocal({}, "Χωρίς ποσό", { breakfastPrice: true })} />
+              </div>
+            )}
+
+            {mode === "collecting" && !busy && awaiting === "comments" && (
+              <div className="msg ml-10 flex flex-wrap gap-2">
+                <Chip label="Χωρίς σχόλια" onClick={() => void applyLocal({}, "Χωρίς σχόλια", { comments: true })} />
+              </div>
+            )}
+
+            {mode === "confirm" && reading && !busy && (
+              <section aria-label="Τι διάβασα" className="msg rounded-[24px] border border-[#dcd2c5] bg-white p-4 shadow-sm sm:ml-10">
+                <dl className="divide-y divide-[#eee7dd]">
+                  {readingRows(draft, answered, reading).map((row) => (
+                    <div key={row.label} className="flex items-baseline justify-between gap-4 py-2">
+                      <dt className="shrink-0 text-sm text-[#746b60]">{row.label}</dt>
+                      <dd className="min-w-0 whitespace-pre-line break-words text-right text-[15px] font-bold">
+                        {row.value}
+                        {row.before && <span className="block text-xs font-normal text-[#746b60]">πριν: {row.before}</span>}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+                <button type="button" onClick={() => void acceptReading()} className="mt-3 min-h-12 w-full rounded-2xl bg-[#66714f] px-5 font-black text-white">Σωστά, συνέχισε</button>
+                <button type="button" onClick={discardReading} className="mt-2 min-h-11 w-full rounded-2xl border border-[#ddd3c6] bg-white px-4 text-sm font-bold">Άκυρο, μην τα περάσεις</button>
+                <p className="mt-2 text-center text-xs text-[#746b60]">Αν κάτι είναι λάθος, γράψε κάτω τη διόρθωση.</p>
+              </section>
+            )}
+
             {mode === "details" && selectedOffer && !busy && (
               <DetailsForm
                 key={detailsKey}
                 draft={draft}
-                suggestedPrice={overrideRoom ? null : selectedOffer.directTotal}
-                suggestedBreakfast={overrideRoom ? null : (Number(selectedOffer.breakfastTotalIfAdded) || null)}
+                suggestedPrice={suggestedPrice}
+                suggestedBreakfast={suggestedBreakfast}
                 summary={`${prettyDate(draft.checkin)} → ${prettyDate(draft.checkout)} · ${nights} ${nights === 1 ? "νύχτα" : "νύχτες"} · ${totalGuests} ${totalGuests === 1 ? "άτομο" : "άτομα"} · ${selectedOffer.name}`}
-                canBook={Boolean(capability?.apiReady && capability?.propertyReady)}
-                saving={saving}
                 onSubmit={submitDetails}
               />
             )}
@@ -1192,7 +1426,7 @@ export default function BookerApp() {
                   <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Διαμονή</span><strong className="mt-1 block text-sm">{prettyDate(draft.checkin)} → {prettyDate(draft.checkout)} · {nights} νύχτες</strong></div>
                   <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Επισκέπτες</span><strong className="mt-1 block text-sm">{draft.adults} ενήλικες · {draft.children} παιδιά</strong></div>
                   <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Δωμάτιο</span><strong className="mt-1 block text-sm">{selectedOffer.name}</strong>{overrideRoom && <span className="mt-1 block text-xs font-bold text-amber-700">Κλειστό δωμάτιο · χωρίς έλεγχο διαθεσιμότητας</span>}</div>
-                  <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Τιμή</span>{draft.breakfast ? (<><span className="mt-1 block text-sm">Διαμονή {money(draft.totalPrice || 0)}</span><span className="block text-sm">Πρωινό {draft.breakfastPrice ? money(draft.breakfastPrice) : "(χωρίς ποσό)"}</span><strong className="mt-1 block text-lg text-[#5f7448]">Σύνολο {money((draft.totalPrice || 0) + (draft.breakfastPrice || 0))}</strong></>) : <strong className="mt-1 block text-lg text-[#5f7448]">{money(draft.totalPrice || 0)}</strong>}</div>
+                  <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Τιμή</span>{draft.breakfast ? (<><span className="mt-1 block text-sm">Διαμονή {money(draft.totalPrice || 0)}</span><span className="block text-sm">Πρωινό {draft.breakfastPrice ? money(draft.breakfastPrice) : "(χωρίς ποσό)"}</span><strong className="mt-1 block text-lg text-[#5f7448]">Σύνολο {money((draft.totalPrice || 0) + (draft.breakfastPrice || 0))}</strong></>) : <><strong className="mt-1 block text-lg text-[#5f7448]">{money(draft.totalPrice || 0)}</strong><span className="block text-xs text-[#746b60]">Χωρίς πρωινό</span></>}</div>
                   <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Πελάτης</span><strong className="mt-1 block text-sm">{draft.firstName} {draft.lastName}</strong><span className="mt-1 block text-xs text-[#746b60]">Γλώσσα: {languageLabel(draft.language)}</span></div>
                   <div className="rounded-2xl bg-[#f8f5f0] p-3"><span className="text-xs text-[#8a7f72]">Επικοινωνία</span><strong className="mt-1 block break-all text-sm">{draft.email || "Χωρίς email"}</strong><span className="mt-1 block text-sm">{draft.phone || "Χωρίς τηλέφωνο"}</span></div>
                   {(draft.comments || draft.notes) && <div className="rounded-2xl bg-[#f8f5f0] p-3 sm:col-span-2"><span className="text-xs text-[#8a7f72]">Σημειώσεις</span>{draft.comments && <p className="mt-1 text-sm"><b>Πελάτης:</b> {draft.comments}</p>}{draft.notes && <p className="mt-1 text-sm"><b>Εσωτερικό:</b> {draft.notes}</p>}</div>}
