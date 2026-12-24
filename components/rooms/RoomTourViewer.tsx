@@ -5,12 +5,13 @@ import type { TourLanguage } from "@/content/room-tour-covers";
 import { roomTours, tourLabels, type TourMark, type TourScene } from "@/content/room-tours";
 
 /**
- * Full-screen 360° tour for equirectangular (2:1) panoramas, e.g. Insta360 exports.
+ * 360° tour in a window over the page, for equirectangular (2:1) panoramas, e.g. Insta360 exports.
  * Dependency-free WebGL 2: one full-screen triangle, the fragment shader maps each pixel to
  * a viewing direction and samples the panorama. Loaded on demand via next/dynamic, so it
  * adds nothing to the page until a guest opens it.
  *
  * The guest turns the photo (drag, touch, arrow keys). There is no zoom, on purpose.
+ * The window has a largest size, also on purpose: spread over a big screen the photo gets blurry.
  */
 
 type RoomTourViewerProps = {
@@ -202,10 +203,12 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
     if (!dialog.open) dialog.showModal();
     canvasRef.current?.focus({ preventScroll: true });
     setMouse(window.matchMedia("(pointer: fine)").matches);
-    const previousOverflow = document.body.style.overflow;
+    const { overflow, paddingRight } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`; // the page behind must not shift
     return () => {
-      document.body.style.overflow = previousOverflow;
+      Object.assign(document.body.style, { overflow, paddingRight });
       window.clearTimeout(closeTimer.current);
     };
   }, []);
@@ -411,7 +414,9 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
     takeOver();
     window.clearTimeout(closeTimer.current);
     const next = tour.scenes[target];
-    Object.assign(viewRef.current, next.back ?? ((window.innerHeight > window.innerWidth && next.startTall) || next.start));
+    const canvas = canvasRef.current;
+    const tall = canvas ? canvas.clientHeight > canvas.clientWidth : false;
+    Object.assign(viewRef.current, next.back ?? ((tall && next.startTall) || next.start));
     setOpenMark(null);
     setStatus("loading");
     setSceneId(target);
@@ -452,12 +457,13 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
       ref={dialogRef}
       aria-label={title}
       onClose={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
       onCancel={(event) => {
         event.preventDefault();
         if (openMark) setOpenMark(null);
         else onClose();
       }}
-      className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-[#1c1611] p-0 text-white backdrop:bg-black/80"
+      className="fixed inset-0 m-auto h-[min(560px,calc(100dvh-2rem))] max-h-none w-[calc(100vw-1.5rem)] max-w-none overflow-hidden rounded-2xl bg-[#1c1611] p-0 text-white shadow-2xl backdrop:bg-black/70 sm:aspect-[16/10] sm:h-auto sm:w-[min(1100px,calc(100vw-3rem),calc((100dvh-3rem)*1.6))]"
     >
       <canvas
         ref={canvasRef}
