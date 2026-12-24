@@ -3,8 +3,8 @@
   "site": "https://chioshotel.gr",
   "pages": {
     "/": {
-      "hash": "97a036f05867cfd673e1",
-      "modified": "2026-12-15"
+      "hash": "cc5a96fbc7c643b8e5e6",
+      "modified": "2026-12-24"
     },
     "/agents/rooms/": {
       "hash": "c04e7309326bdfeb23aa",
@@ -255,8 +255,8 @@
       "modified": "2026-11-08"
     },
     "/de/": {
-      "hash": "83f76b99c13c7bb00ef6",
-      "modified": "2026-12-15"
+      "hash": "5ea1036e6f6695beef13",
+      "modified": "2026-12-24"
     },
     "/de/agents/rooms/": {
       "hash": "745b622f23938cbd0eb8",
@@ -535,8 +535,8 @@
       "modified": "2026-11-08"
     },
     "/el/": {
-      "hash": "22a1fde94206b0b7aade",
-      "modified": "2026-12-15"
+      "hash": "692af61055264c6f370d",
+      "modified": "2026-12-24"
     },
     "/el/agents/rooms/": {
       "hash": "0d440542a05d4effa99c",
@@ -815,8 +815,8 @@
       "modified": "2026-11-08"
     },
     "/es/": {
-      "hash": "8887baac8a8e9a8a02a3",
-      "modified": "2026-12-15"
+      "hash": "57b0ec4813cc347dd50b",
+      "modified": "2026-12-24"
     },
     "/es/actividades-en-quios/": {
       "hash": "38f54c2e21cef30839fd",
@@ -1099,8 +1099,8 @@
       "modified": "2026-11-08"
     },
     "/fr/": {
-      "hash": "1644a548b7e459357c56",
-      "modified": "2026-12-15"
+      "hash": "51a68d91681b7fb871a7",
+      "modified": "2026-12-24"
     },
     "/fr/activites-a-chios/": {
       "hash": "6de67f2f3fee500dc5fc",
@@ -1387,8 +1387,8 @@
       "modified": "2026-11-08"
     },
     "/it/": {
-      "hash": "0eb372ab4ac39767a7b4",
-      "modified": "2026-12-15"
+      "hash": "6c96b217a31ba1f422d9",
+      "modified": "2026-12-24"
     },
     "/it/agents/rooms/": {
       "hash": "8618fd69e3d0f6320311",
@@ -1667,8 +1667,8 @@
       "modified": "2026-11-08"
     },
     "/pl/": {
-      "hash": "8e59ae1e3d093769032b",
-      "modified": "2026-12-15"
+      "hash": "8001999e626fba7ea853",
+      "modified": "2026-12-24"
     },
     "/pl/apartamenty-na-chios/": {
       "hash": "60ae909846a13d88f6c5",
@@ -1715,8 +1715,8 @@
       "modified": "2026-11-08"
     },
     "/tr/": {
-      "hash": "f2f8d88849a929645128",
-      "modified": "2026-12-15"
+      "hash": "43d0feec178443f77435",
+      "modified": "2026-12-24"
     },
     "/tr/agents/rooms/": {
       "hash": "da10ad33da481615504e",
