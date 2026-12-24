@@ -53,6 +53,7 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+const PART = process.env.AI_QA_PART || "all";
 let nextRequestAt = 0;
 let lastExchange = "";
 
@@ -438,6 +439,16 @@ async function main() {
   const languages = ["el", "en", "de", "fr", "it", "es", "tr"];
   console.log(`Room Finder AI contract QA target: ${BASE_URL}`);
 
+  // Two parts, so that one run stays inside the public limit of 60 messages an hour.
+  if (PART !== "booking") {
+    await check(roomTypeRegression, (r) => `requested room types (${r.durationMs}ms)`);
+    await check(hesitationRegression, (r) => `price or time as the reason (${r.durationMs}ms)`);
+  }
+  if (PART === "wishes") {
+    if (failures) throw new Error(`${failures} check(s) failed`);
+    return;
+  }
+
   for (const language of languages) {
     await check(() => exactDateJourney(language), (r) => `${language} AI date understanding (${r.arrivalMs}ms / ${r.namedArrivalMs}ms / ${r.departureMs}ms)`);
     await check(() => destinationGuardJourney(language), (r) => `${language} stay-destination guard (${r.durationMs}ms)`);
@@ -457,9 +468,6 @@ async function main() {
   await check(roomInfoRegression, (r) => `one-room questions answer from the room catalog (${r.durationMs}ms)`);
   await check(priceAndOverviewRegression, (r) => `price without dates and room overview questions (${r.durationMs}ms)`);
   await check(noDatesRoomOverviewRegression, (r) => `no-dates / room-overview messages show the room types (${r.durationMs}ms)`);
-
-  await check(roomTypeRegression, (r) => `requested room types (${r.durationMs}ms)`);
-  await check(hesitationRegression, (r) => `price or time as the reason (${r.durationMs}ms)`);
 
   if (failures) throw new Error(`${failures} check(s) failed`);
 }
