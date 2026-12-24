@@ -5,7 +5,7 @@ import type { RoomFinderLanguage } from "./room-finder-copy";
  * 1. offer slightly different dates, politely and without pressure;
  * 2. if the dates are fixed, explain it and offer one room change;
  * 3. if that is not possible either, offer that reception looks for nearby
- *    accommodation for the missing nights, with no commission.
+ *    accommodation for the missing nights.
  * Each step is a question: the chat waits for the guest's answer before the next.
  * The chat only takes the request in step 3; it never promises a place or a price.
  */
@@ -139,13 +139,13 @@ export const ROOM_CHANGE_MESSAGE: Copy = {
 type NearbyStayCopy = (room: string, free: number, nights: number, missing: string) => string;
 
 const NEARBY_STAY: Record<RoomFinderLanguage, NearbyStayCopy> = {
-  el: (room, free, nights, missing) => `Μπορούμε να σας φιλοξενήσουμε ${free} από τις ${nights} βραδιές (${room}). Δεν έχουμε δωμάτιο για: ${missing}.\n\nΘέλετε να ψάξουμε εμείς γειτονικό κατάλυμα για ό,τι λείπει; Μαθαίνουμε το κόστος και σας ενημερώνουμε για να αποφασίσετε. Δεν παίρνουμε καμία προμήθεια.`,
-  en: (room, free, nights, missing) => `We can host you for ${free} of the ${nights} nights (${room}). We have no room for: ${missing}.\n\nWould you like us to look for nearby accommodation for what is missing? We find out the cost and let you know, so you can decide. We take no commission.`,
-  de: (room, free, nights, missing) => `Wir können Sie für ${free} der ${nights} Nächte beherbergen (${room}). Kein Zimmer haben wir für: ${missing}.\n\nMöchten Sie, dass wir für die fehlende Zeit eine Unterkunft in der Nähe suchen? Wir erfragen den Preis und geben Ihnen Bescheid, damit Sie entscheiden können. Wir nehmen keine Provision.`,
-  fr: (room, free, nights, missing) => `Nous pouvons vous accueillir ${free} nuits sur ${nights} (${room}). Nous n’avons pas de chambre pour : ${missing}.\n\nSouhaitez-vous que nous cherchions un hébergement voisin pour ce qui manque ? Nous demandons le prix et nous vous informons pour que vous puissiez décider. Nous ne prenons aucune commission.`,
-  it: (room, free, nights, missing) => `Possiamo ospitarvi per ${free} delle ${nights} notti (${room}). Non abbiamo una camera per: ${missing}.\n\nVolete che cerchiamo noi un alloggio vicino per ciò che manca? Chiediamo il prezzo e vi informiamo, così potete decidere. Non prendiamo alcuna commissione.`,
-  es: (room, free, nights, missing) => `Podemos alojarles ${free} de las ${nights} noches (${room}). No tenemos habitación para: ${missing}.\n\n¿Quieren que busquemos nosotros un alojamiento cercano para lo que falta? Preguntamos el precio y les informamos para que decidan. No cobramos ninguna comisión.`,
-  tr: (room, free, nights, missing) => `Sizi ${nights} gecenin ${free} gecesinde ağırlayabiliriz (${room}). Odamız olmayan tarihler: ${missing}.\n\nEksik kalan süre için yakında bir konaklama yeri aramamızı ister misiniz? Fiyatını öğrenir ve karar verebilmeniz için size bildiririz. Hiçbir komisyon almıyoruz.`,
+  el: (room, free, nights, missing) => `Μπορούμε να σας φιλοξενήσουμε ${free} από τις ${nights} βραδιές (${room}). Δεν έχουμε δωμάτιο για: ${missing}.\n\nΘέλετε να ψάξουμε εμείς γειτονικό κατάλυμα για ό,τι λείπει; Μαθαίνουμε το κόστος και σας ενημερώνουμε για να αποφασίσετε.`,
+  en: (room, free, nights, missing) => `We can host you for ${free} of the ${nights} nights (${room}). We have no room for: ${missing}.\n\nWould you like us to look for nearby accommodation for what is missing? We find out the cost and let you know, so you can decide.`,
+  de: (room, free, nights, missing) => `Wir können Sie für ${free} der ${nights} Nächte beherbergen (${room}). Kein Zimmer haben wir für: ${missing}.\n\nMöchten Sie, dass wir für die fehlende Zeit eine Unterkunft in der Nähe suchen? Wir erfragen den Preis und geben Ihnen Bescheid, damit Sie entscheiden können.`,
+  fr: (room, free, nights, missing) => `Nous pouvons vous accueillir ${free} nuits sur ${nights} (${room}). Nous n’avons pas de chambre pour : ${missing}.\n\nSouhaitez-vous que nous cherchions un hébergement voisin pour ce qui manque ? Nous demandons le prix et nous vous informons pour que vous puissiez décider.`,
+  it: (room, free, nights, missing) => `Possiamo ospitarvi per ${free} delle ${nights} notti (${room}). Non abbiamo una camera per: ${missing}.\n\nVolete che cerchiamo noi un alloggio vicino per ciò che manca? Chiediamo il prezzo e vi informiamo, così potete decidere.`,
+  es: (room, free, nights, missing) => `Podemos alojarles ${free} de las ${nights} noches (${room}). No tenemos habitación para: ${missing}.\n\n¿Quieren que busquemos nosotros un alojamiento cercano para lo que falta? Preguntamos el precio y les informamos para que decidan.`,
+  tr: (room, free, nights, missing) => `Sizi ${nights} gecenin ${free} gecesinde ağırlayabiliriz (${room}). Odamız olmayan tarihler: ${missing}.\n\nEksik kalan süre için yakında bir konaklama yeri aramamızı ister misiniz? Fiyatını öğrenir ve karar verebilmeniz için size bildiririz.`,
 };
 
 export function nearbyStayQuestion(
