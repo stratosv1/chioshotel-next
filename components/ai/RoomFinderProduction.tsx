@@ -518,7 +518,13 @@ export function RoomFinderProduction({
     setHasUnseenMessages(false);
 
     const scrollToResults = (behavior: ScrollBehavior) => {
-      resultsRef.current?.scrollIntoView({ block: "start", behavior });
+      // Other dates or a room change need the explanation above the cards, so
+      // the message leads and the cards follow it.
+      const explained = finder.visibleOffers.some(offer => offer.alternativeCheckin || offer.category === "split");
+      const target = explained
+        ? resultsRef.current?.closest("[data-chat-message]") ?? resultsRef.current
+        : resultsRef.current;
+      target?.scrollIntoView({ block: "start", behavior });
     };
 
     const frame = requestAnimationFrame(() => scrollToResults("smooth"));
@@ -918,6 +924,19 @@ export function RoomFinderProduction({
             onDetails={openRoomDetail}
             onSelect={offer => void finder.selectOffer(offer)}
           />
+          {finder.fixedDatesLabel && (
+            <div className="msg ml-10">
+              <button
+                type="button"
+                data-room-finder-fixed-dates="true"
+                disabled={resultActionsDisabled}
+                onClick={() => void finder.keepDates()}
+                className="min-h-12 w-full rounded-full border border-[#d8cec1] bg-white px-5 py-2.5 text-[15px] font-bold text-[#4a4339] shadow-sm transition hover:bg-[#fffaf4] active:scale-[.97] disabled:opacity-45"
+              >
+                {finder.fixedDatesLabel}
+              </button>
+            </div>
+          )}
           {finder.step === "selecting" && resultActions(true)}
           <section className="msg ml-10 flex flex-col items-stretch gap-3 rounded-[20px] border border-[#dfd6ca] bg-white px-4 py-3 shadow-sm min-[420px]:flex-row min-[420px]:items-center">
             <p className="min-w-0 flex-1 text-sm font-semibold leading-5">{copy.whatsappHelp}</p>
@@ -1097,7 +1116,7 @@ export function RoomFinderProduction({
         <div className="mx-auto flex min-h-full max-w-3xl flex-col px-3.5 pb-7 pt-4 sm:px-5 sm:pt-5">
           <div className="space-y-3.5">
             {finder.messages.map(message => (
-              <div key={message.id}>
+              <div key={message.id} data-chat-message="true" className="scroll-mt-6">
                 <ChatMessage message={message} />
                 {message.kind === "room_types" && (
                   <RoomTypeCards roomTypes={finder.roomTypes} language={language} />
@@ -1139,6 +1158,7 @@ export function RoomFinderProduction({
                       guestSummary,
                       finder.childrenNote ? `${childrenLabel(language)}: ${finder.childrenNote}` : "",
                       roomSummary,
+                      finder.nearbyStayNote,
                     ].filter(Boolean)}
                     guestMessages={guestMessages}
                     reason={message.content}

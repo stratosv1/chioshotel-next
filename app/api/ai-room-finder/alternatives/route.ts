@@ -12,6 +12,9 @@ export const dynamic = "force-dynamic";
 const supported = new Set<AssistantLanguage>(["el", "en", "de", "fr", "it", "es", "tr"]);
 const SHIFTS = [-1, 1, -2, 2, -3, 3] as const;
 const MAX_WINDOWS = 3;
+const MIN_NIGHTS_FOR_SHORTER_STAY = 3;
+// Reception looks for nearby accommodation only for a short gap (owner, 2026-12-24).
+const MAX_MISSING_NIGHTS = 3;
 const MAX_OFFERS_PER_WINDOW = 4;
 
 function shiftIsoDate(value: string, days: number) {
@@ -24,6 +27,22 @@ function shiftIsoDate(value: string, days: number) {
 function rounded(value: unknown) {
   const parsed = Number(value);
   return Number.isFinite(parsed) ? Math.round(parsed * 100) / 100 : 0;
+}
+
+/** The room that covers most of the exact stay, when only a few nights are missing. */
+function smallestGap(rows: any[], nights: number) {
+  const rooms = new Map<number, string[]>();
+  for (const row of rows) {
+    const missing = rooms.get(Number(row.room_number)) || [];
+    if (!row.free) missing.push(String(row.stay_date));
+    rooms.set(Number(row.room_number), missing);
+  }
+  const [best] = [...rooms.entries()]
+    .filter(([, missing]) => missing.length > 0
+      && missing.length <= MAX_MISSING_NIGHTS
+      && nights - missing.length > missing.length)
+    .sort((left, right) => left[1].length - right[1].length || left[0] - right[0]);
+  return best ? { roomNumber: best[0], dates: best[1], nights } : null;
 }
 
 export async function GET(request: NextRequest) {
@@ -68,18 +87,29 @@ export async function GET(request: NextRequest) {
     const sql = neon(process.env.DATABASE_URL);
     const today = todayInAthensIso();
 
-    const candidates = SHIFTS
+    // One night less, on the guest's own dates (owner, 2026-12-24). A room that is
+    // booked for the exact stay can match only one of the two shorter windows.
+    const shorterCandidates = nights >= MIN_NIGHTS_FOR_SHORTER_STAY
+      ? [
+        { shift: 0, nightsLess: 1, checkin, checkout: shiftIsoDate(checkout, -1) },
+        { shift: 0, nightsLess: 1, checkin: shiftIsoDate(checkin, 1), checkout },
+      ]
+      : [];
+    const shiftedCandidates = SHIFTS
       .map(shift => ({
         shift,
+        nightsLess: 0,
         checkin: shiftIsoDate(checkin, shift),
         checkout: shiftIsoDate(checkout, shift),
-      }))
+      }));
+    const candidates = [...shorterCandidates, ...shiftedCandidates]
       .filter(candidate => candidate.checkin && candidate.checkout && candidate.checkin >= today);
 
     const alternatives: Array<{
       checkin: string;
       checkout: string;
       shiftDays: number;
+      nightsLess: number;
       offers: any[];
     }> = [];
     let unverifiedWindows = 0;
@@ -130,11 +160,12 @@ export async function GET(request: NextRequest) {
           checkin: candidate.checkin,
           checkout: candidate.checkout,
           shiftDays: candidate.shift,
+          nightsLess: candidate.nightsLess,
           offers,
         });
       }
 
-      if (alternatives.length >= MAX_WINDOWS) break;
+      if (alternatives.filter(alternative => !alternative.nightsLess).length >= MAX_WINDOWS) break;
     }
 
     if (alternatives.length === 0 && unverifiedWindows > 0) {
@@ -148,8 +179,20 @@ export async function GET(request: NextRequest) {
       );
     }
 
+    const nightRows = await sql`
+      select room_number, stay_date::text as stay_date,
+        coalesce(available and base_price > 0, false) as free
+      from booking_core.nightly_quotes(${checkin}::date, ${checkout}::date, ${guests})
+      order by room_number, stay_date
+    `.catch(error => {
+      // The nearby dates above still stand without this extra.
+      console.error("AI Room Finder missing nights lookup failed", error);
+      return [];
+    });
+    const missingNights = smallestGap(nightRows as any[], nights);
+
     return NextResponse.json(
-      { success: true, requested: { checkin, checkout, guests }, language, alternatives },
+      { success: true, requested: { checkin, checkout, guests }, language, alternatives, missingNights },
       { headers: { "Cache-Control": "no-store" } },
     );
   } catch (error) {

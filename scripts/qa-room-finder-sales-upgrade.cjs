@@ -58,6 +58,7 @@ const fallback = executeCommonJs(transpile(fallbackPath), id => {
 });
 const sales = executeCommonJs(transpile(salesPath));
 const offerPlan = executeCommonJs(transpile(offerPlanPath));
+const fixedDates = executeCommonJs(transpile(path.join(root, "components/ai/room-finder-fixed-dates.ts")));
 
 const checkin = fallback.fallbackRoomFinderCommand("10/10", {
   language: "el",
@@ -128,6 +129,27 @@ assert(sales.answerRoomPriceQuestion("Πόσο κοστίζει το πρωιν�
 const alternativeA = { roomId: "267788", unitId: "1", alternativeCheckin: "2026-10-09" };
 const alternativeB = { roomId: "267788", unitId: "1", alternativeCheckin: "2026-10-11" };
 assert(offerPlan.roomOfferKey(alternativeA) !== offerPlan.roomOfferKey(alternativeB), "nearby-date offers for the same physical room collapse to one identity");
+const sameStartShorter = { roomId: "265595", unitId: "1", alternativeCheckin: "2027-08-10", alternativeCheckout: "2027-08-20", alternativeShiftDays: 0, alternativeNightsLess: 1 };
+const sameStartShifted = { ...sameStartShorter, alternativeCheckout: "2027-08-21", alternativeShiftDays: 1, alternativeNightsLess: 0 };
+assert(offerPlan.roomOfferKey(sameStartShorter) !== offerPlan.roomOfferKey(sameStartShifted), "nearby periods with the same check-in collapse to one identity");
+const otherRoomNearby = { ...sameStartShifted, unitId: "2" };
+const exactOffer = { roomId: "265595", unitId: "3" };
+const roomCards = offerPlan.groupOffersByRoom([sameStartShifted, otherRoomNearby, sameStartShorter, exactOffer]);
+assert(roomCards.length === 3, "nearby periods of one room do not share a single card");
+assert(roomCards[0].length === 2 && roomCards[0][0] === sameStartShorter, "the shorter stay on the guest's own dates is not the first period of its card");
+
+for (const text of ["Οι ημερομηνίες μου είναι σταθερές", "δεν μπορώ να αλλάξω ημερομηνίες", "Δεν γίνεται να αλλάξουμε", "My dates are fixed", "we can't change the dates", "Meine Reisedaten stehen fest", "Mes dates sont fixes", "nous ne pouvons pas changer", "Le mie date sono fisse", "non possiamo cambiare", "Mis fechas son fijas", "no podemos cambiar", "Tarihlerim kesin"]) {
+  assert(fixedDates.saysDatesAreFixed(text), `fixed-dates answer was not recognised: ${text}`);
+}
+for (const text of ["θέλω το διαμέρισμα 9", "δεν μπορώ να αλλάξω δωμάτιο", "I can't change rooms", "10-20 Αυγούστου", "αλλαγή ημερομηνιών"]) {
+  assert(!fixedDates.saysDatesAreFixed(text), `message was wrongly read as fixed dates: ${text}`);
+}
+const missing = { roomNumber: 8, dates: ["2027-08-18", "2027-08-19"], nights: 11 };
+for (const language of ["el", "en", "de", "fr", "it", "es", "tr"]) {
+  const text = fixedDates.nearbyStayMessage(language, missing, "Room 8", true);
+  assert(text.includes("18/08, 19/08") && text.includes("9") && text.includes("11"), `nearby-stay message lost its facts in ${language}`);
+  assert(!text.includes("€") && !fixedDates.roomChangeMessage(language, true).includes("undefined"), `fixed-dates copy is wrong in ${language}`);
+}
 
 const hookSource = fs.readFileSync(hookPath, "utf8");
 assert(hookSource.includes("/api/ai-room-finder/alternatives"), "production hook does not call nearby-date availability fallback");
@@ -165,6 +187,7 @@ assert(intentSource.includes("Preferences are SOFT ranking signals"), "AI prompt
 
 const alternativesSource = fs.readFileSync(alternativesPath, "utf8");
 assert(alternativesSource.includes("nights > 30"), "nearby-date fallback stay limit is inconsistent with the 30-night Booking Core max_stay_nights contract");
+assert(alternativesSource.includes("nightsLess: 1"), "nearby-date fallback does not offer a stay that is one night shorter");
 assert(!alternativesSource.includes("Promise.all(candidates"), "nearby-date fallback still fans out all candidate windows in parallel");
 assert(alternativesSource.includes("ALTERNATIVES_DATA_UNAVAILABLE"), "nearby-date fallback can still collapse unverified inventory into false no-availability");
 
