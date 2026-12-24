@@ -144,11 +144,20 @@ for (const text of ["Οι ημερομηνίες μου είναι σταθερ�
 for (const text of ["θέλω το διαμέρισμα 9", "δεν μπορώ να αλλάξω δωμάτιο", "I can't change rooms", "10-20 Αυγούστου", "αλλαγή ημερομηνιών"]) {
   assert(!fixedDates.saysDatesAreFixed(text), `message was wrongly read as fixed dates: ${text}`);
 }
+for (const text of ["έχει πάρκινγκ;", "θέλω το διαμέρισμα 9", "ναι, αλλά 10-20 Αυγούστου"]) {
+  assert(fixedDates.typedStayAnswer("dates", text) === null, `message was wrongly read as an answer: ${text}`);
+}
 const missing = { roomNumber: 8, dates: ["2027-08-18", "2027-08-19"], nights: 11 };
 for (const language of ["el", "en", "de", "fr", "it", "es", "tr"]) {
-  const text = fixedDates.nearbyStayMessage(language, missing, "Room 8", true);
+  const text = fixedDates.nearbyStayQuestion(language, missing, "Room 8", "dates");
   assert(text.includes("18/08, 19/08") && text.includes("9") && text.includes("11"), `nearby-stay message lost its facts in ${language}`);
-  assert(!text.includes("€") && !fixedDates.roomChangeMessage(language, true).includes("undefined"), `fixed-dates copy is wrong in ${language}`);
+  assert(!text.includes("€"), `nearby-stay question promises a price in ${language}`);
+  for (const [question, asked] of [["dates", fixedDates.DATES_QUESTION[language]], ["room_change", fixedDates.roomChangeQuestion(language, "dates")], ["nearby", text]]) {
+    assert(/[?;]/.test(asked) && !asked.includes("undefined"), `${question} step does not ask the guest in ${language}`);
+    const labels = fixedDates.STAY_ANSWERS[question][language];
+    assert(fixedDates.typedStayAnswer(question, labels.yes) === true, `typed yes is not understood: ${labels.yes}`);
+    assert(fixedDates.typedStayAnswer(question, labels.no) === false, `typed no is not understood: ${labels.no}`);
+  }
 }
 
 const hookSource = fs.readFileSync(hookPath, "utf8");

@@ -570,7 +570,7 @@ function testResultsUxCleanup() {
   );
   assert(production.includes('data-room-selection-context="true"'), "multi-room results are missing the prominent room selection context");
   assert(production.includes("selectionGuests={multiRoomSelectionVisible ? finder.groups[finder.activeGroup]"), "room cards do not receive the active choice guest context");
-  assert(production.includes("[finder.activeGroup, finder.step, finder.visibleOffers.length, finder.extensionPending]"), "each room transition no longer returns the user to the active selection context");
+  assert(production.includes("[finder.activeGroup, finder.step, finder.visibleOffers.length, finder.resultsHeld]"), "each room transition no longer returns the user to the active selection context");
   assert(carousel.includes("copy.selectForGuests(selectionGuests)"), "room selection CTA does not say which guests it is for");
   assert(!fs.readFileSync(path.join(root, "components/ai/room-finder-tone.ts"), "utf8").includes("for group ${group}"), "result messages still describe requested rooms as groups");
   assert(production.includes("finder.canGoBack"), "stable booking-summary back control is missing");
@@ -997,7 +997,7 @@ function testNoAvailabilityIsOneShortCard() {
   const lead = fs.readFileSync(path.join(root, "components/ai/room-finder-lead-card.tsx"), "utf8");
   assert(!production.includes("RoomFinderWatchCard"), "no-availability still shows a separate alert form");
   assert(production.includes("resultActions(Boolean(finder.checkin && finder.checkout), false)"), "no-availability repeats New search");
-  assert(production.includes('collapsed={Boolean(finder.unavailableSearch) && finder.step === "unavailable"}'), "no-availability opens the reception form unasked");
+  assert(production.includes('collapsed={Boolean(finder.unavailableSearch) && finder.step === "unavailable" && !finder.nearbyStayNote}'), "no-availability opens the reception form unasked");
   assert(production.includes('watch={finder.step === "unavailable" ? finder.unavailableSearch : null}'), "the cancellation alert is no longer offered");
   assert(lead.includes('data-room-finder-lead-open="true"') && lead.includes('data-room-finder-lead-watch="true"'), "lead card lacks open button or alert option");
   assert(lead.includes("/api/ai-room-finder/availability-watch/"), "the alert option does not register the alert");
