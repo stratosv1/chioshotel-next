@@ -1,0 +1,231 @@
+/* "A day at Voulamandis House": photos that open over one another on a timer.
+ * The running bar of the current moment is the timer: when its animation ends,
+ * DayMoments.tsx moves on. Pausing the animation therefore pauses everything. */
+.stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  height: clamp(480px, 76svh, 640px);
+  border-radius: 1.5rem;
+  background: #0c0a09;
+  color: #fff;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+}
+
+.slide[data-state="under"] {
+  z-index: 1;
+  visibility: visible;
+}
+
+.slide[data-state="on"] {
+  z-index: 2;
+  visibility: visible;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(12, 10, 9, 0.9), rgba(12, 10, 9, 0.64) 32%, rgba(12, 10, 9, 0.1) 60%, transparent 74%, rgba(12, 10, 9, 0.45));
+}
+
+.night .photo::after {
+  background: linear-gradient(to top, rgba(12, 10, 9, 0.92), rgba(12, 10, 9, 0.5) 42%, rgba(18, 20, 40, 0.38) 70%, rgba(12, 14, 32, 0.68));
+}
+
+.text {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 1.25rem 5rem;
+}
+
+.slide[data-state="under"] .text {
+  opacity: 0;
+}
+
+.sky {
+  position: absolute;
+  z-index: 3;
+  top: 1.25rem;
+  left: 50%;
+  width: min(35rem, 84%);
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.path {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.6);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+
+.walked {
+  fill: none;
+  stroke: #fcd34d;
+  stroke-width: 2;
+  stroke-dasharray: 100 100;
+  transition: stroke-dashoffset 1.1s ease-in-out;
+}
+
+/* The arc is part of a circle centred at (280, 610), so turning around that
+ * point keeps the sun exactly on the line. */
+.orb {
+  transform-box: view-box;
+  transform-origin: 280px 610px;
+  transition: transform 1.1s ease-in-out;
+}
+
+.sun,
+.moon {
+  transition: opacity 0.6s;
+}
+
+.controls {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.75rem 0.75rem 1.25rem;
+}
+
+.step {
+  flex: 1;
+  height: 44px;
+  cursor: pointer;
+}
+
+.track {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.bar {
+  display: block;
+  height: 100%;
+  background: #fcd34d;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.bar[data-fill="done"] {
+  transform: none;
+}
+
+.bar[data-fill="run"] {
+  animation: fill 5.5s linear forwards;
+}
+
+.bar[data-fill="run"][data-paused="true"] {
+  animation-play-state: paused;
+}
+
+.toggle {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: rgba(12, 10, 9, 0.45);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+@media (min-width: 768px) {
+  .stage {
+    height: clamp(520px, 74svh, 680px);
+    border-radius: 2rem;
+  }
+
+  .text {
+    padding: 0 2.5rem 5.5rem;
+  }
+
+  .controls {
+    padding: 0 2rem 1.25rem 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .moving .slide[data-state="on"] .photo {
+    animation: open 1.1s cubic-bezier(0.45, 0.05, 0.2, 1) both;
+  }
+
+  .moving .slide[data-state="on"] .photo::after {
+    animation: shade 0.9s 0.45s ease-out both;
+  }
+
+  .moving .slide[data-state="on"] .text {
+    animation: rise 0.7s 0.65s ease-out both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walked,
+  .orb,
+  .sun,
+  .moon {
+    transition: none;
+  }
+
+  /* No timer: the visitor changes moments by hand. */
+  .bar[data-fill="run"] {
+    animation: none;
+    transform: none;
+  }
+
+  .toggle {
+    display: none;
+  }
+}
+
+@keyframes open {
+  from {
+    clip-path: inset(100% 14% 0 14% round 2rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 1.5rem);
+  }
+}
+
+@keyframes shade {
+  from {
+    opacity: 0.25;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: none;
+  }
+}

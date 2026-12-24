@@ -10,6 +10,8 @@ import { ScrollEffects } from "@/components/effects/ScrollEffects";
 import { getCategoryFromPrices, type RoomCategoryId } from "@/lib/booking-core/category-from-prices";
 import { HomeReviews } from "@/components/home/HomeReviews";
 import { HomeGallery } from "@/components/home/HomeGallery";
+import { DayMoments } from "@/components/home/DayMoments";
+import { dayMomentsCopy } from "@/content/home-day-moments";
 import { LazyLastMinuteDeals } from "@/components/home/LazyLastMinuteDeals";
 import { NO_ROOMS_COPY } from "@/components/home/LiveDirectNoRooms";
 import { liveRequestLocale } from "@/components/home/LiveDirectRequestFrame";
@@ -383,6 +385,7 @@ function DirectBookingBox({ data }: { data: HomePageData }) {
 export function HomePageTailwind({ data }: HomePageTailwindProps) {
   const introRightTitle = data.intro.right.title.replace("Six reasons", "6 reasons");
   const locale = getLocale(data.seo.canonicalPath);
+  const dayMoments = dayMomentsCopy[locale];
   // Off season there are no rooms "this week": point to spring dates instead.
   const springYear = offSeasonSpringYear();
   const liveLocale = liveRequestLocale(data.seo.canonicalPath);
@@ -464,6 +467,13 @@ export function HomePageTailwind({ data }: HomePageTailwindProps) {
               </div>
             </article>
             <HomeGallery locale={locale} />
+          </div>
+        </section>
+
+        <section className="px-4 py-7 md:px-8 md:py-11">
+          <div className="mx-auto max-w-7xl">
+            <SectionTitle kicker={dayMoments.kicker} title={dayMoments.title} />
+            <DayMoments copy={dayMoments} />
           </div>
         </section>
 
