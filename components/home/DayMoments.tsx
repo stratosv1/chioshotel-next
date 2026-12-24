@@ -55,7 +55,8 @@ export function DayMoments({ copy }: { copy: DayMomentsCopy }) {
     show(dx < 0 ? current + 1 : current - 1);
   }
 
-  // Only the first photo is requested up front; the neighbours follow once the
+  // All photos are in the HTML for search engines, but the browser does not
+  // request the ones in a hidden box. The neighbours are unhidden once the
   // visitor reaches the section, so each one is ready before it opens.
   function needsPhoto(index: number) {
     if (index === current || index === previous) return true;
@@ -87,15 +88,11 @@ export function DayMoments({ copy }: { copy: DayMomentsCopy }) {
         const state = index === current ? "on" : index === previous ? "under" : "off";
         return (
           <article key={image.src} data-state={state} aria-hidden={index !== current} className={`${styles.slide} ${index === LAST ? styles.night : ""}`}>
-            <div className={styles.photo}>
-              {needsPhoto(index) ? (
-                <>
-                  {image.mobile ? (
-                    <Image src={image.mobile.src} alt={moment.imageAlt} fill sizes="100vw" quality={62} loading="lazy" draggable={false} className="object-cover md:hidden" style={{ objectPosition: image.mobile.position }} />
-                  ) : null}
-                  <Image src={image.src} alt={moment.imageAlt} fill sizes="(max-width: 767px) 150vw, (max-width: 1280px) 100vw, 1280px" quality={62} loading="lazy" draggable={false} className={`object-cover ${image.mobile ? "max-md:hidden" : ""}`} style={{ objectPosition: image.position }} />
-                </>
+            <div className={styles.photo} hidden={!needsPhoto(index)}>
+              {image.mobile ? (
+                <Image src={image.mobile.src} alt={moment.imageAlt} fill sizes="100vw" quality={75} loading="lazy" draggable={false} className="object-cover md:hidden" style={{ objectPosition: image.mobile.position }} />
               ) : null}
+              <Image src={image.src} alt={moment.imageAlt} fill sizes="(max-width: 1280px) 100vw, 1280px" quality={75} loading="lazy" draggable={false} className={`object-cover ${image.mobile ? "max-md:hidden" : ""}`} style={{ objectPosition: image.position }} />
             </div>
             <div className={styles.text}>
               <p className="text-base font-bold text-amber-300">{moment.time}</p>

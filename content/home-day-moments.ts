@@ -10,6 +10,7 @@ type DayMomentText = {
 export type DayMomentsCopy = {
   kicker: string;
   title: string;
+  subtitle: string;
   play: string;
   pause: string;
   /** Morning, late morning, noon, afternoon, night. Same order as dayMomentImages. */
@@ -39,7 +40,8 @@ export const dayMomentImages: DayMomentImage[] = [
 export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   en: {
     kicker: "From morning to night",
-    title: "A day at Voulamandis House",
+    title: "Imagine a day at Voulamandis House",
+    subtitle: "Stone courtyards, citrus trees and quiet corners in Kampos, Chios.",
     play: "Play",
     pause: "Pause",
     moments: [
@@ -52,7 +54,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   el: {
     kicker: "Από το πρωί ως το βράδυ",
-    title: "Μια μέρα στο Voulamandis House",
+    title: "Φανταστείτε μια μέρα στο Voulamandis House",
+    subtitle: "Πέτρινες αυλές, εσπεριδοειδή και ήσυχες γωνιές στον Κάμπο Χίου.",
     play: "Συνέχεια",
     pause: "Παύση",
     moments: [
@@ -65,7 +68,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   fr: {
     kicker: "Du matin au soir",
-    title: "Une journée à Voulamandis House",
+    title: "Imaginez une journée à Voulamandis House",
+    subtitle: "Cours en pierre, agrumes et coins paisibles à Kampos, Chios.",
     play: "Lecture",
     pause: "Pause",
     moments: [
@@ -78,7 +82,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   de: {
     kicker: "Vom Morgen bis zur Nacht",
-    title: "Ein Tag im Voulamandis House",
+    title: "Stellen Sie sich einen Tag im Voulamandis House vor",
+    subtitle: "Steinhöfe, Zitrusbäume und ruhige Ecken in Kampos auf Chios.",
     play: "Abspielen",
     pause: "Pause",
     moments: [
@@ -91,7 +96,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   it: {
     kicker: "Dal mattino alla notte",
-    title: "Una giornata a Voulamandis House",
+    title: "Immaginate una giornata a Voulamandis House",
+    subtitle: "Cortili in pietra, agrumi e angoli tranquilli nel Kampos di Chios.",
     play: "Riproduci",
     pause: "Pausa",
     moments: [
@@ -104,7 +110,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   es: {
     kicker: "De la mañana a la noche",
-    title: "Un día en Voulamandis House",
+    title: "Imagina un día en Voulamandis House",
+    subtitle: "Patios de piedra, cítricos y rincones tranquilos en Kampos, Quíos.",
     play: "Reproducir",
     pause: "Pausa",
     moments: [
@@ -117,7 +124,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   tr: {
     kicker: "Sabahtan geceye",
-    title: "Voulamandis House’ta bir gün",
+    title: "Voulamandis House’ta bir gün hayal edin",
+    subtitle: "Sakız Adası Kampos'ta taş avlular, narenciye ağaçları ve huzurlu köşeler.",
     play: "Oynat",
     pause: "Duraklat",
     moments: [
@@ -130,7 +138,8 @@ export const dayMomentsCopy: Record<LanguageCode | "pl", DayMomentsCopy> = {
   },
   pl: {
     kicker: "Od rana do nocy",
-    title: "Dzień w Voulamandis House",
+    title: "Wyobraź sobie dzień w Voulamandis House",
+    subtitle: "Kamienne dziedzińce, drzewa cytrusowe i spokojne zakątki w Kambos na Chios.",
     play: "Odtwórz",
     pause: "Pauza",
     moments: [

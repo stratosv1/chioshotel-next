@@ -9,7 +9,6 @@ import { MarkerText } from "@/components/effects/MarkerText";
 import { ScrollEffects } from "@/components/effects/ScrollEffects";
 import { getCategoryFromPrices, type RoomCategoryId } from "@/lib/booking-core/category-from-prices";
 import { HomeReviews } from "@/components/home/HomeReviews";
-import { HomeGallery } from "@/components/home/HomeGallery";
 import { DayMoments } from "@/components/home/DayMoments";
 import { dayMomentsCopy } from "@/content/home-day-moments";
 import { LazyLastMinuteDeals } from "@/components/home/LazyLastMinuteDeals";
@@ -466,14 +465,10 @@ export function HomePageTailwind({ data }: HomePageTailwindProps) {
                 ))}
               </div>
             </article>
-            <HomeGallery locale={locale} />
-          </div>
-        </section>
-
-        <section className="px-4 py-7 md:px-8 md:py-11">
-          <div className="mx-auto max-w-7xl">
-            <SectionTitle kicker={dayMoments.kicker} title={dayMoments.title} />
-            <DayMoments copy={dayMoments} />
+            <section className="order-2 min-w-0 py-2 lg:order-3 lg:col-span-2 lg:pt-6" data-gallery="homepage">
+              <SectionTitle kicker={dayMoments.kicker} title={dayMoments.title} subtitle={dayMoments.subtitle} />
+              <DayMoments copy={dayMoments} />
+            </section>
           </div>
         </section>
 

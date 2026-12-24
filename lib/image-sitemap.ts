@@ -1,5 +1,5 @@
 import type { ChiosAccommodationPageData } from "@/content/chios-accommodation";
-import { homeGalleryImages } from "@/components/home/HomeGallery";
+import { dayMomentImages } from "@/content/home-day-moments";
 import { chiosAccommodationPageEn } from "@/content/chios-accommodation";
 import { chiosAccommodationPagePl } from "@/content/chios-accommodation-pl";
 import { roomsCategoryPl } from "@/content/rooms-pl";
@@ -300,7 +300,7 @@ export function getImageSitemapEntries(): ImageSitemapEntry[] {
     images: unique([
       page.hero.image,
       page.hero.mobileImage,
-      ...homeGalleryImages.map((image) => image.src),
+      ...dayMomentImages.flatMap((image) => image.mobile ? [image.src, image.mobile.src] : [image.src]),
     ]),
   }));
 
