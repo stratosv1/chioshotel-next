@@ -6,7 +6,7 @@ import { getVercelOidcToken } from "@vercel/oidc";
 // token signs the request, so there is no provider key to store or rotate.
 // AI_GATEWAY_API_KEY is only for running outside Vercel.
 const GATEWAY_URL = "https://ai-gateway.vercel.sh";
-const DEFAULT_MODEL = "anthropic/claude-haiku-5.5";
+const DEFAULT_MODEL = "anthropic/claude-sonnet-5.6";
 
 export class ClaudeRequestError extends Error {
   constructor(
@@ -60,7 +60,7 @@ export async function askClaudeForJson(input: {
       output_config: {
         // At "low" Haiku skipped rules of the long prompt, such as which year
         // a date without one belongs to.
-        effort: "medium",
+        effort: "low",
         format: { type: "json_schema", schema: jsonSchemaOutputFormat(input.schema as any).schema },
       },
     }, { signal: controller.signal });
