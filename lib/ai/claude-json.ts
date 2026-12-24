@@ -7,13 +7,14 @@ const MODELS = {
     // At "low" Haiku skipped rules of the long prompts, such as which year a
     // date without one belongs to.
     effort: "medium",
+    hasFallback: false,
   },
   opus: {
     model: "claude-opus-5-6",
     effort: "low",
     // If a safety filter declines a harmless message, another model answers it.
     // Haiku has no such fallback.
-    fallback: { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const },
+    hasFallback: true,
   },
 } as const;
 
@@ -69,7 +70,7 @@ export async function askClaudeForJson(input: {
       model: settings.model,
       max_tokens: 8_000,
       output_config: { effort: settings.effort, format: { type, schema } },
-      ...("fallback" in settings ? settings.fallback : {}),
+      ...(settings.hasFallback ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const } : {}),
       system: [
         ...input.instructions.map(text => ({ type: "text" as const, text, cache_control: { type: "ephemeral" as const } })),
         ...(input.volatileInstructions ? [{ type: "text" as const, text: input.volatileInstructions }] : []),
