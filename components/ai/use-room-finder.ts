@@ -74,7 +74,8 @@ import {
 import { clearRoomFinderSnapshot, loadRoomFinderSnapshot, saveRoomFinderSnapshot } from "./room-finder-persist";
 import type { RoomOffer } from "./room-finder-carousel";
 import type { RoomChoice } from "./room-finder-selected-card";
-import { fetchRoomTypes, roomTypesMessage, type RoomTypeCard } from "./room-finder-room-types";
+import { fetchRoomTypes, roomTypeName, roomTypeOf, roomTypesMessage, type RoomTypeCard } from "./room-finder-room-types";
+import { otherTypesQuestion, ROOM_TYPE_NOTED, ROOM_TYPE_ROOMS, sameTypeDatesQuestion } from "./room-finder-other-types";
 import { detectRoomInfoRequest, noSuchRoomMessage, roomInfoMessage } from "./room-finder-room-info";
 import { avoidRepeatedQuestion, type PromptType } from "./room-finder-repeat-guard";
 import { mentionsEveryRoomAmenity, preferenceAckMessage } from "./room-finder-preference-ack";
@@ -401,26 +402,6 @@ const CATEGORY_AVAILABLE: Record<RoomFinderLanguage, (category: string, rooms: s
   tr: (c, r) => `İyi haber! ${c} arasından tarihleriniz için müsait olanlar: ${r}. Aşağıda ilk sırada, diğer seçeneklerle birlikte görebilirsiniz.`,
 };
 
-const CATEGORY_NEARBY: Record<RoomFinderLanguage, (category: string, stay: string, room: string, alternative: string, price: string) => string> = {
-  el: (c, stay, room, alt, price) => `Τα ${c} είναι κλεισμένα για ${stay}, αλλά το ${room} είναι ελεύθερο για ${alt} (τιμή απευθείας κράτησης ${price}). Το βλέπετε πρώτο παρακάτω, μαζί με τα δωμάτια που είναι ελεύθερα για τις δικές σας ημερομηνίες.`,
-  en: (c, stay, room, alt, price) => `The ${c} are booked for ${stay}, but ${room} is free for ${alt} (direct price ${price}). You’ll see it first below, together with the rooms free for your own dates.`,
-  de: (c, stay, room, alt, price) => `Die ${c} sind für ${stay} belegt, aber ${room} ist für ${alt} frei (Direktpreis ${price}). Sie sehen es unten zuerst, zusammen mit den Zimmern, die für Ihre Daten frei sind.`,
-  fr: (c, stay, room, alt, price) => `Les ${c} sont réservées pour ${stay}, mais ${room.toLowerCase()} est libre pour ${alt} (tarif direct ${price}). Elle apparaît en premier ci-dessous, avec les chambres libres à vos dates.`,
-  it: (c, stay, room, alt, price) => `Le ${c} sono occupate per ${stay}, ma ${room.toLowerCase()} è libera per ${alt} (prezzo diretto ${price}). La trovate per prima qui sotto, insieme alle camere libere per le vostre date.`,
-  es: (c, stay, room, alt, price) => `Las ${c} están reservadas para ${stay}, pero ${room.toLowerCase()} está libre para ${alt} (precio directo ${price}). La verá primero abajo, junto con las habitaciones libres para sus fechas.`,
-  tr: (c, stay, room, alt, price) => `${c} ${stay} için dolu, ancak ${room} ${alt} için boş (doğrudan fiyat ${price}). Aşağıda ilk sırada, kendi tarihleriniz için boş odalarla birlikte görebilirsiniz.`,
-};
-
-const CATEGORY_BOOKED: Record<RoomFinderLanguage, (category: string, stay: string) => string> = {
-  el: (c, stay) => `Τα ${c} είναι δυστυχώς κλεισμένα για ${stay}. Για τις ημερομηνίες σας είναι ελεύθερα τα παρακάτω δωμάτια:`,
-  en: (c, stay) => `Unfortunately the ${c} are booked for ${stay}. These rooms are free for your dates:`,
-  de: (c, stay) => `Leider sind die ${c} für ${stay} belegt. Diese Zimmer sind für Ihre Daten frei:`,
-  fr: (c, stay) => `Malheureusement, les ${c} sont réservées pour ${stay}. Ces chambres sont libres à vos dates :`,
-  it: (c, stay) => `Purtroppo le ${c} sono occupate per ${stay}. Queste camere sono libere per le vostre date:`,
-  es: (c, stay) => `Lamentablemente, las ${c} están reservadas para ${stay}. Estas habitaciones están libres para sus fechas:`,
-  tr: (c, stay) => `Maalesef ${c} ${stay} için dolu. Tarihleriniz için şu odalar boş:`,
-};
-
 const CATEGORY_TOO_SMALL: Record<RoomFinderLanguage, (category: string, maxGuests: number, guests: number) => string> = {
   el: (c, max, guests) => `Τα ${c} φιλοξενούν έως ${max} ${max === 1 ? "άτομο" : "άτομα"}, οπότε για ${guests} άτομα σας προτείνω τα παρακάτω διαθέσιμα δωμάτια:`,
   en: (c, max, guests) => `The ${c} sleep up to ${max}, so for ${guests} guests here are the rooms available for your dates:`,
@@ -641,6 +622,8 @@ type StayPlan = {
   split: RoomOffer[];
   missing: MissingNights | null;
   question: StayQuestion | null;
+  /** The booked room type the guest asked for, and its rooms on nearby dates. */
+  requestedType?: { name: string; nearby: RoomOffer[] };
 };
 
 export function useRoomFinder(language: RoomFinderLanguage) {
@@ -1239,6 +1222,16 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     );
   }
 
+  // Another type was declined: the requested type on nearby dates, else reception.
+  function askAboutRequestedType(plan: StayPlan) {
+    const nearby = plan.requestedType?.nearby || [];
+    if (nearby.length) {
+      askWithOffers(plan, "dates", nearby, sameTypeDatesQuestion(language, plan.requestedType!.name));
+    } else {
+      askAboutFixedDates(plan, "dates");
+    }
+  }
+
   // The guest's own dates: one room change, else nearby accommodation for the
   // missing nights, else the general "reception can check" answer.
   function askAboutFixedDates(plan: StayPlan, declined: DeclinedQuestion) {
@@ -1255,7 +1248,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     setUnavailableSearch(plan.draft);
     if (!plan.missing) {
       setStayPlan(null);
-      add("assistant", declined === "room_change" ? NEARBY_STAY_DECLINED[language] : tone.unavailable, "lead");
+      add("assistant", declined === "room_change" || plan.requestedType ? NEARBY_STAY_DECLINED[language] : tone.unavailable, "lead");
       return;
     }
     setStayPlan({ ...plan, question: "nearby" });
@@ -1275,7 +1268,9 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         setNearbyStay(yes ? plan.missing : null);
         add("assistant", (yes ? NEARBY_STAY_ACCEPTED : NEARBY_STAY_DECLINED)[language], "lead");
       } else if (yes) {
-        showStayOffers(plan, (question === "dates" ? NEARBY_DATES_MESSAGE : ROOM_CHANGE_MESSAGE)[language]);
+        showStayOffers(plan, (question === "dates" || question === "room_type" ? NEARBY_DATES_MESSAGE : ROOM_CHANGE_MESSAGE)[language]);
+      } else if (question === "room_type") {
+        askAboutRequestedType(plan);
       } else {
         askAboutFixedDates(plan, question);
       }
@@ -1418,6 +1413,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
   async function runAvailabilitySearch(
     searchDraft: BookingDraft,
     roomInterest = preferredRoomNumber,
+    typeRooms = focusRooms,
   ) {
     dispatchFlow({
       type: "commit_turn",
@@ -1558,13 +1554,13 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         }
       } else if (roomInterest && !interestAvailable) {
         add("assistant", ROOM_INTEREST_UNAVAILABLE[language](roomInterest));
-      } else if (!roomInterest && focusRooms.length && singleRoom) {
+      } else if (!roomInterest && typeRooms.length && singleRoom) {
         // Guest came from a category page: answer about that category first.
-        const category = categoryPhrase(language, focusRooms);
+        const category = categoryPhrase(language, typeRooms);
         const stay = stayLabel(searchDraft.checkin, searchDraft.checkout);
         const inCategory = (eligible[0] || [])
-          .filter(offer => focusRooms.includes(Number(offer.roomNumber)) && !offer.recoveryType);
-        const categoryCapacity = Math.max(0, ...focusRooms.map(room => ROOM_MAX_GUESTS.get(room) || 0));
+          .filter(offer => typeRooms.includes(Number(offer.roomNumber)) && !offer.recoveryType);
+        const categoryCapacity = Math.max(0, ...typeRooms.map(room => ROOM_MAX_GUESTS.get(room) || 0));
         const partySize = searchDraft.groups[0] || 0;
         extensionAllowed = inCategory.length > 0;
         if (inCategory.length) {
@@ -1573,23 +1569,27 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         } else if (categoryCapacity && partySize > categoryCapacity) {
           content = CATEGORY_TOO_SMALL[language](category, categoryCapacity, partySize);
         } else {
-          const nearbyInCategory = groupOffersByRoom((await findNearbyOffers(searchDraft))
-            .filter(offer => focusRooms.includes(Number(offer.roomNumber)) && !offer.recoveryType))
-            .slice(0, 2)
+          const free = (eligible[0] || []).filter(offer => !offer.recoveryType);
+          const nearby = groupOffersByRoom((await findNearbyOffers(searchDraft))
+            .filter(offer => typeRooms.includes(Number(offer.roomNumber)) && !offer.recoveryType))
             .flat();
-          if (nearbyInCategory.length) {
-            const first = nearbyInCategory[0];
-            content = CATEGORY_NEARBY[language](
-              category,
-              stay,
-              roomName(language, Number(first.roomNumber)),
-              stayLabel(String(first.alternativeCheckin), String(first.alternativeCheckout)),
-              euros(Number(first.directTotal), language),
-            );
-            resultOffers = [[...nearbyInCategory, ...(eligible[0] || [])]];
-          } else {
-            content = CATEGORY_BOOKED[language](category, stay);
+          if (searchSeq.current !== thisSearch) return;
+          const totals = new Map<string, number>();
+          for (const offer of free) {
+            const type = roomTypeOf(Number(offer.roomNumber));
+            if (!type) continue;
+            const name = roomTypeName(language, type);
+            totals.set(name, Math.min(totals.get(name) ?? Infinity, Number(offer.directTotal)));
           }
+          askWithOffers(
+            { draft: searchDraft, split: [], missing: null, question: null, requestedType: { name: category, nearby } },
+            "room_type",
+            free,
+            otherTypesQuestion(language, category, stay, [...totals]
+              .sort((left, right) => left[1] - right[1])
+              .map(([name, total]) => ({ name, total: euros(total, language) }))),
+          );
+          return;
         }
       }
 
@@ -1597,7 +1597,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         feasibleOffersForGroup(resultOffers, 0, new Set()),
         preferences,
         roomInterest,
-        focusRooms,
+        typeRooms,
       );
       const staffContent = staffOfferContent(content, [{
         groupNumber: 1,
@@ -1837,6 +1837,21 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       add("assistant", ROOM_INTEREST_SAVED[language](roomInterestNumber));
     }
 
+    // "I want a ground-floor room": that type is answered about first.
+    const roomTypeAction = [...executableActions].reverse().find(action => action.type === "set_room_type");
+    const requestedRooms = roomTypeAction
+      ? (roomTypeAction.roomType ? ROOM_TYPE_ROOMS[roomTypeAction.roomType] : [])
+      : focusRooms;
+    const roomTypeChanged = requestedRooms.join() !== focusRooms.join();
+    if (roomTypeChanged) {
+      setFocusRooms(requestedRooms);
+      if (!roomInterestNumber) setPreferredRoomNumber(null);
+      if (requestedRooms.length && !preferenceAck) {
+        add("assistant", ROOM_TYPE_NOTED[language](categoryPhrase(language, requestedRooms)));
+      }
+    }
+    const roomInterest = roomInterestNumber || (roomTypeChanged ? null : preferredRoomNumber);
+
     // "Don't know" / "which rooms do you have?": show the room types first.
     // The room-types answer already asks for the arrival day, so the check-in
     // question is not repeated after it.
@@ -1907,7 +1922,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         return;
       }
       if (
-        liveAvailabilityRequested
+        (liveAvailabilityRequested || roomTypeChanged)
         && resolution.state.draft.destinationKind !== "other"
         && resolution.state.draft.checkin
         && resolution.state.draft.checkout
@@ -1917,11 +1932,12 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         clearSearchSelectionState();
         await runAvailabilitySearch(
           resolution.state.draft,
-          roomInterestNumber || preferredRoomNumber,
+          roomInterest,
+          requestedRooms,
         );
         return;
       }
-      if (roomInterestNumber || preferenceAck || arrivalAck || childrenAck) return;
+      if (roomInterestNumber || roomTypeChanged || preferenceAck || arrivalAck || childrenAck) return;
       add("assistant", preferenceAction ? PREFERENCE_APPLIED[language] : NO_BOOKING_CHANGE[language]);
       return;
     }
@@ -1938,7 +1954,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     if (resolution.outcome.kind === "ready") {
       await runAvailabilitySearch(
         resolution.state.draft,
-        roomInterestNumber || preferredRoomNumber,
+        roomInterest,
+        requestedRooms,
       );
       return;
     }

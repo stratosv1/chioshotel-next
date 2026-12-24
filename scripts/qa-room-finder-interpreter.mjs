@@ -15,6 +15,7 @@ const ALLOWED_ACTIONS = new Set([
   "set_room_count",
   "set_guest_count",
   "set_room_interest",
+  "set_room_type",
   "set_preferences",
   "restart_search",
   "ask_clarification",
@@ -308,6 +309,24 @@ async function specificRoomInterestRegression() {
   return { durationMs: result.durationMs };
 }
 
+async function roomTypeRegression() {
+  const cases = [
+    ["el", "Θέλω ένα ισόγειο δωμάτιο", "ground_floor"],
+    ["en", "Do you have an apartment for 4 people from 10/10 to 14/10?", "apartment"],
+    ["it", "Vorrei una camera al primo piano", "first_floor"],
+    ["el", "θέλω το πιο φθηνό δωμάτιο με κουζίνα", undefined],
+  ];
+  let durationMs = 0;
+  for (const [language, message, roomType] of cases) {
+    const result = await interpret(message, { language, currentStep: "checkin" });
+    durationMs += result.durationMs;
+    const action = result.command.actions.find((item) => item.type === "set_room_type");
+    assert(action?.roomType === roomType, `${language} "${message}" did not return room type ${roomType}`);
+    assertNoClarification(result.command.actions, `${language} room type`);
+  }
+  return { durationMs };
+}
+
 // Real guest messages that used to repeat the check-in question (ref 1).
 async function noDatesRoomOverviewRegression() {
   const cases = [
@@ -411,6 +430,8 @@ async function main() {
   await check(roomInfoRegression, (r) => `one-room questions answer from the room catalog (${r.durationMs}ms)`);
   await check(priceAndOverviewRegression, (r) => `price without dates and room overview questions (${r.durationMs}ms)`);
   await check(noDatesRoomOverviewRegression, (r) => `no-dates / room-overview messages show the room types (${r.durationMs}ms)`);
+
+  await check(roomTypeRegression, (r) => `requested room types (${r.durationMs}ms)`);
 
   if (failures) throw new Error(`${failures} check(s) failed`);
 }
