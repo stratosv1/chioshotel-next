@@ -636,12 +636,11 @@ export async function POST(request: NextRequest) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45_000);
 
-    const model = process.env.OPENAI_STAFF_BOOKING_MODEL || process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-5-mini";
+    const model = process.env.OPENAI_STAFF_BOOKING_MODEL || process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-6.1-terra";
     // Field extraction needs little reasoning; the default (medium) effort
-    // added several seconds to every staff reply. Screenshots get "low" so
-    // OCR-heavy inputs keep a little more care. Only gpt-5 family models
-    // accept this parameter.
-    const reasoning = /^gpt-5/i.test(model) ? { effort: image ? "low" : "minimal" } : undefined;
+    // added several seconds to every staff reply. "low" is the smallest effort
+    // that both gpt-5 and gpt-6 models accept ("minimal" was dropped).
+    const reasoning = /^gpt-[5-9]/i.test(model) ? { effort: "low" } : undefined;
 
     try {
       const response = await fetch("https://api.openai.com/v1/responses", {
