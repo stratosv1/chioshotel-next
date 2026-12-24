@@ -1,3 +1,4 @@
+import { askClaudeForJson, ClaudeRequestError } from "./claude-json";
 import { todayInAthensIso, upcomingEasterDates } from "./room-finder-date";
 import {
   getPublishedPropertyKnowledge,
@@ -74,8 +75,7 @@ const COMMAND_SCHEMA = {
           type: { type: "string", enum: ACTION_TYPES },
           destination: { type: ["string", "null"] },
           destinationKind: {
-            type: ["string", "null"],
-            enum: ["property", "island", "other", null],
+            anyOf: [{ type: "string", enum: ["property", "island", "other"] }, { type: "null" }],
           },
           checkin: { type: ["string", "null"] },
           checkout: { type: ["string", "null"] },
@@ -140,6 +140,7 @@ CORE RULES
 - A general availability question WITH an exact date (“which rooms are available on 10/10?”) is request_live_availability plus the date facts, not browse_rooms.
 - Missing information is NOT ambiguity. Do not ask a clarification merely because another booking field is absent; return the facts you understood and let the application ask the next missing field.
 - If part of a message is clear and another attempted fact is ambiguous, return the clear fact actions plus exactly one specific ask_clarification action.
+- For ask_clarification, query is REQUIRED: write there the complete question that the customer will read, in the selected UI language.
 - Clarification must identify the exact ambiguity and, when useful, include one short valid example.
 - Never use vague wording such as “I did not understand” or “please be more specific” without naming what is unclear.
 
@@ -210,6 +211,7 @@ ROOM PREFERENCES
 - When the latest message adds preferences, return one set_preferences action containing the FULL desired preference set after applying the latest message to context.preferences.
 - If the customer explicitly removes a preference, return the remaining full set. An empty preferences array clears preferences.
 - Do not convert unsupported subjective requests into invented room traits. For example “romantic”, “best view” or “quietest room” are not supported ranking facts unless another supported preference is also explicit.
+- A room wish outside the supported values, such as an upper-floor room, is not ambiguous: never ask a clarification about it, just return the other facts.
 - A preference-only message is valid and should return set_preferences, not no_change.
 
 LANGUAGE
@@ -303,22 +305,12 @@ SCHEMA RULES
 - destination and destinationKind are populated only for set_stay_destination; otherwise return null.
 - roomNumber is populated only for set_room_interest and room_info; otherwise return null.
 - preferences is [] when unused.
-- query is an empty string when unused.
+- query is never empty for ask_clarification; for every other action it is an empty string.
 - missingFields is [] when unused.
 - knowledgeIds contains exact verifiedPropertyKnowledge IDs only for answer_property_question and is [] for every other action.
 - Use missingFields values from: checkin, checkout, roomCount, totalGuests, guests, guestRoom.
 - replyMode=execute unless a genuine ambiguity requires an answer; then use clarify.
 - Return JSON only and exactly match the schema.`;
-
-function getOutputText(payload: any): string {
-  if (typeof payload?.output_text === "string") return payload.output_text;
-  for (const item of Array.isArray(payload?.output) ? payload.output : []) {
-    for (const content of Array.isArray(item?.content) ? item.content : []) {
-      if (typeof content?.text === "string") return content.text;
-    }
-  }
-  return "";
-}
 
 function safeLanguage(value?: RoomFinderAssistantLanguage): RoomFinderAssistantLanguage {
   return value || "en";
@@ -402,33 +394,13 @@ const KNOWLEDGE_GAP: Record<RoomFinderAssistantLanguage, string> = {
   tr: "Voulamandis House’ın doğrulanmış bilgilerinde bu sorunun yanıtını bulamadım. Kesin bilgi için WhatsApp veya telefonla bize ulaşın.",
 };
 
-class OpenAIInterpreterError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-    readonly retryAfterMs = 0,
-  ) {
-    super(message);
-    this.name = "OpenAIInterpreterError";
-  }
-}
-
-function retryAfterMs(response: Response) {
-  const value = response.headers.get("retry-after");
-  if (!value) return 0;
-  const seconds = Number(value);
-  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1_000);
-  const date = Date.parse(value);
-  return Number.isNaN(date) ? 0 : Math.max(0, date - Date.now());
-}
-
 function isAbortError(error: unknown) {
   return error instanceof Error && error.name === "AbortError";
 }
 
 function isRetryableInterpreterError(error: unknown) {
   if (error instanceof Error && error.name === "AbortError") return true;
-  return error instanceof OpenAIInterpreterError
+  return error instanceof ClaudeRequestError
     && (error.status === 408 || error.status === 409 || error.status === 429 || error.status >= 500);
 }
 
@@ -477,21 +449,10 @@ function hydrateKnowledgeActions(
   };
 }
 
-// The interpreter only maps text to a small JSON contract, so it does not
-// need deep reasoning. Low effort keeps multi-fact messages (the most valuable
-// enquiries) well inside the time budget.
 const INTERPRETER_ATTEMPT_TIMEOUT_MS = 20_000;
 // A second attempt is only started when it can still finish inside the
 // route's 40s limit (and the browser's 38s wait).
 const INTERPRETER_TOTAL_BUDGET_MS = 32_000;
-
-function interpreterModel() {
-  return process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-6.1-terra";
-}
-
-function supportsReasoningEffort(model: string) {
-  return /^(gpt-[5-9]|o\d)/i.test(model);
-}
 
 function easterContextLine(today: string) {
   return upcomingEasterDates(today)
@@ -499,72 +460,67 @@ function easterContextLine(today: string) {
     .join(" | ");
 }
 
-async function requestOpenAICommand(input: {
-  apiKey: string;
+// Spelled out per month, so the model never has to compare dates itself.
+function yearlessDatesLine(today: string) {
+  const [year, month, day] = today.split("-").map(Number);
+  const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const years = names.map((name, index) => {
+    if (index + 1 < month) return `${name} ${year + 1}`;
+    if (index + 1 > month || day === 1) return `${name} ${year}`;
+    return `${name} ${year} from day ${day}, ${name} ${year + 1} before day ${day}`;
+  });
+  return `Year of a date written without a year: ${years.join("; ")}. This settles the year: never ask the customer about it.`;
+}
+
+// The model can still pick the year that just ended. Guests never book the
+// past, so with no year in the message the stay moves to its next occurrence.
+function moveYearlessDatesForward(command: RoomFinderCommand, message: string): RoomFinderCommand {
+  if (/\b(19|20)\d{2}\b|\b\d{1,2}([./-])\d{1,2}\2\d{2}\b/.test(message)) return command;
+  const today = todayInAthensIso();
+  const checkin = command.actions.find(action => action.checkin)?.checkin;
+  if (!checkin || !/^\d{4}-\d{2}-\d{2}$/.test(checkin) || checkin >= today) return command;
+  const nextYear = (iso?: string) => iso && `${Number(iso.slice(0, 4)) + 1}${iso.slice(4)}`;
+  if (nextYear(checkin)! < today) return command;
+  return {
+    ...command,
+    actions: command.actions.map(action => ({
+      ...action,
+      ...(action.checkin ? { checkin: nextYear(action.checkin) } : {}),
+      ...(action.checkout ? { checkout: nextYear(action.checkout) } : {}),
+    })),
+  };
+}
+
+function requestCommand(input: {
   message: string;
   context: RoomFinderConversationContext;
   knowledge: PublishedPropertyKnowledge[];
   timeoutMs: number;
 }) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), input.timeoutMs);
-  const model = interpreterModel();
   const today = todayInAthensIso();
-
-  try {
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${input.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        model,
-        ...(supportsReasoningEffort(model) ? { reasoning: { effort: "low" } } : {}),
-        instructions: `${SYSTEM_PROMPT}\nToday in Europe/Athens is ${today}.\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
-        input: JSON.stringify({
-          message: input.message,
-          context: input.context,
-          verifiedPropertyKnowledge: verifiedKnowledgeForPrompt(input.knowledge),
-        }),
-        text: {
-          format: {
-            type: "json_schema",
-            name: "room_finder_command",
-            strict: true,
-            schema: COMMAND_SCHEMA,
-          },
-        },
+  return askClaudeForJson({
+    purpose: "room-finder-interpreter",
+    instructions: [
+      SYSTEM_PROMPT,
+      `verifiedPropertyKnowledge: ${JSON.stringify(verifiedKnowledgeForPrompt(input.knowledge))}`,
+    ],
+    callInstructions: `Today in Europe/Athens is ${today}.\n${yearlessDatesLine(today)}\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
+    content: [{
+      type: "text",
+      text: JSON.stringify({
+        message: input.message,
+        context: input.context,
       }),
-    });
-
-    const payload = await response.json().catch(() => null);
-    if (!response.ok) {
-      throw new OpenAIInterpreterError(
-        payload?.error?.message || `OpenAI Room Finder interpreter failed with HTTP ${response.status}`,
-        response.status,
-        retryAfterMs(response),
-      );
-    }
-
-    const output = getOutputText(payload);
-    if (!output) {
-      throw new OpenAIInterpreterError("OpenAI Room Finder interpreter returned an empty response", 502);
-    }
-    return JSON.parse(output);
-  } finally {
-    clearTimeout(timeout);
-  }
+    }],
+    schema: COMMAND_SCHEMA,
+    timeoutMs: input.timeoutMs,
+  });
 }
 
 export async function interpretRoomFinderMessage(
   message: string,
   context: RoomFinderConversationContext = {},
 ): Promise<RoomFinderCommand> {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new Error("OPENAI_API_KEY is not configured");
-
   const startedAt = Date.now();
   const language = safeLanguage(context.language);
   const { entries } = await getPublishedPropertyKnowledge(language);
@@ -574,16 +530,15 @@ export async function interpretRoomFinderMessage(
     const remaining = INTERPRETER_TOTAL_BUDGET_MS - (Date.now() - startedAt);
     if (attempt > 0 && remaining < 8_000) break;
     try {
-      const raw = await requestOpenAICommand({
-        apiKey,
+      const raw = await requestCommand({
         message,
         context,
         knowledge: entries,
         timeoutMs: Math.min(INTERPRETER_ATTEMPT_TIMEOUT_MS, Math.max(remaining, 1_000)),
       });
-      const command = cleanCommand(raw, context);
+      const command = moveYearlessDatesForward(cleanCommand(raw, context), message);
       if (!command.actions.length) {
-        throw new OpenAIInterpreterError("OpenAI Room Finder interpreter returned no actions", 502);
+        throw new ClaudeRequestError("Room Finder interpreter returned no actions", 502);
       }
       return hydrateKnowledgeActions(command, entries, message);
     } catch (error) {
@@ -592,11 +547,11 @@ export async function interpretRoomFinderMessage(
       // usually time out again while the guest keeps waiting. The route
       // falls back to the deterministic parser instead.
       if (attempt === 1 || !isRetryableInterpreterError(error) || isAbortError(error)) break;
-      const requestedDelay = error instanceof OpenAIInterpreterError ? error.retryAfterMs : 0;
+      const requestedDelay = error instanceof ClaudeRequestError ? error.retryAfterMs : 0;
       await waitForRetry(Math.min(Math.max(requestedDelay, 250), 1_000));
     }
   }
 
-  console.error("OpenAI Room Finder interpreter failed after retry", lastError);
+  console.error("Room Finder interpreter failed after retry", lastError);
   throw lastError;
 }
