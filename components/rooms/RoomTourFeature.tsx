@@ -1,18 +1,18 @@
 import Image from "next/image";
 import { MarkerText } from "@/components/effects/MarkerText";
-import { RoomPanoramaButton } from "@/components/rooms/RoomPanoramaButton";
-import { roomPanoramas, type PanoramaLanguage } from "@/content/room-panoramas";
+import { RoomTourButton } from "@/components/rooms/RoomTourButton";
+import { roomTourCovers, type TourLanguage } from "@/content/room-tour-covers";
 
-type RoomPanoramaFeatureProps = {
+type RoomTourFeatureProps = {
   roomId: string;
-  language: PanoramaLanguage;
+  language: TourLanguage;
   /** The room's own page, for links from other pages. */
   detailsHref?: string;
 };
 
 /** Cover photo that opens a room's 360° tour, with what the tour shows as ordinary text. */
-export function RoomPanoramaFeature({ roomId, language, detailsHref }: RoomPanoramaFeatureProps) {
-  const panorama = roomPanoramas[roomId];
+export function RoomTourFeature({ roomId, language, detailsHref }: RoomTourFeatureProps) {
+  const panorama = roomTourCovers[roomId];
   if (!panorama) return null;
   const copy = panorama.copy[language];
   const titleId = `${roomId}-360-title`;
@@ -22,7 +22,7 @@ export function RoomPanoramaFeature({ roomId, language, detailsHref }: RoomPanor
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-[1.5rem] bg-white shadow-lg shadow-stone-900/5 ring-1 ring-amber-900/10 md:rounded-[2rem] lg:grid-cols-[1.45fr_1fr]">
         <div className="relative aspect-[4/3] overflow-hidden bg-[#e8dccb] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[440px]">
           <Image src={panorama.cover.src} alt={copy.alt} fill sizes="(min-width: 1280px) 760px, (min-width: 1024px) 58vw, 100vw" className="object-cover" />
-          <RoomPanoramaButton
+          <RoomTourButton
             roomId={roomId}
             language={language}
             label={`${copy.open} – ${copy.title}`}
@@ -32,21 +32,21 @@ export function RoomPanoramaFeature({ roomId, language, detailsHref }: RoomPanor
               <span className="text-2xl font-extrabold leading-none">360°</span>
               <svg aria-hidden="true" viewBox="0 0 64 24" className="mt-1.5 h-6 w-16 fill-none stroke-current" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"><path d="M20 19.5C10 18 4 15 4 11.500C4 7 16.500 3.500 32 3.500S60 7 60 11.500c0 4.500-9.500 7.500-22 8.200" /><path d="M43 14.500l-5.500 5.200 6 4" /></svg>
             </span>
-          </RoomPanoramaButton>
+          </RoomTourButton>
         </div>
         <div className="flex flex-col justify-center p-6 md:p-9">
           <p className="text-sm font-semibold text-amber-800">{copy.kicker}</p>
           <h2 id={titleId} className="mt-2 text-balance break-words text-[1.8rem] font-extrabold leading-tight tracking-[-0.02em] text-stone-900 md:text-[2.25rem]"><MarkerText>{copy.title}</MarkerText></h2>
           <p className="mt-4 text-base leading-7 text-stone-600">{copy.text}</p>
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
-            <RoomPanoramaButton
+            <RoomTourButton
               roomId={roomId}
               language={language}
               label={`${copy.open} – ${copy.title}`}
               className="inline-flex min-h-12 touch-manipulation items-center justify-center rounded-full bg-amber-700 px-6 text-sm font-semibold text-white shadow-lg shadow-amber-900/20 transition hover:bg-amber-800 focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400"
             >
               {copy.open}
-            </RoomPanoramaButton>
+            </RoomTourButton>
             {detailsHref ? <a href={detailsHref} className="inline-flex min-h-11 items-center text-sm font-semibold text-[#7c2d12] underline decoration-amber-300 underline-offset-4">{copy.details}</a> : null}
           </div>
         </div>

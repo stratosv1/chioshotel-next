@@ -5,7 +5,6 @@ import type { RoomCategoryCard, RoomsCategoryPageData } from "@/content/rooms";
 import { roomsCategoryDe, roomsCategoryEl, roomsCategoryEn, roomsCategoryEs, roomsCategoryFr, roomsCategoryIt, roomsCategoryTr } from "@/content/rooms";
 import { roomsCategoryPl } from "@/content/rooms-pl";
 import { RoomCard } from "@/components/rooms/RoomCard";
-import { RoomPanoramaFeature } from "@/components/rooms/RoomPanoramaFeature";
 import { MarkerText } from "@/components/effects/MarkerText";
 import { ScrollEffects } from "@/components/effects/ScrollEffects";
 import { getCategoryFromPrices, type RoomCategoryId } from "@/lib/booking-core/category-from-prices";
@@ -474,11 +473,6 @@ export function HomePageTailwind({ data }: HomePageTailwindProps) {
         </section>
 
         <RoomsSection data={data} />
-        <RoomPanoramaFeature
-          roomId="room-2"
-          language={locale}
-          detailsHref={data.roomsPreview.rooms.find((room) => room.id === "economy-double")?.href}
-        />
         <LazyLastMinuteDeals data={data.lastMinute} canonicalPath={data.seo.canonicalPath} springYear={springYear} />
         <DirectBookingBox data={data} />
         <KambosStory data={data} />

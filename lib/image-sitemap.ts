@@ -34,7 +34,6 @@ import {
   type RoomsCategoryPageData,
 } from "@/content/rooms";
 import type { RoomDetailData } from "@/content/room-details";
-import { roomPanoramas } from "@/content/room-panoramas";
 import { chiosBeachesPages } from "@/content/chios-beaches";
 import { chiosVillagesPages } from "@/content/chios-villages";
 import {
@@ -208,10 +207,9 @@ function getRoomPageImages(page: RoomDetailData) {
   return unique([
     page.hero.image,
     ...page.gallery.images.map((image) => image.src),
-    ...page.individualRooms.rooms.flatMap((room) => [
-      ...room.images.map((image) => image.src),
-      ...(roomPanoramas[room.id] ? [roomPanoramas[room.id].cover.src] : []),
-    ]),
+    ...page.individualRooms.rooms.flatMap((room) =>
+      room.images.map((image) => image.src),
+    ),
   ]);
 }
 
@@ -302,7 +300,6 @@ export function getImageSitemapEntries(): ImageSitemapEntry[] {
     images: unique([
       page.hero.image,
       page.hero.mobileImage,
-      roomPanoramas["room-2"].cover.src,
       ...dayMomentImages.flatMap((image) => image.mobile ? [image.src, image.mobile.src] : [image.src]),
     ]),
   }));

@@ -303,7 +303,6 @@ export const economyDoubleRoomsEn: RoomDetailData = {
         type: "Budget double room",
         location: "First floor",
         maxGuests: 2,
-        sizeM2: 16,
         description:
           "Room 2 is located on the first floor and offers access to a shared terrace with views over the estate and the citrus trees of Kambos.",
         badges: ["First floor", "Kambos view", "Access by stairs", "Economy"],

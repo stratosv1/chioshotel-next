@@ -1,4 +1,4 @@
-import type { PanoramaLanguage } from "@/content/room-panoramas";
+import type { TourLanguage } from "@/content/room-tour-covers";
 
 /**
  * Scenes, marks and viewer texts of the 360° tours, keyed by room id.
@@ -7,7 +7,7 @@ import type { PanoramaLanguage } from "@/content/room-panoramas";
  * Photos are equirectangular (2:1). `src` is up to 6080 px wide, `srcSmall` 4096 px
  * for phones. Angles are in degrees: yaw 0 = centre of the photo, positive = right.
  */
-type Localized = Record<PanoramaLanguage, string>;
+type Localized = Record<TourLanguage, string>;
 
 export type TourMark = {
   yaw: number;
@@ -34,12 +34,12 @@ export type TourScene = {
   back?: { yaw: number; pitch: number };
   marks: TourMark[];
   /** Text drawn on a wall: `yaw` faces the wall, the rest is on its plane (camera distance = 1). */
-  wall?: { yaw: number; x: number; y: number; width: number; height: number; title: Localized; text: Record<PanoramaLanguage, string[]> };
+  wall?: { yaw: number; x: number; y: number; width: number; height: number; title: Localized; text: Record<TourLanguage, string[]> };
 };
 
 export type RoomTour = { first: string; scenes: Record<string, TourScene> };
 
-export const tourLabels: Record<PanoramaLanguage, { hint: string; hintMouse: string; info: string; close: string; loading: string; unsupported: string; back: string }> = {
+export const tourLabels: Record<TourLanguage, { hint: string; hintMouse: string; info: string; close: string; loading: string; unsupported: string; back: string }> = {
   en: { hint: "Drag to look around", hintMouse: "Drag with your mouse to look around", info: "Information", close: "Close 360° view", loading: "Loading 360° view…", unsupported: "Your browser can’t display the 360° view.", back: "Back to the room" },
   el: { hint: "Σύρετε για να δείτε γύρω", hintMouse: "Σύρετε με το ποντίκι για να δείτε γύρω", info: "Πληροφορία", close: "Κλείσιμο περιήγησης 360°", loading: "Φόρτωση περιήγησης 360°…", unsupported: "Ο browser σας δεν μπορεί να εμφανίσει την περιήγηση 360°.", back: "Πίσω στο δωμάτιο" },
   fr: { hint: "Faites glisser pour regarder autour", hintMouse: "Faites glisser avec la souris pour regarder autour", info: "Information", close: "Fermer la visite 360°", loading: "Chargement de la visite 360°…", unsupported: "Votre navigateur ne peut pas afficher la visite 360°.", back: "Retour à la chambre" },
