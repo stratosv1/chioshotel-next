@@ -67,7 +67,8 @@ jobs:
         run: npm run qa:room-finder-mobile
       - name: Verify the production entry point stays canonical
         run: |
-          grep -q 'RoomFinderProduction' app/ai-assistant/page.tsx
+          grep -q '<AiAssistantExperience' app/ai-assistant/page.tsx
+          grep -q '<RoomFinderProduction' components/ai/AiAssistantExperience.tsx
           test -f components/ai/RoomFinderProduction.tsx
           test ! -f components/ai/ConversationalRoomSalesEnhanced.tsx
 
