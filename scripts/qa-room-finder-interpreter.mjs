@@ -2,16 +2,26 @@
 
 const BASE_URL = String(process.env.AI_QA_BASE_URL || "https://chioshotel.gr").replace(/\/$/, "");
 const TIMEOUT_MS = Number(process.env.AI_QA_TIMEOUT_MS || 30000);
+// The public route allows 20 messages a minute per visitor.
+const MIN_GAP_MS = 3_200;
+// "10/10" means the next 10 October, so the expected year follows today's date.
+const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date());
+const YEAR = Number(TODAY.slice(0, 4)) + (TODAY.slice(5) > "10-10" ? 1 : 0);
+const OCT_10 = `${YEAR}-10-10`;
+const OCT_12 = `${YEAR}-10-12`;
 const ALLOWED_ACTIONS = new Set([
   "set_stay_destination",
   "set_stay_dates",
   "set_room_count",
   "set_guest_count",
   "set_room_interest",
+  "set_room_type",
   "set_preferences",
   "restart_search",
   "ask_clarification",
   "acknowledge_contact",
+  "price_concern",
+  "not_ready",
   "answer_property_question",
   "request_live_availability",
   "browse_rooms",
@@ -43,7 +53,12 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+let nextRequestAt = 0;
+let lastExchange = "";
+
 async function interpret(message, context) {
+  await new Promise((resolve) => setTimeout(resolve, Math.max(0, nextRequestAt - Date.now())));
+  nextRequestAt = Date.now() + MIN_GAP_MS;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   const started = Date.now();
@@ -55,7 +70,9 @@ async function interpret(message, context) {
       signal: controller.signal,
     });
     const payload = await response.json().catch(() => null);
+    lastExchange = `"${message}" => ${JSON.stringify(payload?.command?.actions ?? payload)}`;
     assert(response.ok, `HTTP ${response.status}: ${payload?.error || "unknown error"}`);
+    assert(!payload?.degraded, `"${message}" was answered by the fallback parser, not by the AI`);
     assert(payload?.command?.actions?.length, "missing interpreter actions");
     assert(
       payload.command.actions.every((action) => ALLOWED_ACTIONS.has(action?.type)),
@@ -91,19 +108,19 @@ function assertNoClarification(actions, label) {
 
 async function exactDateJourney(language) {
   const arrival = await interpret("10/10", { language, currentStep: "checkin" });
-  assert(fact(arrival.command.actions, "checkin") === "2026-10-10", `${language}: 10/10 was not resolved as check-in`);
+  assert(fact(arrival.command.actions, "checkin") === OCT_10, `${language}: 10/10 was not resolved as check-in`);
   assertNoClarification(arrival.command.actions, `${language} numeric check-in`);
 
   const namedArrival = await interpret(TEXT_DATE[language], { language, currentStep: "checkin" });
-  assert(fact(namedArrival.command.actions, "checkin") === "2026-10-10", `${language}: named-month date was not resolved as check-in`);
+  assert(fact(namedArrival.command.actions, "checkin") === OCT_10, `${language}: named-month date was not resolved as check-in`);
   assertNoClarification(namedArrival.command.actions, `${language} named check-in`);
 
   const departure = await interpret("12/10", {
     language,
     currentStep: "checkout",
-    checkin: "2026-10-10",
+    checkin: OCT_10,
   });
-  assert(fact(departure.command.actions, "checkout") === "2026-10-12", `${language}: 12/10 was not resolved as check-out`);
+  assert(fact(departure.command.actions, "checkout") === OCT_12, `${language}: 12/10 was not resolved as check-out`);
   assertNoClarification(departure.command.actions, `${language} numeric check-out`);
 
   return { arrivalMs: arrival.durationMs, namedArrivalMs: namedArrival.durationMs, departureMs: departure.durationMs };
@@ -141,8 +158,8 @@ async function greekFullSentenceRegression() {
     currentStep: "checkin",
   });
   const actions = result.command.actions;
-  assert(fact(actions, "checkin") === "2026-10-10", "Full Greek input did not extract check-in");
-  assert(fact(actions, "checkout") === "2026-10-12", "Full Greek input did not extract check-out");
+  assert(fact(actions, "checkin") === OCT_10, "Full Greek input did not extract check-in");
+  assert(fact(actions, "checkout") === OCT_12, "Full Greek input did not extract check-out");
   assert(Number(fact(actions, "roomCount")) === 1, "Full Greek input did not extract roomCount=1");
   assert(Number(fact(actions, "totalGuests")) === 2, "Full Greek input did not extract totalGuests=2");
   assertNoClarification(actions, "Full Greek input");
@@ -153,7 +170,7 @@ async function greekShortFollowupRegression() {
   const result = await interpret("2 βράδια 3 άτομα", {
     language: "el",
     currentStep: "checkout",
-    checkin: "2026-10-10",
+    checkin: OCT_10,
   });
   const actions = result.command.actions;
   assert(Number(fact(actions, "nights")) === 2, "Greek follow-up did not extract nights=2");
@@ -210,8 +227,8 @@ async function downstreamCorrectionRegression() {
   const result = await interpret("τελικά 3 άτομα", {
     language: "el",
     currentStep: "selecting",
-    checkin: "2026-10-10",
-    checkout: "2026-10-12",
+    checkin: OCT_10,
+    checkout: OCT_12,
     roomCount: 1,
     totalGuests: 2,
     guestGroups: [2],
@@ -226,8 +243,8 @@ async function downstreamBareDateClarificationRegression() {
   const result = await interpret("11/10", {
     language: "el",
     currentStep: "selecting",
-    checkin: "2026-10-10",
-    checkout: "2026-10-12",
+    checkin: OCT_10,
+    checkout: OCT_12,
     roomCount: 1,
     totalGuests: 2,
     guestGroups: [2],
@@ -292,6 +309,49 @@ async function specificRoomInterestRegression() {
     "Room 8 interest was incorrectly converted into a request for eight rooms",
   );
   return { durationMs: result.durationMs };
+}
+
+async function roomTypeRegression() {
+  const cases = [
+    ["el", "Θέλω ένα ισόγειο δωμάτιο", "ground_floor"],
+    ["en", "Do you have an apartment for 4 people from 10/10 to 14/10?", "apartment"],
+    ["it", "Vorrei una camera al primo piano", "first_floor"],
+    ["el", "θέλω το πιο φθηνό δωμάτιο με κουζίνα", undefined],
+  ];
+  let durationMs = 0;
+  for (const [language, message, roomType] of cases) {
+    const result = await interpret(message, { language, currentStep: "checkin" });
+    durationMs += result.durationMs;
+    const action = result.command.actions.find((item) => item.type === "set_room_type");
+    assert(action?.roomType === roomType, `${language} "${message}" did not return room type ${roomType}`);
+    assertNoClarification(result.command.actions, `${language} room type`);
+  }
+  return { durationMs };
+}
+
+// The reason a guest does not go ahead, in their own words.
+async function hesitationRegression() {
+  const booking = {
+    currentStep: "selecting", checkin: "2027-09-10", checkout: "2027-09-14",
+    roomCount: 1, totalGuests: 2, groups: [2],
+  };
+  const cases = [
+    ["el", "μας πέφτει λίγο βαρύ για την τσέπη μας", "price_concern"],
+    ["en", "Hmm, that's more than we wanted to spend", "price_concern"],
+    ["de", "Das übersteigt leider unsere Möglichkeiten", "price_concern"],
+    ["el", "πρέπει πρώτα να μιλήσω με τη γυναίκα μου", "not_ready"],
+    ["fr", "Je dois d'abord en parler à mon mari", "not_ready"],
+    ["it", "Qual è la camera più economica?", undefined],
+  ];
+  let durationMs = 0;
+  for (const [language, message, expected] of cases) {
+    const result = await interpret(message, { language, ...booking });
+    durationMs += result.durationMs;
+    const types = result.command.actions.map((action) => action.type);
+    const found = types.find((type) => type === "price_concern" || type === "not_ready");
+    assert(found === expected, `${language} "${message}" returned ${types.join(", ")} instead of ${expected}`);
+  }
+  return { durationMs };
 }
 
 // Real guest messages that used to repeat the check-in question (ref 1).
@@ -362,58 +422,46 @@ async function priceAndOverviewRegression() {
   return { durationMs };
 }
 
+// Every check runs even after a failure, so one run shows the whole picture.
+let failures = 0;
+
+async function check(run, describe) {
+  try {
+    console.log(`✓ ${describe(await run())}`);
+  } catch (error) {
+    failures += 1;
+    console.error(`✗ ${error instanceof Error ? error.message : String(error)}\n    ${lastExchange}`);
+  }
+}
+
 async function main() {
   const languages = ["el", "en", "de", "fr", "it", "es", "tr"];
   console.log(`Room Finder AI contract QA target: ${BASE_URL}`);
 
   for (const language of languages) {
-    const timing = await exactDateJourney(language);
-    console.log(`✓ ${language} AI date understanding (${timing.arrivalMs}ms / ${timing.namedArrivalMs}ms / ${timing.departureMs}ms)`);
-    const destination = await destinationGuardJourney(language);
-    console.log(`✓ ${language} stay-destination guard (${destination.durationMs}ms)`);
+    await check(() => exactDateJourney(language), (r) => `${language} AI date understanding (${r.arrivalMs}ms / ${r.namedArrivalMs}ms / ${r.departureMs}ms)`);
+    await check(() => destinationGuardJourney(language), (r) => `${language} stay-destination guard (${r.durationMs}ms)`);
   }
 
-  const preferenceRemoval = await greekPreferenceRemovalRegression();
-  console.log(`✓ removed preferences do not enter booking contract (${preferenceRemoval.durationMs}ms)`);
+  await check(greekPreferenceRemovalRegression, (r) => `removed preferences do not enter booking contract (${r.durationMs}ms)`);
+  await check(greekFullSentenceRegression, (r) => `el full one-turn booking sentence (${r.durationMs}ms)`);
+  await check(greekShortFollowupRegression, (r) => `el nights + total-guests follow-up (${r.durationMs}ms)`);
+  await check(multiRoomTotalRegression, (r) => `multi-room total guests stay distinct from allocation (${r.durationMs}ms)`);
+  await check(explicitRoomAllocationRegression, (r) => `explicit guest allocation per room (${r.durationMs}ms)`);
+  await check(specificRoomFollowupRegression, (r) => `current-room guest follow-up (${r.durationMs}ms)`);
+  await check(downstreamCorrectionRegression, (r) => `downstream booking correction (${r.durationMs}ms)`);
+  await check(downstreamBareDateClarificationRegression, (r) => `downstream bare-date clarification (${r.durationMs}ms): ${r.query}`);
+  await check(greekSpecificClarificationRegression, (r) => `el specific ambiguity clarification (${r.durationMs}ms): ${r.query}`);
+  await check(groundedPropertyKnowledgeRegression, (r) => `grounded property answer and live-price routing (${r.poolMs}ms / ${r.priceMs}ms)`);
+  await check(specificRoomInterestRegression, (r) => `specific Room 8 interest routes to executable selection (${r.durationMs}ms)`);
+  await check(roomInfoRegression, (r) => `one-room questions answer from the room catalog (${r.durationMs}ms)`);
+  await check(priceAndOverviewRegression, (r) => `price without dates and room overview questions (${r.durationMs}ms)`);
+  await check(noDatesRoomOverviewRegression, (r) => `no-dates / room-overview messages show the room types (${r.durationMs}ms)`);
 
-  const full = await greekFullSentenceRegression();
-  console.log(`✓ el full one-turn booking sentence (${full.durationMs}ms)`);
+  await check(roomTypeRegression, (r) => `requested room types (${r.durationMs}ms)`);
+  await check(hesitationRegression, (r) => `price or time as the reason (${r.durationMs}ms)`);
 
-  const followup = await greekShortFollowupRegression();
-  console.log(`✓ el nights + total-guests follow-up (${followup.durationMs}ms)`);
-
-  const multiRoom = await multiRoomTotalRegression();
-  console.log(`✓ multi-room total guests stay distinct from allocation (${multiRoom.durationMs}ms)`);
-
-  const allocation = await explicitRoomAllocationRegression();
-  console.log(`✓ explicit guest allocation per room (${allocation.durationMs}ms)`);
-
-  const roomFollowup = await specificRoomFollowupRegression();
-  console.log(`✓ current-room guest follow-up (${roomFollowup.durationMs}ms)`);
-
-  const downstream = await downstreamCorrectionRegression();
-  console.log(`✓ downstream booking correction (${downstream.durationMs}ms)`);
-
-  const downstreamDate = await downstreamBareDateClarificationRegression();
-  console.log(`✓ downstream bare-date clarification (${downstreamDate.durationMs}ms): ${downstreamDate.query}`);
-
-  const clarification = await greekSpecificClarificationRegression();
-  console.log(`✓ el specific ambiguity clarification (${clarification.durationMs}ms): ${clarification.query}`);
-
-  const knowledge = await groundedPropertyKnowledgeRegression();
-  console.log(`✓ grounded property answer and live-price routing (${knowledge.poolMs}ms / ${knowledge.priceMs}ms)`);
-
-  const roomInterest = await specificRoomInterestRegression();
-  console.log(`✓ specific Room 8 interest routes to executable selection (${roomInterest.durationMs}ms)`);
-
-  const roomInfo = await roomInfoRegression();
-  console.log(`✓ one-room questions answer from the room catalog (${roomInfo.durationMs}ms)`);
-
-  const priceOverview = await priceAndOverviewRegression();
-  console.log(`✓ price without dates and room overview questions (${priceOverview.durationMs}ms)`);
-
-  const noDates = await noDatesRoomOverviewRegression();
-  console.log(`✓ no-dates / room-overview messages show the room types (${noDates.durationMs}ms)`);
+  if (failures) throw new Error(`${failures} check(s) failed`);
 }
 
 main().catch((error) => {

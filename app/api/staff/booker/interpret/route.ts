@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import type Anthropic from "@anthropic-ai/sdk";
-import { askClaudeForJson } from "@/lib/ai/claude-json";
+import { askClaudeForJson, ClaudeJsonError } from "@/lib/ai/claude-json";
 import { todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
 
 export const runtime = "nodejs";
@@ -227,8 +227,8 @@ function unauthorized() {
   });
 }
 
-// The API allows only so many nullable fields in a schema, so these texts come
-// back as "" when the source does not mention them. The route expects null.
+// The schema allows only so many nullable fields, so these texts come back as
+// "" when the source does not mention them. The rest of the route expects null.
 function emptyTextsToNull(parsed: any) {
   for (const key of TEXT_FIELDS) {
     if (parsed?.fields && !String(parsed.fields[key] ?? "").trim()) parsed.fields[key] = null;
@@ -613,11 +613,19 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const content: Anthropic.Beta.BetaContentBlockParam[] = [];
+    const content: Anthropic.Beta.BetaContentBlockParam[] = [
+      {
+        type: "text",
+        text: JSON.stringify({
+          latestText: message || "[No accompanying text; extract booking facts from the screenshot.]",
+          currentDraft,
+        }),
+      },
+    ];
 
     if (image) {
       const buffer = Buffer.from(await image.arrayBuffer());
-      content.push({
+      content.unshift({
         type: "image",
         source: {
           type: "base64",
@@ -626,16 +634,10 @@ export async function POST(request: NextRequest) {
         },
       });
     }
-    content.push({
-      type: "text",
-      text: JSON.stringify({
-        latestText: message || "[No accompanying text; extract booking facts from the screenshot.]",
-        currentDraft,
-      }),
-    });
 
-    const output = await askClaudeForJson({
-      instructions: SYSTEM_PROMPT,
+    const answer = await askClaudeForJson({
+      purpose: "staff-booking-intake",
+      instructions: [SYSTEM_PROMPT],
       volatileInstructions: `Today in Europe/Athens is ${todayInAthensIso()}.`,
       content,
       schema: BOOKING_SCHEMA,
@@ -645,7 +647,7 @@ export async function POST(request: NextRequest) {
     const parsed = normalizeBreakfast(normalizeRoomRequest(
       normalizeGuestComposition(
         dropUnfoundedGuests(
-          normalizeYearlessDates(emptyTextsToNull(output), message, Boolean(image)),
+          normalizeYearlessDates(emptyTextsToNull(answer), message, Boolean(image)),
           message,
           Boolean(image),
           currentDraft.currentQuestion,
@@ -657,7 +659,7 @@ export async function POST(request: NextRequest) {
 
     if (parsed?.intent === "arrivals_query") {
       const queryDate = dateOnly(parsed?.arrivalQueryDate);
-      const answer = queryDate
+      const arrivalsAnswer = queryDate
         ? await buildArrivalsAnswer(queryDate)
         : (typeof parsed?.clarification === "string" && parsed.clarification.trim()
           ? parsed.clarification.trim()
@@ -669,7 +671,7 @@ export async function POST(request: NextRequest) {
         fields: emptyBookingFields(),
         clearFields: [],
         sourceSummary: "",
-        clarification: answer,
+        clarification: arrivalsAnswer,
       }, { headers: noStoreHeaders() });
     }
 
@@ -688,9 +690,12 @@ export async function POST(request: NextRequest) {
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       return NextResponse.json(
-        { message: "Η ανάλυση από το AI άργησε περισσότερο από το επιτρεπόμενο. Δοκίμασε ξανά την ίδια εισαγωγή." },
+        { message: "Η ανάλυση άργησε περισσότερο από το επιτρεπόμενο. Δοκίμασε ξανά την ίδια εισαγωγή." },
         { status: 504, headers: noStoreHeaders() },
       );
+    }
+    if (error instanceof ClaudeJsonError) {
+      return NextResponse.json({ message: error.message }, { status: 502, headers: noStoreHeaders() });
     }
     const message = error instanceof Error ? error.message : "Staff booking intake failed.";
     return NextResponse.json({ message }, { status: 500, headers: noStoreHeaders() });

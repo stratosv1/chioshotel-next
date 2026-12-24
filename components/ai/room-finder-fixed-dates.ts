@@ -25,7 +25,7 @@ export function missingNightsLabel(missing: MissingNights) {
 }
 
 /** The question the chat is waiting on; the next step follows the guest's answer. */
-export type StayQuestion = "dates" | "room_change" | "nearby";
+export type StayQuestion = "room_type" | "dates" | "room_change" | "nearby";
 
 type Copy = Record<RoomFinderLanguage, string>;
 
@@ -50,6 +50,15 @@ export const NEARBY_DATES_MESSAGE: Copy = {
 };
 
 export const STAY_ANSWERS: Record<StayQuestion, Record<RoomFinderLanguage, { yes: string; no: string }>> = {
+  room_type: {
+    el: { yes: "Ναι, δείξτε μου", no: "Όχι, θέλω αυτόν τον τύπο" },
+    en: { yes: "Yes, show me", no: "No, I want that type" },
+    de: { yes: "Ja, bitte zeigen", no: "Nein, ich möchte diese Kategorie" },
+    fr: { yes: "Oui, montrez-moi", no: "Non, je préfère ce type" },
+    it: { yes: "Sì, mostratemi", no: "No, voglio quel tipo" },
+    es: { yes: "Sí, muéstrenme", no: "No, quiero ese tipo" },
+    tr: { yes: "Evet, gösterin", no: "Hayır, o tipi istiyorum" },
+  },
   dates: {
     el: { yes: "Ναι, μπορώ να τις αλλάξω", no: "Όχι, είναι σταθερές" },
     en: { yes: "Yes, I can change them", no: "No, they are fixed" },

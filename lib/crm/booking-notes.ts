@@ -62,7 +62,8 @@ export type GuestSummary = { hasInfo: boolean; note: string; arrivalTime: string
 /** One short staff line in Greek, or nothing when the email is only pleasantries. */
 export async function summarizeGuestMessage(params: { reply: string; date: string; guest: string }): Promise<GuestSummary> {
   const parsed = await askClaudeForJson({
-    instructions: [
+    purpose: "guest-message-note",
+    instructions: [[
       "You read a guest's message to a Greek rooms-rental property about their booking.",
       "Keep only what staff need to know: arrival day/date and time, means of transport, flight or ship name, breakfast, taxi or luggage requests, special requests, questions, changes to the stay.",
       "Never invent or infer facts that are not written.",
@@ -71,7 +72,7 @@ export async function summarizeGuestMessage(params: { reply: string; date: strin
       "Otherwise write note as ONE short line in Greek, staff-style, e.g. \"17:20 αεροπλάνο από Αθήνα, ταξί, ζητά βρεφικό κρεβάτι\". Use dd/mm dates without year and 24h times.",
       "If the guest says how or from where they arrive, put that FIRST, before any comma, together with the time: e.g. \"21:25 αεροπλάνο\", \"18:00 πλοίο από Πειραιά\", \"14:00 από άλλο ξενοδοχείο στη Χίο\", \"με αυτοκίνητο από το λιμάνι\".",
       "Only write a date when the guest states the arrival day. Never use the date the message was received (receivedAt) as a date in the note.",
-    ].join("\n"),
+    ].join("\n")],
     content: [{ type: "text", text: JSON.stringify({ receivedAt: params.date, guest: params.guest, reply: params.reply }) }],
     schema: {
       type: "object",

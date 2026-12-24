@@ -24,14 +24,16 @@ function retryAfterMs(value: string | null | undefined) {
 
 /**
  * Maps text (and optionally an image) to one JSON object that follows `schema`.
- * `instructions` must stay the same between requests, because it is cached;
- * anything that changes, such as today's date, goes in `volatileInstructions`.
+ * `instructions` must stay the same between requests, because each text is
+ * cached; put the most widely shared one first. Anything that changes, such as
+ * today's date, goes in `volatileInstructions`.
  *
  * A timeout throws an error named "AbortError"; every other failure throws
  * ClaudeJsonError. Nothing is retried here: callers own their time budget.
  */
 export async function askClaudeForJson(input: {
-  instructions: string;
+  purpose: string;
+  instructions: string[];
   volatileInstructions?: string;
   content: Anthropic.Beta.BetaContentBlockParam[];
   schema: object;
@@ -57,7 +59,7 @@ export async function askClaudeForJson(input: {
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default",
       system: [
-        { type: "text", text: input.instructions, cache_control: { type: "ephemeral" } },
+        ...input.instructions.map(text => ({ type: "text" as const, text, cache_control: { type: "ephemeral" as const } })),
         ...(input.volatileInstructions ? [{ type: "text" as const, text: input.volatileInstructions }] : []),
       ],
       messages: [{ role: "user", content: input.content }],
@@ -79,6 +81,7 @@ export async function askClaudeForJson(input: {
   console.info(JSON.stringify({
     level: "info",
     msg: "claude_usage",
+    purpose: input.purpose,
     model: response.model,
     input: response.usage.input_tokens,
     cacheWrite: response.usage.cache_creation_input_tokens,
