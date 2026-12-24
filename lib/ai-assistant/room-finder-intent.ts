@@ -4,6 +4,7 @@ import {
   requiresLiveRoomInventory,
   type PublishedPropertyKnowledge,
 } from "@/lib/property-knowledge";
+import { askClaudeForJson, ClaudeJsonError } from "@/lib/ai/claude-json";
 import type {
   RoomFinderAction,
   RoomFinderAssistantLanguage,
@@ -310,16 +311,6 @@ SCHEMA RULES
 - replyMode=execute unless a genuine ambiguity requires an answer; then use clarify.
 - Return JSON only and exactly match the schema.`;
 
-function getOutputText(payload: any): string {
-  if (typeof payload?.output_text === "string") return payload.output_text;
-  for (const item of Array.isArray(payload?.output) ? payload.output : []) {
-    for (const content of Array.isArray(item?.content) ? item.content : []) {
-      if (typeof content?.text === "string") return content.text;
-    }
-  }
-  return "";
-}
-
 function safeLanguage(value?: RoomFinderAssistantLanguage): RoomFinderAssistantLanguage {
   return value || "en";
 }
@@ -402,33 +393,13 @@ const KNOWLEDGE_GAP: Record<RoomFinderAssistantLanguage, string> = {
   tr: "Voulamandis House’ın doğrulanmış bilgilerinde bu sorunun yanıtını bulamadım. Kesin bilgi için WhatsApp veya telefonla bize ulaşın.",
 };
 
-class OpenAIInterpreterError extends Error {
-  constructor(
-    message: string,
-    readonly status: number,
-    readonly retryAfterMs = 0,
-  ) {
-    super(message);
-    this.name = "OpenAIInterpreterError";
-  }
-}
-
-function retryAfterMs(response: Response) {
-  const value = response.headers.get("retry-after");
-  if (!value) return 0;
-  const seconds = Number(value);
-  if (Number.isFinite(seconds)) return Math.max(0, seconds * 1_000);
-  const date = Date.parse(value);
-  return Number.isNaN(date) ? 0 : Math.max(0, date - Date.now());
-}
-
 function isAbortError(error: unknown) {
   return error instanceof Error && error.name === "AbortError";
 }
 
 function isRetryableInterpreterError(error: unknown) {
   if (error instanceof Error && error.name === "AbortError") return true;
-  return error instanceof OpenAIInterpreterError
+  return error instanceof ClaudeJsonError
     && (error.status === 408 || error.status === 409 || error.status === 429 || error.status >= 500);
 }
 
@@ -485,86 +456,33 @@ const INTERPRETER_ATTEMPT_TIMEOUT_MS = 20_000;
 // route's 40s limit (and the browser's 38s wait).
 const INTERPRETER_TOTAL_BUDGET_MS = 32_000;
 
-function interpreterModel() {
-  return process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-6.1-terra";
-}
-
-function supportsReasoningEffort(model: string) {
-  return /^(gpt-[5-9]|o\d)/i.test(model);
-}
-
 function easterContextLine(today: string) {
   return upcomingEasterDates(today)
     .map(row => `${row.year}: Orthodox Easter Sunday ${row.orthodox}; Western Easter Sunday ${row.western}`)
     .join(" | ");
 }
 
-async function requestOpenAICommand(input: {
-  apiKey: string;
+function requestCommand(input: {
   message: string;
   context: RoomFinderConversationContext;
   knowledge: PublishedPropertyKnowledge[];
   timeoutMs: number;
 }) {
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), input.timeoutMs);
-  const model = interpreterModel();
   const today = todayInAthensIso();
-
-  try {
-    const response = await fetch("https://api.openai.com/v1/responses", {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${input.apiKey}`,
-        "Content-Type": "application/json",
-      },
-      signal: controller.signal,
-      body: JSON.stringify({
-        model,
-        ...(supportsReasoningEffort(model) ? { reasoning: { effort: "low" } } : {}),
-        instructions: `${SYSTEM_PROMPT}\nToday in Europe/Athens is ${today}.\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
-        input: JSON.stringify({
-          message: input.message,
-          context: input.context,
-          verifiedPropertyKnowledge: verifiedKnowledgeForPrompt(input.knowledge),
-        }),
-        text: {
-          format: {
-            type: "json_schema",
-            name: "room_finder_command",
-            strict: true,
-            schema: COMMAND_SCHEMA,
-          },
-        },
-      }),
-    });
-
-    const payload = await response.json().catch(() => null);
-    if (!response.ok) {
-      throw new OpenAIInterpreterError(
-        payload?.error?.message || `OpenAI Room Finder interpreter failed with HTTP ${response.status}`,
-        response.status,
-        retryAfterMs(response),
-      );
-    }
-
-    const output = getOutputText(payload);
-    if (!output) {
-      throw new OpenAIInterpreterError("OpenAI Room Finder interpreter returned an empty response", 502);
-    }
-    return JSON.parse(output);
-  } finally {
-    clearTimeout(timeout);
-  }
+  return askClaudeForJson({
+    // The knowledge is the same for every guest of a language, so it is cached with the prompt.
+    instructions: `${SYSTEM_PROMPT}\n\nverifiedPropertyKnowledge:\n${JSON.stringify(verifiedKnowledgeForPrompt(input.knowledge))}`,
+    volatileInstructions: `Today in Europe/Athens is ${today}.\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
+    content: [{ type: "text", text: JSON.stringify({ message: input.message, context: input.context }) }],
+    schema: COMMAND_SCHEMA,
+    timeoutMs: input.timeoutMs,
+  });
 }
 
 export async function interpretRoomFinderMessage(
   message: string,
   context: RoomFinderConversationContext = {},
 ): Promise<RoomFinderCommand> {
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new Error("OPENAI_API_KEY is not configured");
-
   const startedAt = Date.now();
   const language = safeLanguage(context.language);
   const { entries } = await getPublishedPropertyKnowledge(language);
@@ -574,8 +492,7 @@ export async function interpretRoomFinderMessage(
     const remaining = INTERPRETER_TOTAL_BUDGET_MS - (Date.now() - startedAt);
     if (attempt > 0 && remaining < 8_000) break;
     try {
-      const raw = await requestOpenAICommand({
-        apiKey,
+      const raw = await requestCommand({
         message,
         context,
         knowledge: entries,
@@ -583,7 +500,7 @@ export async function interpretRoomFinderMessage(
       });
       const command = cleanCommand(raw, context);
       if (!command.actions.length) {
-        throw new OpenAIInterpreterError("OpenAI Room Finder interpreter returned no actions", 502);
+        throw new ClaudeJsonError("Room Finder interpreter returned no actions", 502);
       }
       return hydrateKnowledgeActions(command, entries, message);
     } catch (error) {
@@ -592,11 +509,11 @@ export async function interpretRoomFinderMessage(
       // usually time out again while the guest keeps waiting. The route
       // falls back to the deterministic parser instead.
       if (attempt === 1 || !isRetryableInterpreterError(error) || isAbortError(error)) break;
-      const requestedDelay = error instanceof OpenAIInterpreterError ? error.retryAfterMs : 0;
+      const requestedDelay = error instanceof ClaudeJsonError ? error.retryAfterMs : 0;
       await waitForRetry(Math.min(Math.max(requestedDelay, 250), 1_000));
     }
   }
 
-  console.error("OpenAI Room Finder interpreter failed after retry", lastError);
+  console.error("Room Finder interpreter failed after retry", lastError);
   throw lastError;
 }

@@ -37,7 +37,7 @@ on:
   workflow_dispatch:
     inputs:
       run_live_ai:
-        description: 'Run live OpenAI interpreter regression suite'
+        description: 'Run live AI interpreter regression suite'
         required: false
         default: false
         type: boolean

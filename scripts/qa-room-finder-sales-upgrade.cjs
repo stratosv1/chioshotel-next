@@ -190,7 +190,8 @@ const intentSource = fs.readFileSync(intentPath, "utf8");
 assert(intentSource.includes('"set_preferences"'), "AI interpreter preference action is missing");
 assert(intentSource.includes('"set_room_interest"'), "AI interpreter specific-room interest action is missing");
 assert(intentSource.includes("INTERPRETER_ATTEMPT_TIMEOUT_MS = 20_000"), "OpenAI attempt timeout is too short for multi-fact enquiries");
-assert(intentSource.includes('reasoning: { effort: "low" }'), "interpreter does not limit reasoning effort for a JSON-mapping task");
+const claudeSource = fs.readFileSync(path.join(path.dirname(intentPath), "../ai/claude-json.ts"), "utf8");
+assert(intentSource.includes("askClaudeForJson(") && claudeSource.includes('output_config: { effort: "low"'), "interpreter does not limit reasoning effort for a JSON-mapping task");
 assert(intentSource.includes("isAbortError(error)) break"), "a timed-out interpreter request is retried and doubles the guest's wait");
 assert(intentSource.includes("Preferences are SOFT ranking signals"), "AI prompt does not protect availability from preference filtering");
 

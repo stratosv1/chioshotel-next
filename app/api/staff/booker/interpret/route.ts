@@ -1,4 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import type Anthropic from "@anthropic-ai/sdk";
+import { askClaudeForJson } from "@/lib/ai/claude-json";
 import { todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
 
 export const runtime = "nodejs";
@@ -220,16 +222,6 @@ function unauthorized() {
       "WWW-Authenticate": 'Basic realm="Voulamandis Staff"',
     },
   });
-}
-
-function getOutputText(payload: any): string {
-  if (typeof payload?.output_text === "string") return payload.output_text;
-  for (const item of Array.isArray(payload?.output) ? payload.output : []) {
-    for (const content of Array.isArray(item?.content) ? item.content : []) {
-      if (typeof content?.text === "string") return content.text;
-    }
-  }
-  return "";
 }
 
 function safeContext(value: FormDataEntryValue | null): DraftContext {
@@ -588,11 +580,6 @@ function emptyBookingFields() {
 export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) return unauthorized();
 
-  const apiKey = process.env.OPENAI_API_KEY;
-  if (!apiKey) {
-    return NextResponse.json({ message: "OPENAI_API_KEY is not configured." }, { status: 503, headers: noStoreHeaders() });
-  }
-
   try {
     const form = await request.formData();
     const messageValue = form.get("message");
@@ -614,122 +601,82 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    const content: Array<Record<string, unknown>> = [
-      {
-        type: "input_text",
-        text: JSON.stringify({
-          latestText: message || "[No accompanying text; extract booking facts from the screenshot.]",
-          currentDraft,
-        }),
-      },
-    ];
+    const content: Anthropic.Beta.BetaContentBlockParam[] = [];
 
     if (image) {
       const buffer = Buffer.from(await image.arrayBuffer());
       content.push({
-        type: "input_image",
-        image_url: `data:${image.type};base64,${buffer.toString("base64")}`,
-        detail: "high",
+        type: "image",
+        source: {
+          type: "base64",
+          media_type: image.type as "image/jpeg" | "image/png" | "image/webp",
+          data: buffer.toString("base64"),
+        },
       });
     }
+    content.push({
+      type: "text",
+      text: JSON.stringify({
+        latestText: message || "[No accompanying text; extract booking facts from the screenshot.]",
+        currentDraft,
+      }),
+    });
 
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 45_000);
+    const output = await askClaudeForJson({
+      instructions: SYSTEM_PROMPT,
+      volatileInstructions: `Today in Europe/Athens is ${todayInAthensIso()}.`,
+      content,
+      schema: BOOKING_SCHEMA,
+      timeoutMs: 45_000,
+    });
 
-    const model = process.env.OPENAI_STAFF_BOOKING_MODEL || process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-6.1-terra";
-    // Field extraction needs little reasoning; the default (medium) effort
-    // added several seconds to every staff reply. "low" is the smallest effort
-    // that both gpt-5 and gpt-6 models accept ("minimal" was dropped).
-    const reasoning = /^gpt-[5-9]/i.test(model) ? { effort: "low" } : undefined;
-
-    try {
-      const response = await fetch("https://api.openai.com/v1/responses", {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
-        },
-        signal: controller.signal,
-        body: JSON.stringify({
-          model,
-          ...(reasoning ? { reasoning } : {}),
-          store: false,
-          instructions: `${SYSTEM_PROMPT}\nToday in Europe/Athens is ${todayInAthensIso()}.`,
-          input: [{ role: "user", content }],
-          text: {
-            format: {
-              type: "json_schema",
-              name: "staff_booking_intake",
-              strict: true,
-              schema: BOOKING_SCHEMA,
-            },
-          },
-        }),
-      });
-
-      const payload = await response.json().catch(() => null);
-      if (!response.ok) {
-        return NextResponse.json(
-          { message: payload?.error?.message || `OpenAI intake failed with HTTP ${response.status}.` },
-          { status: 502, headers: noStoreHeaders() },
-        );
-      }
-
-      const output = getOutputText(payload);
-      if (!output) {
-        return NextResponse.json({ message: "OpenAI returned no structured intake." }, { status: 502, headers: noStoreHeaders() });
-      }
-
-      const parsed = normalizeBreakfast(normalizeRoomRequest(
-        normalizeGuestComposition(
-          dropUnfoundedGuests(
-            normalizeYearlessDates(JSON.parse(output), message, Boolean(image)),
-            message,
-            Boolean(image),
-            currentDraft.currentQuestion,
-          ),
+    const parsed = normalizeBreakfast(normalizeRoomRequest(
+      normalizeGuestComposition(
+        dropUnfoundedGuests(
+          normalizeYearlessDates(output, message, Boolean(image)),
           message,
+          Boolean(image),
+          currentDraft.currentQuestion,
         ),
         message,
-      ));
+      ),
+      message,
+    ));
 
-      if (parsed?.intent === "arrivals_query") {
-        const queryDate = dateOnly(parsed?.arrivalQueryDate);
-        const answer = queryDate
-          ? await buildArrivalsAnswer(queryDate)
-          : (typeof parsed?.clarification === "string" && parsed.clarification.trim()
-            ? parsed.clarification.trim()
-            : "Για ποια ημερομηνία θέλεις να δω τις αφίξεις;");
+    if (parsed?.intent === "arrivals_query") {
+      const queryDate = dateOnly(parsed?.arrivalQueryDate);
+      const answer = queryDate
+        ? await buildArrivalsAnswer(queryDate)
+        : (typeof parsed?.clarification === "string" && parsed.clarification.trim()
+          ? parsed.clarification.trim()
+          : "Για ποια ημερομηνία θέλεις να δω τις αφίξεις;");
 
-        return NextResponse.json({
-          ...parsed,
-          arrivalQueryDate: queryDate || null,
-          fields: emptyBookingFields(),
-          clearFields: [],
-          sourceSummary: "",
-          clarification: answer,
-        }, { headers: noStoreHeaders() });
-      }
-
-      const result = NextResponse.json(parsed, { headers: noStoreHeaders() });
-      const requestedRoomNumber = finiteInteger(parsed?.fields?.requestedRoomNumber);
-      if (requestedRoomNumber !== null && requestedRoomNumber >= 1 && requestedRoomNumber <= 10) {
-        result.cookies.set(STAFF_ROOM_COOKIE, String(requestedRoomNumber), {
-          path: "/staff",
-          maxAge: 300,
-          sameSite: "strict",
-          secure: process.env.NODE_ENV === "production",
-          httpOnly: false,
-        });
-      }
-      return result;
-    } finally {
-      clearTimeout(timeout);
+      return NextResponse.json({
+        ...parsed,
+        arrivalQueryDate: queryDate || null,
+        fields: emptyBookingFields(),
+        clearFields: [],
+        sourceSummary: "",
+        clarification: answer,
+      }, { headers: noStoreHeaders() });
     }
+
+    const result = NextResponse.json(parsed, { headers: noStoreHeaders() });
+    const requestedRoomNumber = finiteInteger(parsed?.fields?.requestedRoomNumber);
+    if (requestedRoomNumber !== null && requestedRoomNumber >= 1 && requestedRoomNumber <= 10) {
+      result.cookies.set(STAFF_ROOM_COOKIE, String(requestedRoomNumber), {
+        path: "/staff",
+        maxAge: 300,
+        sameSite: "strict",
+        secure: process.env.NODE_ENV === "production",
+        httpOnly: false,
+      });
+    }
+    return result;
   } catch (error) {
     if (error instanceof Error && error.name === "AbortError") {
       return NextResponse.json(
-        { message: "Η ανάλυση από OpenAI άργησε περισσότερο από το επιτρεπόμενο. Δοκίμασε ξανά την ίδια εισαγωγή." },
+        { message: "Η ανάλυση από το AI άργησε περισσότερο από το επιτρεπόμενο. Δοκίμασε ξανά την ίδια εισαγωγή." },
         { status: 504, headers: noStoreHeaders() },
       );
     }
