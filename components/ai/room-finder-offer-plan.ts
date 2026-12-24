@@ -2,10 +2,32 @@ export type OfferIdentity = {
   roomId: string;
   unitId: string;
   alternativeCheckin?: string;
+  alternativeCheckout?: string;
+  alternativeShiftDays?: number;
+  alternativeNightsLess?: number;
 };
 
 export function roomOfferKey(offer: OfferIdentity) {
-  return `${offer.roomId}:${offer.unitId}:${offer.alternativeCheckin || ""}`;
+  // Check-out is part of the key: a shorter stay and a shifted one can start on the same day.
+  return `${offer.roomId}:${offer.unitId}:${offer.alternativeCheckin || ""}:${offer.alternativeCheckout || ""}`;
+}
+
+/**
+ * Nearby-date offers of the same room form one group (one card with its
+ * periods); every other offer stays on its own. Groups keep the order in which
+ * they first appear. Within a group the closest period comes first: one night
+ * less on the guest's own dates, then the smallest shift.
+ */
+export function groupOffersByRoom<T extends OfferIdentity>(offers: readonly T[]) {
+  const groups = new Map<string, T[]>();
+  for (const offer of offers) {
+    const key = offer.alternativeCheckin ? `${offer.roomId}:${offer.unitId}:nearby` : roomOfferKey(offer);
+    const group = groups.get(key);
+    if (group) group.push(offer);
+    else groups.set(key, [offer]);
+  }
+  const distance = (offer: T) => offer.alternativeNightsLess ? 0 : Math.abs(offer.alternativeShiftDays || 0);
+  return [...groups.values()].map(group => group.sort((left, right) => distance(left) - distance(right)));
 }
 
 function distinctKeys(group: readonly OfferIdentity[], reserved: ReadonlySet<string>) {

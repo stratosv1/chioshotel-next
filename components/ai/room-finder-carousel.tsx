@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { Info } from "lucide-react";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { RoomFinderCopy, RoomFinderLanguage } from "./room-finder-copy";
+import { groupOffersByRoom, roomOfferKey } from "./room-finder-offer-plan";
 import { splitStayNarrative } from "./room-finder-split-narrative";
 import {
   BED_FEATURE_PATTERN,
@@ -67,6 +68,7 @@ export type RoomOffer = {
   alternativeCheckin?:string;
   alternativeCheckout?:string;
   alternativeShiftDays?:number;
+  alternativeNightsLess?:number;
   recoveryType?:"consolidated"|"split";
   recoveryRoomCount?:number;
   recoverySummary?:string;
@@ -136,6 +138,17 @@ const ALTERNATIVE_LABEL: Record<RoomFinderLanguage,string> = {
   tr:"Yakın müsait tarihler",
 };
 
+// What a nearby period changes compared with the dates the guest asked for.
+const PERIOD_CHANGE: Record<RoomFinderLanguage,{ nightsLess:(n:number)=>string; earlier:(n:number)=>string; later:(n:number)=>string }> = {
+  el:{ nightsLess:n=>`${n} ${n===1?"βραδιά λιγότερη":"βραδιές λιγότερες"}`, earlier:n=>`${n} ${n===1?"μέρα":"μέρες"} νωρίτερα`, later:n=>`${n} ${n===1?"μέρα":"μέρες"} αργότερα` },
+  en:{ nightsLess:n=>`${n} ${n===1?"night":"nights"} less`, earlier:n=>`${n} ${n===1?"day":"days"} earlier`, later:n=>`${n} ${n===1?"day":"days"} later` },
+  de:{ nightsLess:n=>`${n} ${n===1?"Nacht":"Nächte"} weniger`, earlier:n=>`${n} ${n===1?"Tag":"Tage"} früher`, later:n=>`${n} ${n===1?"Tag":"Tage"} später` },
+  fr:{ nightsLess:n=>`${n} ${n===1?"nuit":"nuits"} de moins`, earlier:n=>`${n} ${n===1?"jour":"jours"} plus tôt`, later:n=>`${n} ${n===1?"jour":"jours"} plus tard` },
+  it:{ nightsLess:n=>`${n} ${n===1?"notte":"notti"} in meno`, earlier:n=>`${n} ${n===1?"giorno":"giorni"} prima`, later:n=>`${n} ${n===1?"giorno":"giorni"} dopo` },
+  es:{ nightsLess:n=>`${n} ${n===1?"noche":"noches"} menos`, earlier:n=>`${n} ${n===1?"día":"días"} antes`, later:n=>`${n} ${n===1?"día":"días"} después` },
+  tr:{ nightsLess:n=>`${n} gece daha az`, earlier:n=>`${n} gün önce`, later:n=>`${n} gün sonra` },
+};
+
 const SPLIT_SOLUTION_LABEL: Record<RoomFinderLanguage,string> = {
   el:"Λύση με 1 αλλαγή",
   en:"Solution with 1 change",
@@ -176,12 +189,27 @@ const PER_NIGHT_LABEL: Record<RoomFinderLanguage,string> = {
   tr:"/gece",
 };
 
-function shortDate(value:string,language:RoomFinderLanguage) {
-  const locale = { el:"el-GR", en:"en-GB", de:"de-DE", fr:"fr-FR", it:"it-IT", es:"es-ES", tr:"tr-TR" }[language];
+function dateLocale(language:RoomFinderLanguage) {
+  return { el:"el-GR", en:"en-GB", de:"de-DE", fr:"fr-FR", it:"it-IT", es:"es-ES", tr:"tr-TR" }[language];
+}
+
+function utcDate(value:string) {
   const [year,month,day] = value.split("-").map(Number);
-  if (!year || !month || !day) return value;
-  return new Intl.DateTimeFormat(locale,{ day:"2-digit", month:"short", timeZone:"UTC" })
-    .format(new Date(Date.UTC(year,month-1,day)));
+  return year && month && day ? new Date(Date.UTC(year,month-1,day)) : null;
+}
+
+function periodLabel(offer:RoomOffer,language:RoomFinderLanguage) {
+  const from = utcDate(offer.alternativeCheckin||"");
+  const to = utcDate(offer.alternativeCheckout||"");
+  if (!from || !to) return "";
+  return new Intl.DateTimeFormat(dateLocale(language),{ day:"numeric", month:"short", timeZone:"UTC" }).formatRange(from,to);
+}
+
+function periodChange(offer:RoomOffer,language:RoomFinderLanguage) {
+  const copy = PERIOD_CHANGE[language];
+  if (offer.alternativeNightsLess) return copy.nightsLess(offer.alternativeNightsLess);
+  const shift = offer.alternativeShiftDays||0;
+  return shift < 0 ? copy.earlier(-shift) : shift > 0 ? copy.later(shift) : "";
 }
 
 export function splitRoomVisuals(offer:RoomOffer) {
@@ -214,8 +242,11 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
     return () => { active = false; };
   },[]);
 
-  const offerKey = (offer:RoomOffer) => `${offer.roomId}:${offer.unitId}:${offer.alternativeCheckin||""}`;
-  const badges = computeCardBadges(offers,popularCategory,offerKey);
+  const badges = computeCardBadges(offers,popularCategory,(offer:RoomOffer) => roomOfferKey(offer));
+  // One card per room: nearby periods of the same room are choices inside its card.
+  const cards = groupOffersByRoom(offers);
+  const periodGroupId = useId();
+  const [pickedPeriods,setPickedPeriods] = useState<Record<string,string>>({});
 
   const updateNavigation = useCallback(() => {
     const scroller = scrollerRef.current;
@@ -235,7 +266,7 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
       scroller.removeEventListener("scroll",updateNavigation);
       window.removeEventListener("resize",updateNavigation);
     };
-  },[offers.length,updateNavigation]);
+  },[cards.length,updateNavigation]);
 
   useEffect(() => {
     if (typeof document === "undefined" || offers.length === 0) return;
@@ -272,8 +303,10 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
   return <section className="msg relative -mr-3.5 ml-10 sm:mr-0">
     {staffRequestedUnavailable && <div className="mb-3 mr-3.5 rounded-2xl border border-[#e3cda9] bg-[#fff8ea] px-4 py-3 text-sm font-semibold text-[#765d3b] sm:mr-0">Το Δωμάτιο {staffRequestedUnavailable} που ζήτησες δεν είναι διαθέσιμο για όλη τη διαμονή. Παρακάτω είναι οι διαθέσιμες επιλογές.</div>}
     <div ref={scrollerRef} className="-mb-4 -mt-2 flex items-start snap-x snap-mandatory gap-3 overflow-x-auto pb-6 pr-3.5 pt-2 [scrollbar-width:none] sm:pr-0 [&::-webkit-scrollbar]:hidden">
-      {offers.map((offer) => {
-        const key=`${offer.roomId}:${offer.unitId}:${offer.alternativeCheckin||""}`;
+      {cards.map((periods) => {
+        const cardKey=roomOfferKey(periods[0]);
+        const offer=periods.find(period => roomOfferKey(period)===pickedPeriods[cardKey])||periods[0];
+        const key=roomOfferKey(offer);
         const pending=selectingOfferKey===key;
         const splitVisuals=splitRoomVisuals(offer);
         const isSplit=splitVisuals.length>1;
@@ -300,8 +333,8 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
               : cardBadges.ribbon
                 ? { label:RIBBON_LABELS[cardBadges.ribbon][language], className:RIBBON_STYLES[cardBadges.ribbon], icon:RIBBON_ICONS[cardBadges.ribbon] }
                 : null;
-        const selectLabel=pending ? SELECTING_LABEL[language] : isSplit ? SELECT_SOLUTION_LABEL[language] : selectionGuests ? copy.selectForGuests(selectionGuests) : copy.select;
-        return <article data-room-card key={key} className="flex w-[80%] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-[#eadfce] bg-white p-2 shadow-[0_8px_24px_rgba(70,55,35,.08)] sm:w-[290px]">
+        const selectLabel=pending ? SELECTING_LABEL[language] : isSplit ? SELECT_SOLUTION_LABEL[language] : periods.length>1 ? `${copy.select} · ${periodLabel(offer,language)}` : selectionGuests ? copy.selectForGuests(selectionGuests) : copy.select;
+        return <article data-room-card key={cardKey} className="flex w-[80%] max-w-[300px] shrink-0 snap-start flex-col overflow-hidden rounded-[22px] border border-[#eadfce] bg-white p-2 shadow-[0_8px_24px_rgba(70,55,35,.08)] sm:w-[290px]">
           <button type="button" onClick={() => onDetails(offer)} aria-label={`${copy.details}: ${title}`} className="relative block aspect-[2/1] w-full shrink-0 overflow-hidden rounded-[16px] bg-[#efe8de] text-left">
             {isSplit ? <div className="grid h-full w-full" style={{gridTemplateColumns:`repeat(${Math.min(splitVisuals.length,3)},minmax(0,1fr))`}}>
               {splitVisuals.slice(0,3).map((roomVisual,visualIndex) => <div key={`${roomVisual.name}:${visualIndex}`} className="relative min-w-0 overflow-hidden border-r border-white/70 last:border-r-0">
@@ -314,12 +347,12 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
             </span>}
           </button>
           <div className="flex flex-1 flex-col px-1.5 pb-1 pt-2.5">
-            {offer.alternativeCheckin && offer.alternativeCheckout && <p className="mb-2 w-fit rounded-full bg-[#fbf4e8] px-2.5 py-1 text-[11px] font-bold text-[#765d3b]">
-              {ALTERNATIVE_LABEL[language]} · {shortDate(offer.alternativeCheckin,language)}–{shortDate(offer.alternativeCheckout,language)}
+            {periods.length===1 && offer.alternativeCheckin && offer.alternativeCheckout && <p className="mb-2 w-fit rounded-full bg-[#fbf4e8] px-2.5 py-1 text-[11px] font-bold text-[#765d3b]">
+              {ALTERNATIVE_LABEL[language]} · {periodLabel(offer,language)}
             </p>}
             <h2 className="line-clamp-2 text-[17px] font-bold leading-snug text-[#2f261f]">{title}</h2>
             <p className="mt-0.5 line-clamp-2 text-[13px] leading-[18px] text-[#746b60]">{subtitle}</p>
-            {isSplit ? narrative && <p className="mt-1.5 line-clamp-2 text-[13px] leading-[18px] text-[#625b52]">{narrative}</p> : <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] leading-tight">
+            {isSplit ? narrative && <p className="mt-1.5 text-[13px] leading-[18px] text-[#625b52]">{narrative}</p> : <div className="mt-2 flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-[13px] leading-tight">
               {bed && <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#fbeee0] px-2 py-1 font-semibold text-[#7c2d12]"><span aria-hidden="true">🛏</span>{bed}</span>}
               {offer.maxGuests > 0 && <span className="inline-flex items-center gap-1 font-medium text-[#4a3b30]"><span className="text-[#9a3412]"><GuestsIcon /></span>{upToGuestsLabel(language,offer.maxGuests)}</span>}
               {size && <span className="font-medium text-[#4a3b30]">{size}</span>}
@@ -335,16 +368,36 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
             {perPerson > 0 && <p className="mt-1.5 text-[13px] font-semibold text-[#27500a]">{perPersonLabel(language,money(perPerson,language))}</p>}
             {cardBadges.onlyOne && <p className="mt-1.5 text-[13px] font-semibold text-[#a32d2d]"><span aria-hidden="true">⚠ </span>{ONLY_ONE_LABEL[language]}</p>}
             {offer.promoLabel && <p className="mt-1.5 w-fit rounded-lg bg-[#fdecec] px-2 py-1 text-[13px] font-bold text-[#a32d2d]"><span aria-hidden="true">🏷️ </span>{offer.promoLabel}</p>}
+            {periods.length>1 && <fieldset className="mt-3 min-w-0">
+              <legend className="mb-1.5 text-[13px] font-bold text-[#2f261f]">{ALTERNATIVE_LABEL[language]}</legend>
+              <div className="grid grid-cols-2 gap-1.5">
+                {periods.map(period => {
+                  const periodKey=roomOfferKey(period);
+                  return <label key={periodKey} className={`relative block min-h-11 cursor-pointer rounded-xl border-[1.5px] px-2 py-1.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-[#ad572a] ${periodKey===key?"border-[#66714f] bg-[#eef1e6]":"border-[#d8cec1] bg-white"}`}>
+                    <input
+                      type="radio"
+                      name={`${periodGroupId}:${cardKey}`}
+                      checked={periodKey===key}
+                      disabled={Boolean(selectingOfferKey)}
+                      onChange={() => setPickedPeriods(current => ({ ...current,[cardKey]:periodKey }))}
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                    />
+                    <span className="block text-[14px] font-bold leading-5 text-[#2f261f]">{periodLabel(period,language)}</span>
+                    <span className="block text-[12px] leading-4 text-[#625b52]">{periodChange(period,language)}</span>
+                  </label>;
+                })}
+              </div>
+            </fieldset>}
             <div className="mt-auto pt-2.5">
               <div className="flex items-center justify-between gap-2 border-t border-[#f0e7da] pt-2.5 [font-variant-numeric:tabular-nums]">
-                {saving > 0 ? <span className="shrink-0 rounded-lg bg-[#3b6d11] px-2.5 py-1.5 text-[12px] font-semibold leading-tight text-white">
+                {saving > 0 ? <span className="shrink-0 rounded-lg bg-[#3b6d11] px-2 py-1.5 text-[11px] font-semibold leading-tight text-white">
                   {YOU_SAVE_LABEL[language]}<span className="block text-[15px] font-bold">{money(saving,language)}</span>
                 </span> : <span />}
                 <div className="min-w-0 text-right">
                   <p className="text-[12px] leading-4 text-[#746b60]">{copy.nightLabel(nights)}{guests > 0 ? ` · ${guestsLabel(language,guests)}` : ""}</p>
-                  <p className="mt-0.5 flex items-baseline justify-end gap-2">
+                  <p className="mt-0.5 flex flex-wrap items-baseline justify-end gap-x-2">
                     {saving > 0 && <s className="text-[13px] text-[#a32d2d] decoration-[#e24b4a] decoration-2">{money(offer.originalTotal,language)}</s>}
-                    <b className="text-[20px] font-black text-[#2f261f]">{money(offer.directTotal,language)}</b>
+                    <b className="whitespace-nowrap text-[19px] font-black text-[#2f261f]">{money(offer.directTotal,language)}</b>
                   </p>
                   <p className="text-[12px] leading-4 text-[#746b60]">{money(perNight,language)} {PER_NIGHT_LABEL[language]}</p>
                 </div>
@@ -367,7 +420,7 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
         </article>;
       })}
     </div>
-    {offers.length > 1 && <>
+    {cards.length > 1 && <>
       <button type="button" aria-label={PREVIOUS_LABEL[language]} onClick={() => move(-1)} disabled={!canScrollLeft} className="absolute -left-5 top-[88px] z-20 hidden h-10 w-10 items-center justify-center rounded-full border border-[#d8cec1] bg-white text-2xl font-semibold leading-none text-[#4f473d] shadow-md transition hover:scale-105 disabled:pointer-events-none disabled:opacity-0 sm:flex">‹</button>
       <button type="button" aria-label={NEXT_LABEL[language]} onClick={() => move(1)} disabled={!canScrollRight} className="absolute -right-5 top-[88px] z-20 hidden h-10 w-10 items-center justify-center rounded-full border border-[#d8cec1] bg-white text-2xl font-semibold leading-none text-[#4f473d] shadow-md transition hover:scale-105 disabled:pointer-events-none disabled:opacity-0 sm:flex">›</button>
     </>}

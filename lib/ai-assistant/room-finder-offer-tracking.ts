@@ -77,3 +77,15 @@ export function decodeRoomFinderOfferSnapshot(content: string): {
     return { content: visibleContent, snapshot: null };
   }
 }
+
+/** One entry per room, with every period that was offered for it. Combined-room solutions stay separate. */
+export function trackedOffersByRoom(offers: RoomFinderTrackedOffer[]) {
+  const rooms = new Map<string, RoomFinderTrackedOffer[]>();
+  offers.forEach((offer, index) => {
+    const key = offer.recoverySummary ? `solution-${index}` : String(offer.roomNumber);
+    const periods = rooms.get(key);
+    if (periods) periods.push(offer);
+    else rooms.set(key, [offer]);
+  });
+  return [...rooms.values()];
+}

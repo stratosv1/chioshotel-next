@@ -6,7 +6,7 @@ import type {
   RoomFinderInboxConversation,
   RoomFinderInboxData,
 } from "@/lib/ai-assistant/conversation-store";
-import { decodeRoomFinderOfferSnapshot } from "@/lib/ai-assistant/room-finder-offer-tracking";
+import { decodeRoomFinderOfferSnapshot, trackedOffersByRoom } from "@/lib/ai-assistant/room-finder-offer-tracking";
 
 const ACCENT = "#5443c9";
 
@@ -346,20 +346,22 @@ export default function RoomFinderInboxClient({ initialData }: { initialData: Ro
                             {snapshot.groups.length > 1 && (
                               <p className="text-xs text-[#5b6b80]">Δωμάτιο {group.groupNumber} · {group.guests} άτομα</p>
                             )}
-                            {group.offers.map((offer, offerIndex) => (
-                              <div key={`${offer.roomNumber}-${offer.checkin}-${offerIndex}`} className="flex items-center justify-between gap-3 rounded-xl bg-[#f4f7fa] px-3 py-2 text-sm">
-                                <span className="min-w-0">
-                                  <span className="block truncate font-medium">{offer.name}</span>
-                                  <span className="block text-xs text-[#5b6b80]">
-                                    Δωμ. {offer.roomNumber} · {shortStayDate(offer.checkin)}–{shortStayDate(offer.checkout)}
-                                  </span>
-                                </span>
-                                <span className="shrink-0 text-right">
-                                  {offer.originalTotal > offer.directTotal && (
-                                    <span className="block text-[11px] text-[#8a97a8] line-through">{money(offer.originalTotal)}</span>
-                                  )}
-                                  <span className="block font-semibold text-emerald-700">{money(offer.directTotal)}</span>
-                                </span>
+                            {trackedOffersByRoom(group.offers).map((periods, roomIndex) => (
+                              <div key={`${periods[0].roomNumber}-${roomIndex}`} className="space-y-1 rounded-xl bg-[#f4f7fa] px-3 py-2 text-sm">
+                                <span className="block truncate font-medium">{periods[0].name}</span>
+                                {periods.map((offer) => (
+                                  <div key={`${offer.checkin}-${offer.checkout}`} className="flex items-center justify-between gap-3">
+                                    <span className="min-w-0 text-xs text-[#5b6b80]">
+                                      Δωμ. {offer.roomNumber} · {shortStayDate(offer.checkin)}–{shortStayDate(offer.checkout)}
+                                    </span>
+                                    <span className="shrink-0 text-right">
+                                      {offer.originalTotal > offer.directTotal && (
+                                        <span className="mr-1.5 text-[11px] text-[#8a97a8] line-through">{money(offer.originalTotal)}</span>
+                                      )}
+                                      <span className="font-semibold text-emerald-700">{money(offer.directTotal)}</span>
+                                    </span>
+                                  </div>
+                                ))}
                               </div>
                             ))}
                           </div>

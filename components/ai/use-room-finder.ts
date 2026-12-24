@@ -25,7 +25,17 @@ import {
   type FinderStep,
 } from "./room-finder-booking-flow";
 import {
+  FIXED_DATES_LABEL,
+  NEARBY_DATES_MESSAGE,
+  nearbyStayMessage,
+  nearbyStayStaffNote,
+  roomChangeMessage,
+  saysDatesAreFixed,
+  type MissingNights,
+} from "./room-finder-fixed-dates";
+import {
   feasibleOffersForGroup,
+  groupOffersByRoom,
   hasDistinctOfferPlan,
   roomOfferKey,
 } from "./room-finder-offer-plan";
@@ -268,6 +278,11 @@ function roomName(language: RoomFinderLanguage, room: number) {
   return `${room >= 8 ? words.apartment : words.room} ${room}`;
 }
 
+/** The name as shown on the cards, without an article. */
+function catalogRoomName(language: RoomFinderLanguage, room: number) {
+  return roomCatalogForLanguage(language).find(item => item.roomNumber === room)?.name ?? roomName(language, room);
+}
+
 const LOCALE: Record<RoomFinderLanguage, string> = {
   el: "el-GR", en: "en-GB", de: "de-DE", fr: "fr-FR", it: "it-IT", es: "es-ES", tr: "tr-TR",
 };
@@ -467,16 +482,6 @@ const ROOM_INTEREST_UNAVAILABLE: Record<RoomFinderLanguage, (room: number) => st
   tr: room => `${room} numaralı oda bu bilgiler için canlı sonuçlarda müsait görünmüyor. Aramanızı değiştirmeden müsait alternatifleri gösteriyorum.`,
 };
 
-const NEARBY_ALTERNATIVES: Record<RoomFinderLanguage, string> = {
-  el: "Για τις ακριβείς ημερομηνίες δεν βρήκα διαθέσιμο δωμάτιο, αλλά βρήκα live διαθεσιμότητα πολύ κοντά στις ημερομηνίες σας. Οι κάρτες παρακάτω γράφουν καθαρά τη νέα περίοδο και οι ημερομηνίες αλλάζουν μόνο αν επιλέξετε μία από αυτές.",
-  en: "I could not find a room for the exact dates, but I found live availability very close to them. Each card clearly shows the alternative period, and your dates change only if you select one.",
-  de: "Für die exakten Daten habe ich kein Zimmer gefunden, aber sehr nahe daran gibt es Live-Verfügbarkeit. Jede Karte zeigt den alternativen Zeitraum deutlich; Ihre Daten ändern sich erst, wenn Sie eine Option auswählen.",
-  fr: "Je n’ai pas trouvé de chambre pour les dates exactes, mais j’ai trouvé des disponibilités en direct très proches. Chaque carte indique clairement la période alternative et vos dates ne changent que si vous choisissez une option.",
-  it: "Non ho trovato una camera per le date esatte, ma c’è disponibilità live molto vicina. Ogni scheda mostra chiaramente il periodo alternativo e le date cambiano solo se scegliete un’opzione.",
-  es: "No encontré habitación para las fechas exactas, pero sí disponibilidad en vivo muy cerca de ellas. Cada tarjeta muestra claramente el periodo alternativo y sus fechas solo cambian si eligen una opción.",
-  tr: "Tam tarihleriniz için oda bulamadım, ancak çok yakın tarihlerde canlı müsaitlik buldum. Her kart alternatif dönemi açıkça gösterir ve tarihleriniz yalnızca bir seçeneği seçerseniz değişir.",
-};
-
 const SALES_RECOVERY: Record<RoomFinderLanguage, string> = {
   el: "Δεν βρήκα ακριβώς την κατανομή δωματίων που ζητήσατε για όλη τη διαμονή. Πριν σας στείλω στη reception, έλεγξα ξανά τη live διαθεσιμότητα και βρήκα τις παρακάτω λύσεις για τις ίδιες ημερομηνίες, με όσο το δυνατόν λιγότερες αλλαγές.",
   en: "I could not match the exact room allocation for the whole stay. Before sending you to reception, I checked live availability again and found these options for the same dates, with as little room changing as possible.",
@@ -617,7 +622,12 @@ export type RoomFinderConversationState = {
   focusRooms: number[];
   stayExtension: StayExtensionSuggestion | null;
   heldResults: { content: string; staffContent: string; nights: number } | null;
+  fixedDates: FixedDatesPlan | null;
+  nearbyStay: MissingNights | null;
 };
+
+/** What to offer when the guest cannot use the nearby dates that are on screen. */
+type FixedDatesPlan = { draft: BookingDraft; split: RoomOffer[]; missing: MissingNights | null };
 
 export function useRoomFinder(language: RoomFinderLanguage) {
   const copy = ROOM_FINDER_COPY[language];
@@ -661,6 +671,10 @@ export function useRoomFinder(language: RoomFinderLanguage) {
   const [stayExtension, setStayExtension] = useState<StayExtensionSuggestion | null>(null);
   // Results held back while the guest answers the "one more night" offer.
   const [heldResults, setHeldResults] = useState<{ content: string; staffContent: string; nights: number } | null>(null);
+  // Nearby dates are on screen: what follows if the guest's dates are fixed.
+  const [fixedDates, setFixedDates] = useState<FixedDatesPlan | null>(null);
+  // Reception is asked to find nearby accommodation for these nights.
+  const [nearbyStay, setNearbyStay] = useState<MissingNights | null>(null);
   const declinedExtensionKey = useRef<string | null>(null);
   // Internal note attached to the next assistant message in the staff inbox
   // only (never shown to the guest), e.g. why a turn used the fallback.
@@ -684,6 +698,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     focusRooms,
     stayExtension,
     heldResults,
+    fixedDates,
+    nearbyStay,
   };
 
   useEffect(() => {
@@ -693,7 +709,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     saveRoomFinderSnapshot({ language, sessionId: getRoomFinderSessionId(), state: conversationState });
   }, [flow, messages, offers, activeGroup, choices, preferences, arrivalTime, children, pendingYearFix,
     preferredRoomNumber, breakfast, failedSearch, unavailableSearch, focusRooms, stayExtension, heldResults,
-    typing, language]);
+    fixedDates, nearbyStay, typing, language]);
 
   function applyConversationState(state: RoomFinderConversationState) {
     turnLocked.current = false;
@@ -714,6 +730,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     setFocusRooms(state.focusRooms || []);
     setStayExtension(state.stayExtension || null);
     setHeldResults(state.heldResults || null);
+    setFixedDates(state.fixedDates || null);
+    setNearbyStay(state.nearbyStay || null);
     setSelectingOfferKey(null);
     setTyping(false);
   }
@@ -857,6 +875,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     searchSeq.current += 1;
     setStayExtension(null);
     setHeldResults(null);
+    setFixedDates(null);
+    setNearbyStay(null);
     setOffers([]);
     setActiveGroup(0);
     setChoices([]);
@@ -1140,8 +1160,9 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     }
   }
 
-  async function findNearbyOffers(searchDraft: BookingDraft) {
-    if (searchDraft.roomCount !== 1 || searchDraft.groups.length !== 1) return [] as RoomOffer[];
+  async function findNearbyStay(searchDraft: BookingDraft): Promise<{ offers: RoomOffer[]; missing: MissingNights | null }> {
+    const none = { offers: [], missing: null };
+    if (searchDraft.roomCount !== 1 || searchDraft.groups.length !== 1) return none;
 
     const query = new URLSearchParams({
       checkin: searchDraft.checkin,
@@ -1152,18 +1173,77 @@ export function useRoomFinder(language: RoomFinderLanguage) {
 
     try {
       const { response, payload } = await fetchJsonForSearch(`/api/ai-room-finder/alternatives/?${query}`, FALLBACK_LOOKUP_TIMEOUT_MS);
-      if (!response.ok || !payload?.success || !Array.isArray(payload.alternatives)) return [];
+      if (!response.ok || !payload?.success || !Array.isArray(payload.alternatives)) return none;
 
-      return payload.alternatives.flatMap((alternative: any) =>
+      const offers = payload.alternatives.flatMap((alternative: any) =>
         (Array.isArray(alternative?.offers) ? alternative.offers : []).map((offer: RoomOffer) => ({
           ...offer,
           alternativeCheckin: String(alternative.checkin || ""),
           alternativeCheckout: String(alternative.checkout || ""),
           alternativeShiftDays: Number(alternative.shiftDays || 0),
+          alternativeNightsLess: Number(alternative.nightsLess || 0),
         })),
       ) as RoomOffer[];
+      return { offers, missing: (payload.missingNights || null) as MissingNights | null };
     } catch {
-      return [];
+      return none;
+    }
+  }
+
+  async function findNearbyOffers(searchDraft: BookingDraft) {
+    return (await findNearbyStay(searchDraft)).offers;
+  }
+
+  function showOffers(searchDraft: BookingDraft, nextOffers: RoomOffer[], content: string, roomInterest: number | null) {
+    setOffers([nextOffers]);
+    setActiveGroup(0);
+    dispatchFlow({
+      type: "commit_turn",
+      state: { step: "selecting", draft: searchDraft },
+    });
+    add(
+      "assistant",
+      content,
+      "offers",
+      staffOfferContent(content, [{
+        groupNumber: 1,
+        guests: searchDraft.groups[0] || 0,
+        offers: sortOffersForPreferences(nextOffers, preferences, roomInterest),
+      }], searchDraft),
+    );
+  }
+
+  // The guest's own dates: one room change, else nearby accommodation for the
+  // missing nights, else the general "reception can check" answer.
+  function showFixedDatesOptions({ draft: searchDraft, split, missing }: FixedDatesPlan, datesFixed: boolean) {
+    if (split.length) {
+      showOffers(searchDraft, split, roomChangeMessage(language, datesFixed), preferredRoomNumber);
+      return;
+    }
+    setOffers([]);
+    setActiveGroup(0);
+    dispatchFlow({
+      type: "commit_turn",
+      state: { step: "unavailable", draft: searchDraft },
+    });
+    setUnavailableSearch(searchDraft);
+    setNearbyStay(missing);
+    add(
+      "assistant",
+      missing ? nearbyStayMessage(language, missing, catalogRoomName(language, missing.roomNumber), datesFixed) : tone.unavailable,
+      "lead",
+    );
+  }
+
+  async function keepDates(typed?: string) {
+    const plan = fixedDates;
+    if (!plan || step !== "selecting") return;
+    if (!await beginUserTurn(typed || FIXED_DATES_LABEL[language], "normal", "👍")) return;
+    try {
+      setFixedDates(null);
+      showFixedDatesOptions(plan, true);
+    } finally {
+      endUserTurn();
     }
   }
 
@@ -1312,6 +1392,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     setHeldResults(null);
     setFailedSearch(null);
     setUnavailableSearch(null);
+    setFixedDates(null);
+    setNearbyStay(null);
     add("assistant", tone.searching);
     setTyping(true);
 
@@ -1351,6 +1433,21 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         return groupOffers.filter(offer => !offer.maxGuests || offer.maxGuests >= guests);
       });
 
+      // One room, and none is free for every night: nearby dates come first,
+      // then the options for guests whose dates are fixed.
+      if (searchDraft.groups.length === 1 && eligible[0].every(offer => offer.recoveryType)) {
+        const nearby = await findNearbyStay(searchDraft);
+        if (searchSeq.current !== thisSearch) return;
+        const plan: FixedDatesPlan = { draft: searchDraft, split: eligible[0], missing: nearby.missing };
+        if (nearby.offers.length) {
+          showOffers(searchDraft, nearby.offers, NEARBY_DATES_MESSAGE[language], roomInterest);
+          setFixedDates(plan);
+        } else {
+          showFixedDatesOptions(plan, false);
+        }
+        return;
+      }
+
       if (!hasDistinctOfferPlan(eligible)) {
         const recovery = await findSalesRecoveryOffers(searchDraft);
         if (recovery.length) {
@@ -1371,28 +1468,6 @@ export function useRoomFinder(language: RoomFinderLanguage) {
               groupNumber: 1,
               guests: recoveryGuests,
               offers: sortOffersForPreferences(recovery, preferences, roomInterest),
-            }], searchDraft),
-          );
-          return;
-        }
-
-        const nearby = await findNearbyOffers(searchDraft);
-        if (nearby.length) {
-          setOffers([nearby]);
-          setActiveGroup(0);
-          dispatchFlow({
-            type: "commit_turn",
-            state: { step: "selecting", draft: searchDraft },
-          });
-          const content = NEARBY_ALTERNATIVES[language];
-          add(
-            "assistant",
-            content,
-            "offers",
-            staffOfferContent(content, [{
-              groupNumber: 1,
-              guests: searchDraft.groups[0] || 0,
-              offers: sortOffersForPreferences(nearby, preferences, roomInterest),
             }], searchDraft),
           );
           return;
@@ -1429,9 +1504,9 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         } else {
           // The room is booked: look for the same room a few days earlier or
           // later before falling back to the other rooms.
-          const sameRoomNearby = (await findNearbyOffers(searchDraft))
-            .filter(offer => Number(offer.roomNumber) === roomInterest && !offer.recoveryType)
-            .slice(0, 2);
+          const sameRoomNearby = groupOffersByRoom((await findNearbyOffers(searchDraft))
+            .filter(offer => Number(offer.roomNumber) === roomInterest && !offer.recoveryType))
+            .flat();
           if (sameRoomNearby.length) {
             const first = sameRoomNearby[0];
             content = ROOM_INTEREST_NEARBY[language](
@@ -1462,9 +1537,10 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         } else if (categoryCapacity && partySize > categoryCapacity) {
           content = CATEGORY_TOO_SMALL[language](category, categoryCapacity, partySize);
         } else {
-          const nearbyInCategory = (await findNearbyOffers(searchDraft))
-            .filter(offer => focusRooms.includes(Number(offer.roomNumber)) && !offer.recoveryType)
-            .slice(0, 2);
+          const nearbyInCategory = groupOffersByRoom((await findNearbyOffers(searchDraft))
+            .filter(offer => focusRooms.includes(Number(offer.roomNumber)) && !offer.recoveryType))
+            .slice(0, 2)
+            .flat();
           if (nearbyInCategory.length) {
             const first = nearbyInCategory[0];
             content = CATEGORY_NEARBY[language](
@@ -1711,7 +1787,9 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       );
 
       if (step === "selecting" && !hasOtherExecutableAction) {
-        const matchingOffer = visibleOffers.find(offer => Number(offer.roomNumber) === roomInterestNumber);
+        // The first period of the room's card, as shown before the guest taps another one.
+        const matchingOffer = groupOffersByRoom(visibleOffers)
+          .find(([offer]) => Number(offer.roomNumber) === roomInterestNumber)?.[0];
         if (matchingOffer) {
           await commitOfferSelection(matchingOffer);
         } else {
@@ -1886,6 +1964,11 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         return;
       }
       releaseHeldResults();
+    }
+
+    if (fixedDates && current === "selecting" && saysDatesAreFixed(value)) {
+      await keepDates(value);
+      return;
     }
 
     if (failedSearch && current === "unavailable" && RETRY_WORDS.test(value)) {
@@ -2149,6 +2232,13 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     }
   }
 
+  // Nearby-date selections also say which dates were chosen.
+  function offerLabel(offer: RoomOffer) {
+    return offer.alternativeCheckin && offer.alternativeCheckout
+      ? `${offer.name} (${stayLabel(offer.alternativeCheckin, offer.alternativeCheckout)})`
+      : offer.name;
+  }
+
   async function commitOfferSelection(offer: RoomOffer) {
     const key = roomOfferKey(offer);
     if (offer.alternativeCheckin && offer.alternativeCheckout) {
@@ -2195,7 +2285,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       { group: activeGroup + 1, guests: groups[activeGroup], offer },
     ];
     setChoices(nextChoices);
-    add("assistant", tone.selected(offer.name));
+    add("assistant", tone.selected(offerLabel(offer)));
 
     if (roomCount && activeGroup + 1 < roomCount) {
       const nextGroup = activeGroup + 1;
@@ -2229,7 +2319,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
 
     setSelectingOfferKey(key);
     try {
-      if (!await beginUserTurn(`${copy.select}: ${offer.name}`, "room", "❤️", "quick")) return;
+      if (!await beginUserTurn(`${copy.select}: ${offerLabel(offer)}`, "room", "❤️", "quick")) return;
       await commitOfferSelection(offer);
     } finally {
       setSelectingOfferKey(null);
@@ -2293,6 +2383,9 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     extensionPending: Boolean(heldResults && stayExtension),
     stayExtensionLabel: stayExtension ? stayExtensionButton(language, stayExtension) : "",
     stayExtensionDeclineLabel: heldResults ? stayExtensionDecline(language, heldResults.nights) : "",
+    fixedDatesLabel: fixedDates && step === "selecting" ? FIXED_DATES_LABEL[language] : "",
+    keepDates,
+    nearbyStayNote: nearbyStay && step === "unavailable" ? nearbyStayStaffNote(nearbyStay) : "",
     resultActions: RESULT_ACTIONS[language],
     unavailableSearch: step === "unavailable" ? unavailableSearch : null,
     canRetryAvailability: Boolean(failedSearch) && step === "unavailable",
