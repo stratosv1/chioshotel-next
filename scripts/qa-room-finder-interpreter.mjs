@@ -51,6 +51,7 @@ function assert(condition, message) {
 }
 
 let nextRequestAt = 0;
+let lastExchange = "";
 
 async function interpret(message, context) {
   await new Promise((resolve) => setTimeout(resolve, Math.max(0, nextRequestAt - Date.now())));
@@ -66,6 +67,7 @@ async function interpret(message, context) {
       signal: controller.signal,
     });
     const payload = await response.json().catch(() => null);
+    lastExchange = `"${message}" => ${JSON.stringify(payload?.command?.actions ?? payload)}`;
     assert(response.ok, `HTTP ${response.status}: ${payload?.error || "unknown error"}`);
     assert(!payload?.degraded, `"${message}" was answered by the fallback parser, not by the AI`);
     assert(payload?.command?.actions?.length, "missing interpreter actions");
@@ -374,58 +376,43 @@ async function priceAndOverviewRegression() {
   return { durationMs };
 }
 
+// Every check runs even after a failure, so one run shows the whole picture.
+let failures = 0;
+
+async function check(run, describe) {
+  try {
+    console.log(`✓ ${describe(await run())}`);
+  } catch (error) {
+    failures += 1;
+    console.error(`✗ ${error instanceof Error ? error.message : String(error)}\n    ${lastExchange}`);
+  }
+}
+
 async function main() {
   const languages = ["el", "en", "de", "fr", "it", "es", "tr"];
   console.log(`Room Finder AI contract QA target: ${BASE_URL}`);
 
   for (const language of languages) {
-    const timing = await exactDateJourney(language);
-    console.log(`✓ ${language} AI date understanding (${timing.arrivalMs}ms / ${timing.namedArrivalMs}ms / ${timing.departureMs}ms)`);
-    const destination = await destinationGuardJourney(language);
-    console.log(`✓ ${language} stay-destination guard (${destination.durationMs}ms)`);
+    await check(() => exactDateJourney(language), (r) => `${language} AI date understanding (${r.arrivalMs}ms / ${r.namedArrivalMs}ms / ${r.departureMs}ms)`);
+    await check(() => destinationGuardJourney(language), (r) => `${language} stay-destination guard (${r.durationMs}ms)`);
   }
 
-  const preferenceRemoval = await greekPreferenceRemovalRegression();
-  console.log(`✓ removed preferences do not enter booking contract (${preferenceRemoval.durationMs}ms)`);
+  await check(greekPreferenceRemovalRegression, (r) => `removed preferences do not enter booking contract (${r.durationMs}ms)`);
+  await check(greekFullSentenceRegression, (r) => `el full one-turn booking sentence (${r.durationMs}ms)`);
+  await check(greekShortFollowupRegression, (r) => `el nights + total-guests follow-up (${r.durationMs}ms)`);
+  await check(multiRoomTotalRegression, (r) => `multi-room total guests stay distinct from allocation (${r.durationMs}ms)`);
+  await check(explicitRoomAllocationRegression, (r) => `explicit guest allocation per room (${r.durationMs}ms)`);
+  await check(specificRoomFollowupRegression, (r) => `current-room guest follow-up (${r.durationMs}ms)`);
+  await check(downstreamCorrectionRegression, (r) => `downstream booking correction (${r.durationMs}ms)`);
+  await check(downstreamBareDateClarificationRegression, (r) => `downstream bare-date clarification (${r.durationMs}ms): ${r.query}`);
+  await check(greekSpecificClarificationRegression, (r) => `el specific ambiguity clarification (${r.durationMs}ms): ${r.query}`);
+  await check(groundedPropertyKnowledgeRegression, (r) => `grounded property answer and live-price routing (${r.poolMs}ms / ${r.priceMs}ms)`);
+  await check(specificRoomInterestRegression, (r) => `specific Room 8 interest routes to executable selection (${r.durationMs}ms)`);
+  await check(roomInfoRegression, (r) => `one-room questions answer from the room catalog (${r.durationMs}ms)`);
+  await check(priceAndOverviewRegression, (r) => `price without dates and room overview questions (${r.durationMs}ms)`);
+  await check(noDatesRoomOverviewRegression, (r) => `no-dates / room-overview messages show the room types (${r.durationMs}ms)`);
 
-  const full = await greekFullSentenceRegression();
-  console.log(`✓ el full one-turn booking sentence (${full.durationMs}ms)`);
-
-  const followup = await greekShortFollowupRegression();
-  console.log(`✓ el nights + total-guests follow-up (${followup.durationMs}ms)`);
-
-  const multiRoom = await multiRoomTotalRegression();
-  console.log(`✓ multi-room total guests stay distinct from allocation (${multiRoom.durationMs}ms)`);
-
-  const allocation = await explicitRoomAllocationRegression();
-  console.log(`✓ explicit guest allocation per room (${allocation.durationMs}ms)`);
-
-  const roomFollowup = await specificRoomFollowupRegression();
-  console.log(`✓ current-room guest follow-up (${roomFollowup.durationMs}ms)`);
-
-  const downstream = await downstreamCorrectionRegression();
-  console.log(`✓ downstream booking correction (${downstream.durationMs}ms)`);
-
-  const downstreamDate = await downstreamBareDateClarificationRegression();
-  console.log(`✓ downstream bare-date clarification (${downstreamDate.durationMs}ms): ${downstreamDate.query}`);
-
-  const clarification = await greekSpecificClarificationRegression();
-  console.log(`✓ el specific ambiguity clarification (${clarification.durationMs}ms): ${clarification.query}`);
-
-  const knowledge = await groundedPropertyKnowledgeRegression();
-  console.log(`✓ grounded property answer and live-price routing (${knowledge.poolMs}ms / ${knowledge.priceMs}ms)`);
-
-  const roomInterest = await specificRoomInterestRegression();
-  console.log(`✓ specific Room 8 interest routes to executable selection (${roomInterest.durationMs}ms)`);
-
-  const roomInfo = await roomInfoRegression();
-  console.log(`✓ one-room questions answer from the room catalog (${roomInfo.durationMs}ms)`);
-
-  const priceOverview = await priceAndOverviewRegression();
-  console.log(`✓ price without dates and room overview questions (${priceOverview.durationMs}ms)`);
-
-  const noDates = await noDatesRoomOverviewRegression();
-  console.log(`✓ no-dates / room-overview messages show the room types (${noDates.durationMs}ms)`);
+  if (failures) throw new Error(`${failures} check(s) failed`);
 }
 
 main().catch((error) => {
