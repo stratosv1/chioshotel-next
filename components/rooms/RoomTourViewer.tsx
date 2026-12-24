@@ -164,7 +164,8 @@ function fitToTexture(image: HTMLImageElement, maxSize: number): HTMLImageElemen
   return canvas;
 }
 
-export default function RoomTourViewer({ roomId, language, onClose }: RoomTourViewerProps) {
+export default function RoomTourViewer({ roomId: firstRoomId, language, onClose }: RoomTourViewerProps) {
+  const [roomId, setRoomId] = useState(firstRoomId);
   const tour = roomTours[roomId];
   const text = tourLabels[language];
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -422,6 +423,18 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
     setSceneId(target);
   }
 
+  function goToRoom(target: string) {
+    takeOver();
+    window.clearTimeout(closeTimer.current);
+    const next = roomTours[target];
+    Object.assign(viewRef.current, next.scenes[next.first].start);
+    setOpenMark(null);
+    setStatus("loading");
+    setRoomId(target);
+    setSceneId(next.first);
+    canvasRef.current?.focus({ preventScroll: true });
+  }
+
   // The box opens to the side where it fits and covers no other mark.
   function showMark(index: number) {
     window.clearTimeout(closeTimer.current);
@@ -480,6 +493,21 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
 
       <div className={`pointer-events-none absolute inset-0 overflow-hidden ${status === "ready" ? "" : "hidden"}`}>
         {scene.marks.map((mark, index) => {
+          if (mark.goToRoom) {
+            const target = mark.goToRoom;
+            return (
+              <div key={`${roomId}-${sceneId}-${index}`} ref={(element) => { markRefs.current[index] = element; }} className="invisible absolute left-0 top-0 h-0 w-0">
+                <button
+                  type="button"
+                  onClick={() => goToRoom(target)}
+                  className="pointer-events-auto absolute flex w-max max-w-[230px] -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center gap-2.5 rounded-2xl bg-[#2b211a]/90 px-4 py-2.5 text-left text-sm font-semibold leading-snug text-white shadow-lg transition hover:bg-[#2b211a] focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400 sm:max-w-[330px]"
+                >
+                  {mark.title[language]}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none fill-none stroke-amber-300" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            );
+          }
           const open = openMark?.index === index;
           const left = open && openMark.left;
           const markTitle = mark.title[language];
@@ -492,7 +520,7 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
           const boxClass = "block w-max max-w-[158px] rounded-md bg-[#2b211a]/90 px-3.5 py-2 text-left text-sm leading-tight text-white sm:max-w-none sm:whitespace-nowrap";
           return (
             <div
-              key={`${sceneId}-${index}`}
+              key={`${roomId}-${sceneId}-${index}`}
               ref={(element) => { markRefs.current[index] = element; }}
               className={`invisible absolute left-0 top-0 h-0 w-0 ${open ? "z-10" : ""}`}
               onPointerEnter={(event) => { if (event.pointerType === "mouse") showMark(index); }}

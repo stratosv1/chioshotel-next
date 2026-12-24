@@ -16,6 +16,8 @@ export type TourMark = {
   text?: Localized;
   /** Scene that opens from this mark. */
   goTo?: string;
+  /** Room whose tour opens instead. Shown as a link that is always open. */
+  goToRoom?: string;
 };
 
 export type TourScene = {
@@ -50,6 +52,31 @@ export const tourLabels: Record<TourLanguage, { hint: string; hintMouse: string;
   pl: { hint: "Przeciągnij, aby się rozejrzeć", hintMouse: "Przeciągnij myszą, aby się rozejrzeć", info: "Informacja", close: "Zamknij widok 360°", loading: "Wczytywanie widoku 360°…", unsupported: "Twoja przeglądarka nie może wyświetlić widoku 360°.", back: "Wróć do pokoju" },
 };
 
+/** Names used in more than one room. */
+const names = {
+  bed: { en: "Bed", el: "Κρεβάτι", fr: "Lit", de: "Bett", it: "Letto", es: "Cama", tr: "Yatak", pl: "Łóżko" },
+  fridge: { en: "Fridge", el: "Ψυγείο", fr: "Réfrigérateur", de: "Kühlschrank", it: "Frigorifero", es: "Nevera", tr: "Buzdolabı", pl: "Lodówka" },
+  kettle: { en: "Kettle", el: "Βραστήρας", fr: "Bouilloire", de: "Wasserkocher", it: "Bollitore", es: "Hervidor", tr: "Su ısıtıcısı", pl: "Czajnik" },
+  airConditioning: { en: "Air conditioning", el: "Κλιματισμός", fr: "Climatisation", de: "Klimaanlage", it: "Aria condizionata", es: "Aire acondicionado", tr: "Klima", pl: "Klimatyzacja" },
+  bathroom: { en: "Bathroom", el: "Μπάνιο", fr: "Salle de bain", de: "Bad", it: "Bagno", es: "Baño", tr: "Banyo", pl: "Łazienka" },
+  desk: { en: "Desk", el: "Γραφείο εργασίας", fr: "Bureau", de: "Schreibtisch", it: "Scrivania", es: "Escritorio", tr: "Çalışma masası", pl: "Biurko" },
+  room: { en: "Room", el: "Δωμάτιο", fr: "Chambre", de: "Zimmer", it: "Camera", es: "Habitación", tr: "Oda", pl: "Pokój" },
+  see360: { en: "See it in 360°", el: "Δείτε το σε 360°", fr: "Voir en 360°", de: "In 360° ansehen", it: "Vedilo a 360°", es: "Verlo en 360°", tr: "360° görün", pl: "Zobacz w 360°" },
+  goBack: { en: "Go back", el: "Επιστροφή", fr: "Retour", de: "Zurück", it: "Torna indietro", es: "Volver", tr: "Geri dön", pl: "Powrót" },
+} satisfies Record<string, Localized>;
+
+/** Link between the two economy double rooms. */
+const otherEconomyDouble = (number: number): Localized => ({
+  en: `Would you like to see the other economy double too, No. ${number}?`,
+  el: `Θέλετε να δείτε και το άλλο οικονομικό δίκλινο, Νο ${number};`,
+  fr: `Voir aussi l’autre chambre double économique, n° ${number} ?`,
+  de: `Möchten Sie auch das andere Economy-Doppelzimmer sehen, Nr. ${number}?`,
+  it: `Vuoi vedere anche l’altra doppia economy, la n. ${number}?`,
+  es: `¿Quieres ver también la otra doble económica, la n.º ${number}?`,
+  tr: `Diğer ekonomik çift kişilik odayı da görmek ister misiniz? No ${number}`,
+  pl: `Chcesz zobaczyć też drugi pokój ekonomiczny, nr ${number}?`,
+});
+
 export const roomTours: Record<string, RoomTour> = {
   "room-2": {
     first: "room",
@@ -61,14 +88,15 @@ export const roomTours: Record<string, RoomTour> = {
         start: { yaw: 165, pitch: 4 },
         back: { yaw: 156, pitch: -4 },
         marks: [
-          { yaw: -175, pitch: -16, title: { en: "Bed", el: "Κρεβάτι", fr: "Lit", de: "Bett", it: "Letto", es: "Cama", tr: "Yatak", pl: "Łóżko" }, text: { en: "1.5 × 2 m", el: "1,5 × 2 μ.", fr: "1,5 × 2 m", de: "1,5 × 2 m", it: "1,5 × 2 m", es: "1,5 × 2 m", tr: "1,5 × 2 m", pl: "1,5 × 2 m" } },
-          { yaw: -80, pitch: -20, title: { en: "Fridge", el: "Ψυγείο", fr: "Réfrigérateur", de: "Kühlschrank", it: "Frigorifero", es: "Nevera", tr: "Buzdolabı", pl: "Lodówka" } },
-          { yaw: -83.6, pitch: -5, title: { en: "Kettle", el: "Βραστήρας", fr: "Bouilloire", de: "Wasserkocher", it: "Bollitore", es: "Hervidor", tr: "Su ısıtıcısı", pl: "Czajnik" } },
-          { yaw: 151.3, pitch: 18, title: { en: "Air conditioning", el: "Κλιματισμός", fr: "Climatisation", de: "Klimaanlage", it: "Aria condizionata", es: "Aire acondicionado", tr: "Klima", pl: "Klimatyzacja" } },
+          { yaw: -175, pitch: -16, title: names.bed, text: { en: "1.5 × 2 m", el: "1,5 × 2 μ.", fr: "1,5 × 2 m", de: "1,5 × 2 m", it: "1,5 × 2 m", es: "1,5 × 2 m", tr: "1,5 × 2 m", pl: "1,5 × 2 m" } },
+          { yaw: -80, pitch: -20, title: names.fridge },
+          { yaw: -83.6, pitch: -5, title: names.kettle },
+          { yaw: 151.3, pitch: 18, title: names.airConditioning },
           { yaw: -178.4, pitch: 0, title: { en: "Orchard view", el: "Θέα στο περιβόλι", fr: "Vue sur le verger", de: "Blick auf den Obstgarten", it: "Vista sul frutteto", es: "Vista al huerto de frutales", tr: "Meyve bahçesi manzarası", pl: "Widok na sad" } },
-          { yaw: 155.7, pitch: -7, goTo: "bathroom", title: { en: "Bathroom", el: "Μπάνιο", fr: "Salle de bain", de: "Bad", it: "Bagno", es: "Baño", tr: "Banyo", pl: "Łazienka" }, text: { en: "See it in 360°", el: "Δείτε το σε 360°", fr: "Voir en 360°", de: "In 360° ansehen", it: "Vedilo a 360°", es: "Verlo en 360°", tr: "360° görün", pl: "Zobacz w 360°" } },
-          { yaw: 131, pitch: -18, title: { en: "Desk", el: "Γραφείο εργασίας", fr: "Bureau", de: "Schreibtisch", it: "Scrivania", es: "Escritorio", tr: "Çalışma masası", pl: "Biurko" } },
+          { yaw: 155.7, pitch: -7, goTo: "bathroom", title: names.bathroom, text: names.see360 },
+          { yaw: 131, pitch: -18, title: names.desk },
           { yaw: 169.5, pitch: -10.3, title: { en: "Daily room cleaning", el: "Καθημερινή καθαριότητα δωματίου", fr: "Ménage quotidien de la chambre", de: "Tägliche Zimmerreinigung", it: "Pulizia quotidiana della camera", es: "Limpieza diaria de la habitación", tr: "Günlük oda temizliği", pl: "Codzienne sprzątanie pokoju" } },
+          { yaw: 36.5, pitch: -24, goToRoom: "room-6", title: otherEconomyDouble(6) },
         ],
         wall: {
           yaw: 36.5, x: 0.02, y: 0.45, width: 1.2, height: 0.9,
@@ -94,7 +122,55 @@ export const roomTours: Record<string, RoomTour> = {
         start: { yaw: 172, pitch: -3 },
         startTall: { yaw: 154, pitch: -5 },
         marks: [
-          { yaw: 31, pitch: -8, goTo: "room", title: { en: "Room", el: "Δωμάτιο", fr: "Chambre", de: "Zimmer", it: "Camera", es: "Habitación", tr: "Oda", pl: "Pokój" }, text: { en: "Go back", el: "Επιστροφή", fr: "Retour", de: "Zurück", it: "Torna indietro", es: "Volver", tr: "Geri dön", pl: "Powrót" } },
+          { yaw: 31, pitch: -8, goTo: "room", title: names.room, text: names.goBack },
+        ],
+      },
+    },
+  },
+  "room-6": {
+    first: "room",
+    scenes: {
+      room: {
+        src: "/images/panoramas/room-6-economy-double-chios-360.webp",
+        srcSmall: "/images/panoramas/room-6-economy-double-chios-360-4096.webp",
+        fov: 88,
+        start: { yaw: 34, pitch: -5 },
+        back: { yaw: -100, pitch: -4 },
+        marks: [
+          { yaw: 19, pitch: -25, title: { en: "Double bed", el: "Διπλό κρεβάτι", fr: "Lit double", de: "Doppelbett", it: "Letto matrimoniale", es: "Cama doble", tr: "Çift kişilik yatak", pl: "Łóżko dwuosobowe" } },
+          { yaw: 50, pitch: 17.5, title: names.airConditioning },
+          { yaw: 128, pitch: -22, title: names.desk },
+          { yaw: 177, pitch: -8.5, title: names.kettle },
+          { yaw: -158, pitch: -32, title: names.fridge },
+          { yaw: -114, pitch: 2, title: { en: "Straight out to the garden", el: "Άμεση πρόσβαση στον κήπο", fr: "Accès direct au jardin", de: "Direkter Zugang zum Garten", it: "Accesso diretto al giardino", es: "Acceso directo al jardín", tr: "Bahçeye doğrudan çıkış", pl: "Bezpośrednie wyjście do ogrodu" } },
+          { yaw: -93.5, pitch: -9, goTo: "bathroom", title: names.bathroom, text: names.see360 },
+          { yaw: 142, pitch: -8.5, goToRoom: "room-2", title: otherEconomyDouble(2) },
+        ],
+        wall: {
+          yaw: 142, x: -0.5, y: 0.47, width: 1, height: 0.75,
+          title: { en: "Room 6", el: "Δωμάτιο 6", fr: "Chambre 6", de: "Zimmer 6", it: "Camera 6", es: "Habitación 6", tr: "Oda 6", pl: "Pokój 6" },
+          text: {
+            en: ["Economy double room, 22 m², on the ground floor.", "Direct access to our wonderful garden.", "Desk, air conditioning, TV, fridge, kettle and your own bathroom with shower."],
+            el: ["Οικονομικό δίκλινο, 22 τ.μ., στο ισόγειο.", "Με άμεση πρόσβαση στον υπέροχο κήπο μας.", "Γραφείο εργασίας, κλιματισμός, τηλεόραση, ψυγείο, βραστήρας και δικό σας μπάνιο με ντους."],
+            fr: ["Chambre double économique de 22 m², au rez-de-chaussée.", "Accès direct à notre magnifique jardin.", "Bureau, climatisation, télévision, réfrigérateur, bouilloire et salle de bain privée avec douche."],
+            de: ["Economy-Doppelzimmer, 22 m², im Erdgeschoss.", "Direkter Zugang zu unserem wunderschönen Garten.", "Schreibtisch, Klimaanlage, Fernseher, Kühlschrank, Wasserkocher und eigenes Bad mit Dusche."],
+            it: ["Camera doppia economy di 22 m², al piano terra.", "Accesso diretto al nostro splendido giardino.", "Scrivania, aria condizionata, TV, frigorifero, bollitore e bagno privato con doccia."],
+            es: ["Habitación doble económica de 22 m², en la planta baja.", "Acceso directo a nuestro maravilloso jardín.", "Escritorio, aire acondicionado, televisión, nevera, hervidor y baño privado con ducha."],
+            tr: ["Zemin katta, 22 m² ekonomik çift kişilik oda.", "Harika bahçemize doğrudan çıkış.", "Çalışma masası, klima, televizyon, buzdolabı, su ısıtıcısı ve duşlu özel banyo."],
+            pl: ["Ekonomiczny pokój dwuosobowy, 22 m², na parterze.", "Bezpośrednie wyjście do naszego pięknego ogrodu.", "Biurko, klimatyzacja, telewizor, lodówka, czajnik i prywatna łazienka z prysznicem."],
+          },
+        },
+      },
+      bathroom: {
+        src: "/images/panoramas/room-6-bathroom-chios-360.webp",
+        srcSmall: "/images/panoramas/room-6-bathroom-chios-360-4096.webp",
+        fov: 150,
+        fovTall: 112,
+        wide: 1,
+        start: { yaw: 22, pitch: -8 },
+        startTall: { yaw: 5, pitch: -10 },
+        marks: [
+          { yaw: -83, pitch: -4, goTo: "room", title: names.room, text: names.goBack },
         ],
       },
     },
