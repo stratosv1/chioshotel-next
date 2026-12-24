@@ -84,6 +84,10 @@ jobs:
     needs: deterministic-room-finder
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [booking, wishes]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -96,4 +100,5 @@ jobs:
         env:
           AI_QA_BASE_URL: ${{ inputs.base_url }}
           AI_QA_TIMEOUT_MS: 30000
+          AI_QA_PART: ${{ matrix.part }}
         run: npm run qa:room-finder-interpreter

@@ -64,14 +64,6 @@ export const RIBBON_STYLES: Record<RibbonKind, string> = {
   family: "bg-[#854f0b]",
 };
 
-export const RIBBON_ICONS: Record<RibbonKind, string> = {
-  lowest: "€",
-  popular: "🔥",
-  upper: "🌿",
-  ground: "🚪",
-  family: "🏡",
-};
-
 export const ONLY_ONE_LABEL: Record<RoomFinderLanguage, string> = {
   el: "Μόνο 1 τέτοιο δωμάτιο διαθέσιμο",
   en: "Only 1 room like this left",

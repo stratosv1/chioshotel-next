@@ -13,16 +13,21 @@ import type {
   RoomFinderPreference,
 } from "./room-finder-types";
 
+const ROOM_TYPES = ["economy", "first_floor", "ground_floor", "apartment"] as const;
+
 const ACTION_TYPES = [
   "set_stay_destination",
   "set_stay_dates",
   "set_room_count",
   "set_guest_count",
   "set_room_interest",
+  "set_room_type",
   "set_preferences",
   "restart_search",
   "ask_clarification",
   "acknowledge_contact",
+  "price_concern",
+  "not_ready",
   "answer_property_question",
   "request_live_availability",
   "browse_rooms",
@@ -58,6 +63,7 @@ const COMMAND_SCHEMA = {
           "type",
           "destination",
           "destinationKind",
+          "roomType",
           "checkin",
           "checkout",
           "nights",
@@ -76,6 +82,9 @@ const COMMAND_SCHEMA = {
           destination: { type: ["string", "null"] },
           destinationKind: {
             anyOf: [{ type: "string", enum: ["property", "island", "other"] }, { type: "null" }],
+          },
+          roomType: {
+            anyOf: [{ type: "string", enum: ROOM_TYPES }, { type: "null" }],
           },
           checkin: { type: ["string", "null"] },
           checkout: { type: ["string", "null"] },
@@ -110,10 +119,13 @@ You may return only these actions:
 - set_room_count: exact number of rooms requested. Return the customer's exact number even when it is 4 or more; the application routes requests above 3 rooms to the front desk.
 - set_guest_count: either a total booking guest count OR a guest count assigned to a specific room.
 - set_room_interest: the customer explicitly wants, chooses or is interested in a numbered Voulamandis House room (1-10). The application remembers it, prioritizes it after live availability, or selects it when it is already available in the current results.
+- set_room_type: the customer asks for one TYPE of room (roomType): economy = economy double (rooms 2, 6); first_floor = first-floor/upper-floor rooms (1, 3, 4); ground_floor = ground-floor rooms (5, 7); apartment = family apartments (8, 9, 10). The application answers about that type first and, when it is booked, asks whether another free type would suit. roomType=null means any type is fine again.
 - set_preferences: SOFT room preferences used only to rank already-available rooms. Supported values: ground_floor, no_stairs, kitchen, balcony, garden, budget, family.
 - restart_search: customer clearly wants to start over.
 - ask_clarification: only for a value the customer attempted to provide but which is genuinely ambiguous/contradictory.
 - acknowledge_contact: the customer says they will call, message, write to or otherwise contact the property/reception, now or later.
+- price_concern: the customer finds the stay too expensive or over their budget, or is about to leave because of the price, however indirectly they say it. A wish for the cheapest room is only the budget preference; a question about what something costs is not a concern.
+- not_ready: the customer is not ready to decide yet: wants to think about it, ask someone else first or come back later. Not knowing the travel dates is browse_rooms, not not_ready.
 - answer_property_question: a question about Voulamandis House whose answer is present in verifiedPropertyKnowledge. Select only the exact supporting knowledgeIds; never write or invent the answer yourself.
 - request_live_availability: the customer asks about current room availability or a room/stay price. The application, not you, will collect missing booking facts and query live inventory.
 - room_info: the customer asks for details, photos, facilities or a description of one numbered room or apartment (roomNumber). The application answers from the owner-confirmed room catalog with the room's photos, then continues the booking.
@@ -211,7 +223,8 @@ ROOM PREFERENCES
 - When the latest message adds preferences, return one set_preferences action containing the FULL desired preference set after applying the latest message to context.preferences.
 - If the customer explicitly removes a preference, return the remaining full set. An empty preferences array clears preferences.
 - Do not convert unsupported subjective requests into invented room traits. For example “romantic”, “best view” or “quietest room” are not supported ranking facts unless another supported preference is also explicit.
-- A room wish outside the supported values, such as an upper-floor room, is not ambiguous: never ask a clarification about it, just return the other facts.
+- A request for a type of room (“θέλω ισόγειο δωμάτιο”, “ένα διαμέρισμα”, “δωμάτιο στον όροφο”, “an economy double”) returns set_room_type AND, when one matches, set_preferences (ground_floor for ground_floor, family for a family apartment). “The cheapest room” is only the budget preference, “with kitchen” is only the kitchen preference: neither is a room type.
+- A room wish outside the supported values is not ambiguous: never ask a clarification about it, just return the other facts.
 - A preference-only message is valid and should return set_preferences, not no_change.
 
 LANGUAGE
@@ -300,10 +313,23 @@ REFERENCE EXAMPLES
 27) Context has dates 10/9–12/9. Customer: “Όχι 11/9 με 13/9. 2 άτομα”.
 => set_stay_dates(checkin=11/9, checkout=13/9), set_guest_count(totalGuests=2). A leading “no” followed by new values is a correction: apply the new values, no clarification.
 
+28) “Θέλω διαμέρισμα για 4 άτομα 10/10 με 14/10”.
+=> set_room_type(roomType=apartment), set_stay_dates(checkin, checkout), set_guest_count(totalGuests=4). No clarification.
+
+29) “Οποιοδήποτε δωμάτιο μας κάνει”.
+=> set_room_type(roomType=null).
+
+30) Context currentStep=selecting. Customer: “μας πέφτει λίγο βαρύ για την τσέπη μας”.
+=> price_concern. Do not return no_change or set_preferences.
+
+31) Context currentStep=selecting. Customer: “πρέπει να το συζητήσω πρώτα με τον άντρα μου”.
+=> not_ready.
+
 SCHEMA RULES
 - For irrelevant nullable fields return null.
 - destination and destinationKind are populated only for set_stay_destination; otherwise return null.
 - roomNumber is populated only for set_room_interest and room_info; otherwise return null.
+- roomType is populated only for set_room_type; otherwise return null.
 - preferences is [] when unused.
 - query is never empty for ask_clarification; for every other action it is an empty string.
 - missingFields is [] when unused.
@@ -344,6 +370,9 @@ function cleanAction(raw: any): RoomFinderAction {
     if (Number.isInteger(roomNumber) && roomNumber >= 1 && roomNumber <= 10) {
       action.roomNumber = roomNumber;
     }
+  }
+  if (type === "set_room_type") {
+    action.roomType = ROOM_TYPES.includes(raw?.roomType) ? raw.roomType : null;
   }
   if (raw?.totalGuests != null) action.totalGuests = Number(raw.totalGuests);
   if (raw?.guests != null) action.guests = Number(raw.guests);

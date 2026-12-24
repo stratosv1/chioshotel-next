@@ -15,10 +15,13 @@ const ALLOWED_ACTIONS = new Set([
   "set_room_count",
   "set_guest_count",
   "set_room_interest",
+  "set_room_type",
   "set_preferences",
   "restart_search",
   "ask_clarification",
   "acknowledge_contact",
+  "price_concern",
+  "not_ready",
   "answer_property_question",
   "request_live_availability",
   "browse_rooms",
@@ -50,6 +53,7 @@ function assert(condition, message) {
   if (!condition) throw new Error(message);
 }
 
+const PART = process.env.AI_QA_PART || "all";
 let nextRequestAt = 0;
 let lastExchange = "";
 
@@ -308,6 +312,49 @@ async function specificRoomInterestRegression() {
   return { durationMs: result.durationMs };
 }
 
+async function roomTypeRegression() {
+  const cases = [
+    ["el", "Θέλω ένα ισόγειο δωμάτιο", "ground_floor"],
+    ["en", "Do you have an apartment for 4 people from 10/10 to 14/10?", "apartment"],
+    ["it", "Vorrei una camera al primo piano", "first_floor"],
+    ["el", "θέλω το πιο φθηνό δωμάτιο με κουζίνα", undefined],
+  ];
+  let durationMs = 0;
+  for (const [language, message, roomType] of cases) {
+    const result = await interpret(message, { language, currentStep: "checkin" });
+    durationMs += result.durationMs;
+    const action = result.command.actions.find((item) => item.type === "set_room_type");
+    assert(action?.roomType === roomType, `${language} "${message}" did not return room type ${roomType}`);
+    assertNoClarification(result.command.actions, `${language} room type`);
+  }
+  return { durationMs };
+}
+
+// The reason a guest does not go ahead, in their own words.
+async function hesitationRegression() {
+  const booking = {
+    currentStep: "selecting", checkin: "2027-09-10", checkout: "2027-09-14",
+    roomCount: 1, totalGuests: 2, groups: [2],
+  };
+  const cases = [
+    ["el", "μας πέφτει λίγο βαρύ για την τσέπη μας", "price_concern"],
+    ["en", "Hmm, that's more than we wanted to spend", "price_concern"],
+    ["de", "Das übersteigt leider unsere Möglichkeiten", "price_concern"],
+    ["el", "πρέπει πρώτα να μιλήσω με τη γυναίκα μου", "not_ready"],
+    ["fr", "Je dois d'abord en parler à mon mari", "not_ready"],
+    ["it", "Qual è la camera più economica?", undefined],
+  ];
+  let durationMs = 0;
+  for (const [language, message, expected] of cases) {
+    const result = await interpret(message, { language, ...booking });
+    durationMs += result.durationMs;
+    const types = result.command.actions.map((action) => action.type);
+    const found = types.find((type) => type === "price_concern" || type === "not_ready");
+    assert(found === expected, `${language} "${message}" returned ${types.join(", ")} instead of ${expected}`);
+  }
+  return { durationMs };
+}
+
 // Real guest messages that used to repeat the check-in question (ref 1).
 async function noDatesRoomOverviewRegression() {
   const cases = [
@@ -391,6 +438,16 @@ async function check(run, describe) {
 async function main() {
   const languages = ["el", "en", "de", "fr", "it", "es", "tr"];
   console.log(`Room Finder AI contract QA target: ${BASE_URL}`);
+
+  // Two parts, so that one run stays inside the public limit of 60 messages an hour.
+  if (PART !== "booking") {
+    await check(roomTypeRegression, (r) => `requested room types (${r.durationMs}ms)`);
+    await check(hesitationRegression, (r) => `price or time as the reason (${r.durationMs}ms)`);
+  }
+  if (PART === "wishes") {
+    if (failures) throw new Error(`${failures} check(s) failed`);
+    return;
+  }
 
   for (const language of languages) {
     await check(() => exactDateJourney(language), (r) => `${language} AI date understanding (${r.arrivalMs}ms / ${r.namedArrivalMs}ms / ${r.departureMs}ms)`);

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { ArrowDown, ArrowLeft, CalendarDays, Check, ChevronDown, MessageCircle, Phone, RotateCcw, Send, Users } from "lucide-react";
+import { ArrowDown, ArrowLeft, BedDouble, CalendarDays, Check, ChevronDown, Info, MessageCircle, Phone, RotateCcw, Send, User, Users } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics/lead";
 import {
@@ -15,6 +15,7 @@ import { RoomCarousel, type RoomOffer } from "./room-finder-carousel";
 import { addDaysToIsoDate, todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
 import { RoomTypeCards } from "./room-finder-room-types";
 import { RoomInfoCard } from "./room-finder-room-info";
+import { RoomDetailFacts, RoomDetailPhotos, RoomDetailPrice } from "./room-finder-room-detail";
 import { DatePickReply } from "./room-finder-date-pick";
 import { arrivalTimeLabel } from "./room-finder-arrival-time";
 import { childrenLabel } from "./room-finder-guest-notes";
@@ -72,6 +73,19 @@ function isTouchKeyboardDevice() {
     && typeof window.matchMedia === "function"
     && window.matchMedia("(pointer: coarse)").matches;
 }
+
+// From this width the results get their own panel next to the chat.
+const ROOMS_PANEL_QUERY = "(min-width: 1180px)";
+
+const BREAKFAST_PRICE_COPY: Record<RoomFinderLanguage, { perPerson: string; total: string }> = {
+  el: { perPerson: "το άτομο την ημέρα", total: "Σύνολο" },
+  en: { perPerson: "per person per day", total: "Total" },
+  de: { perPerson: "pro Person und Tag", total: "Gesamt" },
+  fr: { perPerson: "par personne et par jour", total: "Total" },
+  it: { perPerson: "a persona al giorno", total: "Totale" },
+  es: { perPerson: "por persona y día", total: "Total" },
+  tr: { perPerson: "kişi başı, günlük", total: "Toplam" },
+};
 
 // Shown when the guest taps "send" on the summary card with something still empty.
 const MISSING_FIELDS_COPY: Record<RoomFinderLanguage, { title: string; privacy: string }> = {
@@ -341,6 +355,15 @@ export function RoomFinderProduction({
   const shellRef = useRef<HTMLElement>(null);
   const feedRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const roomsPanelRef = useRef<HTMLElement>(null);
+  const [isWide, setIsWide] = useState(false);
+  useEffect(() => {
+    const query = window.matchMedia(ROOMS_PANEL_QUERY);
+    const sync = () => setIsWide(query.matches);
+    sync();
+    query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
   const composerInputRef = useRef<HTMLTextAreaElement>(null);
   const stickToBottomRef = useRef(true);
   const lastFollowedUserMessageRef = useRef<string | null>(null);
@@ -486,18 +509,18 @@ export function RoomFinderProduction({
     // continues below the cards, so the feed follows it down again.
     const resultsAnchorIndex = finder.messages.map(message => message.kind).lastIndexOf("offers");
     const conversationAfterResults = resultsAnchorIndex >= 0 && resultsAnchorIndex < finder.messages.length - 1;
-    if (!conversationAfterResults
+    if (!isWide && !conversationAfterResults
       && (finder.step === "searching" || (finder.step === "selecting" && finder.visibleOffers.length > 0 && !finder.resultsHeld))) {
       return;
     }
 
-    if (!stickToBottomRef.current) {
+    // The open contact form is taller than the screen: keep the reply above it in view.
+    const formOpened = finder.messages.at(-1)?.kind === "lead"
+      && (Boolean(finder.nearbyStayNote) || Boolean(finder.messages.at(-1)?.leadMode));
+    if (!stickToBottomRef.current && !formOpened) {
       setHasUnseenMessages(true);
       return;
     }
-
-    // The open contact form is taller than the screen: keep the reply above it in view.
-    const formOpened = Boolean(finder.nearbyStayNote) && finder.messages.at(-1)?.kind === "lead";
     const frame = requestAnimationFrame(() => {
       if (formOpened) {
         [...(feedRef.current?.querySelectorAll("[data-chat-message]") ?? [])].at(-1)?.scrollIntoView({ block: "start", behavior: "smooth" });
@@ -506,7 +529,7 @@ export function RoomFinderProduction({
       feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior: "smooth" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [finder.messages, finder.step, finder.typing, finder.choices, finder.visibleOffers.length, finder.resultsHeld, sendStatus]);
+  }, [finder.messages, finder.step, finder.typing, finder.choices, finder.visibleOffers.length, finder.resultsHeld, sendStatus, isWide]);
 
   useEffect(() => {
     if (finder.step !== "searching") return;
@@ -518,6 +541,12 @@ export function RoomFinderProduction({
   useEffect(() => {
     if (finder.visibleOffers.length === 0 || !["searching", "selecting"].includes(finder.step)) return;
     if (finder.resultsHeld) return;
+
+    // Desktop: the cards have their own panel, so the chat keeps following.
+    if (isWide) {
+      roomsPanelRef.current?.scrollTo({ top: 0 });
+      return;
+    }
 
     if (isTouchKeyboardDevice()) composerInputRef.current?.blur();
     stickToBottomRef.current = false;
@@ -795,6 +824,11 @@ export function RoomFinderProduction({
   const latestLeadMessageId = [...finder.messages]
     .reverse()
     .find(message => message.kind === "lead")?.id;
+  const latestLeadMode = finder.messages.find(message => message.id === latestLeadMessageId)?.leadMode;
+  // A form with its own reason (price, hold) is a new request, even after an earlier one was sent.
+  useEffect(() => {
+    if (latestLeadMode) setLeadStatus("idle");
+  }, [latestLeadMessageId, latestLeadMode]);
   const guestMessages = finder.messages
     .filter(message => message.role === "user")
     .slice(-6)
@@ -904,7 +938,38 @@ export function RoomFinderProduction({
     && finder.roomCount > 1
     && !finder.visibleOffers.some(offer => Boolean(offer.recoveryType));
 
-  const roomResults = (
+  const roomsPanelVisible = isWide && roomResultsVisible;
+  // Right under the cards at first; below the chat once it has moved on, or when
+  // the cards are in the desktop panel.
+  const followUpUnderCards = roomResultsVisible && !roomsPanelVisible && finder.messages.at(-1)?.kind === "offers";
+  const followUp = finder.followUp && !finder.typing ? (
+    <div data-room-finder-follow-up={finder.followUp.stage} className="space-y-3">
+      {finder.followUp.question && (
+        <ChatMessage message={{ id: "follow-up", role: "assistant", content: finder.followUp.question }} />
+      )}
+      <div className="msg ml-10 flex flex-wrap gap-2">
+        {finder.followUp.answers.map((answer, index) => (
+          <button
+            key={answer.label}
+            type="button"
+            onClick={() => {
+              stickToBottomRef.current = true;
+              void answer.run();
+            }}
+            className={`min-h-12 min-w-[88px] rounded-full px-5 py-2.5 text-[15px] font-bold shadow-sm transition active:scale-[.97] ${
+              index === 0 && finder.followUp?.answers.length === 2
+                ? "bg-[#66714f] text-white hover:bg-[#59633f]"
+                : "border border-[#d8cec1] bg-white text-[#4a4339] hover:bg-[#fffaf4]"
+            }`}
+          >
+            {answer.label}
+          </button>
+        ))}
+      </div>
+    </div>
+  ) : null;
+
+  const roomResultsContent = (
     <>
       {roomResultsVisible && (
         <div ref={resultsRef} data-room-results-start="true" className="space-y-3.5 scroll-mt-2">
@@ -927,24 +992,36 @@ export function RoomFinderProduction({
             money={money}
             selectingOfferKey={finder.selectingOfferKey}
             selectionGuests={multiRoomSelectionVisible ? finder.groups[finder.activeGroup] || undefined : undefined}
+            layout={roomsPanelVisible ? "grid" : "chat"}
             onDetails={openRoomDetail}
             onSelect={offer => void finder.selectOffer(offer)}
           />
+          {followUpUnderCards && followUp}
           {finder.step === "selecting" && resultActions(true)}
           <section className="msg ml-10 flex flex-col items-stretch gap-3 rounded-[20px] border border-[#dfd6ca] bg-white px-4 py-3 shadow-sm min-[420px]:flex-row min-[420px]:items-center">
             <p className="min-w-0 flex-1 text-sm font-semibold leading-5">{copy.whatsappHelp}</p>
             <button
               type="button"
               onClick={() => openWhatsApp(whatsappContext(copy.whatsappHelp))}
-              className="min-h-11 w-full shrink-0 rounded-full bg-[#287d4f] px-4 py-2.5 text-sm font-bold text-white min-[420px]:w-auto"
+              className="flex min-h-11 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-[#287d4f] px-4 py-2.5 text-sm font-bold text-white min-[420px]:w-auto"
             >
-              💬 {copy.whatsapp}
+              <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /> {copy.whatsapp}
             </button>
           </section>
         </div>
       )}
     </>
   );
+  // Opening or closing the panel changes the chat's width: stay on the latest message.
+  useLayoutEffect(() => {
+    const feed = feedRef.current;
+    if (!isWide || !feed) return;
+    stickToBottomRef.current = true;
+    setHasUnseenMessages(false);
+    feed.scrollTop = feed.scrollHeight;
+  }, [roomsPanelVisible]);
+  // In the chat under the results message, or in the desktop panel beside it.
+  const roomResults = roomsPanelVisible ? null : roomResultsContent;
 
   return (
     <main
@@ -989,7 +1066,7 @@ export function RoomFinderProduction({
       `}</style>
 
       <header className="shrink-0 border-b border-[#ded5c9] bg-[#fbf8f3]/95 pt-[env(safe-area-inset-top)] shadow-[0_3px_14px_rgba(70,55,35,.05)]">
-        <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-1.5 px-2.5">
+        <div className="mx-auto flex h-[62px] max-w-3xl items-center gap-1.5 px-2.5 min-[1180px]:max-w-[1440px] min-[1180px]:px-5">
           <a
             href={homeHref}
             className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#625b52] transition hover:bg-white active:scale-[.96] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#9d8268]"
@@ -1043,11 +1120,11 @@ export function RoomFinderProduction({
       </header>
 
       {bookingSummary && (
-        <div className="shrink-0 border-b border-[#e5ddd2] bg-[#f9f5ef] px-3 py-2">
+        <div data-room-finder-summary="true" className="shrink-0 border-b border-[#e5ddd2] bg-[#f9f5ef] px-3 py-1.5">
           <div className="mx-auto flex max-w-3xl items-center">
             <div
               aria-label={bookingSummary}
-              className="relative flex h-8 min-w-0 flex-1 items-center rounded-full border border-dashed border-[#d8cec1] bg-white pl-5 pr-3 text-xs font-semibold text-[#625b52] shadow-[0_6px_16px_rgba(70,55,35,.06)]"
+              className="relative flex h-11 min-w-0 flex-1 items-center rounded-full border border-dashed border-[#d8cec1] bg-white pl-3.5 pr-2.5 text-[12.5px] sm:pl-5 sm:pr-3 sm:text-[14px] font-semibold text-[#625b52] shadow-[0_6px_16px_rgba(70,55,35,.06)]"
             >
               <span
                 aria-hidden="true"
@@ -1059,7 +1136,7 @@ export function RoomFinderProduction({
                     type="button"
                     aria-label={finder.resultActions.dates}
                     onClick={() => void finder.changeDates()}
-                    className="min-w-0 truncate underline decoration-[#cbbfaf] decoration-dashed underline-offset-[3px] [font-variant-numeric:tabular-nums]"
+                    className="h-11 min-w-0 truncate rounded-lg underline sm:px-1.5 decoration-[#a8937c] decoration-dashed underline-offset-4 transition hover:text-[#2f261f] [font-variant-numeric:tabular-nums]"
                   >
                     {stay}
                   </button>
@@ -1067,14 +1144,14 @@ export function RoomFinderProduction({
                   <span className="min-w-0 truncate [font-variant-numeric:tabular-nums]">{stay}</span>
                 ))}
                 {stay && guestSummary && (
-                  <span aria-hidden="true" className="mx-2 h-3 shrink-0 border-l border-dashed border-[#d8cec1]" />
+                  <span aria-hidden="true" className="mx-1.5 h-3 shrink-0 border-l sm:mx-2 border-dashed border-[#d8cec1]" />
                 )}
                 {guestSummary && (summaryEditable ? (
                   <button
                     type="button"
                     aria-label={finder.resultActions.guests}
                     onClick={() => void finder.changeGuests()}
-                    className="min-w-0 truncate underline decoration-[#cbbfaf] decoration-dashed underline-offset-[3px]"
+                    className="h-11 min-w-0 truncate rounded-lg underline sm:px-1.5 decoration-[#a8937c] decoration-dashed underline-offset-4 transition hover:text-[#2f261f]"
                   >
                     {guestSummary}
                   </button>
@@ -1082,7 +1159,7 @@ export function RoomFinderProduction({
                   <span className="min-w-0 truncate">{guestSummary}</span>
                 ))}
                 {(stay || guestSummary) && roomSummary && (
-                  <span aria-hidden="true" className="mx-2 h-3 shrink-0 border-l border-dashed border-[#d8cec1]" />
+                  <span aria-hidden="true" className="mx-1.5 h-3 shrink-0 border-l sm:mx-2 border-dashed border-[#d8cec1]" />
                 )}
                 {roomSummary && (
                   <span className="min-w-0 truncate">{roomSummary}</span>
@@ -1098,6 +1175,11 @@ export function RoomFinderProduction({
         {finder.typing ? CHAT_UI_LABELS[language].typing : latestAssistantText}
       </div>
 
+      <div
+        data-room-finder-body="true"
+        className={`flex min-h-0 w-full flex-1 ${roomsPanelVisible ? "mx-auto max-w-[1440px]" : ""}`}
+      >
+      <div className={`flex min-h-0 min-w-0 flex-col ${roomsPanelVisible ? "w-[400px] shrink-0 border-r border-[#e2d9cd]" : "flex-1"}`}>
       <div
         ref={feedRef}
         data-room-finder-feed="true"
@@ -1152,6 +1234,7 @@ export function RoomFinderProduction({
                       finder.childrenNote ? `${childrenLabel(language)}: ${finder.childrenNote}` : "",
                       roomSummary,
                       finder.nearbyStayNote,
+                      ...(message.leadFacts || []),
                     ].filter(Boolean)}
                     guestMessages={guestMessages}
                     reason={message.content}
@@ -1161,6 +1244,7 @@ export function RoomFinderProduction({
                     showForm={message.id === latestLeadMessageId}
                     collapsed={Boolean(finder.unavailableSearch) && finder.step === "unavailable" && !finder.nearbyStayNote}
                     watch={finder.step === "unavailable" ? finder.unavailableSearch : null}
+                    mode={message.leadMode}
                   />
                 )}
                 {message.kind === "contact" && (
@@ -1232,7 +1316,7 @@ export function RoomFinderProduction({
             {finder.step === "rooms" && !quickRepliesHidden && (
               <IconReplies
                 values={[1, 2, 3]}
-                icon="🛏️"
+                icon={<BedDouble className="h-5 w-5" />}
                 label={copy.roomLabel}
                 onSelect={value => {
                   if (lastAssistantMessageId) setHiddenQuickReplyPromptId(lastAssistantMessageId);
@@ -1243,7 +1327,7 @@ export function RoomFinderProduction({
             {finder.step === "guests" && !quickRepliesHidden && (
               <IconReplies
                 values={[1, 2, 3, 4, 5]}
-                icon="👤"
+                icon={<User className="h-5 w-5" />}
                 label={copy.guestLabel}
                 onSelect={value => {
                   if (lastAssistantMessageId) setHiddenQuickReplyPromptId(lastAssistantMessageId);
@@ -1293,6 +1377,8 @@ export function RoomFinderProduction({
 
             {!resultsAnchorMessageId && roomResults}
 
+            {!followUpUnderCards && followUp}
+
             {finder.step === "breakfast" && (
               <>
                 <SelectedRoomCard
@@ -1305,8 +1391,13 @@ export function RoomFinderProduction({
                 />
                 <div className="msg ml-10 rounded-[20px] rounded-bl-[6px] border border-[#dfd6ca] bg-white px-4 py-3 text-[15px] shadow-sm">
                   <p>{copy.breakfast}</p>
-                  {breakfastOfferTotal > 0 && (
-                    <p className="mt-2 font-black text-[#5f7448] [font-variant-numeric:tabular-nums]">{copy.breakfastLabel}: {money(breakfastOfferTotal, language)}</p>
+                  {breakfastUnitPrice > 0 && (
+                    <div data-room-finder-breakfast-price="true" className="mt-2 [font-variant-numeric:tabular-nums]">
+                      <p className="font-black text-[#5f7448]">{money(breakfastUnitPrice, language)} {BREAKFAST_PRICE_COPY[language].perPerson}</p>
+                      <p className="text-[13px] font-semibold leading-5 text-[#625b52]">
+                        {BREAKFAST_PRICE_COPY[language].total}: {money(breakfastOfferTotal, language)} ({copy.guestLabel(finder.guestTotal)} × {copy.nightLabel(finder.nights)})
+                      </p>
+                    </div>
                   )}
                 </div>
                 <section className="msg ml-10 overflow-hidden rounded-[22px] border border-[#dcd2c5] bg-white shadow-sm">
@@ -1484,7 +1575,7 @@ export function RoomFinderProduction({
                       </div>
                     </div>
                   </div>
-                  <p className="mt-3 rounded-2xl border border-[#eadfce] bg-white px-3.5 py-2.5 text-[13px] font-semibold leading-[18px] text-[#625b52]">ℹ️ {contactCopy.notBookingYet}</p>
+                  <p className="mt-3 flex items-start gap-2 rounded-2xl border border-[#eadfce] bg-white px-3.5 py-2.5 text-[13px] font-semibold leading-[18px] text-[#625b52]"><Info className="mt-px h-4 w-4 shrink-0 text-[#8a6a4e]" aria-hidden="true" />{contactCopy.notBookingYet}</p>
                   {showMissing && missingFields.length > 0 && (
                     <p role="alert" className="mt-3 rounded-2xl bg-red-50 p-3 text-[14px] font-bold leading-5 text-red-700">
                       {MISSING_FIELDS_COPY[language].title} {missingFields.map(field => field.label).join(", ")}
@@ -1502,9 +1593,9 @@ export function RoomFinderProduction({
                     <button
                       type="button"
                       onClick={() => openWhatsApp(whatsappContext(copy.contactTitle, true))}
-                      className="min-h-12 rounded-full border border-[#287d4f] px-5 text-[15px] font-bold text-[#287d4f] transition hover:bg-[#f1f8f3] active:scale-[.98]"
+                      className="flex min-h-12 items-center justify-center gap-2 rounded-full border border-[#287d4f] px-5 text-[15px] font-bold text-[#287d4f] transition hover:bg-[#f1f8f3] active:scale-[.98]"
                     >
-                      💬 {copy.whatsapp}
+                      <MessageCircle className="h-[18px] w-[18px] shrink-0" aria-hidden="true" /> {copy.whatsapp}
                     </button>
                   </div>
                   {sendStatus === "sent" && (
@@ -1585,6 +1676,19 @@ export function RoomFinderProduction({
           </button>
         </div>
       </form>
+      </div>
+
+      {roomsPanelVisible && (
+        <aside
+          ref={roomsPanelRef}
+          data-room-finder-rooms-panel="true"
+          aria-label={latestAssistantText.split("\n")[0]}
+          className="min-h-0 min-w-0 flex-1 overflow-y-auto overscroll-contain"
+        >
+          <div className="px-5 pb-8 pt-5 [&_.msg]:ml-0!">{roomResultsContent}</div>
+        </aside>
+      )}
+      </div>
 
       {detail && (
         <div
@@ -1600,13 +1704,13 @@ export function RoomFinderProduction({
             aria-labelledby="room-detail-title"
             aria-describedby="room-detail-meta"
             tabIndex={-1}
-            className="flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[26px] bg-white sm:max-w-xl sm:rounded-[26px]"
+            className="flex max-h-[88dvh] w-full flex-col overflow-hidden rounded-t-[26px] bg-white sm:max-w-2xl sm:rounded-[26px]"
           >
             <div className="flex shrink-0 justify-center py-2 sm:hidden" aria-hidden="true">
               <span className="h-1 w-10 rounded-full bg-[#d8cec1]" />
             </div>
-            <div className="relative h-60 shrink-0">
-              <Image src={detail.image} alt={detail.name} fill sizes="600px" className="object-cover" />
+            <div className="relative shrink-0">
+              <RoomDetailPhotos offer={detail} />
               <button
                 ref={detailCloseRef}
                 type="button"
@@ -1618,17 +1722,12 @@ export function RoomFinderProduction({
               </button>
             </div>
             <div className="min-h-0 flex-1 overflow-y-auto p-5">
-              <h2 id="room-detail-title" className="text-2xl font-black">{detail.name}</h2>
-              <p id="room-detail-meta" className="mt-1 text-sm text-[#746b60]">{detail.category} · {detail.floor}</p>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {(detail.features || []).map(feature => (
-                  <span key={feature} className="rounded-full bg-[#f1ede7] px-3 py-1.5 text-xs font-semibold">
-                    {feature}
-                  </span>
-                ))}
-              </div>
+              <h2 id="room-detail-title" className="text-2xl font-black leading-tight">{detail.category || detail.name}</h2>
+              <p id="room-detail-meta" className="mt-1 text-sm text-[#746b60]">{[detail.name, detail.floor].filter(Boolean).join(" · ")}</p>
+              <RoomDetailFacts offer={detail} language={language} />
             </div>
-            <div className="shrink-0 border-t border-[#e5ddd2] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <div className="flex shrink-0 items-center justify-between gap-4 border-t border-[#e5ddd2] bg-white p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+              <RoomDetailPrice offer={detail} copy={copy} language={language} money={money} />
               <button
                 type="button"
                 onClick={() => {
@@ -1636,7 +1735,7 @@ export function RoomFinderProduction({
                   setDetail(null);
                   void finder.selectOffer(selected);
                 }}
-                className="min-h-12 w-full rounded-2xl bg-[#66714f] p-3.5 font-black text-white"
+                className="min-h-12 min-w-[130px] shrink-0 rounded-full bg-[#66714f] px-7 font-black text-white transition hover:bg-[#5a6446] active:scale-[.97] sm:min-w-[200px]"
               >
                 {copy.select}
               </button>
