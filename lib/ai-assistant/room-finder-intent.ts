@@ -211,6 +211,7 @@ ROOM PREFERENCES
 - When the latest message adds preferences, return one set_preferences action containing the FULL desired preference set after applying the latest message to context.preferences.
 - If the customer explicitly removes a preference, return the remaining full set. An empty preferences array clears preferences.
 - Do not convert unsupported subjective requests into invented room traits. For example “romantic”, “best view” or “quietest room” are not supported ranking facts unless another supported preference is also explicit.
+- A room wish outside the supported values, such as an upper-floor room, is not ambiguous: never ask a clarification about it, just return the other facts.
 - A preference-only message is valid and should return set_preferences, not no_change.
 
 LANGUAGE
