@@ -5,12 +5,13 @@ import type { TourLanguage } from "@/content/room-tour-covers";
 import { roomTours, tourLabels, type TourMark, type TourScene } from "@/content/room-tours";
 
 /**
- * Full-screen 360° tour for equirectangular (2:1) panoramas, e.g. Insta360 exports.
+ * 360° tour in a window over the page, for equirectangular (2:1) panoramas, e.g. Insta360 exports.
  * Dependency-free WebGL 2: one full-screen triangle, the fragment shader maps each pixel to
  * a viewing direction and samples the panorama. Loaded on demand via next/dynamic, so it
  * adds nothing to the page until a guest opens it.
  *
  * The guest turns the photo (drag, touch, arrow keys). There is no zoom, on purpose.
+ * The window has a largest size, also on purpose: spread over a big screen the photo gets blurry.
  */
 
 type RoomTourViewerProps = {
@@ -163,7 +164,8 @@ function fitToTexture(image: HTMLImageElement, maxSize: number): HTMLImageElemen
   return canvas;
 }
 
-export default function RoomTourViewer({ roomId, language, onClose }: RoomTourViewerProps) {
+export default function RoomTourViewer({ roomId: firstRoomId, language, onClose }: RoomTourViewerProps) {
+  const [roomId, setRoomId] = useState(firstRoomId);
   const tour = roomTours[roomId];
   const text = tourLabels[language];
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -202,10 +204,12 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
     if (!dialog.open) dialog.showModal();
     canvasRef.current?.focus({ preventScroll: true });
     setMouse(window.matchMedia("(pointer: fine)").matches);
-    const previousOverflow = document.body.style.overflow;
+    const { overflow, paddingRight } = document.body.style;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = "hidden";
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`; // the page behind must not shift
     return () => {
-      document.body.style.overflow = previousOverflow;
+      Object.assign(document.body.style, { overflow, paddingRight });
       window.clearTimeout(closeTimer.current);
     };
   }, []);
@@ -411,10 +415,24 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
     takeOver();
     window.clearTimeout(closeTimer.current);
     const next = tour.scenes[target];
-    Object.assign(viewRef.current, next.back ?? ((window.innerHeight > window.innerWidth && next.startTall) || next.start));
+    const canvas = canvasRef.current;
+    const tall = canvas ? canvas.clientHeight > canvas.clientWidth : false;
+    Object.assign(viewRef.current, next.back ?? ((tall && next.startTall) || next.start));
     setOpenMark(null);
     setStatus("loading");
     setSceneId(target);
+  }
+
+  function goToRoom(target: string) {
+    takeOver();
+    window.clearTimeout(closeTimer.current);
+    const next = roomTours[target];
+    Object.assign(viewRef.current, next.scenes[next.first].start);
+    setOpenMark(null);
+    setStatus("loading");
+    setRoomId(target);
+    setSceneId(next.first);
+    canvasRef.current?.focus({ preventScroll: true });
   }
 
   // The box opens to the side where it fits and covers no other mark.
@@ -452,12 +470,13 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
       ref={dialogRef}
       aria-label={title}
       onClose={onClose}
+      onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
       onCancel={(event) => {
         event.preventDefault();
         if (openMark) setOpenMark(null);
         else onClose();
       }}
-      className="fixed inset-0 m-0 h-[100dvh] max-h-none w-screen max-w-none overflow-hidden bg-[#1c1611] p-0 text-white backdrop:bg-black/80"
+      className="fixed inset-0 m-auto h-[min(560px,calc(100dvh-2rem))] max-h-none w-[calc(100vw-1.5rem)] max-w-none overflow-hidden rounded-2xl bg-[#1c1611] p-0 text-white shadow-2xl backdrop:bg-black/70 sm:aspect-[16/10] sm:h-auto sm:w-[min(1100px,calc(100vw-3rem),calc((100dvh-3rem)*1.6))]"
     >
       <canvas
         ref={canvasRef}
@@ -474,6 +493,21 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
 
       <div className={`pointer-events-none absolute inset-0 overflow-hidden ${status === "ready" ? "" : "hidden"}`}>
         {scene.marks.map((mark, index) => {
+          if (mark.goToRoom) {
+            const target = mark.goToRoom;
+            return (
+              <div key={`${roomId}-${sceneId}-${index}`} ref={(element) => { markRefs.current[index] = element; }} className="invisible absolute left-0 top-0 h-0 w-0">
+                <button
+                  type="button"
+                  onClick={() => goToRoom(target)}
+                  className="pointer-events-auto absolute flex w-max max-w-[230px] -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center gap-2.5 rounded-2xl bg-[#2b211a]/90 px-4 py-2.5 text-left text-sm font-semibold leading-snug text-white shadow-lg transition hover:bg-[#2b211a] focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400 sm:max-w-[330px]"
+                >
+                  {mark.title[language]}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none fill-none stroke-amber-300" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+                </button>
+              </div>
+            );
+          }
           const open = openMark?.index === index;
           const left = open && openMark.left;
           const markTitle = mark.title[language];
@@ -486,7 +520,7 @@ export default function RoomTourViewer({ roomId, language, onClose }: RoomTourVi
           const boxClass = "block w-max max-w-[158px] rounded-md bg-[#2b211a]/90 px-3.5 py-2 text-left text-sm leading-tight text-white sm:max-w-none sm:whitespace-nowrap";
           return (
             <div
-              key={`${sceneId}-${index}`}
+              key={`${roomId}-${sceneId}-${index}`}
               ref={(element) => { markRefs.current[index] = element; }}
               className={`invisible absolute left-0 top-0 h-0 w-0 ${open ? "z-10" : ""}`}
               onPointerEnter={(event) => { if (event.pointerType === "mouse") showMark(index); }}
