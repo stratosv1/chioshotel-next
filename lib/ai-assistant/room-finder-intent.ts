@@ -459,6 +459,18 @@ function easterContextLine(today: string) {
     .join(" | ");
 }
 
+// Spelled out per month, so the model never has to compare dates itself.
+function yearlessDatesLine(today: string) {
+  const [year, month, day] = today.split("-").map(Number);
+  const names = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const years = names.map((name, index) => {
+    if (index + 1 < month) return `${name} ${year + 1}`;
+    if (index + 1 > month || day === 1) return `${name} ${year}`;
+    return `${name} ${year} from day ${day}, ${name} ${year + 1} before day ${day}`;
+  });
+  return `Year of a date written without a year: ${years.join("; ")}. This settles the year: never ask the customer about it.`;
+}
+
 function requestCommand(input: {
   message: string;
   context: RoomFinderConversationContext;
@@ -466,11 +478,10 @@ function requestCommand(input: {
   timeoutMs: number;
 }) {
   const today = todayInAthensIso();
-  const year = Number(today.slice(0, 4));
   return askClaudeForJson({
     purpose: "room-finder-interpreter",
     instructions: SYSTEM_PROMPT,
-    callInstructions: `Today in Europe/Athens is ${today}.\nA date without a year: ${today.slice(5)} or later in the calendar is ${year}; any earlier day and month is ${year + 1}.\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
+    callInstructions: `Today in Europe/Athens is ${today}.\n${yearlessDatesLine(today)}\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
     content: [{
       type: "text",
       text: JSON.stringify({
