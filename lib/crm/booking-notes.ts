@@ -68,8 +68,9 @@ export async function summarizeGuestMessage(params: { reply: string; date: strin
     headers: { Authorization: `Bearer ${apiKey}`, "Content-Type": "application/json" },
     signal: AbortSignal.timeout(20_000),
     body: JSON.stringify({
-      model: process.env.OPENAI_ASSISTANT_MODEL || "gpt-4.1-mini",
-      temperature: 0,
+      model: process.env.OPENAI_ASSISTANT_MODEL || "gpt-6.1-terra",
+      // This model does not accept temperature while it reasons.
+      reasoning: { effort: "low" },
       input: [
         {
           role: "system",
