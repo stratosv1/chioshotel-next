@@ -486,11 +486,11 @@ const INTERPRETER_ATTEMPT_TIMEOUT_MS = 20_000;
 const INTERPRETER_TOTAL_BUDGET_MS = 32_000;
 
 function interpreterModel() {
-  return process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-5-mini";
+  return process.env.OPENAI_CONCIERGE_MODEL || process.env.OPENAI_ASSISTANT_MODEL || "gpt-6.1-terra";
 }
 
 function supportsReasoningEffort(model: string) {
-  return /^(gpt-5|o\d)/i.test(model);
+  return /^(gpt-[5-9]|o\d)/i.test(model);
 }
 
 function easterContextLine(today: string) {
