@@ -48,6 +48,8 @@ const API_SOURCE_LABELS: Record<number, string> = {
   999: "Agent",
 };
 
+const TEXT_FIELDS = ["firstName", "lastName", "email", "phone", "comments", "notes"] as const;
+
 const BOOKING_SCHEMA = {
   type: "object",
   additionalProperties: false,
@@ -86,17 +88,17 @@ const BOOKING_SCHEMA = {
         adults: { type: ["integer", "null"], minimum: 1, maximum: 10 },
         children: { type: ["integer", "null"], minimum: 0, maximum: 9 },
         requestedRoomNumber: { type: ["integer", "null"], minimum: 1, maximum: 10 },
-        firstName: { type: ["string", "null"] },
-        lastName: { type: ["string", "null"] },
-        email: { type: ["string", "null"] },
-        phone: { type: ["string", "null"] },
-        language: { type: ["string", "null"], enum: [null, ...LANGUAGES] },
+        firstName: { type: "string" },
+        lastName: { type: "string" },
+        email: { type: "string" },
+        phone: { type: "string" },
+        language: { anyOf: [{ type: "string", enum: LANGUAGES }, { type: "null" }] },
         totalPrice: { type: ["number", "null"], minimum: 0 },
         breakfastIncluded: { type: ["boolean", "null"] },
         breakfastPrice: { type: ["number", "null"], minimum: 0 },
         grandTotal: { type: ["number", "null"], minimum: 0 },
-        comments: { type: ["string", "null"] },
-        notes: { type: ["string", "null"] },
+        comments: { type: "string" },
+        notes: { type: "string" },
       },
     },
     clearFields: {
@@ -132,6 +134,7 @@ IMPORTANT BEHAVIOR
 - Extract every booking fact present in one pass. A pasted email may contain almost the entire booking.
 - A screenshot can contain an email, message, booking request or handwritten/typed information. Read the visible booking facts carefully.
 - Never invent missing facts. Return null for facts not supported by the latest input.
+- For firstName, lastName, email, phone, comments and notes, return an empty string instead of null.
 - If a booking fact in the latest input is genuinely ambiguous, set clarification to one concise Greek question naming exactly what is ambiguous. Missing information alone is not ambiguity.
 - sourceSummary is a concise Greek summary of what you successfully extracted from THIS latest input. Do not include facts that only came from currentDraft.
 
@@ -222,6 +225,15 @@ function unauthorized() {
       "WWW-Authenticate": 'Basic realm="Voulamandis Staff"',
     },
   });
+}
+
+// The API allows only so many nullable fields in a schema, so these texts come
+// back as "" when the source does not mention them. The route expects null.
+function emptyTextsToNull(parsed: any) {
+  for (const key of TEXT_FIELDS) {
+    if (parsed?.fields && !String(parsed.fields[key] ?? "").trim()) parsed.fields[key] = null;
+  }
+  return parsed;
 }
 
 function safeContext(value: FormDataEntryValue | null): DraftContext {
@@ -633,7 +645,7 @@ export async function POST(request: NextRequest) {
     const parsed = normalizeBreakfast(normalizeRoomRequest(
       normalizeGuestComposition(
         dropUnfoundedGuests(
-          normalizeYearlessDates(output, message, Boolean(image)),
+          normalizeYearlessDates(emptyTextsToNull(output), message, Boolean(image)),
           message,
           Boolean(image),
           currentDraft.currentQuestion,
