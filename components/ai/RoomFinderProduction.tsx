@@ -487,7 +487,7 @@ export function RoomFinderProduction({
     const resultsAnchorIndex = finder.messages.map(message => message.kind).lastIndexOf("offers");
     const conversationAfterResults = resultsAnchorIndex >= 0 && resultsAnchorIndex < finder.messages.length - 1;
     if (!conversationAfterResults
-      && (finder.step === "searching" || (finder.step === "selecting" && finder.visibleOffers.length > 0 && !finder.extensionPending))) {
+      && (finder.step === "searching" || (finder.step === "selecting" && finder.visibleOffers.length > 0 && !finder.resultsHeld))) {
       return;
     }
 
@@ -496,11 +496,17 @@ export function RoomFinderProduction({
       return;
     }
 
+    // The open contact form is taller than the screen: keep the reply above it in view.
+    const formOpened = Boolean(finder.nearbyStayNote) && finder.messages.at(-1)?.kind === "lead";
     const frame = requestAnimationFrame(() => {
+      if (formOpened) {
+        [...(feedRef.current?.querySelectorAll("[data-chat-message]") ?? [])].at(-1)?.scrollIntoView({ block: "start", behavior: "smooth" });
+        return;
+      }
       feedRef.current?.scrollTo({ top: feedRef.current.scrollHeight, behavior: "smooth" });
     });
     return () => cancelAnimationFrame(frame);
-  }, [finder.messages, finder.step, finder.typing, finder.choices, finder.visibleOffers.length, finder.extensionPending, sendStatus]);
+  }, [finder.messages, finder.step, finder.typing, finder.choices, finder.visibleOffers.length, finder.resultsHeld, sendStatus]);
 
   useEffect(() => {
     if (finder.step !== "searching") return;
@@ -511,7 +517,7 @@ export function RoomFinderProduction({
 
   useEffect(() => {
     if (finder.visibleOffers.length === 0 || !["searching", "selecting"].includes(finder.step)) return;
-    if (finder.extensionPending) return;
+    if (finder.resultsHeld) return;
 
     if (isTouchKeyboardDevice()) composerInputRef.current?.blur();
     stickToBottomRef.current = false;
@@ -534,7 +540,7 @@ export function RoomFinderProduction({
       cancelAnimationFrame(frame);
       window.clearTimeout(settleTimer);
     };
-  }, [finder.activeGroup, finder.step, finder.visibleOffers.length, finder.extensionPending]);
+  }, [finder.activeGroup, finder.step, finder.visibleOffers.length, finder.resultsHeld]);
 
   useEffect(() => {
     const shell = shellRef.current;
@@ -892,7 +898,7 @@ export function RoomFinderProduction({
 
   const roomResultsVisible = finder.visibleOffers.length > 0
     && (finder.step === "searching" || finder.step === "selecting")
-    && !finder.extensionPending;
+    && !finder.resultsHeld;
   const activeRoomNumber = Math.min(finder.activeGroup + 1, Math.max(finder.roomCount, 1));
   const multiRoomSelectionVisible = roomResultsVisible
     && finder.roomCount > 1
@@ -924,19 +930,6 @@ export function RoomFinderProduction({
             onDetails={openRoomDetail}
             onSelect={offer => void finder.selectOffer(offer)}
           />
-          {finder.fixedDatesLabel && (
-            <div className="msg ml-10">
-              <button
-                type="button"
-                data-room-finder-fixed-dates="true"
-                disabled={resultActionsDisabled}
-                onClick={() => void finder.keepDates()}
-                className="min-h-12 w-full rounded-full border border-[#d8cec1] bg-white px-5 py-2.5 text-[15px] font-bold text-[#4a4339] shadow-sm transition hover:bg-[#fffaf4] active:scale-[.97] disabled:opacity-45"
-              >
-                {finder.fixedDatesLabel}
-              </button>
-            </div>
-          )}
           {finder.step === "selecting" && resultActions(true)}
           <section className="msg ml-10 flex flex-col items-stretch gap-3 rounded-[20px] border border-[#dfd6ca] bg-white px-4 py-3 shadow-sm min-[420px]:flex-row min-[420px]:items-center">
             <p className="min-w-0 flex-1 text-sm font-semibold leading-5">{copy.whatsappHelp}</p>
@@ -1166,7 +1159,7 @@ export function RoomFinderProduction({
                     onStatusChange={setLeadStatus}
                     onWhatsApp={() => openWhatsApp(whatsappContext(copy.whatsappHelp))}
                     showForm={message.id === latestLeadMessageId}
-                    collapsed={Boolean(finder.unavailableSearch) && finder.step === "unavailable"}
+                    collapsed={Boolean(finder.unavailableSearch) && finder.step === "unavailable" && !finder.nearbyStayNote}
                     watch={finder.step === "unavailable" ? finder.unavailableSearch : null}
                   />
                 )}
@@ -1275,6 +1268,25 @@ export function RoomFinderProduction({
                   className="min-h-12 rounded-full border border-[#d8cec1] bg-white px-5 py-2.5 text-[15px] font-bold text-[#4a4339] shadow-sm transition hover:bg-[#fffaf4] active:scale-[.97]"
                 >
                   {finder.stayExtensionDeclineLabel}
+                </button>
+              </div>
+            )}
+
+            {finder.stayQuestionAnswers && !finder.typing && (
+              <div data-room-finder-stay-question="true" className="msg ml-10 flex flex-col gap-2 min-[420px]:flex-row">
+                <button
+                  type="button"
+                  onClick={() => void finder.answerStayQuestion(true)}
+                  className="min-h-12 rounded-full bg-[#66714f] px-5 py-2.5 text-[15px] font-bold text-white shadow-sm transition hover:bg-[#59633f] active:scale-[.97]"
+                >
+                  {finder.stayQuestionAnswers.yes}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void finder.answerStayQuestion(false)}
+                  className="min-h-12 rounded-full border border-[#d8cec1] bg-white px-5 py-2.5 text-[15px] font-bold text-[#4a4339] shadow-sm transition hover:bg-[#fffaf4] active:scale-[.97]"
+                >
+                  {finder.stayQuestionAnswers.no}
                 </button>
               </div>
             )}
