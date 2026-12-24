@@ -68,6 +68,7 @@ const MAX_PITCH = 85;
 const KEY_STEP = 6;
 const AUTO_ROTATE_SPEED = 3.5; // degrees per second, until the guest takes over
 const HINT_DURATION = 7000;
+const TITLE_GAP = 16; // px kept free around the label in the corner
 
 // GFS Didot has no Turkish or Polish letters, so those two languages use a similar face.
 const wallFonts = {
@@ -171,6 +172,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
   const dialogRef = useRef<HTMLDialogElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const backRef = useRef<HTMLButtonElement>(null);
+  const titleRef = useRef<HTMLParagraphElement>(null);
   const markRefs = useRef<(HTMLDivElement | null)[]>([]);
   const markPoints = useRef<({ x: number; y: number } | null)[]>([]);
   const viewRef = useRef<View>({ ...tour.scenes[tour.first].start });
@@ -264,29 +266,52 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     gl.generateMipmap(gl.TEXTURE_2D);
 
-    function placeMarks(width: number, height: number) {
+    /** Where a direction (right, up and ahead of `yaw`) falls on the screen, or null when it is behind. */
+    function project(yaw: number, right: number, up: number, ahead: number, width: number, height: number) {
       const focal = Math.max(width, height) / 2 / halfExtent(scene, width, height);
       const wide = scene.wide ?? 0;
       const cosPitch = Math.cos(view.pitch * RAD);
       const sinPitch = Math.sin(view.pitch * RAD);
+      const a = (yaw - view.yaw) * RAD;
+      const length = Math.hypot(right, up, ahead);
+      const dx = (ahead * Math.sin(a) + right * Math.cos(a)) / length;
+      const dy = up / length;
+      const dz = (ahead * Math.cos(a) - right * Math.sin(a)) / length;
+      const depth = dy * sinPitch + dz * cosPitch;
+      if (depth <= 0.15) return null;
+      const flat = Math.hypot(dx, depth);
+      const spread = (wide + 1) / (wide + depth / flat);
+      return {
+        x: width / 2 + (dx / flat) * spread * focal,
+        y: height / 2 - ((dy * cosPitch - dz * sinPitch) / flat) * spread * focal,
+      };
+    }
+
+    function placeMarks(width: number, height: number) {
       scene.marks.forEach((mark, index) => {
         const element = markRefs.current[index];
         if (!element) return;
-        const a = (mark.yaw - view.yaw) * RAD;
-        const b = mark.pitch * RAD;
-        const dx = Math.cos(b) * Math.sin(a);
-        const dy = Math.sin(b);
-        const dz = Math.cos(b) * Math.cos(a);
-        const depth = dy * sinPitch + dz * cosPitch;
-        const flat = Math.hypot(dx, depth);
-        const spread = (wide + 1) / (wide + depth / flat);
-        const x = width / 2 + (dx / flat) * spread * focal;
-        const y = height / 2 - ((dy * cosPitch - dz * sinPitch) / flat) * spread * focal;
-        const visible = ready && depth > 0.15 && x > 0 && x < width && y > 0 && y < height;
+        const point = ready ? project(mark.yaw, 0, Math.sin(mark.pitch * RAD), Math.cos(mark.pitch * RAD), width, height) : null;
+        const visible = point !== null && point.x > 0 && point.x < width && point.y > 0 && point.y < height;
         element.style.visibility = visible ? "visible" : "hidden";
-        markPoints.current[index] = visible ? { x, y } : null;
-        if (visible) element.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+        markPoints.current[index] = visible ? point : null;
+        if (visible) element.style.transform = `translate(${point.x.toFixed(1)}px,${point.y.toFixed(1)}px)`;
       });
+    }
+
+    /** The label in the corner steps aside while the text on the wall passes under it. */
+    function placeTitle(width: number, height: number) {
+      const element = titleRef.current;
+      if (!element) return;
+      const wall = scene.wall;
+      const right = element.offsetLeft + element.offsetWidth + TITLE_GAP;
+      const bottom = element.offsetTop + element.offsetHeight + TITLE_GAP;
+      let covered = false;
+      for (let i = 0; wall && i < 144 && !covered; i++) {
+        const point = project(wall.yaw, wall.x + (wall.width * (i % 12)) / 11, wall.y - (wall.height * Math.floor(i / 12)) / 11, 1, width, height);
+        covered = point !== null && point.x > 0 && point.x < right && point.y > 0 && point.y < bottom;
+      }
+      element.style.opacity = covered ? "0" : "1";
     }
 
     function draw(time: number) {
@@ -314,6 +339,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
       placeMarks(canvas.clientWidth, canvas.clientHeight);
+      placeTitle(canvas.clientWidth, canvas.clientHeight);
       frame = requestAnimationFrame(draw);
     }
 
@@ -579,7 +605,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
 
       <div className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-start justify-between gap-3 p-4">
         {sceneId === tour.first ? (
-          <p className="rounded-full bg-[#2b211a]/85 px-4 py-2 text-sm font-semibold">{title}</p>
+          <p ref={titleRef} className="rounded-full bg-[#2b211a]/85 px-4 py-2 text-sm font-semibold transition-opacity duration-200 motion-reduce:transition-none">{title}</p>
         ) : (
           <button
             ref={backRef}

@@ -110,7 +110,7 @@ export const roomTourCovers: Record<string, RoomTourCover> = {
   },
   "room-6": {
     cover: {
-      src: "/images/panoramas/economy-double-room-6-bed-voulamandis-house-chios.webp",
+      src: "/images/panoramas/economy-double-room-6-soft-voulamandis-house-chios.webp",
       width: 1600,
       height: 1000,
     },

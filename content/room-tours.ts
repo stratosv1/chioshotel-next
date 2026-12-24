@@ -131,8 +131,8 @@ export const roomTours: Record<string, RoomTour> = {
     first: "room",
     scenes: {
       room: {
-        src: "/images/panoramas/room-6-economy-double-light-chios-360.webp",
-        srcSmall: "/images/panoramas/room-6-economy-double-light-chios-360-4096.webp",
+        src: "/images/panoramas/room-6-economy-double-soft-chios-360.webp",
+        srcSmall: "/images/panoramas/room-6-economy-double-soft-chios-360-4096.webp",
         fov: 88,
         start: { yaw: 31, pitch: -7 },
         startTall: { yaw: 20, pitch: -8 },
@@ -163,8 +163,8 @@ export const roomTours: Record<string, RoomTour> = {
         },
       },
       bathroom: {
-        src: "/images/panoramas/room-6-bathroom-chios-360.webp",
-        srcSmall: "/images/panoramas/room-6-bathroom-chios-360-4096.webp",
+        src: "/images/panoramas/room-6-bathroom-soft-chios-360.webp",
+        srcSmall: "/images/panoramas/room-6-bathroom-soft-chios-360-4096.webp",
         fov: 150,
         fovTall: 112,
         wide: 1,
