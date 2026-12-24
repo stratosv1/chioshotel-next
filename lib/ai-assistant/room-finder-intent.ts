@@ -529,6 +529,7 @@ function requestCommand(input: {
   const today = todayInAthensIso();
   return askClaudeForJson({
     purpose: "room-finder-interpreter",
+    model: "haiku",
     instructions: [
       SYSTEM_PROMPT,
       `verifiedPropertyKnowledge: ${JSON.stringify(verifiedKnowledgeForPrompt(input.knowledge))}`,

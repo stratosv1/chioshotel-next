@@ -1,7 +1,21 @@
 import Anthropic from "@anthropic-ai/sdk";
 import { betaJSONSchemaOutputFormat } from "@anthropic-ai/sdk/helpers/beta/json-schema";
 
-const DEFAULT_MODEL = "claude-opus-5-6";
+const MODELS = {
+  haiku: {
+    model: "claude-haiku-5-5",
+    // At "low" Haiku skipped rules of the long prompts, such as which year a
+    // date without one belongs to.
+    effort: "medium",
+  },
+  opus: {
+    model: "claude-opus-5-6",
+    effort: "low",
+    // If a safety filter declines a harmless message, another model answers it.
+    // Haiku has no such fallback.
+    fallback: { betas: ["server-side-fallback-2026-07-01" as const], fallbacks: "default" as const },
+  },
+} as const;
 
 export class ClaudeJsonError extends Error {
   constructor(
@@ -33,6 +47,7 @@ function retryAfterMs(value: string | null | undefined) {
  */
 export async function askClaudeForJson(input: {
   purpose: string;
+  model: keyof typeof MODELS;
   instructions: string[];
   volatileInstructions?: string;
   content: Anthropic.Beta.BetaContentBlockParam[];
@@ -42,6 +57,7 @@ export async function askClaudeForJson(input: {
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) throw new ClaudeJsonError("ANTHROPIC_API_KEY is not configured", 503);
 
+  const settings = MODELS[input.model];
   const client = new Anthropic({ apiKey, maxRetries: 0, timeout: input.timeoutMs });
   // Limits such as "maximum" are not part of the API's schema support; the
   // helper moves them into the field descriptions.
@@ -50,14 +66,10 @@ export async function askClaudeForJson(input: {
   let response: Anthropic.Beta.BetaMessage;
   try {
     response = await client.beta.messages.create({
-      model: process.env.ANTHROPIC_MODEL || DEFAULT_MODEL,
+      model: settings.model,
       max_tokens: 8_000,
-      // Reading facts out of a message needs little reasoning, and a guest or a
-      // staff member is waiting for the answer.
-      output_config: { effort: "low", format: { type, schema } },
-      // If a safety filter declines a harmless message, another model answers it.
-      betas: ["server-side-fallback-2026-07-01"],
-      fallbacks: "default",
+      output_config: { effort: settings.effort, format: { type, schema } },
+      ...("fallback" in settings ? settings.fallback : {}),
       system: [
         ...input.instructions.map(text => ({ type: "text" as const, text, cache_control: { type: "ephemeral" as const } })),
         ...(input.volatileInstructions ? [{ type: "text" as const, text: input.volatileInstructions }] : []),

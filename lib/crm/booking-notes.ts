@@ -63,6 +63,7 @@ export type GuestSummary = { hasInfo: boolean; note: string; arrivalTime: string
 export async function summarizeGuestMessage(params: { reply: string; date: string; guest: string }): Promise<GuestSummary> {
   const parsed = await askClaudeForJson({
     purpose: "guest-message-note",
+    model: "opus",
     instructions: [[
       "You read a guest's message to a Greek rooms-rental property about their booking.",
       "Keep only what staff need to know: arrival day/date and time, means of transport, flight or ship name, breakfast, taxi or luggage requests, special requests, questions, changes to the stay.",

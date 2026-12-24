@@ -637,6 +637,7 @@ export async function POST(request: NextRequest) {
 
     const answer = await askClaudeForJson({
       purpose: "staff-booking-intake",
+      model: "haiku",
       instructions: [SYSTEM_PROMPT],
       volatileInstructions: `Today in Europe/Athens is ${todayInAthensIso()}.`,
       content,
