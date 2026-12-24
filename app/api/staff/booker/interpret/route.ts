@@ -637,7 +637,7 @@ export async function POST(request: NextRequest) {
 
     const answer = await askClaudeForJson({
       purpose: "staff-booking-intake",
-      instructions: SYSTEM_PROMPT,
+      instructions: [SYSTEM_PROMPT],
       callInstructions: `Today in Europe/Athens is ${todayInAthensIso()}.`,
       content,
       schema: BOOKING_SCHEMA,

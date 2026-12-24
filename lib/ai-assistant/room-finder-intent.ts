@@ -472,6 +472,25 @@ function yearlessDatesLine(today: string) {
   return `Year of a date written without a year: ${years.join("; ")}. This settles the year: never ask the customer about it.`;
 }
 
+// The model can still pick the year that just ended. Guests never book the
+// past, so with no year in the message the stay moves to its next occurrence.
+function moveYearlessDatesForward(command: RoomFinderCommand, message: string): RoomFinderCommand {
+  if (/\b(19|20)\d{2}\b|\b\d{1,2}([./-])\d{1,2}\2\d{2}\b/.test(message)) return command;
+  const today = todayInAthensIso();
+  const checkin = command.actions.find(action => action.checkin)?.checkin;
+  if (!checkin || !/^\d{4}-\d{2}-\d{2}$/.test(checkin) || checkin >= today) return command;
+  const nextYear = (iso?: string) => iso && `${Number(iso.slice(0, 4)) + 1}${iso.slice(4)}`;
+  if (nextYear(checkin)! < today) return command;
+  return {
+    ...command,
+    actions: command.actions.map(action => ({
+      ...action,
+      ...(action.checkin ? { checkin: nextYear(action.checkin) } : {}),
+      ...(action.checkout ? { checkout: nextYear(action.checkout) } : {}),
+    })),
+  };
+}
+
 function requestCommand(input: {
   message: string;
   context: RoomFinderConversationContext;
@@ -481,14 +500,16 @@ function requestCommand(input: {
   const today = todayInAthensIso();
   return askClaudeForJson({
     purpose: "room-finder-interpreter",
-    instructions: SYSTEM_PROMPT,
+    instructions: [
+      SYSTEM_PROMPT,
+      `verifiedPropertyKnowledge: ${JSON.stringify(verifiedKnowledgeForPrompt(input.knowledge))}`,
+    ],
     callInstructions: `Today in Europe/Athens is ${today}.\n${yearlessDatesLine(today)}\nUpcoming Easter dates: ${easterContextLine(today)}.\nSelected UI language is ${safeLanguage(input.context.language)}.`,
     content: [{
       type: "text",
       text: JSON.stringify({
         message: input.message,
         context: input.context,
-        verifiedPropertyKnowledge: verifiedKnowledgeForPrompt(input.knowledge),
       }),
     }],
     schema: COMMAND_SCHEMA,
@@ -515,7 +536,7 @@ export async function interpretRoomFinderMessage(
         knowledge: entries,
         timeoutMs: Math.min(INTERPRETER_ATTEMPT_TIMEOUT_MS, Math.max(remaining, 1_000)),
       });
-      const command = cleanCommand(raw, context);
+      const command = moveYearlessDatesForward(cleanCommand(raw, context), message);
       if (!command.actions.length) {
         throw new ClaudeRequestError("Room Finder interpreter returned no actions", 502);
       }
