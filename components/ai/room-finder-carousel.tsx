@@ -235,7 +235,7 @@ export function splitRoomVisuals(offer:RoomOffer) {
 }
 
 export function RoomCarousel({ offers, copy, language, money, onDetails, onSelect, selectingOfferKey, selectionGuests, layout="carousel" }:{ offers:RoomOffer[]; copy:RoomFinderCopy; language:RoomFinderLanguage; money:(v:number,l:RoomFinderLanguage)=>string; onDetails:(offer:RoomOffer)=>void; onSelect:(offer:RoomOffer)=>void; selectingOfferKey?:string|null; selectionGuests?:number;
-  /** "carousel": inside the chat column (staff booker). "chat": the same, using the full phone width. "grid": all rooms at once, desktop results panel. */
+  /** "carousel": inside the chat column (staff booker). "chat": the same, using the full phone width. "grid": all rooms at once, wider screens. */
   layout?:"carousel"|"chat"|"grid" }) {
   const isGrid = layout === "grid";
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -309,7 +309,7 @@ export function RoomCarousel({ offers, copy, language, money, onDetails, onSelec
   // Compact, chat-aligned cards: about three quarters of the chat column wide
   // so the next option peeks in (no arrows needed on phones), image on top,
   // what the guest compares (room type, price per night, total) up front.
-  return <section className={`msg relative ${isGrid ? "" : layout === "chat" ? "-mr-3.5 sm:ml-10 sm:mr-0" : "-mr-3.5 ml-10 sm:mr-0"}`}>
+  return <section className={`msg relative ${isGrid ? "sm:ml-10" : layout === "chat" ? "-mr-3.5 sm:ml-10 sm:mr-0" : "-mr-3.5 ml-10 sm:mr-0"}`}>
     {staffRequestedUnavailable && <div className="mb-3 mr-3.5 rounded-2xl border border-[#e3cda9] bg-[#fff8ea] px-4 py-3 text-sm font-semibold text-[#765d3b] sm:mr-0">Το Δωμάτιο {staffRequestedUnavailable} που ζήτησες δεν είναι διαθέσιμο για όλη τη διαμονή. Παρακάτω είναι οι διαθέσιμες επιλογές.</div>}
     <div ref={scrollerRef} data-room-finder-results-layout={isGrid ? "grid" : "carousel"} className={isGrid ? "grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-4" : "-mb-4 -mt-2 flex items-start snap-x snap-mandatory gap-3 overflow-x-auto pb-6 pr-3.5 pt-2 [scrollbar-width:none] sm:pr-0 [&::-webkit-scrollbar]:hidden"}>
       {cards.map((periods) => {
