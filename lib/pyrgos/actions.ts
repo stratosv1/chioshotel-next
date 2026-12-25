@@ -1,7 +1,7 @@
 import "server-only";
 import { appendBookingNote, getBeds24WriteToken, writeInternalNote } from "@/lib/crm/booking-notes";
 import { loadConfirmation, sendConfirmation } from "@/lib/crm/booking-confirmation";
-import { addBeds24Charge, cancelBeds24Booking, createBeds24Booking, ensureInvoiceBase, liveOverlap, modifyBeds24Booking } from "./beds24-write";
+import { addBeds24Charge, cancelBeds24Booking, createBeds24Booking, ensureInvoiceBase, isBeds24UnitLocked, liveOverlap, modifyBeds24Booking } from "./beds24-write";
 import { ensureBookingsTable } from "./bookings";
 import { deleteCharge, findCharge, insertCharge, logHistory, resolvePrice, saveMoney, type PriceMode } from "./ledger";
 import { freeRooms, getBookingDetail } from "./plan";
@@ -212,6 +212,15 @@ export async function createBooking(body: any) {
   return { id, ids: created.map((c) => c.id), email };
 }
 
+/** A guest who booked on the site bought that exact room: the booking has LOCKUNIT and stays there. */
+async function assertRoomNotLocked(booking: { id: string; room: number | null; firstName: string; lastName: string }) {
+  if (!(await isBeds24UnitLocked(booking.id))) return;
+  throw new ActionError(
+    `Κλειδωμένο δωμάτιο: η κράτηση ${`${booking.firstName} ${booking.lastName}`.trim()} είναι για το συγκεκριμένο ${roomLabel(booking.room)} και δεν μετακινείται. Αν το συμφωνήσεις με τον επισκέπτη, σβήσε πρώτα το LOCKUNIT από το Info tab της κράτησης στο Beds24.`,
+    409,
+  );
+}
+
 // ---------- update (dates / room / guest / people) ----------
 
 export async function updateBooking(body: any) {
@@ -231,6 +240,7 @@ export async function updateBooking(body: any) {
   if (OTA.has(current.channel) && datesChanged) {
     throw new ActionError(`Κράτηση ${current.channel}: οι ημερομηνίες αλλάζουν μόνο από το ${current.channel}. Εδώ μπορείς να αλλάξεις δωμάτιο.`);
   }
+  if (roomChanged) await assertRoomNotLocked(current);
   if (roomChanged && isCategoryChange(current.room, room) && !body.confirmCategory) {
     throw new ActionError("Αλλαγή κατηγορίας δωματίου: χρειάζεται επιβεβαίωση.", 409, "category");
   }
@@ -460,6 +470,8 @@ export async function swapBookings(body: any) {
   if (!a || !b) throw new ActionError("Δεν βρέθηκαν οι κρατήσεις.", 404);
   if (!a.room || !b.room || a.room === b.room) throw new ActionError("Οι κρατήσεις πρέπει να είναι σε διαφορετικά δωμάτια.");
   if (a.status === "black" || b.status === "black") throw new ActionError("Τα μπλοκαρίσματα αλλάζουν μόνο στο Beds24.");
+  await assertRoomNotLocked(a);
+  await assertRoomNotLocked(b);
   if (isCategoryChange(a.room, b.room) && !body.confirmCategory) {
     throw new ActionError("Αλλαγή κατηγορίας δωματίου: χρειάζεται επιβεβαίωση.", 409, "category");
   }
@@ -520,6 +532,7 @@ export async function splitBooking(body: any) {
     throw new ActionError("Η ημέρα αλλαγής πρέπει να είναι μέσα στη διαμονή.");
   }
   if (!roomByNumber(newRoom) || newRoom === current.room) throw new ActionError("Διάλεξε άλλο δωμάτιο για το δεύτερο κομμάτι.");
+  await assertRoomNotLocked(current);
   if (isCategoryChange(current.room, newRoom) && !body.confirmCategory) {
     throw new ActionError("Αλλαγή κατηγορίας δωματίου: χρειάζεται επιβεβαίωση.", 409, "category");
   }

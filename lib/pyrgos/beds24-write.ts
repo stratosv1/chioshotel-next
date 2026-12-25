@@ -213,6 +213,28 @@ export async function confirmBeds24Inquiry(id: string, roomNumber: number) {
   await post({ id: Number(id), status: "confirmed", ...(await unitFor(roomNumber)) });
 }
 
+/** Beds24's own info code (booking > Info tab): the booking cannot be moved to another room or unit. */
+const LOCK_CODE = "LOCKUNIT";
+
+export async function lockBeds24Unit(id: string) {
+  await post({ id: Number(id), infoItems: [{ code: LOCK_CODE, text: "" }] });
+}
+
+/** Read live, so adding or deleting the code by hand in Beds24 counts at once. */
+export async function isBeds24UnitLocked(id: string) {
+  const token = process.env.BEDS24_API_TOKEN?.trim() || (await getBeds24WriteToken());
+  const url = new URL(`${API}/bookings`);
+  url.searchParams.set("id", id);
+  url.searchParams.set("includeInfoItems", "true");
+  const response = await fetch(url, { headers: { accept: "application/json", token }, cache: "no-store", signal: AbortSignal.timeout(12_000) });
+  const payload = (await response.json().catch(() => null)) as any;
+  const booking = Array.isArray(payload?.data) ? payload.data.find((b: any) => text(b.id) === id) : null;
+  if (!response.ok || !booking) {
+    throw new Error(`Δεν μπόρεσα να δω στο Beds24 αν το δωμάτιο είναι κλειδωμένο (HTTP ${response.status}). Δεν άλλαξε τίποτα, δοκίμασε ξανά σε λίγο.`);
+  }
+  return (Array.isArray(booking.infoItems) ? booking.infoItems : []).some((item: any) => text(item?.code).toUpperCase() === LOCK_CODE);
+}
+
 export async function cancelBeds24Booking(id: string) {
   await post({ id: Number(id), status: "cancelled" });
 }
