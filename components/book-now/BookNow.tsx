@@ -371,9 +371,9 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
       onClose={onClose}
       onClick={(event) => event.target === dialogRef.current && dialogRef.current?.close()}
       aria-labelledby="book-now-summary"
-      className="m-0 mt-auto max-h-[94dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-white p-0 text-[#2f261f] backdrop:bg-black/50 sm:m-auto sm:w-[min(560px,calc(100%-32px))] sm:rounded-3xl"
+      className="m-0 mt-auto max-h-[94dvh] w-full max-w-none overflow-hidden rounded-t-3xl bg-white p-0 text-[#2f261f] backdrop:bg-black/50 sm:m-auto sm:w-[min(560px,calc(100%-32px))] sm:rounded-3xl"
     >
-      <div className="p-5 sm:p-7">
+      <div className="max-h-[94dvh] overflow-y-auto overscroll-contain p-5 sm:p-7">
         <div className="flex items-start justify-between gap-4">
           <h2 id="book-now-summary" className="text-2xl font-bold tracking-[-0.02em]">{t.yourBooking}</h2>
           <button type="button" onClick={() => dialogRef.current?.close()} aria-label={t.back} className="-mr-2 -mt-1 inline-flex h-11 w-11 items-center justify-center rounded-full hover:bg-[#f7f1e8]"><X size={20} aria-hidden="true" /></button>

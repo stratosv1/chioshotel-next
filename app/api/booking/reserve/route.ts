@@ -2,7 +2,6 @@ import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { isAllowedSiteOrigin } from "@/lib/ai-assistant/email-endpoint-guard";
 import { checkGlobalHourlyLimit, checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
-import { getBeds24WriteToken } from "@/lib/crm/booking-notes";
 import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 import { cancelBeds24Booking, createBeds24Booking, ensureInvoiceBase, liveOverlap } from "@/lib/pyrgos/beds24-write";
 import { applyBreakfastToNewBooking } from "@/lib/pyrgos/breakfast";
@@ -76,13 +75,12 @@ export async function POST(request: NextRequest) {
     // The guest agreed to the price on the screen; if it changed meanwhile, show the new one first.
     if (!(stay > 0) || Math.abs(total - expectedTotal) >= 0.01) return answer({ ok: false, code: "PRICE_CHANGED" }, 409);
 
-    if (await liveOverlap(room, checkin, checkout)) return answer({ ok: false, code: "TAKEN" }, 409);
-
-    // Off by default everywhere: all checks run, but nothing is written to Beds24.
-    if (process.env.BOOK_NOW_LIVE !== "1") {
-      await getBeds24WriteToken();
-      return answer({ ok: true, dryRun: true, total });
-    }
+    // Off by default everywhere: the checks run, but nothing is written to Beds24. The preview has no
+    // Beds24 credentials, so there the live overlap check cannot run and the answer says so.
+    const live = process.env.BOOK_NOW_LIVE === "1";
+    const canAskBeds24 = Boolean(process.env.BEDS24_API_TOKEN?.trim() || process.env.BEDS24_REFRESH_TOKEN?.trim() || process.env.BEDS24_WRITE_API_TOKEN?.trim());
+    if ((live || canAskBeds24) && (await liveOverlap(room, checkin, checkout))) return answer({ ok: false, code: "TAKEN" }, 409);
+    if (!live) return answer({ ok: true, dryRun: true, beds24Checked: canAskBeds24, total });
 
     const { id } = await createBeds24Booking({
       room,

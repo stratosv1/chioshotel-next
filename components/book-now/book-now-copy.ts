@@ -102,7 +102,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "Η κράτησή σας δεν έχει ολοκληρωθεί",
     finishText: (room) => `Κρατάμε το ${room}. Μένει μόνο η κάρτα.`,
     finishButton: "Συμπλήρωση κάρτας",
-    dryRun: (total) => `ΔΟΚΙΜΗ: όλα ελέγχθηκαν σωστά, σύνολο ${total}. Δεν έγινε κράτηση.`,
+    dryRun: (total) => `ΔΟΚΙΜΗ: οι έλεγχοι του site πέρασαν, σύνολο ${total}. Δεν έγινε κράτηση.`,
   },
   en: {
     title: "Book your room",
@@ -142,7 +142,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "Your booking is not complete yet",
     finishText: (room) => `We are holding ${room}. Only the card is missing.`,
     finishButton: "Enter card",
-    dryRun: (total) => `TEST: every check passed, total ${total}. No booking was made.`,
+    dryRun: (total) => `TEST: the site’s checks passed, total ${total}. No booking was made.`,
   },
   fr: {
     title: "Réservez votre chambre",
@@ -182,7 +182,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "Votre réservation n’est pas terminée",
     finishText: (room) => `Nous gardons : ${room}. Il ne manque que la carte.`,
     finishButton: "Saisir la carte",
-    dryRun: (total) => `TEST : tout est correct, total ${total}. Aucune réservation n’a été faite.`,
+    dryRun: (total) => `TEST : les contrôles du site sont corrects, total ${total}. Aucune réservation n’a été faite.`,
   },
   de: {
     title: "Buchen Sie Ihr Zimmer",
@@ -222,7 +222,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "Ihre Buchung ist noch nicht abgeschlossen",
     finishText: (room) => `Wir halten für Sie frei: ${room}. Es fehlt nur noch die Karte.`,
     finishButton: "Karte eingeben",
-    dryRun: (total) => `TEST: Alles geprüft, Gesamt ${total}. Es wurde nichts gebucht.`,
+    dryRun: (total) => `TEST: Prüfungen der Website bestanden, Gesamt ${total}. Es wurde nichts gebucht.`,
   },
   it: {
     title: "Prenotate la vostra camera",
@@ -262,7 +262,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "La prenotazione non è ancora completa",
     finishText: (room) => `Stiamo tenendo per voi: ${room}. Manca solo la carta.`,
     finishButton: "Inserisci la carta",
-    dryRun: (total) => `TEST: tutti i controlli riusciti, totale ${total}. Nessuna prenotazione effettuata.`,
+    dryRun: (total) => `TEST: controlli del sito riusciti, totale ${total}. Nessuna prenotazione effettuata.`,
   },
   es: {
     title: "Reserve su habitación",
@@ -302,7 +302,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "Su reserva aún no está completa",
     finishText: (room) => `Le guardamos: ${room}. Solo falta la tarjeta.`,
     finishButton: "Introducir tarjeta",
-    dryRun: (total) => `PRUEBA: todo correcto, total ${total}. No se ha hecho ninguna reserva.`,
+    dryRun: (total) => `PRUEBA: comprobaciones del sitio correctas, total ${total}. No se ha hecho ninguna reserva.`,
   },
   tr: {
     title: "Odanızı ayırtın",
@@ -342,6 +342,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishTitle: "Rezervasyonunuz henüz tamamlanmadı",
     finishText: (room) => `Sizin için ayırdık: ${room}. Yalnızca kart bilgisi eksik.`,
     finishButton: "Kartı gir",
-    dryRun: (total) => `TEST: tüm kontroller tamam, toplam ${total}. Rezervasyon yapılmadı.`,
+    dryRun: (total) => `TEST: sitenin kontrolleri tamam, toplam ${total}. Rezervasyon yapılmadı.`,
   },
 };
