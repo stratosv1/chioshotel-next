@@ -4,8 +4,12 @@ import Image from "next/image";
 import { ArrowLeft, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Lock, Minus, Plus, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { bookNowCopy, type BookNowLocale } from "./book-now-copy";
-import { helpUrl, roomCopy, roomDetailsUrl } from "./room-texts";
+import { helpUrl, roomCardFacts, roomCopy, roomDetailsUrl } from "./room-texts";
 import { BookNowCalendar } from "./BookNowCalendar";
+import { MarkerText } from "@/components/effects/MarkerText";
+import { AmenityIcon, BedIcon, CheckIcon, GuestsIcon } from "@/components/rooms/RoomCard";
+import type { RoomCategoryId } from "@/lib/booking-core/category-from-prices";
+import { amenityLabels, roomCardUi } from "@/lib/room-category-facts";
 import { ROOM_CARD_CATALOG } from "@/lib/ai-assistant/room-card-catalog";
 import { BREAKFAST_ADULT, BREAKFAST_CHILD, breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 
@@ -44,8 +48,11 @@ const primary = "inline-flex min-h-[52px] items-center justify-center gap-2 roun
 
 const athensToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date());
 
+/** The homepage's one-line description of each room category. */
+export type RoomDescriptions = Partial<Record<RoomCategoryId, string>>;
+
 /** The page around it has the title. It is cached, so its `today` can be old: the browser corrects it. */
-export function BookNow({ locale, today: renderedToday }: { locale: BookNowLocale; today: string }) {
+export function BookNow({ locale, today: renderedToday, descriptions }: { locale: BookNowLocale; today: string; descriptions: RoomDescriptions }) {
   const [today, setToday] = useState(renderedToday);
   const t = bookNowCopy[locale];
   const intl = INTL[locale];
@@ -261,12 +268,13 @@ export function BookNow({ locale, today: renderedToday }: { locale: BookNowLocal
             </div>
             {result.guests > MAX_ONLINE_GUESTS && result.rooms.length ? <p className="mb-5 rounded-2xl bg-[#fbeee0] px-5 py-4 text-[15px] text-[#5b2a12]">{t.requestNote}</p> : null}
             {result.rooms.length ? (
-              <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:-mx-[calc((min(1280px,100vw_-_48px)_-_1180px)_/_2)] xl:grid-cols-4">
                 {result.rooms.map((quote, index) => (
                   <RoomItem
                     key={quote.roomNumber}
                     quote={quote}
                     locale={locale}
+                    descriptions={descriptions}
                     money={money}
                     eager={index < 3}
                     requestOnly={result.guests > MAX_ONLINE_GUESTS}
@@ -290,19 +298,24 @@ export function BookNow({ locale, today: renderedToday }: { locale: BookNowLocal
   );
 }
 
-function RoomItem({ quote, locale, money, eager, requestOnly, disabled, onSelect }: { quote: Quote; locale: BookNowLocale; money: (value: number) => string; eager: boolean; requestOnly: boolean; disabled: boolean; onSelect: () => void }) {
+function RoomItem({ quote, locale, descriptions, money, eager, requestOnly, disabled, onSelect }: { quote: Quote; locale: BookNowLocale; descriptions: RoomDescriptions; money: (value: number) => string; eager: boolean; requestOnly: boolean; disabled: boolean; onSelect: () => void }) {
   const t = bookNowCopy[locale];
   const room = catalog.get(quote.roomNumber);
   const [photo, setPhoto] = useState(0);
   if (!room) return null;
   const copy = roomCopy(room, locale);
   const photos = room.gallery.length ? room.gallery : [room.image];
+  const facts = roomCardFacts(room, locale);
+  const description = facts.categoryId ? descriptions[facts.categoryId] : undefined;
   const arrow = "absolute top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2f261f] shadow transition hover:bg-white";
 
+  // Same look as the homepage room card (components/rooms/RoomCard.tsx), for one exact room and its price for these dates.
   return (
-    <li className="flex flex-col overflow-hidden rounded-3xl border border-[#eadfce] bg-white">
-      <div className="relative h-[220px] bg-[#e8dccb]">
-        <Image src={photos[photo]} alt={`${copy.name} · ${copy.category}`} fill priority={eager} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 100vw" className="object-cover" />
+    <li className="group flex flex-col rounded-3xl border border-[#eadfce] bg-white p-2.5 shadow-[0_1px_2px_rgba(47,38,31,0.06)] transition duration-200 hover:shadow-[0_10px_30px_rgba(47,38,31,0.12)]">
+      <div className="relative h-[196px] overflow-hidden rounded-[18px] bg-[#e8dccb] sm:h-[210px]">
+        <Image src={photos[photo]} alt={`${copy.name} · ${copy.category}`} fill priority={eager} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+        <span aria-hidden="true" className="absolute left-3 top-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-xs font-semibold text-[#2f261f] shadow-sm">{copy.name}</span>
+        {facts.floorBadge ? <span aria-hidden="true" className="absolute right-3 top-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-xs font-semibold text-[#2f261f] shadow-sm">{facts.floorBadge}</span> : null}
         {photos.length > 1 ? (
           <>
             <button type="button" className={`${arrow} left-3`} aria-label={t.prevPhoto} onClick={() => setPhoto((n) => (n + photos.length - 1) % photos.length)}><ChevronLeft size={18} aria-hidden="true" /></button>
@@ -310,26 +323,50 @@ function RoomItem({ quote, locale, money, eager, requestOnly, disabled, onSelect
           </>
         ) : null}
       </div>
-      <div className="flex flex-1 flex-col p-5">
-        <h3 className="text-xl font-bold tracking-[-0.01em] text-[#2f261f]">{copy.name}</h3>
-        <p className="mt-0.5 text-[15px] text-[#5f4e41]">{copy.category}</p>
-        <p className="mt-3 text-sm font-semibold text-[#4a3b30]">{copy.floor}</p>
-        <p className="mt-1 text-sm leading-6 text-[#5f4e41]">{copy.features.join(" · ")}</p>
-        <a href={roomDetailsUrl(room, locale)} target="_blank" rel="noopener" className="mt-2 inline-flex min-h-10 w-fit items-center text-sm font-semibold text-[#9a3412] underline underline-offset-4">{t.details}</a>
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#f0e7da] pt-4">
-          <div>
-            <p className="text-[13px] font-semibold text-[#166534]">{t.discount(quote.directDiscountPercent)}</p>
-            <p className="text-[#2f261f]">
-              <span className="text-2xl font-bold">{money(quote.directTotal)}</span>{" "}
-              <s className="text-sm text-[#6f6257]">{money(quote.originalTotal)}</s>
-            </p>
-            <p className="text-[13px] text-[#6f6257]">{t.nights(quote.nights)} · {money(Math.round(quote.directTotal / quote.nights))} {t.perNight}</p>
+      <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3.5">
+        <h3 className="text-[19px] font-semibold leading-snug tracking-[-0.01em] text-[#2f261f]">
+          <span className="sr-only">{copy.name} · </span>
+          <MarkerText drawn>{copy.category}</MarkerText>
+        </h3>
+        {description ? <p className="mt-1.5 line-clamp-3 text-sm leading-[1.5] text-[#5f4e41]">{description}</p> : null}
+        <ul className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[13px] font-medium text-[#4a3b30]">
+          {facts.bed ? (
+            <li className="inline-flex items-center gap-1.5 rounded-lg bg-[#fbeee0] px-2 py-1 font-semibold leading-tight text-[#7c2d12]">
+              <span className="shrink-0 text-[#9a3412]"><BedIcon /></span>
+              <span className="sr-only">{roomCardUi[locale].bedAria}: </span>
+              {facts.bed}
+            </li>
+          ) : null}
+          <li className="inline-flex items-center gap-1.5"><span className="shrink-0 text-[#9a3412]"><GuestsIcon /></span>{facts.guests}</li>
+          {facts.meta.map((item) => (
+            <li key={item} className="inline-flex items-center gap-1.5"><span className="shrink-0 text-[#9a3412]"><CheckIcon /></span>{item}</li>
+          ))}
+        </ul>
+        <ul className="mt-2.5 flex flex-wrap gap-1.5">
+          {facts.amenities.map((amenity) => (
+            <li key={amenity} className="inline-flex min-h-7 items-center gap-1 rounded-full bg-[#f7f1e8] px-2.5 text-xs text-[#4a3b30]">
+              <span className="text-[#7a5f4b]"><AmenityIcon amenity={amenity} /></span>
+              {amenityLabels[amenity][locale]}
+            </li>
+          ))}
+        </ul>
+        <a href={roomDetailsUrl(room, locale)} target="_blank" rel="noopener" className="mt-1.5 inline-flex min-h-10 w-fit items-center text-sm font-semibold text-[#9a3412] underline underline-offset-4">{t.details}<span className="sr-only">: {copy.name}</span></a>
+        <div className="mt-auto pt-2">
+          <div className="flex items-end justify-between gap-2 border-t border-[#f0e7da] pt-3">
+            <div className="min-w-0">
+              <p className="text-xs font-semibold text-[#166534]">{t.discount(quote.directDiscountPercent)}</p>
+              <p className="mt-0.5 text-[#2f261f]">
+                <span className="whitespace-nowrap text-lg font-bold">{money(quote.directTotal)}</span>{" "}
+                <s className="whitespace-nowrap text-xs text-[#6f6257]">{money(quote.originalTotal)}</s>
+              </p>
+              <p className="text-xs text-[#6f6257]">{t.nights(quote.nights)} · {money(Math.round(quote.directTotal / quote.nights))} {t.perNight}</p>
+            </div>
+            {requestOnly ? (
+              <a href={helpUrl(locale)} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#fbeee0] px-4 text-sm font-semibold !text-[#7c2d12] transition hover:bg-[#f7e0c8]">{t.request}</a>
+            ) : (
+              <button type="button" disabled={disabled} onClick={onSelect} aria-label={`${t.book}: ${copy.name}`} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#9a3412] px-4 text-sm font-semibold !text-white transition hover:bg-[#7c2d12] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#9a3412]/30 disabled:opacity-60">{t.book}</button>
+            )}
           </div>
-          {requestOnly ? (
-            <a href={helpUrl(locale)} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#fbeee0] px-5 text-[15px] font-bold !text-[#7c2d12] transition hover:bg-[#f7e0c8]">{t.request}</a>
-          ) : (
-            <button type="button" disabled={disabled} onClick={onSelect} className={`${primary} min-h-12 shrink-0`}>{t.book}</button>
-          )}
         </div>
       </div>
     </li>

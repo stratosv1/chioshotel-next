@@ -1,5 +1,8 @@
 import type { RoomCardCatalogEntry, RoomCardCopy } from "@/lib/ai-assistant/room-card-catalog";
 import { ROOM_FINDER_HREFS } from "@/lib/room-finder-cta-routing";
+import { bedLabel, factsCategoryId, upToGuestsLabel } from "@/components/ai/room-finder-card-badges";
+import { MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
+import { roomCategoryFacts } from "@/lib/room-category-facts";
 import type { BookNowLocale } from "./book-now-copy";
 
 // The room catalogue belongs to the AI Room Finder, which has no Polish. Polish lives here.
@@ -25,6 +28,44 @@ const polishDetails = (room: number) =>
 
 export function roomCopy(room: RoomCardCatalogEntry, locale: BookNowLocale): RoomCardCopy {
   return locale === "pl" ? POLISH[room.roomNumber] : room.copy[locale];
+}
+
+const POLISH_BEDS: Record<number, string> = {
+  1: "1 podwójne + 2 pojedyncze", 2: "1 łóżko podwójne", 3: "1 podwójne + sofa rozkładana", 4: "1 podwójne + sofa rozkładana", 5: "1 podwójne + sofa rozkładana",
+  6: "1 łóżko podwójne", 7: "1 podwójne + sofa rozkładana", 8: "1 podwójne + 2 pojedyncze", 9: "1 podwójne + 2 pojedyncze", 10: "1 podwójne + podwójna sofa rozkładana",
+};
+
+/** Which catalogue features are worth their own line: the rest repeat the beds, the guests or the amenity chips. */
+const HIGHLIGHTS: Record<number, number[]> = { 1: [0], 2: [1], 3: [0], 4: [0, 1], 5: [0], 6: [1], 7: [0], 8: [2], 9: [2], 10: [] };
+
+const UPSTAIRS: Record<BookNowLocale, string> = { en: "First floor", el: "Όροφος", fr: "Étage", de: "Obergeschoss", it: "Primo piano", es: "Primera planta", tr: "Üst kat", pl: "Piętro" };
+const GROUND_FLOOR: Record<BookNowLocale, string> = { en: "Ground floor", el: "Ισόγειο", fr: "Rez-de-chaussée", de: "Erdgeschoss", it: "Piano terra", es: "Planta baja", tr: "Zemin kat", pl: "Parter" };
+
+/** Badge on the photo: the floor of a room, nothing for the family apartments (owner, 2026-12-25). */
+function floorBadge(room: number, locale: BookNowLocale) {
+  if (room >= 8) return null;
+  return (room >= 5 ? GROUND_FLOOR : UPSTAIRS)[locale];
+}
+
+/** What the homepage room card shows, for one exact room. */
+export function roomCardFacts(room: RoomCardCatalogEntry, locale: BookNowLocale) {
+  const categoryId = factsCategoryId(room.roomNumber);
+  const facts = categoryId ? roomCategoryFacts[categoryId] : null;
+  const copy = roomCopy(room, locale);
+  const guests = Math.min(room.maxGuests, MAX_ONLINE_GUESTS);
+  const size = facts?.sizeM2;
+  return {
+    categoryId,
+    floorBadge: floorBadge(room.roomNumber, locale),
+    bed: locale === "pl" ? POLISH_BEDS[room.roomNumber] : bedLabel(room.roomNumber, locale),
+    guests: locale === "pl" ? `Do ${guests} osób` : upToGuestsLabel(locale, guests),
+    meta: [
+      ...(size ? [size.min === size.max ? `${size.min} m²` : `${size.min}–${size.max} m²`] : []),
+      copy.floor,
+      ...(HIGHLIGHTS[room.roomNumber] ?? []).map((index) => copy.features[index]).filter(Boolean),
+    ],
+    amenities: facts?.amenities ?? [],
+  };
 }
 
 export function roomDetailsUrl(room: RoomCardCatalogEntry, locale: BookNowLocale) {

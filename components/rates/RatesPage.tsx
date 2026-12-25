@@ -1,13 +1,28 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { BookNow } from "@/components/book-now/BookNow";
+import { BookNow, type RoomDescriptions } from "@/components/book-now/BookNow";
 import { bookNowCopy, type BookNowLocale } from "@/components/book-now/book-now-copy";
 import { PropertyFaqSection } from "@/components/faq/PropertyFaqSection";
 import { CommercialRoomGallery } from "@/components/landing/CommercialRoomGallery";
+import { homePageDe, homePageEl, homePageEn, homePageEs, homePageFr, homePageIt, homePageTr, type HomePageData } from "@/content/home";
+import { homePagePl } from "@/content/home-pl";
 import type { RatesPageData } from "@/content/rates";
 import { getDirectDiscounts } from "@/lib/ai-assistant/room-type-cards";
 import { isLanguageCode } from "@/lib/languages";
 import { heroImageAlt } from "@/lib/seo/hero-image-alt";
+
+const HOME: Record<BookNowLocale, HomePageData> = { en: homePageEn, el: homePageEl, fr: homePageFr, de: homePageDe, it: homePageIt, es: homePageEs, tr: homePageTr, pl: homePagePl };
+
+/** The free rooms are described with the same words as the homepage room cards. */
+function roomDescriptions(locale: BookNowLocale): RoomDescriptions {
+  const text = (id: string) => HOME[locale].roomsPreview.rooms.find((room) => room.id === id)?.description;
+  return {
+    "economy-double": text("economy-double"),
+    "ground-floor": text("ground-floor-double-triple"),
+    "first-floor": text("upper-floor-double-triple"),
+    "family-apartments": text("family-apartment"),
+  };
+}
 
 const NIGHTS: Record<BookNowLocale, string> = { en: "nights", el: "νύχτες", fr: "nuits", de: "Nächte", it: "notti", es: "noches", tr: "gece", pl: "nocy" };
 
@@ -86,7 +101,7 @@ export async function RatesPage({ data }: { data: RatesPageData }) {
       </section>
 
       <section id="booking" className="relative z-[2] -mt-14 scroll-mt-28 pb-14 md:pb-20" aria-label={data.booking.title}>
-        <BookNow locale={locale} today={today} />
+        <BookNow locale={locale} today={today} descriptions={roomDescriptions(locale)} />
       </section>
 
       <section className="pb-14 md:pb-20">

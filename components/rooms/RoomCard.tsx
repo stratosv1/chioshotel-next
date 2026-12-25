@@ -40,7 +40,7 @@ const iconProps = {
   viewBox: "0 0 24 24",
 };
 
-function BedIcon() {
+export function BedIcon() {
   return (
     <svg {...iconProps} width="16" height="16">
       <path d="M2 18V7" />
@@ -61,7 +61,7 @@ export function GuestsIcon() {
   );
 }
 
-function CheckIcon() {
+export function CheckIcon() {
   return (
     <svg {...iconProps} width="15" height="15">
       <path d="M20 6 9 17l-5-5" />
