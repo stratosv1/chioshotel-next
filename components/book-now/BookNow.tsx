@@ -268,7 +268,7 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
             </div>
             {result.guests > MAX_ONLINE_GUESTS && result.rooms.length ? <p className="mb-5 rounded-2xl bg-[#fbeee0] px-5 py-4 text-[15px] text-[#5b2a12]">{t.requestNote}</p> : null}
             {result.rooms.length ? (
-              <RoomList key={`${result.checkin}|${result.checkout}|${result.guests}`} count={result.rooms.length} prevLabel={t.prevRoom} nextLabel={t.nextRoom}>
+              <RoomList key={`${result.checkin}|${result.checkout}|${result.guests}`} count={result.rooms.length} prevLabel={t.prevRoom} nextLabel={t.nextRoom} position={t.roomPosition}>
                 {result.rooms.map((quote, index) => (
                   <RoomItem
                     key={quote.roomNumber}
@@ -299,11 +299,11 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
 }
 
 /** Phones swipe through the rooms one by one, with the next card peeking in; from tablets up it is a grid. */
-function RoomList({ count, prevLabel, nextLabel, children }: { count: number; prevLabel: string; nextLabel: string; children: ReactNode }) {
+function RoomList({ count, prevLabel, nextLabel, position, children }: { count: number; prevLabel: string; nextLabel: string; position: (n: number, total: number) => string; children: ReactNode }) {
   const listRef = useRef<HTMLUListElement>(null);
   const [scrolledTo, setScrolledTo] = useState(0);
   const current = Math.min(scrolledTo, count - 1);
-  const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d8cbb9] bg-white text-[#7c2d12] transition hover:bg-[#fbeee0] disabled:opacity-30";
+  const arrow = "inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#d8cbb9] bg-white text-[#7c2d12] transition hover:bg-[#fbeee0] disabled:opacity-30";
 
   function onScroll() {
     const list = listRef.current;
@@ -335,9 +335,9 @@ function RoomList({ count, prevLabel, nextLabel, children }: { count: number; pr
         {children}
       </ul>
       {count > 1 ? (
-        <div className="mt-3 flex items-center justify-center gap-5 md:hidden">
+        <div className="mt-3 flex items-center justify-center gap-3 md:hidden">
           <button type="button" className={arrow} aria-label={prevLabel} disabled={current === 0} onClick={() => show(current - 1)}><ChevronLeft size={20} aria-hidden="true" /></button>
-          <span className="min-w-12 text-center text-[15px] font-semibold tabular-nums text-[#4a3b30]">{current + 1} / {count}</span>
+          <span className="min-w-32 text-center text-[15px] font-semibold tabular-nums text-[#4a3b30]" aria-live="polite">{position(current + 1, count)}</span>
           <button type="button" className={arrow} aria-label={nextLabel} disabled={current === count - 1} onClick={() => show(current + 1)}><ChevronRight size={20} aria-hidden="true" /></button>
         </div>
       ) : null}
@@ -354,12 +354,12 @@ function RoomItem({ quote, locale, descriptions, money, eager, requestOnly, disa
   const photos = room.gallery.length ? room.gallery : [room.image];
   const facts = roomCardFacts(room, locale);
   const description = facts.categoryId ? descriptions[facts.categoryId] : undefined;
-  const arrow = "absolute top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2f261f] shadow transition hover:bg-white";
+  const arrow = "absolute top-1/2 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2f261f] shadow transition hover:bg-white";
 
   // Same look as the homepage room card (components/rooms/RoomCard.tsx), for one exact room and its price for these dates.
   return (
     <li className="group flex w-[88%] shrink-0 snap-center flex-col rounded-3xl border border-[#eadfce] bg-white p-2.5 shadow-[0_1px_2px_rgba(47,38,31,0.06)] md:w-auto transition duration-200 hover:shadow-[0_10px_30px_rgba(47,38,31,0.12)]">
-      <div className="relative h-[196px] overflow-hidden rounded-[18px] bg-[#e8dccb] sm:h-[210px]">
+      <div className="relative h-[180px] overflow-hidden rounded-[18px] bg-[#e8dccb] sm:h-[210px]">
         <Image src={photos[photo]} alt={`${copy.name} · ${copy.category}`} fill priority={eager} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 88vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
         <span aria-hidden="true" className="absolute left-3 top-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-xs font-semibold text-[#2f261f] shadow-sm">{copy.name}</span>
         {facts.floorBadge ? <span aria-hidden="true" className="absolute right-3 top-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-xs font-semibold text-[#2f261f] shadow-sm">{facts.floorBadge}</span> : null}
@@ -371,11 +371,11 @@ function RoomItem({ quote, locale, descriptions, money, eager, requestOnly, disa
         ) : null}
       </div>
       <div className="flex flex-1 flex-col px-2 pb-1.5 pt-3.5">
-        <h3 className="text-[19px] font-semibold leading-snug tracking-[-0.01em] text-[#2f261f]">
+        <h3 className="max-md:-order-2 text-[19px] font-semibold leading-snug tracking-[-0.01em] text-[#2f261f]">
           <span className="sr-only">{copy.name} · </span>
           <MarkerText drawn>{copy.category}</MarkerText>
         </h3>
-        {description ? <p className="mt-1.5 line-clamp-3 text-sm leading-[1.5] text-[#5f4e41]">{description}</p> : null}
+        {description ? <p className="mt-3 line-clamp-2 text-sm md:mt-1.5 md:line-clamp-3 leading-[1.5] text-[#5f4e41]">{description}</p> : null}
         <ul className="mt-3 flex flex-wrap items-center gap-x-3.5 gap-y-1.5 text-[13px] font-medium text-[#4a3b30]">
           {facts.bed ? (
             <li className="inline-flex items-center gap-1.5 rounded-lg bg-[#fbeee0] px-2 py-1 font-semibold leading-tight text-[#7c2d12]">
@@ -398,8 +398,9 @@ function RoomItem({ quote, locale, descriptions, money, eager, requestOnly, disa
           ))}
         </ul>
         <a href={roomDetailsUrl(room, locale)} target="_blank" rel="noopener" className="mt-1.5 inline-flex min-h-10 w-fit items-center text-sm font-semibold text-[#9a3412] underline underline-offset-4">{t.details}<span className="sr-only">: {copy.name}</span></a>
-        <div className="mt-auto pt-2">
-          <div className="flex items-end justify-between gap-2 border-t border-[#f0e7da] pt-3">
+        {/* On phones the price and the button come right under the title, so they are on screen while swiping. */}
+        <div className="max-md:-order-1 md:mt-auto md:pt-2">
+          <div className="flex items-end justify-between gap-2 border-[#f0e7da] max-md:border-b max-md:pb-3 max-md:pt-2 md:border-t md:pt-3">
             <div className="min-w-0">
               <p className="text-xs font-semibold text-[#166534]">{t.discount(quote.directDiscountPercent)}</p>
               <p className="mt-0.5 text-[#2f261f]">
@@ -411,7 +412,7 @@ function RoomItem({ quote, locale, descriptions, money, eager, requestOnly, disa
             {requestOnly ? (
               <a href={helpUrl(locale)} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#fbeee0] px-4 text-sm font-semibold !text-[#7c2d12] transition hover:bg-[#f7e0c8]">{t.request}</a>
             ) : (
-              <button type="button" disabled={disabled} onClick={onSelect} aria-label={`${t.book}: ${copy.name}`} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#9a3412] px-4 text-sm font-semibold !text-white transition hover:bg-[#7c2d12] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#9a3412]/30 disabled:opacity-60">{t.book}</button>
+              <button type="button" disabled={disabled} onClick={onSelect} aria-label={`${t.book}: ${copy.name}`} className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#9a3412] px-4 text-sm max-[359px]:px-3 font-semibold !text-white transition hover:bg-[#7c2d12] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#9a3412]/30 disabled:opacity-60">{t.book}</button>
             )}
           </div>
         </div>

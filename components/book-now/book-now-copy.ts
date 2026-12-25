@@ -26,6 +26,7 @@ export type BookNowCopy = {
   nextPhoto: string;
   prevRoom: string;
   nextRoom: string;
+  roomPosition: (n: number, total: number) => string;
   yourBooking: string;
   roomPrice: string;
   cityTax: string;
@@ -81,7 +82,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRoomsHelp: "Δείτε κοντινές ημερομηνίες",
     nights: (n) => night(n, "νύχτα", "νύχτες"), perNight: "τη νύχτα", discount: (p) => `-${p}% απευθείας`,
     book: "Κράτηση", request: "Στείλτε αίτημα", requestNote: "Για 5 άτομα επιβεβαιώνουμε εμείς τη διαμονή σας.",
-    details: "Δείτε το δωμάτιο", prevPhoto: "Προηγούμενη φωτογραφία", nextPhoto: "Επόμενη φωτογραφία", prevRoom: "Προηγούμενο δωμάτιο", nextRoom: "Επόμενο δωμάτιο",
+    details: "Δείτε το δωμάτιο", prevPhoto: "Προηγούμενη φωτογραφία", nextPhoto: "Επόμενη φωτογραφία", prevRoom: "Προηγούμενο δωμάτιο", nextRoom: "Επόμενο δωμάτιο", roomPosition: (n, total) => `${n} από ${total} δωμάτια`,
     yourBooking: "Η κράτησή σας", roomPrice: "Διαμονή", cityTax: "Φόρος διαμονής", total: "Σύνολο",
     next: "Συνέχεια στην κάρτα", secure: "Η κάρτα καταχωρείται στην ασφαλή σελίδα του Beds24. Δεν τη βλέπει ούτε την αποθηκεύει αυτό το site.",
     opening: "Κρατάμε το δωμάτιό σας…", back: "Αλλαγή δωματίου",
@@ -124,7 +125,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "No room is free for these dates.", noRoomsHelp: "See nearby dates",
     nights: (n) => night(n, "night", "nights"), perNight: "per night", discount: (p) => `-${p}% direct`,
     book: "Book", request: "Send a request", requestNote: "For 5 guests we confirm your stay personally.",
-    details: "See the room", prevPhoto: "Previous photo", nextPhoto: "Next photo", prevRoom: "Previous room", nextRoom: "Next room",
+    details: "See the room", prevPhoto: "Previous photo", nextPhoto: "Next photo", prevRoom: "Previous room", nextRoom: "Next room", roomPosition: (n, total) => `${n} of ${total} rooms`,
     yourBooking: "Your booking", roomPrice: "Stay", cityTax: "Accommodation tax", total: "Total",
     next: "Continue to card", secure: "Your card is entered on Beds24’s secure page. This site never sees or stores it.",
     opening: "Holding your room…", back: "Change room",
@@ -167,7 +168,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "Aucune chambre n’est libre à ces dates.", noRoomsHelp: "Voir des dates proches",
     nights: (n) => night(n, "nuit", "nuits"), perNight: "par nuit", discount: (p) => `-${p} % en direct`,
     book: "Réserver", request: "Envoyer une demande", requestNote: "Pour 5 personnes, nous confirmons nous-mêmes votre séjour.",
-    details: "Voir la chambre", prevPhoto: "Photo précédente", nextPhoto: "Photo suivante", prevRoom: "Chambre précédente", nextRoom: "Chambre suivante",
+    details: "Voir la chambre", prevPhoto: "Photo précédente", nextPhoto: "Photo suivante", prevRoom: "Chambre précédente", nextRoom: "Chambre suivante", roomPosition: (n, total) => `${n} sur ${total} chambres`,
     yourBooking: "Votre réservation", roomPrice: "Séjour", cityTax: "Taxe de séjour", total: "Total",
     next: "Continuer vers la carte", secure: "La carte est saisie sur la page sécurisée de Beds24. Ce site ne la voit pas et ne la conserve pas.",
     opening: "Nous réservons votre chambre…", back: "Changer de chambre",
@@ -210,7 +211,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "Für diese Daten ist kein Zimmer frei.", noRoomsHelp: "Nahe Termine ansehen",
     nights: (n) => night(n, "Nacht", "Nächte"), perNight: "pro Nacht", discount: (p) => `-${p} % direkt`,
     book: "Buchen", request: "Anfrage senden", requestNote: "Bei 5 Gästen bestätigen wir Ihren Aufenthalt persönlich.",
-    details: "Zimmer ansehen", prevPhoto: "Vorheriges Foto", nextPhoto: "Nächstes Foto", prevRoom: "Vorheriges Zimmer", nextRoom: "Nächstes Zimmer",
+    details: "Zimmer ansehen", prevPhoto: "Vorheriges Foto", nextPhoto: "Nächstes Foto", prevRoom: "Vorheriges Zimmer", nextRoom: "Nächstes Zimmer", roomPosition: (n, total) => `${n} von ${total} Zimmern`,
     yourBooking: "Ihre Buchung", roomPrice: "Aufenthalt", cityTax: "Übernachtungssteuer", total: "Gesamt",
     next: "Weiter zur Karte", secure: "Ihre Karte geben Sie auf der sicheren Seite von Beds24 ein. Diese Website sieht und speichert sie nicht.",
     opening: "Ihr Zimmer wird reserviert…", back: "Zimmer ändern",
@@ -253,7 +254,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "Nessuna camera libera in queste date.", noRoomsHelp: "Vedi date vicine",
     nights: (n) => night(n, "notte", "notti"), perNight: "a notte", discount: (p) => `-${p}% diretto`,
     book: "Prenota", request: "Invia richiesta", requestNote: "Per 5 ospiti confermiamo noi il soggiorno.",
-    details: "Vedi la camera", prevPhoto: "Foto precedente", nextPhoto: "Foto successiva", prevRoom: "Camera precedente", nextRoom: "Camera successiva",
+    details: "Vedi la camera", prevPhoto: "Foto precedente", nextPhoto: "Foto successiva", prevRoom: "Camera precedente", nextRoom: "Camera successiva", roomPosition: (n, total) => `${n} di ${total} camere`,
     yourBooking: "La vostra prenotazione", roomPrice: "Soggiorno", cityTax: "Tassa di soggiorno", total: "Totale",
     next: "Continua con la carta", secure: "La carta si inserisce nella pagina sicura di Beds24. Questo sito non la vede e non la conserva.",
     opening: "Stiamo riservando la camera…", back: "Cambia camera",
@@ -296,7 +297,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "No hay habitaciones libres en estas fechas.", noRoomsHelp: "Ver fechas cercanas",
     nights: (n) => night(n, "noche", "noches"), perNight: "por noche", discount: (p) => `-${p} % directo`,
     book: "Reservar", request: "Enviar solicitud", requestNote: "Para 5 personas confirmamos nosotros su estancia.",
-    details: "Ver la habitación", prevPhoto: "Foto anterior", nextPhoto: "Foto siguiente", prevRoom: "Habitación anterior", nextRoom: "Habitación siguiente",
+    details: "Ver la habitación", prevPhoto: "Foto anterior", nextPhoto: "Foto siguiente", prevRoom: "Habitación anterior", nextRoom: "Habitación siguiente", roomPosition: (n, total) => `${n} de ${total} habitaciones`,
     yourBooking: "Su reserva", roomPrice: "Estancia", cityTax: "Tasa turística", total: "Total",
     next: "Continuar a la tarjeta", secure: "La tarjeta se introduce en la página segura de Beds24. Este sitio no la ve ni la guarda.",
     opening: "Guardando su habitación…", back: "Cambiar habitación",
@@ -339,7 +340,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "Bu tarihlerde boş oda yok.", noRoomsHelp: "Yakın tarihlere bakın",
     nights: (n) => `${n} gece`, perNight: "gecelik", discount: (p) => `Doğrudan %${p} indirim`,
     book: "Rezervasyon", request: "Talep gönderin", requestNote: "5 kişilik konaklamaları biz onaylıyoruz.",
-    details: "Odayı gör", prevPhoto: "Önceki fotoğraf", nextPhoto: "Sonraki fotoğraf", prevRoom: "Önceki oda", nextRoom: "Sonraki oda",
+    details: "Odayı gör", prevPhoto: "Önceki fotoğraf", nextPhoto: "Sonraki fotoğraf", prevRoom: "Önceki oda", nextRoom: "Sonraki oda", roomPosition: (n, total) => `${total} odadan ${n}.`,
     yourBooking: "Rezervasyonunuz", roomPrice: "Konaklama", cityTax: "Konaklama vergisi", total: "Toplam",
     next: "Karta devam", secure: "Kart bilgileri Beds24’ün güvenli sayfasında girilir. Bu site kartınızı görmez ve saklamaz.",
     opening: "Odanız ayrılıyor…", back: "Odayı değiştir",
@@ -382,7 +383,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     noRooms: "Brak wolnych pokoi w tym terminie.", noRoomsHelp: "Zapytaj nas na WhatsApp",
     nights: (n) => polish(n, "noc", "noce", "nocy"), perNight: "za noc", discount: (p) => `-${p}% bezpośrednio`,
     book: "Rezerwuj", request: "Wyślij zapytanie", requestNote: "Pobyt dla 5 osób potwierdzamy osobiście.",
-    details: "Zobacz pokój", prevPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie", prevRoom: "Poprzedni pokój", nextRoom: "Następny pokój",
+    details: "Zobacz pokój", prevPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie", prevRoom: "Poprzedni pokój", nextRoom: "Następny pokój", roomPosition: (n, total) => `${n} z ${total} pokoi`,
     yourBooking: "Twoja rezerwacja", roomPrice: "Pobyt", cityTax: "Podatek pobytowy", total: "Razem",
     next: "Przejdź do karty", secure: "Dane karty podajesz na bezpiecznej stronie Beds24. Ta strona ich nie widzi ani nie zapisuje.",
     opening: "Rezerwujemy Twój pokój…", back: "Zmień pokój",
