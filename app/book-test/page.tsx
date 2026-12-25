@@ -21,7 +21,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ l
   return (
     <main lang={locale} className="min-h-screen bg-[#fdfaf5]">
       <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 bg-[#fff3cd] px-4 py-2 text-sm text-[#5b4300]" aria-label="Test languages">
-        <strong>Δοκιμαστική σελίδα</strong>
+        <strong>{process.env.BOOK_NOW_LIVE === "1" ? "Δοκιμαστική σελίδα · ΠΡΟΣΟΧΗ: εδώ οι κρατήσεις γράφονται στο Beds24" : "Δοκιμαστική σελίδα · δεν γίνονται κρατήσεις"}</strong>
         {(Object.keys(NAMES) as BookNowLocale[]).map((code) => (
           <a key={code} href={`/book-test/?lang=${code}`} className={`inline-flex min-h-9 items-center ${code === locale ? "font-bold" : "underline"}`}>{NAMES[code]}</a>
         ))}
