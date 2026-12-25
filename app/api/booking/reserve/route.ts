@@ -78,7 +78,8 @@ export async function POST(request: NextRequest) {
     // Off by default everywhere: the checks run, but nothing is written to Beds24. The preview has no
     // Beds24 credentials, so there the live overlap check cannot run and the answer says so.
     const live = process.env.BOOK_NOW_LIVE === "1";
-    const canAskBeds24 = Boolean(process.env.BEDS24_API_TOKEN?.trim() || process.env.BEDS24_REFRESH_TOKEN?.trim() || process.env.BEDS24_WRITE_API_TOKEN?.trim());
+    // Only the read token can list bookings: the write token gets HTTP 401 there (seen 2026-12-25).
+    const canAskBeds24 = Boolean(process.env.BEDS24_API_TOKEN?.trim());
     if ((live || canAskBeds24) && (await liveOverlap(room, checkin, checkout))) return answer({ ok: false, code: "TAKEN" }, 409);
     if (!live) return answer({ ok: true, dryRun: true, beds24Checked: canAskBeds24, total });
 
