@@ -76,9 +76,9 @@ export async function POST(request: NextRequest) {
     // The guest agreed to the price on the screen; if it changed meanwhile, show the new one first.
     if (!(stay > 0) || Math.abs(total - expectedTotal) >= 0.01) return answer({ ok: false, code: "PRICE_CHANGED" }, 409);
 
-    // Off by default everywhere: the checks run, but nothing is written to Beds24. The preview has no
+    // Only the live site writes to Beds24. A preview runs the checks and stops here; it also has no
     // Beds24 credentials, so there the live overlap check cannot run and the answer says so.
-    const live = process.env.BOOK_NOW_LIVE === "1";
+    const live = process.env.VERCEL_ENV === "production" || process.env.BOOK_NOW_LIVE === "1";
     // Only the read token can list bookings: the write token gets HTTP 401 there (seen 2026-12-25).
     const canAskBeds24 = Boolean(process.env.BEDS24_API_TOKEN?.trim());
     if ((live || canAskBeds24) && (await liveOverlap(room, checkin, checkout))) return answer({ ok: false, code: "TAKEN" }, 409);
