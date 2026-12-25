@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { closedRooms, freeRooms, getBookingDetail, getPlan, searchBookings, suggestedNightPrice } from "@/lib/pyrgos/plan";
+import { closedRooms, freeRooms, getBookingPanel, getPlan, searchBookings, suggestedNightPrice } from "@/lib/pyrgos/plan";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
     const id = p.get("id");
     if (id) {
       if (!/^[\w-]{1,30}$/.test(id)) return fail("Μη έγκυρη κράτηση.");
-      const detail = await getBookingDetail(id);
+      const detail = await getBookingPanel(id);
       return detail ? NextResponse.json({ ok: true, ...detail }, { headers }) : fail("Η κράτηση δεν βρέθηκε.", 404);
     }
     const q = p.get("q");

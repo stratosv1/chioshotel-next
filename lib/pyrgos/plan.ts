@@ -1,4 +1,5 @@
 import "server-only";
+import { getInternalNotes } from "@/lib/crm/booking-notes";
 import { ensureBookingsTable } from "./bookings";
 import { ensureLedgerTables, getCharges, getHistory, getMoney, type BookingCharge } from "./ledger";
 import { bedsText, getExtras, getSql } from "./store";
@@ -69,7 +70,7 @@ function mapRow(row: any, extras: Map<string, any>, money: Map<string, any>, cha
     phone: row.phone ?? "",
     country: row.country ?? "",
     beds24Price: num(row.price),
-    notes: row.notes ?? "",
+    notes: [row.internal_notes, row.notes].filter(Boolean).join("\n"),
     beds: ex ? bedsText(ex) : "",
     bedSetup: ex?.bedSetup ?? null,
     cot: ex?.cot ?? false,
@@ -92,7 +93,7 @@ function mapRow(row: any, extras: Map<string, any>, money: Map<string, any>, cha
 
 const COLUMNS = `booking_id, master_id, status, channel, room_number, to_char(checkin, 'YYYY-MM-DD') as checkin,
   to_char(checkout, 'YYYY-MM-DD') as checkout, nights, adults, children, first_name, last_name, email, phone, country,
-  price, notes`;
+  price, notes, internal_notes`;
 
 async function enrich(rows: any[]) {
   const ids = rows.map((row) => String(row.booking_id));
@@ -156,6 +157,21 @@ export async function getBookingDetail(id: string) {
     ) as Promise<any[]>,
   ]);
   return { booking, history, group: group.map((g) => ({ id: String(g.booking_id), room: g.room_number })) };
+}
+
+/**
+ * Booking for the panel, with its Internal Notes read live from Beds24 (they may be written there
+ * too). The local copy is updated only when something changed, to avoid needless database writes.
+ */
+export async function getBookingPanel(id: string) {
+  const [detail, live] = await Promise.all([getBookingDetail(id), getInternalNotes(id)]);
+  if (!detail || live === null) return detail;
+  const sql = getSql();
+  const text = live.join("\n") || null;
+  const changed = (await sql`update public.pyrgos_bookings set internal_notes = ${text}
+    where booking_id = ${id} and internal_notes is distinct from ${text} returning notes`) as any[];
+  if (changed.length) detail.booking.notes = [text, changed[0].notes].filter(Boolean).join("\n");
+  return detail;
 }
 
 export async function searchBookings(query: string) {

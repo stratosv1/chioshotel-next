@@ -1,5 +1,5 @@
 import "server-only";
-import { appendBookingNote, getBeds24WriteToken } from "@/lib/crm/booking-notes";
+import { appendBookingNote, getBeds24WriteToken, writeInternalNote } from "@/lib/crm/booking-notes";
 import { loadConfirmation, sendConfirmation } from "@/lib/crm/booking-confirmation";
 import { addBeds24Charge, cancelBeds24Booking, createBeds24Booking, ensureInvoiceBase, liveOverlap, modifyBeds24Booking } from "./beds24-write";
 import { ensureBookingsTable } from "./bookings";
@@ -106,7 +106,7 @@ export async function createBooking(body: any) {
     const isMaster = c.master === null;
     await getSql()`
       insert into public.pyrgos_bookings (booking_id, master_id, status, channel, referer, room_number, checkin, checkout, nights,
-        adults, children, first_name, last_name, email, phone, country, price, booked_at, price_source, notes)
+        adults, children, first_name, last_name, email, phone, country, price, booked_at, price_source, internal_notes)
       values (${c.id}, ${c.master ?? (rooms.length > 1 ? c.id : null)}, 'confirmed', 'Απευθείας', 'Πύργος ελέγχου', ${c.room},
         ${arrival}::date, ${departure}::date, ${nights}, ${adults}, ${children}, ${firstName}, ${lastName},
         ${guest.email || null}, ${guest.phone || null}, ${guest.country || null},
@@ -117,7 +117,7 @@ export async function createBooking(body: any) {
   for (const [index, room] of rooms.entries()) {
     const master = index === 0 ? null : created[0].id;
     try {
-      const { id } = await createBeds24Booking({
+      const { id, noted } = await createBeds24Booking({
         ...guest,
         room,
         arrival,
@@ -127,6 +127,7 @@ export async function createBooking(body: any) {
         masterId: master ?? undefined,
       });
       created.push({ id, room, master });
+      if (!noted) await logHistory(id, "Εσωτερική σημείωση", notes || `Group με την κράτηση #${master}`, "failed").catch(() => undefined);
     } catch (error) {
       if (!created.length) throw error;
       // The rooms already created exist in Beds24: show them in the plan right away.
@@ -435,15 +436,19 @@ export async function sendConfirmationEmail(body: any) {
 
 export async function addNote(body: any) {
   const id = clean(body.id, 20);
-  const note = clean(body.note, 300);
+  const note = String(body.note ?? "").trim().slice(0, 2000);
   if (!note) throw new ActionError("Γράψε τη σημείωση.");
-  const beds24 = await noteToBeds24(id, note);
-  await getSql()`
-    update public.pyrgos_bookings set notes = case when coalesce(notes, '') = '' then ${note} else notes || ' · ' || ${note} end,
-      updated_at = now() where booking_id = ${id}
-  `;
-  await logHistory(id, "Σημείωση", note, beds24 === "ok" ? "ok" : "failed");
-  return { id, beds24: beds24 === "ok" ? "ok" : "failed" };
+  // Written as typed: the "already noted" check of the automatic lines could swallow a short note.
+  const outcome = await getBeds24WriteToken()
+    .then((token) => writeInternalNote(id, note, token))
+    .catch((error) => {
+      console.error("[pyrgos] note failed", error);
+      return "failed";
+    });
+  // Nothing is kept here if Beds24 refused it: the panel keeps the text so it can be saved again.
+  if (outcome !== "written") throw new ActionError("Η εσωτερική σημείωση δεν μπήκε στο Beds24. Πάτα ξανά «Αποθήκευση».", 502);
+  await logHistory(id, "Σημείωση", note.slice(0, 300), "ok");
+  return { id, beds24: "ok" };
 }
 
 // ---------- swap two bookings ----------
@@ -557,7 +562,7 @@ export async function splitBooking(body: any) {
   `;
   await getSql()`
     insert into public.pyrgos_bookings (booking_id, master_id, status, channel, referer, room_number, checkin, checkout, nights,
-      adults, children, first_name, last_name, email, phone, country, price, booked_at, notes)
+      adults, children, first_name, last_name, email, phone, country, price, booked_at, internal_notes)
     select ${secondId}, ${master}, 'confirmed', channel, referer, ${newRoom}, ${splitDate}::date, ${originalCheckout}::date, ${secondNights},
       adults, children, first_name, last_name, email, phone, country, null, now(), ${`Split stay από #${current.id}`}
     from public.pyrgos_bookings where booking_id = ${current.id}
