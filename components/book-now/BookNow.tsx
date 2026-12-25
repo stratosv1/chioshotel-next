@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { ArrowLeft, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Lock, Minus, Plus, X } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { bookNowCopy, type BookNowLocale } from "./book-now-copy";
 import { helpUrl, roomCardFacts, roomCopy, roomDetailsUrl } from "./room-texts";
 import { BookNowCalendar } from "./BookNowCalendar";
@@ -268,7 +268,7 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
             </div>
             {result.guests > MAX_ONLINE_GUESTS && result.rooms.length ? <p className="mb-5 rounded-2xl bg-[#fbeee0] px-5 py-4 text-[15px] text-[#5b2a12]">{t.requestNote}</p> : null}
             {result.rooms.length ? (
-              <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:-mx-[calc((min(1280px,100vw_-_48px)_-_1180px)_/_2)] xl:grid-cols-4">
+              <RoomList key={`${result.checkin}|${result.checkout}|${result.guests}`} count={result.rooms.length} prevLabel={t.prevRoom} nextLabel={t.nextRoom}>
                 {result.rooms.map((quote, index) => (
                   <RoomItem
                     key={quote.roomNumber}
@@ -282,7 +282,7 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
                     onSelect={() => { setError(""); setNotice(""); setSelected(quote); }}
                   />
                 ))}
-              </ul>
+              </RoomList>
             ) : (
               <a href={helpUrl(locale)} className={primary}>{t.noRoomsHelp}</a>
             )}
@@ -295,6 +295,53 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
         <Summary locale={locale} quote={selected} search={result} money={money} day={day} opening={opening} error={error} notice={notice} details={details} onDetails={setDetails} onClose={() => setSelected(null)} onReserve={reserve} />
       ) : null}
     </div>
+  );
+}
+
+/** Phones swipe through the rooms one by one, with the next card peeking in; from tablets up it is a grid. */
+function RoomList({ count, prevLabel, nextLabel, children }: { count: number; prevLabel: string; nextLabel: string; children: ReactNode }) {
+  const listRef = useRef<HTMLUListElement>(null);
+  const [scrolledTo, setScrolledTo] = useState(0);
+  const current = Math.min(scrolledTo, count - 1);
+  const arrow = "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#d8cbb9] bg-white text-[#7c2d12] transition hover:bg-[#fbeee0] disabled:opacity-30";
+
+  function onScroll() {
+    const list = listRef.current;
+    if (!list) return;
+    const middle = list.getBoundingClientRect().left + list.clientWidth / 2;
+    const distances = Array.from(list.children, (card) => {
+      const box = card.getBoundingClientRect();
+      return Math.abs(box.left + box.width / 2 - middle);
+    });
+    setScrolledTo(distances.indexOf(Math.min(...distances)));
+  }
+
+  function show(index: number) {
+    const list = listRef.current;
+    const card = list?.children[index];
+    if (!list || !card) return;
+    const box = card.getBoundingClientRect();
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollBy({ left: box.left + box.width / 2 - (list.getBoundingClientRect().left + list.clientWidth / 2), behavior: reduced ? "auto" : "smooth" });
+  }
+
+  return (
+    <>
+      <ul
+        ref={listRef}
+        onScroll={onScroll}
+        className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain px-4 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:snap-none md:grid-cols-2 md:gap-4 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3 xl:-mx-[calc((min(1280px,100vw_-_48px)_-_1180px)_/_2)] xl:grid-cols-4 [&::-webkit-scrollbar]:hidden"
+      >
+        {children}
+      </ul>
+      {count > 1 ? (
+        <div className="mt-3 flex items-center justify-center gap-5 md:hidden">
+          <button type="button" className={arrow} aria-label={prevLabel} disabled={current === 0} onClick={() => show(current - 1)}><ChevronLeft size={20} aria-hidden="true" /></button>
+          <span className="min-w-12 text-center text-[15px] font-semibold tabular-nums text-[#4a3b30]">{current + 1} / {count}</span>
+          <button type="button" className={arrow} aria-label={nextLabel} disabled={current === count - 1} onClick={() => show(current + 1)}><ChevronRight size={20} aria-hidden="true" /></button>
+        </div>
+      ) : null}
+    </>
   );
 }
 
@@ -311,9 +358,9 @@ function RoomItem({ quote, locale, descriptions, money, eager, requestOnly, disa
 
   // Same look as the homepage room card (components/rooms/RoomCard.tsx), for one exact room and its price for these dates.
   return (
-    <li className="group flex flex-col rounded-3xl border border-[#eadfce] bg-white p-2.5 shadow-[0_1px_2px_rgba(47,38,31,0.06)] transition duration-200 hover:shadow-[0_10px_30px_rgba(47,38,31,0.12)]">
+    <li className="group flex w-[88%] shrink-0 snap-center flex-col rounded-3xl border border-[#eadfce] bg-white p-2.5 shadow-[0_1px_2px_rgba(47,38,31,0.06)] md:w-auto transition duration-200 hover:shadow-[0_10px_30px_rgba(47,38,31,0.12)]">
       <div className="relative h-[196px] overflow-hidden rounded-[18px] bg-[#e8dccb] sm:h-[210px]">
-        <Image src={photos[photo]} alt={`${copy.name} · ${copy.category}`} fill priority={eager} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
+        <Image src={photos[photo]} alt={`${copy.name} · ${copy.category}`} fill priority={eager} sizes="(min-width: 1280px) 25vw, (min-width: 1024px) 33vw, (min-width: 768px) 50vw, 88vw" className="object-cover transition duration-500 group-hover:scale-[1.03]" />
         <span aria-hidden="true" className="absolute left-3 top-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-xs font-semibold text-[#2f261f] shadow-sm">{copy.name}</span>
         {facts.floorBadge ? <span aria-hidden="true" className="absolute right-3 top-3 inline-flex min-h-7 items-center rounded-full bg-white px-3 text-xs font-semibold text-[#2f261f] shadow-sm">{facts.floorBadge}</span> : null}
         {photos.length > 1 ? (
