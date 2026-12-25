@@ -13,6 +13,12 @@ const text = (value: unknown) => String(value ?? "").trim();
 
 export const isInquiry = (status: unknown) => text(status).toLowerCase() === "inquiry";
 
+/** A Book now inquiry whose card never came, cancelled later by Beds24: it was never a booking. */
+export function isAbandonedBookNow(booking: Beds24ApiV2Booking | null) {
+  if (!booking || text(booking.status).toLowerCase() !== "cancelled") return false;
+  return text(booking.refererEditable) === BOOK_NOW_REFERER && !text(booking.notes).includes(CARD_NOTE);
+}
+
 /**
  * Owner rule (2026-12-25): no booking without a card. A Book now inquiry becomes a confirmed booking
  * only when Beds24 has noted the card and the exact room is still free. No money has been charged,

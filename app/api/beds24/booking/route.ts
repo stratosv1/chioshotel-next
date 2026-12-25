@@ -6,7 +6,7 @@ import { fetchBeds24BookingById, type Beds24ApiV2BookingLookup } from "@/lib/bed
 import { guestCountry, guestPhone } from "@/lib/crm/beds24-contacts";
 import { maybeSendOtaOutreach } from "@/lib/crm/ota-outreach";
 import { BOOKING_CORE_DEALS_CACHE_TAG } from "@/lib/booking-core/cache-tags";
-import { isInquiry, settleBookNowInquiry } from "@/lib/direct-booking/card-first";
+import { isAbandonedBookNow, isInquiry, settleBookNowInquiry } from "@/lib/direct-booking/card-first";
 import { upsertFromWebhook } from "@/lib/pyrgos/bookings";
 import {
   isBeds24CancellationStatus,
@@ -327,6 +327,10 @@ export async function POST(request: Request) {
     // One webhook causes one booking-specific GET; there is no polling/full scan.
     const apiLookup = await fetchBeds24BookingById(bookingId);
     let resolvedBody = resolveBookingPayload(body, apiLookup);
+
+    if (isAbandonedBookNow(apiLookup.booking)) {
+      return NextResponse.json({ ok: true, received: true, inquiry: "abandoned", booking_id: bookingId });
+    }
 
     // A Book now inquiry is not a booking: it must not close a room, enter the lists or notify anyone.
     // Other inquiries go on as before. A Book now inquiry whose card has arrived becomes a confirmed booking here and goes on below.
