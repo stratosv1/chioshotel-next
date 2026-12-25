@@ -96,6 +96,8 @@ export async function POST(request: NextRequest) {
       adults: guests - children,
       children,
       total: stay,
+      // Two Beds24 Auto Actions depend on this exact text: 659144 cancels after one hour without a card,
+      // 659145 emails the guest once Beds24 has noted "Card Collect Accepted".
       referer: "Book now site",
       language,
       guestMessage: [arrivalTime && `Arrival: ${arrivalTime}`, message].filter(Boolean).join("\n"),

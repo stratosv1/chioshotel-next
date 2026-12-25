@@ -135,8 +135,9 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
       const payload = await response.json().catch(() => null);
       if (payload?.ok && payload.url) {
         // Coming back without a card must lead to the same booking, not to a second one.
+        // 50 minutes: Beds24 cancels a booking without a card after one hour (Auto Action 659144).
         try {
-          window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({ url: payload.url, room: selected.roomNumber, until: Date.now() + 60 * 60_000 }));
+          window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({ url: payload.url, room: selected.roomNumber, until: Date.now() + 50 * 60_000 }));
         } catch {}
         window.location.assign(payload.url);
         return;
