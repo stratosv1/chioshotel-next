@@ -52,12 +52,12 @@ expect(
 expectAll(
   "content/deals-intent.ts",
   [
-    "Προσφορές διαμονής στη Χίο 2026",
-    "Offres de séjour à Chios 2026",
-    "Unterkunftsangebote auf Chios 2026",
-    "Offerte di soggiorno a Chios 2026",
-    "Ofertas de alojamiento en Quíos 2026",
-    "Sakız Adası Konaklama Fırsatları 2026",
+    "Προσφορές διαμονής στη Χίο {{year}}",
+    "Offres de séjour à Chios {{year}}",
+    "Unterkunftsangebote auf Chios {{year}}",
+    "Offerte di soggiorno a Chios {{year}}",
+    "Ofertas de alojamiento en Quíos {{year}}",
+    "Sakız Adası Konaklama Fırsatları {{year}}",
   ],
   "Deals intent cleanup is incomplete",
 );
