@@ -377,7 +377,7 @@ export const roomTours: Record<string, RoomTour> = {
           { yaw: -26, pitch: 3, title: { en: "Entrance from the courtyard, no stairs", el: "Είσοδος από την αυλή, χωρίς σκάλες", fr: "Entrée par la cour, sans escaliers", de: "Eingang vom Hof, ohne Treppen", it: "Ingresso dal cortile, senza scale", es: "Entrada desde el patio, sin escaleras", tr: "Avludan giriş, merdivensiz", pl: "Wejście z dziedzińca, bez schodów" } },
           { yaw: 2, pitch: 10, title: { en: "Clothes hangers", el: "Κρεμάστρες για τα ρούχα", fr: "Cintres pour les vêtements", de: "Kleiderbügel", it: "Grucce per i vestiti", es: "Perchas para la ropa", tr: "Elbise askıları", pl: "Wieszaki na ubrania" } },
           { yaw: 16, pitch: -14, title: names.cleanTowels },
-          { yaw: -5, pitch: -20, goTo: "bathroom", title: names.bathroom, text: names.see360 },
+          { yaw: -19, pitch: 11, goTo: "bathroom", title: names.bathroom, text: names.see360 },
         ],
         wall: {
           yaw: -94.9, x: -0.38, y: 0.4, width: 0.56, height: 0.5, large: true,
