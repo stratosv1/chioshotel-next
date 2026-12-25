@@ -5,6 +5,8 @@ import { roomNumberFromApi } from "@/lib/pyrgos/bookings";
 
 /** Beds24 Auto Actions filter on this exact text: do not change it here alone. */
 export const BOOK_NOW_REFERER = "Book now site";
+/** Start of the staff note on every Book now inquiry; Beds24 adds its card note above it. */
+export const BOOK_NOW_NOTE = "Book now από το site";
 /** Beds24 writes this in the booking notes when the guest has entered a card. */
 const CARD_NOTE = "Card Collect Accepted";
 const text = (value: unknown) => String(value ?? "").trim();
@@ -17,8 +19,10 @@ export const isInquiry = (status: unknown) => text(status).toLowerCase() === "in
  * so if the room was sold meanwhile the inquiry stays as it is and staff are told.
  */
 export async function settleBookNowInquiry(booking: Beds24ApiV2Booking): Promise<"not_ours" | "no_card" | "confirmed" | "taken"> {
-  if (text(booking.referer) !== BOOK_NOW_REFERER) return "not_ours";
-  if (!text(booking.notes).includes(CARD_NOTE)) return "no_card";
+  // API V2 answers referer "API" for bookings made through it (seen 2026-12-25); ours is in refererEditable.
+  const notes = text(booking.notes);
+  if (text(booking.refererEditable) !== BOOK_NOW_REFERER && !notes.includes(BOOK_NOW_NOTE)) return "not_ours";
+  if (!notes.includes(CARD_NOTE)) return "no_card";
   const id = text(booking.id);
   const room = roomNumberFromApi(booking);
   if (!room) throw new Error(`Book now ${id}: unknown room`);

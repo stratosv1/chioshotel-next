@@ -2,7 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { isAllowedSiteOrigin } from "@/lib/ai-assistant/email-endpoint-guard";
 import { checkGlobalHourlyLimit, checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
-import { BOOK_NOW_REFERER } from "@/lib/direct-booking/card-first";
+import { BOOK_NOW_NOTE, BOOK_NOW_REFERER } from "@/lib/direct-booking/card-first";
 import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 import { createBeds24Booking, ensureInvoiceBase, liveOverlap } from "@/lib/pyrgos/beds24-write";
 import { applyBreakfastToNewBooking } from "@/lib/pyrgos/breakfast";
@@ -100,7 +100,7 @@ export async function POST(request: NextRequest) {
       referer: BOOK_NOW_REFERER,
       language,
       guestMessage: [arrivalTime && `Arrival: ${arrivalTime}`, message].filter(Boolean).join("\n"),
-      notes: `Book now από το site: Δωμάτιο ${room}, σύνολο €${total}. Περιμένει κάρτα.`,
+      notes: `${BOOK_NOW_NOTE}: Δωμάτιο ${room}, σύνολο €${total}. Περιμένει κάρτα.`,
     });
 
     // The details are in: a charge line that fails must not stop the guest.
