@@ -94,6 +94,31 @@ async function loadWallFont(language: TourLanguage, sample: string) {
   return family;
 }
 
+/** Big letters: every line stays whole and the longest one sets the size. */
+function drawLargeWallText(title: string, lines: string[], family: string, ratio: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 2048;
+  canvas.height = Math.round(2048 * ratio);
+  const context = canvas.getContext("2d");
+  if (!context) return canvas;
+
+  const fit = (texts: string[], largest: number) => {
+    context.font = `100px "${family}", serif`;
+    const size = Math.min(largest, (100 * 1960) / Math.max(...texts.map((text) => context.measureText(text).width)));
+    context.font = `${size}px "${family}", serif`;
+    return size;
+  };
+
+  const titleSize = fit([title], 340);
+  context.fillText(title, 30, titleSize);
+  const rule = titleSize * 1.42;
+  context.fillRect(34, rule, 420, 11);
+  const size = fit(lines, 250);
+  const step = Math.min(size * 1.32, (canvas.height - rule - size * 0.6) / lines.length);
+  lines.forEach((line, index) => context.fillText(line, 30, rule + step * (index + 1) + size * 0.1));
+  return canvas;
+}
+
 function drawWallText(title: string, paragraphs: string[], family: string) {
   const canvas = document.createElement("canvas");
   canvas.width = 2048;
@@ -381,7 +406,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
         if (disposed) return;
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, textTexture);
-        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, drawWallText(title, paragraphs, family));
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, wall.large ? drawLargeWallText(title, paragraphs, family, wall.height / wall.width) : drawWallText(title, paragraphs, family));
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);

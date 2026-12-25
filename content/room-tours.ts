@@ -36,7 +36,17 @@ export type TourScene = {
   back?: { yaw: number; pitch: number };
   marks: TourMark[];
   /** Text drawn on a wall: `yaw` faces the wall, the rest is on its plane (camera distance = 1). */
-  wall?: { yaw: number; x: number; y: number; width: number; height: number; title: Localized; text: Record<TourLanguage, string[]> };
+  wall?: {
+    yaw: number;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    /** Few short lines in big letters, each as wide as the wall allows. For a wall far from the camera. */
+    large?: boolean;
+    title: Localized;
+    text: Record<TourLanguage, string[]>;
+  };
 };
 
 export type RoomTour = { first: string; scenes: Record<string, TourScene> };
@@ -343,6 +353,60 @@ export const roomTours: Record<string, RoomTour> = {
           { yaw: -68, pitch: -27, title: names.cleanTowels },
           { yaw: -26, pitch: -2, title: names.shower },
           { yaw: -176, pitch: -4, goTo: "room", title: names.bedroom, text: names.goBack },
+        ],
+      },
+    },
+  },
+  "room-5": {
+    first: "room",
+    scenes: {
+      room: {
+        src: "/images/panoramas/room-5-room-chios-360.webp",
+        srcSmall: "/images/panoramas/room-5-room-chios-360-4096.webp",
+        fov: 110,
+        fovTall: 95,
+        start: { yaw: 165, pitch: -14 },
+        startTall: { yaw: 178, pitch: -16 },
+        marks: [
+          { yaw: 176, pitch: -20, title: names.doubleBed },
+          { yaw: -96, pitch: -52, title: names.sofaBed },
+          { yaw: -170, pitch: 8, title: names.airConditioning },
+          { yaw: 88, pitch: -3, title: names.tv },
+          { yaw: -13, pitch: -10, title: names.fridge },
+          { yaw: -15, pitch: -1.5, title: { en: "Kettle for coffee and tea", el: "Βραστήρας για καφέ και τσάι", fr: "Bouilloire pour le café et le thé", de: "Wasserkocher für Kaffee und Tee", it: "Bollitore per caffè e tè", es: "Hervidor para café y té", tr: "Kahve ve çay için su ısıtıcısı", pl: "Czajnik do kawy i herbaty" } },
+          { yaw: -26, pitch: 3, title: { en: "Entrance from the courtyard, no stairs", el: "Είσοδος από την αυλή, χωρίς σκάλες", fr: "Entrée par la cour, sans escaliers", de: "Eingang vom Hof, ohne Treppen", it: "Ingresso dal cortile, senza scale", es: "Entrada desde el patio, sin escaleras", tr: "Avludan giriş, merdivensiz", pl: "Wejście z dziedzińca, bez schodów" } },
+          { yaw: 2, pitch: 10, title: { en: "Clothes hangers", el: "Κρεμάστρες για τα ρούχα", fr: "Cintres pour les vêtements", de: "Kleiderbügel", it: "Grucce per i vestiti", es: "Perchas para la ropa", tr: "Elbise askıları", pl: "Wieszaki na ubrania" } },
+          { yaw: 16, pitch: -14, title: names.cleanTowels },
+          { yaw: -5, pitch: -20, goTo: "bathroom", title: names.bathroom, text: names.see360 },
+        ],
+        wall: {
+          yaw: -94.9, x: -0.38, y: 0.4, width: 0.56, height: 0.5, large: true,
+          title: { en: "Room 5", el: "Δωμάτιο 5", fr: "Chambre 5", de: "Zimmer 5", it: "Camera 5", es: "Habitación 5", tr: "Oda 5", pl: "Pokój 5" },
+          text: {
+            en: ["32 m², ground floor", "Up to 3 guests", "No stairs", "Courtyard and garden"],
+            el: ["32 τ.μ. στο ισόγειο", "Έως 3 άτομα", "Χωρίς σκάλες", "Αυλή και κήπος"],
+            fr: ["32 m², rez-de-chaussée", "Jusqu’à 3 personnes", "Sans escaliers", "Cour et jardin"],
+            de: ["32 m² im Erdgeschoss", "Bis zu 3 Gäste", "Ohne Treppen", "Hof und Garten"],
+            it: ["32 m² al piano terra", "Fino a 3 ospiti", "Senza scale", "Cortile e giardino"],
+            es: ["32 m² en planta baja", "Hasta 3 personas", "Sin escaleras", "Patio y jardín"],
+            tr: ["Zemin katta 32 m²", "3 kişiye kadar", "Merdiven yok", "Avlu ve bahçe"],
+            pl: ["32 m² na parterze", "Do 3 osób", "Bez schodów", "Dziedziniec i ogród"],
+          },
+        },
+      },
+      bathroom: {
+        src: "/images/panoramas/room-5-bathroom-chios-360.webp",
+        srcSmall: "/images/panoramas/room-5-bathroom-chios-360-4096.webp",
+        fov: 112,
+        fovTall: 98,
+        start: { yaw: -28, pitch: -20 },
+        startTall: { yaw: -30, pitch: -24 },
+        marks: [
+          { yaw: -42, pitch: -42, title: names.washbasin },
+          { yaw: -6, pitch: -28, title: { en: "Soap", el: "Σαπούνι", fr: "Savon", de: "Seife", it: "Sapone", es: "Jabón", tr: "Sabun", pl: "Mydło" } },
+          { yaw: 170, pitch: -22, title: names.cleanTowels },
+          { yaw: 95, pitch: -5, title: names.shower },
+          { yaw: -142, pitch: 0, goTo: "room", title: names.room, text: names.goBack },
         ],
       },
     },
