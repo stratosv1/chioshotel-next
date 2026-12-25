@@ -6,6 +6,7 @@ import { fetchBeds24BookingById, type Beds24ApiV2BookingLookup } from "@/lib/bed
 import { guestCountry, guestPhone } from "@/lib/crm/beds24-contacts";
 import { maybeSendOtaOutreach } from "@/lib/crm/ota-outreach";
 import { BOOKING_CORE_DEALS_CACHE_TAG } from "@/lib/booking-core/cache-tags";
+import { isAbandonedBookNow, isInquiry, settleBookNowInquiry } from "@/lib/direct-booking/card-first";
 import { upsertFromWebhook } from "@/lib/pyrgos/bookings";
 import {
   isBeds24CancellationStatus,
@@ -207,7 +208,7 @@ async function saveBookingToDatabase(body: Beds24BookingPayload) {
   return { changed: (rows as any[]).length > 0 };
 }
 
-async function sendBookingEmail(body: Beds24BookingPayload) {
+async function sendBookingEmail(body: Beds24BookingPayload, warning = "") {
   const smtpHost = process.env.SMTP_HOST || "smtp.gmail.com";
   const smtpPort = Number(process.env.SMTP_PORT || "465");
   const smtpUser = getRequiredEnv("SMTP_USER");
@@ -239,6 +240,7 @@ async function sendBookingEmail(body: Beds24BookingPayload) {
   });
 
   const textLines = [
+    ...(warning ? [warning, ""] : []),
     "Beds24 booking notification",
     "",
     `Booking ID: ${bookingId}`,
@@ -278,10 +280,11 @@ async function sendBookingEmail(body: Beds24BookingPayload) {
     from: `"Voulamandis House Beds24" <${smtpFrom}>`,
     to: contactTo,
     replyTo: guestEmail || smtpFrom,
-    subject: `Beds24 booking ${bookingId} - ${status || "update"}`,
+    subject: warning ? `ΠΡΟΣΟΧΗ: κράτηση ${bookingId}` : `Beds24 booking ${bookingId} - ${status || "update"}`,
     text: textLines.join("\n"),
     html: `
       <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;line-height:1.6;color:#222">
+        ${warning ? `<p style="font-size:17px"><strong>${escapeHtml(warning)}</strong></p>` : ""}
         <h2>Beds24 booking notification</h2>
         <p><strong>Booking ID:</strong> ${safe.bookingId}</p>
         <p><strong>Status:</strong> ${safe.status}</p>
@@ -323,7 +326,34 @@ export async function POST(request: Request) {
     // source for room/unit/date/status whenever the API token is available.
     // One webhook causes one booking-specific GET; there is no polling/full scan.
     const apiLookup = await fetchBeds24BookingById(bookingId);
-    const resolvedBody = resolveBookingPayload(body, apiLookup);
+    let resolvedBody = resolveBookingPayload(body, apiLookup);
+
+    if (isAbandonedBookNow(apiLookup.booking)) {
+      return NextResponse.json({ ok: true, received: true, inquiry: "abandoned", booking_id: bookingId });
+    }
+
+    // A Book now inquiry is not a booking: it must not close a room, enter the lists or notify anyone.
+    // Other inquiries go on as before. A Book now inquiry whose card has arrived becomes a confirmed booking here and goes on below.
+    if (isInquiry(resolvedBody.status)) {
+      let outcome: string;
+      try {
+        if (!apiLookup.booking) throw new Error(apiLookup.reason ?? "lookup failed");
+        outcome = await settleBookNowInquiry(apiLookup.booking);
+      } catch (inquiryError) {
+        console.error("Book now inquiry could not be settled", bookingId, inquiryError);
+        outcome = "failed";
+      }
+      if (outcome === "taken") {
+        await sendBookingEmail(resolvedBody, "Ο επισκέπτης έβαλε κάρτα, αλλά το δωμάτιο κλείστηκε στο μεταξύ από αλλού. Δεν έγινε κράτηση και δεν χρεώθηκε τίποτα. Πρέπει να επικοινωνήσεις μαζί του.");
+      } else if (outcome === "failed") {
+        await sendBookingEmail(resolvedBody, "Δεν μπόρεσα να ελέγξω αν αυτό το αίτημα έχει κάρτα. Άνοιξέ το στο Beds24: αν γράφει Card Collect Accepted, κάν' το Confirmed.");
+      }
+      if (outcome !== "confirmed" && outcome !== "not_ours") return NextResponse.json({ ok: true, received: true, inquiry: outcome, booking_id: bookingId });
+      if (outcome === "confirmed") {
+        if (apiLookup.booking) apiLookup.booking.status = "confirmed";
+        resolvedBody = { ...resolvedBody, status: "confirmed" };
+      }
+    }
 
     const stored = await saveBookingToDatabase(resolvedBody);
 

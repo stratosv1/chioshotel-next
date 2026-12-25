@@ -31,58 +31,42 @@ const ratesLabelsByLanguage: Record<
   {
     accommodation: string;
     directGuests: string;
-    discountCode: string;
-    discountValue: string;
     bookingConditions: string;
   }
 > = {
   en: {
     accommodation: "Accommodation",
     directGuests: "Direct booking guests",
-    discountCode: "Discount code",
-    discountValue: "Discount value",
     bookingConditions: "Booking conditions",
   },
   el: {
     accommodation: "Διαμονή",
     directGuests: "Επισκέπτες απευθείας κράτησης",
-    discountCode: "Κωδικός έκπτωσης",
-    discountValue: "Αξία έκπτωσης",
     bookingConditions: "Όροι κράτησης",
   },
   de: {
     accommodation: "Unterkunft",
     directGuests: "Direktbuchungsgäste",
-    discountCode: "Rabattcode",
-    discountValue: "Rabattwert",
     bookingConditions: "Buchungsbedingungen",
   },
   fr: {
     accommodation: "Hébergement",
     directGuests: "Hôtes réservant en direct",
-    discountCode: "Code de réduction",
-    discountValue: "Valeur de la réduction",
     bookingConditions: "Conditions de réservation",
   },
   it: {
     accommodation: "Alloggio",
     directGuests: "Ospiti con prenotazione diretta",
-    discountCode: "Codice sconto",
-    discountValue: "Valore dello sconto",
     bookingConditions: "Condizioni di prenotazione",
   },
   es: {
     accommodation: "Alojamiento",
     directGuests: "Huéspedes con reserva directa",
-    discountCode: "Código de descuento",
-    discountValue: "Valor del descuento",
     bookingConditions: "Condiciones de reserva",
   },
   tr: {
     accommodation: "Konaklama",
     directGuests: "Doğrudan rezervasyon misafirleri",
-    discountCode: "İndirim kodu",
-    discountValue: "İndirim değeri",
     bookingConditions: "Rezervasyon koşulları",
   },
 };
@@ -166,7 +150,7 @@ function buildDirectBookingOfferSchema(data: RatesPageData): SchemaObject {
       inLanguage: language,
       target: {
         "@type": "EntryPoint",
-        urlTemplate: data.booking.fallbackHref,
+        urlTemplate: getCanonicalUrl(canonicalPath),
         actionPlatform: [
           "https://schema.org/DesktopWebPlatform",
           "https://schema.org/MobileWebPlatform",
@@ -178,16 +162,6 @@ function buildDirectBookingOfferSchema(data: RatesPageData): SchemaObject {
       },
     },
     additionalProperty: [
-      {
-        "@type": "PropertyValue",
-        name: labels.discountCode,
-        value: data.discount.code,
-      },
-      {
-        "@type": "PropertyValue",
-        name: labels.discountValue,
-        value: data.discount.value,
-      },
       {
         "@type": "PropertyValue",
         name: labels.bookingConditions,
@@ -228,7 +202,7 @@ function buildBookingActionSchema(data: RatesPageData): SchemaObject {
     inLanguage: getLanguageForPath(canonicalPath),
     target: {
       "@type": "EntryPoint",
-      urlTemplate: data.booking.fallbackHref,
+      urlTemplate: getCanonicalUrl(canonicalPath),
       actionPlatform: [
         "https://schema.org/DesktopWebPlatform",
         "https://schema.org/MobileWebPlatform",

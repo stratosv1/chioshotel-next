@@ -244,7 +244,7 @@ type ApiBooking = Record<string, any>;
 const KNOWN_ROOM_IDS = new Set(["267788", "268803", "626129", "265595"]);
 const PROPERTY_ID = String(process.env.BEDS24_PROPERTY_ID || "117813");
 
-function roomNumberFromApi(b: ApiBooking) {
+export function roomNumberFromApi(b: ApiBooking) {
   const mapped = UNIT_TO_ROOM[`${text(b.roomId)}:${text(b.unitId)}`];
   if (mapped) return mapped;
   const roomId = text(b.roomId);

@@ -29,14 +29,12 @@ export const ratesPagePl: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Oferta bezpośrednia",
-    title: "Skorzystaj z kodu rabatowego",
+    kicker: "Rabat bezpośredni",
+    title: "Im dłuższy pobyt, tym większy rabat",
     text:
-      "Użyj kodu rezerwacji bezpośredniej, aby uzyskać dodatkową korzyść przy rezerwacji online, zgodnie z dostępnością i warunkami wybranego terminu.",
-    code: "WELCOME10",
-    value: "10% RABATU",
+      "Każda rezerwacja bezpośrednia ma rabat od ceny pokoju. Naliczamy go automatycznie, bez kodu.",
     note:
-      "Kod obowiązuje przy kwalifikujących się rezerwacjach bezpośrednich, zależnie od dostępności i warunków rezerwacji.",
+      "Łączny rabat od ceny pokoju. Nie sumuje się z ofertami specjalnymi; zawsze obowiązuje wyższy. Śniadanie i podatek pobytowy są płatne dodatkowo.",
   },
   booking: {
     ...ratesPageEn.booking,

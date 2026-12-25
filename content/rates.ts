@@ -25,8 +25,6 @@ export type RatesPageData = {
     kicker: string;
     title: string;
     text: string;
-    code: string;
-    value: string;
     note: string;
   };
   booking: {
@@ -34,8 +32,6 @@ export type RatesPageData = {
     title: string;
     text: string;
     iframeTitle: string;
-    iframeSrc: string;
-    fallbackHref: string;
   };
   seoCopy: {
     paragraphs: string[];
@@ -45,9 +41,6 @@ export type RatesPageData = {
     }[];
   };
 };
-
-const bookingIframeSrc =
-  "https://beds24.com/booking2.php?propid=117813&referer=iframe";
 
 const ratesHeroImage =
   "/images/rooms/DSC07867-1.webp";
@@ -96,14 +89,12 @@ export const ratesPageEn: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Flash Deal",
-    title: "Unlock your discount!",
+    kicker: "Direct discount",
+    title: "The longer you stay, the more you save",
     text:
-      "Use your direct booking discount code for extra savings on your online reservation, subject to availability.",
-    code: "WELCOME10",
-    value: "10% OFF",
+      "Every direct booking gets a discount on the room price. It is applied automatically, so you do not need a code.",
     note:
-      "The code is valid for direct online bookings, subject to availability and booking conditions.",
+      "Total discount on the room price. It does not add up with special offers; the bigger one always applies. Breakfast and accommodation tax are extra.",
   },
   booking: {
     kicker: "Secure Booking",
@@ -111,8 +102,6 @@ export const ratesPageEn: RatesPageData = {
     text:
       "Check real-time availability, choose your ideal room, and book your stay at Voulamandis House quickly and securely.",
     iframeTitle: "Direct booking at Voulamandis House, Kambos Chios",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [
@@ -180,14 +169,12 @@ export const ratesPageEl: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Προσφορά",
-    title: "Ξεκλειδώστε την έκπτωσή σας!",
+    kicker: "Απευθείας έκπτωση",
+    title: "Όσο περισσότερο μένετε, τόσο μεγαλύτερη η έκπτωση",
     text:
-      "Χρησιμοποιήστε τον εκπτωτικό κωδικό άμεσης κράτησης για επιπλέον όφελος στην online κράτησή σας, ανάλογα με τη διαθεσιμότητα.",
-    code: "WELCOME10",
-    value: "10% ΕΚΠΤΩΣΗ",
+      "Κάθε απευθείας κράτηση έχει έκπτωση στην τιμή του δωματίου. Μπαίνει αυτόματα, χωρίς κωδικό.",
     note:
-      "Ο κωδικός ισχύει για απευθείας online κρατήσεις, ανάλογα με τη διαθεσιμότητα και τους όρους κράτησης.",
+      "Συνολική έκπτωση στην τιμή του δωματίου. Δεν προστίθεται σε ειδικές προσφορές· ισχύει πάντα η μεγαλύτερη. Πρωινό και φόρος διαμονής χρεώνονται επιπλέον.",
   },
   booking: {
     kicker: "Ασφαλής κράτηση",
@@ -195,8 +182,6 @@ export const ratesPageEl: RatesPageData = {
     text:
       "Ελέγξτε τη διαθεσιμότητα σε πραγματικό χρόνο, επιλέξτε το ιδανικό δωμάτιο και κάντε γρήγορα και με ασφάλεια την κράτησή σας στο Voulamandis House.",
     iframeTitle: "Άμεση κράτηση στο Voulamandis House, Κάμπος Χίου",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [
@@ -264,14 +249,12 @@ export const ratesPageFr: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Offre spéciale",
-    title: "Débloquez votre réduction !",
+    kicker: "Remise directe",
+    title: "Plus vous restez, plus vous économisez",
     text:
-      "Utilisez votre code de réduction pour bénéficier d’économies supplémentaires sur votre réservation en ligne, selon disponibilité.",
-    code: "WELCOME10",
-    value: "10% DE RÉDUCTION",
+      "Chaque réservation directe bénéficie d’une remise sur le prix de la chambre. Elle s’applique automatiquement, sans code.",
     note:
-      "Le code est valable pour les réservations directes en ligne, sous réserve de disponibilité et des conditions de réservation.",
+      "Remise totale sur le prix de la chambre. Elle ne se cumule pas avec les offres spéciales ; la plus forte s’applique toujours. Petit-déjeuner et taxe de séjour en sus.",
   },
   booking: {
     kicker: "Réservation sécurisée",
@@ -279,8 +262,6 @@ export const ratesPageFr: RatesPageData = {
     text:
       "Consultez les disponibilités en temps réel, choisissez la chambre idéale et réservez votre séjour à Voulamandis House rapidement et en toute sécurité.",
     iframeTitle: "Réservation directe à Voulamandis House, Kambos Chios",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [
@@ -348,14 +329,12 @@ export const ratesPageDe: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Sonderangebot",
-    title: "Schalten Sie Ihren Rabatt frei!",
+    kicker: "Direktrabatt",
+    title: "Je länger Sie bleiben, desto mehr sparen Sie",
     text:
-      "Verwenden Sie Ihren Direktbuchungs-Rabattcode für zusätzliche Ersparnisse bei Ihrer Online-Reservierung, je nach Verfügbarkeit.",
-    code: "WELCOME10",
-    value: "10% RABATT",
+      "Jede Direktbuchung erhält einen Rabatt auf den Zimmerpreis. Er wird automatisch abgezogen, ganz ohne Code.",
     note:
-      "Der Code gilt für direkte Online-Buchungen, vorbehaltlich Verfügbarkeit und Buchungsbedingungen.",
+      "Gesamtrabatt auf den Zimmerpreis. Nicht mit Sonderangeboten kombinierbar; es gilt immer der höhere Rabatt. Frühstück und Übernachtungssteuer kommen hinzu.",
   },
   booking: {
     kicker: "Sichere Buchung",
@@ -363,8 +342,6 @@ export const ratesPageDe: RatesPageData = {
     text:
       "Prüfen Sie die Verfügbarkeit in Echtzeit, wählen Sie Ihr ideales Zimmer und buchen Sie Ihren Aufenthalt im Voulamandis House schnell und sicher.",
     iframeTitle: "Direktbuchung im Voulamandis House, Kambos Chios",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [
@@ -432,14 +409,12 @@ export const ratesPageIt: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Offerta speciale",
-    title: "Sblocca il tuo sconto!",
+    kicker: "Sconto diretto",
+    title: "Più restate, più risparmiate",
     text:
-      "Usa il codice sconto per la prenotazione diretta e risparmia sulla tua prenotazione online, in base alla disponibilità.",
-    code: "WELCOME10",
-    value: "10% DI SCONTO",
+      "Ogni prenotazione diretta ha uno sconto sul prezzo della camera. Si applica in automatico, senza codice.",
     note:
-      "Il codice è valido per le prenotazioni dirette online, soggette a disponibilità e condizioni di prenotazione.",
+      "Sconto totale sul prezzo della camera. Non si somma alle offerte speciali; vale sempre il maggiore. Colazione e tassa di soggiorno escluse.",
   },
   booking: {
     kicker: "Prenotazione sicura",
@@ -447,8 +422,6 @@ export const ratesPageIt: RatesPageData = {
     text:
       "Controlla la disponibilità in tempo reale, scegli la camera ideale e prenota il tuo soggiorno al Voulamandis House in modo rapido e sicuro.",
     iframeTitle: "Prenotazione diretta al Voulamandis House, Kambos Chios",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [
@@ -516,14 +489,12 @@ export const ratesPageEs: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Oferta especial",
-    title: "Desbloquea tu descuento",
+    kicker: "Descuento directo",
+    title: "Cuanto más se quede, más ahorra",
     text:
-      "Usa tu código de descuento de reserva directa para ahorrar más en tu reserva online, según disponibilidad.",
-    code: "WELCOME10",
-    value: "10% DE DESCUENTO",
+      "Cada reserva directa tiene un descuento sobre el precio de la habitación. Se aplica automáticamente, sin código.",
     note:
-      "El código es válido para reservas directas online, sujeto a disponibilidad y condiciones de reserva.",
+      "Descuento total sobre el precio de la habitación. No se suma a las ofertas especiales; siempre se aplica el mayor. Desayuno y tasa turística no incluidos.",
   },
   booking: {
     kicker: "Reserva segura",
@@ -531,8 +502,6 @@ export const ratesPageEs: RatesPageData = {
     text:
       "Consulta la disponibilidad en tiempo real, elige la habitación ideal y reserva tu estancia en Voulamandis House de forma rápida y segura.",
     iframeTitle: "Reserva directa en Voulamandis House, Kambos Chios",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [
@@ -600,14 +569,12 @@ export const ratesPageTr: RatesPageData = {
     ],
   },
   discount: {
-    kicker: "Özel fırsat",
-    title: "İndiriminizi kullanın!",
+    kicker: "Doğrudan indirim",
+    title: "Ne kadar uzun kalırsanız o kadar çok kazanırsınız",
     text:
-      "Müsaitliğe bağlı olarak online rezervasyonunuzda ekstra tasarruf için direkt rezervasyon indirim kodunuzu kullanın.",
-    code: "WELCOME10",
-    value: "%10 İNDİRİM",
+      "Her doğrudan rezervasyonda oda fiyatına indirim uygulanır. İndirim otomatiktir, kod gerekmez.",
     note:
-      "Kod, müsaitlik ve rezervasyon koşullarına bağlı olarak doğrudan online rezervasyonlarda geçerlidir.",
+      "Oda fiyatı üzerinden toplam indirimdir. Özel fırsatlarla birleşmez; her zaman büyük olan uygulanır. Kahvaltı ve konaklama vergisi ayrıca ücretlendirilir.",
   },
   booking: {
     kicker: "Güvenli rezervasyon",
@@ -615,8 +582,6 @@ export const ratesPageTr: RatesPageData = {
     text:
       "Canlı müsaitliği kontrol edin, size en uygun odayı seçin ve Voulamandis House konaklamanızı hızlı ve güvenli şekilde rezerve edin.",
     iframeTitle: "Voulamandis House, Kambos Sakız Adası direkt rezervasyon",
-    iframeSrc: bookingIframeSrc,
-    fallbackHref: bookingIframeSrc,
   },
   seoCopy: {
     paragraphs: [

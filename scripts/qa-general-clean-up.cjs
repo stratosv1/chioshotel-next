@@ -132,6 +132,7 @@ const localizedKamposSource = read("components/chios/LocalizedKamposLandingPage.
 const greekKamposSource = read("components/chios/GreekKamposLandingPageElegant.tsx");
 const contactPageSource = read("components/contact/ContactPage.tsx");
 const ratesPageSource = read("components/rates/RatesPage.tsx");
+const bookNowSource = read("components/book-now/BookNow.tsx");
 const dealsPageSource = read("components/deals/DealsPage.tsx");
 const welcomePageSource = read("components/welcome/WelcomePage.tsx");
 const romanticStaySource = read("components/landing/RomanticStayPage.tsx");
@@ -430,11 +431,10 @@ check(
   "Contact fields can trigger mobile zoom or overflow their grid track.",
 );
 check(
-  ratesPageSource.includes("grid grid-cols-1 gap-3 min-[390px]:grid-cols-2") &&
-    ratesPageSource.includes("min-[390px]:col-span-2") &&
-    ratesPageSource.includes("min-h-12 min-w-0 w-full") &&
-    !ratesPageSource.includes('className="col-span-2 grid gap-1.5'),
-  "Mobile rates form uses one column at 320px and bounded controls at wider breakpoints.",
+  bookNowSource.includes("grid gap-3 md:grid-cols-[1fr_auto_auto]") &&
+    bookNowSource.includes("grid gap-3 sm:grid-cols-2") &&
+    bookNowSource.includes("min-h-12 w-full"),
+  "Mobile booking search and guest form use one column on phones and full-width controls.",
   "Mobile rates form controls can compress or overflow at 320px.",
 );
 check(
