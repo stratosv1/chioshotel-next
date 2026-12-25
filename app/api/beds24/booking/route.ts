@@ -7,6 +7,8 @@ import { guestCountry, guestPhone } from "@/lib/crm/beds24-contacts";
 import { maybeSendOtaOutreach } from "@/lib/crm/ota-outreach";
 import { BOOKING_CORE_DEALS_CACHE_TAG } from "@/lib/booking-core/cache-tags";
 import { upsertFromWebhook } from "@/lib/pyrgos/bookings";
+import { assignRequestedRoom } from "@/lib/direct-booking/assign-requested-room";
+import { roomFromReferer } from "@/lib/direct-booking/beds24-checkout";
 import {
   isBeds24CancellationStatus,
   reconcileBookingCoreBookingEvent,
@@ -106,6 +108,17 @@ function resolveBookingPayload(
       api_source_id: clean(api?.apiSourceId) || null,
     },
   };
+}
+
+/** Book now bookings carry the exact room the guest chose: put a brand-new one in that room. */
+async function placeInChosenRoom(bookingId: string, lookup: Beds24ApiV2BookingLookup) {
+  const wanted = roomFromReferer(lookup.booking?.referer);
+  if (!wanted) return null;
+  const sql = neon(getRequiredEnv("DATABASE_URL"));
+  const seen = await sql`select 1 from public.beds24_bookings where booking_id = ${bookingId} limit 1`;
+  // Only the first time: later manual moves by the owner are never undone.
+  if ((seen as any[]).length) return null;
+  return { room: wanted, result: await assignRequestedRoom(lookup.booking) };
 }
 
 async function saveBookingToDatabase(body: Beds24BookingPayload) {
@@ -252,6 +265,7 @@ async function sendBookingEmail(body: Beds24BookingPayload) {
     `Room ID: ${roomId || "-"}`,
     `Unit ID: ${unitId || "-"}`,
     `Guest language: ${guestLanguage || "-"}`,
+    ...(body.chosen_room ? [`Room chosen on the site: ${JSON.stringify(body.chosen_room)}`] : []),
     `Price: ${price || "-"}`,
     "",
     "Raw JSON:",
@@ -323,7 +337,12 @@ export async function POST(request: Request) {
     // source for room/unit/date/status whenever the API token is available.
     // One webhook causes one booking-specific GET; there is no polling/full scan.
     const apiLookup = await fetchBeds24BookingById(bookingId);
+    const chosenRoom = await placeInChosenRoom(bookingId, apiLookup).catch((error) => {
+      console.error("Book now: chosen room was not applied", bookingId, error);
+      return null;
+    });
     const resolvedBody = resolveBookingPayload(body, apiLookup);
+    if (chosenRoom) resolvedBody.chosen_room = chosenRoom;
 
     const stored = await saveBookingToDatabase(resolvedBody);
 
