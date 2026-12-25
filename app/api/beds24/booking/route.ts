@@ -328,6 +328,7 @@ export async function POST(request: Request) {
     const apiLookup = await fetchBeds24BookingById(bookingId);
     let resolvedBody = resolveBookingPayload(body, apiLookup);
 
+    let notice = "";
     if (isAbandonedBookNow(apiLookup.booking)) {
       return NextResponse.json({ ok: true, received: true, inquiry: "abandoned", booking_id: bookingId });
     }
@@ -347,6 +348,10 @@ export async function POST(request: Request) {
         await sendBookingEmail(resolvedBody, "Ο επισκέπτης έβαλε κάρτα, αλλά το δωμάτιο κλείστηκε στο μεταξύ από αλλού. Δεν έγινε κράτηση και δεν χρεώθηκε τίποτα. Πρέπει να επικοινωνήσεις μαζί του.");
       } else if (outcome === "failed") {
         await sendBookingEmail(resolvedBody, "Δεν μπόρεσα να ελέγξω αν αυτό το αίτημα έχει κάρτα. Άνοιξέ το στο Beds24: αν γράφει Card Collect Accepted, κάν' το Confirmed.");
+      }
+      if (outcome === "confirmed_unlocked") {
+        notice = "Η κράτηση από το site έγινε κανονικά, αλλά το δωμάτιο δεν κλειδώθηκε. Βάλε LOCKUNIT στο Info tab της κράτησης στο Beds24.";
+        outcome = "confirmed";
       }
       if (outcome !== "confirmed" && outcome !== "not_ours") return NextResponse.json({ ok: true, received: true, inquiry: outcome, booking_id: bookingId });
       if (outcome === "confirmed") {
@@ -391,7 +396,7 @@ export async function POST(request: Request) {
       masterId: clean(apiLookup.booking?.masterId),
     });
 
-    await sendBookingEmail(resolvedBody);
+    await sendBookingEmail(resolvedBody, notice);
 
     return NextResponse.json({
       ok: true,
