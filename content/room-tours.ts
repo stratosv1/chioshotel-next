@@ -36,7 +36,17 @@ export type TourScene = {
   back?: { yaw: number; pitch: number };
   marks: TourMark[];
   /** Text drawn on a wall: `yaw` faces the wall, the rest is on its plane (camera distance = 1). */
-  wall?: { yaw: number; x: number; y: number; width: number; height: number; title: Localized; text: Record<TourLanguage, string[]> };
+  wall?: {
+    yaw: number;
+    x: number;
+    y: number;
+    width: number;
+    height: number;
+    /** Few short lines in big letters, each as wide as the wall allows. For a wall far from the camera. */
+    large?: boolean;
+    title: Localized;
+    text: Record<TourLanguage, string[]>;
+  };
 };
 
 export type RoomTour = { first: string; scenes: Record<string, TourScene> };
@@ -370,17 +380,17 @@ export const roomTours: Record<string, RoomTour> = {
           { yaw: -5, pitch: -20, goTo: "bathroom", title: names.bathroom, text: names.see360 },
         ],
         wall: {
-          yaw: -94.9, x: -0.39, y: 0.2, width: 0.56, height: 0.42,
+          yaw: -94.9, x: -0.38, y: 0.4, width: 0.56, height: 0.5, large: true,
           title: { en: "Room 5", el: "Δωμάτιο 5", fr: "Chambre 5", de: "Zimmer 5", it: "Camera 5", es: "Habitación 5", tr: "Oda 5", pl: "Pokój 5" },
           text: {
-            en: ["32 m² on the ground floor, for up to 3 guests.", "A double bed and a sofa bed in one open space.", "No stairs, with direct access to the courtyard and the garden. Your own bathroom."],
-            el: ["32 τ.μ. στο ισόγειο, για έως 3 άτομα.", "Διπλό κρεβάτι και καναπές-κρεβάτι στον ίδιο ανοιχτό χώρο.", "Χωρίς σκάλες, με άμεση πρόσβαση στην αυλή και τον κήπο. Δικό σας μπάνιο."],
-            fr: ["32 m² au rez-de-chaussée, jusqu’à 3 personnes.", "Un lit double et un canapé-lit dans un seul espace ouvert.", "Sans escaliers, avec accès direct à la cour et au jardin. Salle de bain privée."],
-            de: ["32 m² im Erdgeschoss, für bis zu 3 Gäste.", "Ein Doppelbett und ein Schlafsofa in einem offenen Raum.", "Ohne Treppen, mit direktem Zugang zu Hof und Garten. Eigenes Bad."],
-            it: ["32 m² al piano terra, fino a 3 ospiti.", "Un letto matrimoniale e un divano letto in un unico spazio aperto.", "Senza scale, con accesso diretto al cortile e al giardino. Bagno privato."],
-            es: ["32 m² en la planta baja, para hasta 3 personas.", "Una cama doble y un sofá cama en un mismo espacio abierto.", "Sin escaleras, con acceso directo al patio y al jardín. Baño privado."],
-            tr: ["Zemin katta 32 m², 3 kişiye kadar.", "Tek açık alanda çift kişilik yatak ve kanepe-yatak.", "Merdiven yok; avluya ve bahçeye doğrudan çıkış. Size özel banyo."],
-            pl: ["32 m² na parterze, dla maksymalnie 3 osób.", "Łóżko dwuosobowe i sofa do spania w jednej otwartej przestrzeni.", "Bez schodów, z bezpośrednim wyjściem na dziedziniec i do ogrodu. Prywatna łazienka."],
+            en: ["32 m², ground floor", "Up to 3 guests", "No stairs", "Courtyard and garden"],
+            el: ["32 τ.μ. στο ισόγειο", "Έως 3 άτομα", "Χωρίς σκάλες", "Αυλή και κήπος"],
+            fr: ["32 m², rez-de-chaussée", "Jusqu’à 3 personnes", "Sans escaliers", "Cour et jardin"],
+            de: ["32 m² im Erdgeschoss", "Bis zu 3 Gäste", "Ohne Treppen", "Hof und Garten"],
+            it: ["32 m² al piano terra", "Fino a 3 ospiti", "Senza scale", "Cortile e giardino"],
+            es: ["32 m² en planta baja", "Hasta 3 personas", "Sin escaleras", "Patio y jardín"],
+            tr: ["Zemin katta 32 m²", "3 kişiye kadar", "Merdiven yok", "Avlu ve bahçe"],
+            pl: ["32 m² na parterze", "Do 3 osób", "Bez schodów", "Dziedziniec i ogród"],
           },
         },
       },
