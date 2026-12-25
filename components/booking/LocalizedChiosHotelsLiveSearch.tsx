@@ -17,6 +17,9 @@ type SearchRoom = {
   maxGuests?: number;
   nights?: number;
   totalPrice?: number;
+  /** Price after the common direct-booking discount for these nights. */
+  directTotal?: number;
+  directDiscountPercent?: number;
 };
 
 type SearchPayload = {
@@ -451,7 +454,7 @@ export function LocalizedChiosHotelsLiveSearch({ locale, pathname }: { locale: C
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [payload, setPayload] = useState<SearchPayload | null>(null);
-  const availableRooms = useMemo(() => [...(payload?.rooms?.available || [])].sort((a, b) => Number(a.totalPrice || 0) - Number(b.totalPrice || 0)), [payload]);
+  const availableRooms = useMemo(() => [...(payload?.rooms?.available || [])].sort((a, b) => Number(a.directTotal || a.totalPrice || 0) - Number(b.directTotal || b.totalPrice || 0)), [payload]);
 
   const formatDate = (value: string) => new Intl.DateTimeFormat(INTL_LOCALE[locale], { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${value}T12:00:00`));
   const formatMoney = (value: number) => new Intl.NumberFormat(INTL_LOCALE[locale], { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(value);
@@ -535,13 +538,14 @@ export function LocalizedChiosHotelsLiveSearch({ locale, pathname }: { locale: C
               <div className="-mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0 xl:grid-cols-3">
                 {availableRooms.map((room) => {
                   const presentation = roomPresentation(locale, room, guests);
-                  const total = Number(room.totalPrice || 0);
+                  const original = Number(room.totalPrice || 0);
+                  const total = Number(room.directTotal || original);
                   const nights = Number(room.nights || payload.nights || 1);
                   const perNight = nights > 0 ? total / nights : total;
                   return (
                     <article key={`${room.roomId}:${room.unitId}`} className="min-w-[86vw] snap-start overflow-hidden rounded-[28px] bg-white text-[#2f261f] shadow-2xl sm:min-w-[68vw] lg:min-w-0">
                       <div className="relative h-52"><Image src={presentation.image} alt={`${presentation.title} · Voulamandis House`} fill sizes="(min-width: 1280px) 30vw, (min-width: 1024px) 44vw, 86vw" className="object-cover" /><div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" /><span className="absolute bottom-4 left-4 rounded-full bg-emerald-100 px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] text-emerald-900">{copy.availableBadge}</span></div>
-                      <div className="p-5 sm:p-6"><p className="text-[10px] font-black uppercase tracking-[0.15em] text-amber-800">{presentation.subtitle}</p><h4 className="mt-2 text-xl font-black tracking-[-0.03em]">{presentation.title}</h4><div className="mt-4 flex flex-wrap gap-2">{presentation.features.map((feature) => <span key={feature} className="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-black text-amber-900 ring-1 ring-amber-900/10">{feature}</span>)}</div><div className="mt-5 flex items-end justify-between gap-4 border-t border-amber-900/10 pt-5"><div><p className="text-xs font-bold text-[#6f6257]">{copy.completeStay}</p><p className="mt-1 text-2xl font-black">{formatMoney(total)}</p><p className="mt-1 text-xs text-[#6f6257]">≈ {formatMoney(perNight)} {copy.perNight}</p></div><a href={presentation.href} onClick={() => emit("chios_hotels_room_view", { search_intent: "chios_hotels", language: locale, pathname, room_number: room.roomNumber, checkin, checkout, guests, total_price: room.totalPrice })} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#2f261f] px-4 py-2 text-center text-[11px] font-black uppercase tracking-[0.06em] !text-white transition hover:bg-amber-900">{copy.viewRoom}</a></div></div>
+                      <div className="p-5 sm:p-6"><p className="text-[10px] font-black uppercase tracking-[0.15em] text-amber-800">{presentation.subtitle}</p><h4 className="mt-2 text-xl font-black tracking-[-0.03em]">{presentation.title}</h4><div className="mt-4 flex flex-wrap gap-2">{presentation.features.map((feature) => <span key={feature} className="rounded-full bg-amber-50 px-3 py-1.5 text-[10px] font-black text-amber-900 ring-1 ring-amber-900/10">{feature}</span>)}</div><div className="mt-5 flex items-end justify-between gap-4 border-t border-amber-900/10 pt-5"><div><p className="text-xs font-bold text-[#6f6257]">{copy.completeStay}</p><p className="mt-1 text-2xl font-black">{formatMoney(total)}{total < original ? <> <s className="text-base font-bold text-[#6f6257]">{formatMoney(original)}</s> <span className="text-sm text-emerald-700">-{room.directDiscountPercent}%</span></> : null}</p><p className="mt-1 text-xs text-[#6f6257]">≈ {formatMoney(perNight)} {copy.perNight}</p></div><a href={presentation.href} onClick={() => emit("chios_hotels_room_view", { search_intent: "chios_hotels", language: locale, pathname, room_number: room.roomNumber, checkin, checkout, guests, total_price: room.directTotal || room.totalPrice })} className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#2f261f] px-4 py-2 text-center text-[11px] font-black uppercase tracking-[0.06em] !text-white transition hover:bg-amber-900">{copy.viewRoom}</a></div></div>
                     </article>
                   );
                 })}

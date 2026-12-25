@@ -8,6 +8,7 @@ import { hasOffersDatabase, listLiveOffers } from "@/lib/offers/store";
 import { getPlanDeals } from "@/lib/offers/plan-deals";
 import { getPeriodDeals } from "@/lib/offers/period-deals";
 import type { OfferLanguage } from "@/lib/offers/types";
+import { getDirectDiscounts } from "@/lib/ai-assistant/room-type-cards";
 
 const homeByLanguage: Record<OfferLanguage, HomePageData> = {
   en: homePageEn,
@@ -26,27 +27,37 @@ export type LiveDealsPageProps = {
 
 /**
  * Deals page data with offers managed from /staff/offers.
- * Falls back to the original hard-coded offers if the database is unreachable,
- * so the page never breaks.
+ * The common direct-booking policy is always shown; if the database is unreachable
+ * the page simply has no offer cards.
  */
 export async function getLiveDealsPage(language: OfferLanguage): Promise<LiveDealsPageProps> {
   const base = getDealsIntentData(language);
-  let offers: DealsPageData["offers"] = base.offers.map((offer) => ({ ...offer, validUntil: null }));
+  let offers: DealsPageData["offers"] = [];
+  let directPolicy: DealsPageData["directPolicy"] = [];
 
   let planDeals: DealsPageData["planDeals"] = [];
   let periodDeals: DealsPageData["periodDeals"] = [];
   if (hasOffersDatabase()) {
-    const [stored, fromPlan, fromPeriods] = await Promise.all([
+    const [stored, fromPlan, fromPeriods, discounts] = await Promise.all([
       listLiveOffers().catch((error) => {
-        console.error("Offers: falling back to static deals", error);
+        console.error("Offers: showing no offer cards", error);
         return null;
       }),
       getPlanDeals(language),
       getPeriodDeals(language),
+      getDirectDiscounts(),
     ]);
     if (stored) offers = toDealsOffers(stored, language);
     planDeals = fromPlan;
     periodDeals = fromPeriods;
+    if (discounts) {
+      directPolicy = [
+        { nights: "1–2", percent: discounts.nights1to2 },
+        { nights: "3–4", percent: discounts.nights3to4 },
+        { nights: "5–6", percent: discounts.nights5to6 },
+        { nights: "7+", percent: discounts.nights7plus },
+      ];
+    }
   }
 
   const nextExpiry =
@@ -56,7 +67,7 @@ export async function getLiveDealsPage(language: OfferLanguage): Promise<LiveDea
       .sort()[0] ?? "";
 
   return {
-    data: { ...base, offers, planDeals, periodDeals, countdown: { ...base.countdown, targetIso: nextExpiry } },
+    data: { ...base, offers, directPolicy, planDeals, periodDeals, countdown: { ...base.countdown, targetIso: nextExpiry } },
     lastMinute: homeByLanguage[language].lastMinute,
   };
 }

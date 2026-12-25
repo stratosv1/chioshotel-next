@@ -9,6 +9,7 @@ import {
   type DealsPageData,
 } from "@/content/deals";
 import type { LanguageCode } from "@/lib/languages";
+import { seasonYear } from "@/lib/season";
 
 const baseData: Record<LanguageCode, DealsPageData> = {
   en: dealsPageEn,
@@ -27,100 +28,108 @@ type DealsIntentCopy = {
   heroDescription: string;
   introKicker: string;
   introTitle: string;
+  introDescription: string;
   tagReplacements: Record<string, string | null>;
   imageAltReplacements: Array<[string, string]>;
 };
 
 const copy: Record<LanguageCode, DealsIntentCopy> = {
   en: {
-    seoTitle: "Chios Accommodation Deals 2026 | Voulamandis House",
+    seoTitle: "Chios Accommodation Deals {{year}} | Voulamandis House",
     seoDescription:
-      "Discover accommodation deals in Chios, direct-booking offers and discount codes for rooms and family apartments at Voulamandis House in Kambos.",
+      "Direct-booking discount at Voulamandis House in Kambos, Chios: 10% off from the first night, more for longer stays. See the live price for your dates.",
     heroTitle: "Accommodation deals in Chios",
     heroDescription:
-      "Discover direct-booking offers, stay packages and discount codes for your stay at Voulamandis House in Kambos.",
-    introKicker: "Chios accommodation offers 2026",
-    introTitle: "Direct-booking deals for your stay in Chios",
+      "Book directly and pay less from the first night. The longer you stay in Kambos, the bigger the discount.",
+    introKicker: "Chios accommodation offers {{year}}",
+    introTitle: "One discount for every direct booking",
+    introDescription: "No codes to copy: choose your dates and the final price already includes the discount for your nights.",
     tagReplacements: {},
     imageAltReplacements: [],
   },
   el: {
-    seoTitle: "Προσφορές Διαμονής στη Χίο 2026 | Voulamandis House",
+    seoTitle: "Προσφορές Διαμονής στη Χίο {{year}} | Voulamandis House",
     seoDescription:
-      "Ανακαλύψτε προσφορές διαμονής στη Χίο, πακέτα και εκπτωτικούς κωδικούς για απευθείας κράτηση στο Voulamandis House στον Κάμπο.",
+      "Έκπτωση απευθείας κράτησης στο Voulamandis House, Κάμπος Χίου: 10% από την πρώτη νύχτα και περισσότερο για μεγαλύτερη διαμονή. Δείτε τιμές τώρα.",
     heroTitle: "Προσφορές διαμονής στη Χίο",
     heroDescription:
-      "Δείτε ειδικές προσφορές, πακέτα διαμονής και εκπτωτικούς κωδικούς για απευθείας κράτηση στο Voulamandis House.",
-    introKicker: "Προσφορές διαμονής στη Χίο 2026",
-    introTitle: "Πακέτα και προσφορές για απευθείας διαμονή",
+      "Κλείστε απευθείας και πληρώστε λιγότερα από την πρώτη νύχτα. Όσο περισσότερο μείνετε, τόσο μεγαλύτερη η έκπτωση.",
+    introKicker: "Προσφορές διαμονής στη Χίο {{year}}",
+    introTitle: "Μία έκπτωση για κάθε απευθείας κράτηση",
+    introDescription: "Χωρίς κωδικούς: διαλέξτε ημερομηνίες και η τελική τιμή έχει ήδη μέσα την έκπτωση για τις νύχτες σας.",
     tagReplacements: {
       "Δωμάτια Χίος": null,
     },
     imageAltReplacements: [["ξενοδοχείου", "διαμονής"], ["ξενοδοχείο", "κατάλυμα"]],
   },
   fr: {
-    seoTitle: "Offres de séjour à Chios 2026 | Voulamandis House",
+    seoTitle: "Offres de séjour à Chios {{year}} | Voulamandis House",
     seoDescription:
-      "Découvrez des offres de séjour à Chios, des forfaits et des codes de réduction pour réserver directement chambres et appartements au Voulamandis House.",
+      "Remise pour réservation directe au Voulamandis House à Kambos, Chios : 10 % dès la première nuit, davantage pour les longs séjours. Voir les prix.",
     heroTitle: "Offres de séjour à Chios",
     heroDescription:
-      "Découvrez des offres directes, des forfaits de séjour et des codes de réduction pour votre séjour au Voulamandis House à Kambos.",
-    introKicker: "Offres de séjour à Chios 2026",
-    introTitle: "Forfaits et offres pour réserver votre séjour en direct",
+      "Réservez en direct et payez moins dès la première nuit. Plus votre séjour à Kambos est long, plus la remise augmente.",
+    introKicker: "Offres de séjour à Chios {{year}}",
+    introTitle: "Une seule remise pour chaque réservation directe",
+    introDescription: "Aucun code à copier : choisissez vos dates et le prix final comprend déjà la remise pour vos nuits.",
     tagReplacements: {
       "Hôtels Chios": "Séjour à Chios",
     },
     imageAltReplacements: [["Offre hôtel à Chios", "Offre de séjour à Chios"]],
   },
   de: {
-    seoTitle: "Unterkunftsangebote auf Chios 2026 | Voulamandis House",
+    seoTitle: "Unterkunftsangebote auf Chios {{year}} | Voulamandis House",
     seoDescription:
-      "Entdecken Sie Unterkunftsangebote auf Chios, Direktbuchungsaktionen und Rabattcodes für Zimmer und Familienapartments im Voulamandis House in Kambos.",
+      "Direktbucher-Rabatt im Voulamandis House in Kambos, Chios: 10 % ab der ersten Nacht, mehr bei längeren Aufenthalten. Jetzt Preise ansehen.",
     heroTitle: "Unterkunftsangebote auf Chios",
     heroDescription:
-      "Entdecken Sie Direktbuchungsangebote, Aufenthaltspakete und Rabattcodes für Ihren Aufenthalt im Voulamandis House in Kambos.",
-    introKicker: "Chios Unterkunftsangebote 2026",
-    introTitle: "Direktbuchungsangebote für Ihren Aufenthalt auf Chios",
+      "Buchen Sie direkt und zahlen Sie ab der ersten Nacht weniger. Je länger Sie in Kambos bleiben, desto höher der Rabatt.",
+    introKicker: "Chios Unterkunftsangebote {{year}}",
+    introTitle: "Ein Rabatt für jede Direktbuchung",
+    introDescription: "Kein Code nötig: Wählen Sie Ihre Daten, der Endpreis enthält bereits den Rabatt für Ihre Nächte.",
     tagReplacements: {},
     imageAltReplacements: [],
   },
   it: {
-    seoTitle: "Offerte di soggiorno a Chios 2026 | Voulamandis House",
+    seoTitle: "Offerte di soggiorno a Chios {{year}} | Voulamandis House",
     seoDescription:
-      "Scopri offerte di soggiorno a Chios, pacchetti e codici sconto per prenotare direttamente camere e appartamenti al Voulamandis House.",
+      "Sconto per chi prenota direttamente al Voulamandis House a Kambos, Chios: 10% dalla prima notte, di più per soggiorni lunghi. Scopri i prezzi.",
     heroTitle: "Offerte di soggiorno a Chios",
     heroDescription:
-      "Scopri offerte dirette, pacchetti soggiorno e codici sconto per il tuo soggiorno al Voulamandis House a Kambos.",
-    introKicker: "Offerte di soggiorno a Chios 2026",
-    introTitle: "Pacchetti e offerte per prenotare direttamente",
+      "Prenotate direttamente e pagate meno dalla prima notte. Più a lungo restate a Kambos, maggiore è lo sconto.",
+    introKicker: "Offerte di soggiorno a Chios {{year}}",
+    introTitle: "Un solo sconto per ogni prenotazione diretta",
+    introDescription: "Nessun codice da copiare: scegliete le date e il prezzo finale include già lo sconto per le vostre notti.",
     tagReplacements: {
       "Hotel Chios": "Soggiorno Chios",
     },
     imageAltReplacements: [["Offerta hotel a Chios", "Offerta di soggiorno a Chios"]],
   },
   es: {
-    seoTitle: "Ofertas de alojamiento en Quíos 2026 | Voulamandis House",
+    seoTitle: "Ofertas de alojamiento en Quíos {{year}} | Voulamandis House",
     seoDescription:
-      "Descubre ofertas de alojamiento en Quíos, paquetes y códigos de descuento para reservar directamente habitaciones y apartamentos en Voulamandis House.",
+      "Descuento por reserva directa en Voulamandis House, Kambos, Quíos: 10 % desde la primera noche y más en estancias largas. Consulta los precios.",
     heroTitle: "Ofertas de alojamiento en Quíos",
     heroDescription:
-      "Descubre ofertas directas, paquetes de estancia y códigos de descuento para alojarte en Voulamandis House, Kambos.",
-    introKicker: "Ofertas de alojamiento en Quíos 2026",
-    introTitle: "Paquetes y ofertas para reservar directamente",
+      "Reserve directamente y pague menos desde la primera noche. Cuanto más larga sea su estancia en Kambos, mayor es el descuento.",
+    introKicker: "Ofertas de alojamiento en Quíos {{year}}",
+    introTitle: "Un solo descuento para cada reserva directa",
+    introDescription: "Sin códigos que copiar: elija sus fechas y el precio final ya incluye el descuento de sus noches.",
     tagReplacements: {
       "Hoteles Chios": "Alojamiento Quíos",
     },
     imageAltReplacements: [["Oferta de hotel en Chios", "Oferta de alojamiento en Quíos"]],
   },
   tr: {
-    seoTitle: "Sakız Adası Konaklama Fırsatları 2026 | Voulamandis House",
+    seoTitle: "Sakız Adası Konaklama Fırsatları {{year}} | Voulamandis House",
     seoDescription:
-      "Sakız Adası konaklama fırsatlarını, paketleri ve Voulamandis House oda ve aile daireleri için direkt rezervasyon indirim kodlarını keşfedin.",
+      "Kambos, Sakız Adası’ndaki Voulamandis House’ta doğrudan rezervasyon indirimi: ilk geceden %10, uzun konaklamalarda daha fazlası. Fiyatları görün.",
     heroTitle: "Sakız Adası konaklama fırsatları",
     heroDescription:
-      "Kambos’taki Voulamandis House konaklamanız için direkt rezervasyon fırsatlarını, paketleri ve indirim kodlarını keşfedin.",
-    introKicker: "Sakız Adası konaklama fırsatları 2026",
-    introTitle: "Direkt konaklama paketleri ve fırsatları",
+      "Doğrudan rezervasyon yapın, ilk geceden itibaren daha az ödeyin. Kambos’ta ne kadar uzun kalırsanız indirim o kadar artar.",
+    introKicker: "Sakız Adası konaklama fırsatları {{year}}",
+    introTitle: "Her doğrudan rezervasyon için tek indirim",
+    introDescription: "Kopyalanacak kod yok: tarihlerinizi seçin, son fiyat gecelerinize göre indirimi zaten içerir.",
     tagReplacements: {
       "Sakız otelleri": "Sakız konaklama",
     },
@@ -138,12 +147,13 @@ function replaceAll(value: string, replacements: Array<[string, string]>) {
 export function getDealsIntentData(locale: LanguageCode): DealsPageData {
   const base = baseData[locale];
   const text = copy[locale];
+  const withYear = (value: string) => value.replace("{{year}}", String(seasonYear()));
 
   return {
     ...base,
     seo: {
       ...base.seo,
-      title: text.seoTitle,
+      title: withYear(text.seoTitle),
       description: text.seoDescription,
     },
     hero: {
@@ -153,8 +163,9 @@ export function getDealsIntentData(locale: LanguageCode): DealsPageData {
     },
     intro: {
       ...base.intro,
-      kicker: text.introKicker,
+      kicker: withYear(text.introKicker),
       title: text.introTitle,
+      description: text.introDescription,
     },
     offers: base.offers.map((offer) => ({
       ...offer,

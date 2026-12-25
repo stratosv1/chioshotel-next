@@ -16,6 +16,9 @@ type SearchRoom = {
   maxGuests?: number;
   nights?: number;
   totalPrice?: number;
+  /** Price after the common direct-booking discount for these nights. */
+  directTotal?: number;
+  directDiscountPercent?: number;
   nightlyPrices?: Array<{ date: string; price: number }>;
 };
 
@@ -180,7 +183,7 @@ export function ChiosHotelsLiveSearch() {
   const [payload, setPayload] = useState<SearchPayload | null>(null);
 
   const availableRooms = useMemo(
-    () => [...(payload?.rooms?.available || [])].sort((a, b) => Number(a.totalPrice || 0) - Number(b.totalPrice || 0)),
+    () => [...(payload?.rooms?.available || [])].sort((a, b) => Number(a.directTotal || a.totalPrice || 0) - Number(b.directTotal || b.totalPrice || 0)),
     [payload],
   );
 
@@ -270,7 +273,7 @@ export function ChiosHotelsLiveSearch() {
       checkin,
       checkout,
       guests,
-      total_price: room.totalPrice,
+      total_price: room.directTotal || room.totalPrice,
     });
   }
 
@@ -396,7 +399,8 @@ export function ChiosHotelsLiveSearch() {
                     href: "/chios-rooms/",
                     features: [room.floor || "Voulamandis House", `Up to ${room.maxGuests || guests} guests`],
                   };
-                  const total = Number(room.totalPrice || 0);
+                  const original = Number(room.totalPrice || 0);
+                  const total = Number(room.directTotal || original);
                   const nights = Number(room.nights || payload.nights || 1);
                   const perNight = nights > 0 ? total / nights : total;
 
@@ -422,7 +426,7 @@ export function ChiosHotelsLiveSearch() {
                         <div className="mt-5 flex items-end justify-between gap-4 border-t border-amber-900/10 pt-5">
                           <div>
                             <p className="text-xs font-bold text-[#6f6257]">Complete stay</p>
-                            <p className="mt-1 text-2xl font-black">{formatMoney(total)}</p>
+                            <p className="mt-1 text-2xl font-black">{formatMoney(total)}{total < original ? <> <s className="text-base font-bold text-[#6f6257]">{formatMoney(original)}</s> <span className="text-sm text-emerald-700">-{room.directDiscountPercent}%</span></> : null}</p>
                             <p className="mt-1 text-xs text-[#6f6257]">Approx. {formatMoney(perNight)} per night</p>
                           </div>
                           <a
