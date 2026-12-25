@@ -1,4 +1,5 @@
 import "server-only";
+import { appendBookingNote } from "@/lib/crm/booking-notes";
 import { ALEXANDRIA_ROOMS } from "./config";
 
 // Mirrors Andreas's calendar into Beds24 (owner, 2026-11-18): no price, the
@@ -89,13 +90,6 @@ function bookingBody(stay: StayFields) {
   const unit = UNIT_MAP[stay.room];
   if (!unit) throw new Error(`unknown room ${stay.room}`);
   const roomLabel = ALEXANDRIA_ROOMS.find((room) => room.id === stay.room)?.label ?? stay.room;
-  const notes = [
-    "Alexandria Institute — κράτηση από Ανδρέα (chioshotel.gr/andreas)",
-    stay.country ? `Χώρα: ${stay.country}` : "",
-    stay.notes ? `Σημειώσεις: ${stay.notes}` : "",
-  ]
-    .filter(Boolean)
-    .join("\n");
   return {
     propertyId: beds24PropertyId,
     roomId: unit.roomId,
@@ -110,10 +104,30 @@ function bookingBody(stay: StayFields) {
     ...(stay.email ? { email: stay.email } : {}),
     numAdult: 1,
     numChild: 0,
-    notes,
     refererEditable: "Alexandria Institute",
     apiMessage: `Alexandria Institute · ${roomLabel}`,
   };
+}
+
+/** Same text twice is written once; the booking itself never fails because of a note. */
+function internalNote(stay: StayFields) {
+  return [
+    "Alexandria Institute — κράτηση από Ανδρέα (chioshotel.gr/andreas)",
+    stay.country ? `Χώρα: ${stay.country}` : "",
+    stay.notes ? `Σημειώσεις: ${stay.notes}` : "",
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+async function saveInternalNote(bookingId: string, stay: StayFields) {
+  try {
+    const text = internalNote(stay);
+    const outcome = await appendBookingNote(bookingId, text, text, await getToken());
+    if (outcome !== "written" && outcome !== "already_noted") console.error("[alexandria] internal note failed", bookingId, outcome);
+  } catch (error) {
+    console.error("[alexandria] internal note failed", error);
+  }
 }
 
 function failure(error: unknown): Beds24SyncResult {
@@ -127,6 +141,7 @@ export async function createInBeds24(stay: StayFields): Promise<Beds24SyncResult
     const result = await postBookings(bookingBody(stay));
     const bookingId = extractBookingId(result);
     if (!bookingId) return { ok: false, error: "Beds24 did not return a booking id" };
+    await saveInternalNote(bookingId, stay);
     return { ok: true, bookingId };
   } catch (error) {
     return failure(error);
@@ -137,6 +152,7 @@ export async function updateInBeds24(beds24Id: string, stay: StayFields): Promis
   try {
     const { propertyId: _propertyId, ...fields } = bookingBody(stay);
     await postBookings({ id: Number(beds24Id), ...fields });
+    await saveInternalNote(beds24Id, stay);
     return { ok: true, bookingId: beds24Id };
   } catch (error) {
     return failure(error);
