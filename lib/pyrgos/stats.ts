@@ -12,8 +12,8 @@ import { COMMISSION_RATE, REVENUE_STATUSES, ensureBookingsTable, type PyrgosChan
 // - Nights AND money are counted per night inside the season, so a month's occupancy and
 //   revenue always describe the same nights.
 
-const FIRST_LIVE_SEASON = 2026;
-const REPORT_SEASON = 2025;
+export const FIRST_LIVE_SEASON = 2026;
+export const REPORT_SEASON = 2025;
 const SEASON_MONTHS = [3, 4, 5, 6, 7, 8, 9, 10];
 
 export type StatsTotals = {
@@ -52,7 +52,8 @@ export type StatsResponse = SeasonStats & {
   pace: StatsPace | null;
 };
 
-type Stay = {
+export type Stay = {
+  bookingId?: string;
   room: number;
   checkin: string;
   checkout: string;
@@ -80,9 +81,21 @@ export function currentSeasonFor(day: string) {
   return Number(day.slice(5, 7)) > 10 ? year + 1 : year;
 }
 
-function commissionOf(stay: Stay) {
+export function commissionOf(stay: Pick<Stay, "price" | "commission" | "channel">) {
   if (stay.price === null) return 0;
   return stay.commission ?? stay.price * (COMMISSION_RATE[stay.channel as PyrgosChannel] ?? 0);
+}
+
+/** Nights of a stay that count in the season (or in one month of it) — same window as build(). */
+export function countedNights(stay: Pick<Stay, "checkin" | "checkout" | "nights">, season: number, month?: number) {
+  const from = `${season}-03-01`;
+  const to = `${season}-11-01`;
+  const start = stay.checkin > from ? stay.checkin : from;
+  const end = stay.checkout < to ? stay.checkout : to;
+  if (stay.nights <= 0) return 0;
+  let nights = 0;
+  for (let day = start; day < end; day = addDays(day, 1)) if (!month || Number(day.slice(5, 7)) === month) nights += 1;
+  return nights;
 }
 
 function build(season: number, source: "live" | "report", roomCount: number, stays: Stay[]): SeasonStats {
@@ -191,7 +204,7 @@ function reportChannel(label: string): PyrgosChannel {
   return "Απευθείας";
 }
 
-async function reportStays(season: number): Promise<Stay[]> {
+export async function reportStays(season: number): Promise<Stay[]> {
   let rows: any[] = [];
   try {
     rows = (await getSql()`
@@ -207,6 +220,7 @@ async function reportStays(season: number): Promise<Stay[]> {
       const nights = Math.round((Date.parse(`${b.checkOut}T12:00:00Z`) - Date.parse(`${b.checkIn}T12:00:00Z`)) / 86_400_000);
       const charges = Number(b.charges);
       return {
+        bookingId: b.bookingId ? String(b.bookingId) : undefined,
         room: Number(b.unit),
         checkin: String(b.checkIn),
         checkout: String(b.checkOut),
@@ -235,10 +249,12 @@ async function seasonStats(season: number) {
  * cancelled later still counts (it was on the books then). Cancellations from before 2026-12-13
  * have no date ("unknown") and are left out, as before.
  */
+export function onTheBooks(s: Pick<Stay, "bookedAt" | "cancelledAt">, asOf: string) {
+  return s.bookedAt !== null && s.bookedAt <= asOf && (!s.cancelledAt || (s.cancelledAt !== "unknown" && s.cancelledAt > asOf));
+}
+
 function paceTotals(stays: Stay[], season: number, asOf: string) {
-  const booked = stays.filter(
-    (s) => s.bookedAt !== null && s.bookedAt <= asOf && (!s.cancelledAt || (s.cancelledAt !== "unknown" && s.cancelledAt > asOf)),
-  );
+  const booked = stays.filter((s) => onTheBooks(s, asOf));
   const stats = build(season, "live", 11, booked);
   return { bookings: stats.totals.bookings, nights: stats.totals.nights, gross: stats.totals.gross };
 }

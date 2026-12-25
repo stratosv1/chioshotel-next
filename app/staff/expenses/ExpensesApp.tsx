@@ -941,6 +941,16 @@ export default function ExpensesApp() {
     setOpenCategory(null);
   }
 
+  /** A total opens the entries behind it (owner, 2026-12-25). */
+  function showEntries(next?: FilterAccount) {
+    if (next) {
+      clearFilters();
+      setFilterAccount(next);
+    }
+    setTab("list");
+    window.scrollTo({ top: 0 });
+  }
+
   const periodControls = (
     <div className="space-y-2">
       {allMonths ? null : (
@@ -1038,10 +1048,10 @@ export default function ExpensesApp() {
       <div className="min-w-0 max-w-3xl p-4 pt-[calc(1rem+env(safe-area-inset-top))] sm:p-6 lg:p-8">
         <header className="mb-4 flex items-center justify-between gap-3">
           <h1 className="text-2xl font-black tracking-tight sm:text-3xl">Έξοδα</h1>
-          <div className="text-right">
-            <p className="text-xs font-extrabold text-[#5b6b80]">Αυτόν τον μήνα</p>
-            <p className="text-2xl font-black tabular-nums tracking-tight">{formatMoney(globalSummary.currentMonthTotal)}</p>
-          </div>
+          <button type="button" onClick={() => showEntries("all")} title="Δες τις κινήσεις" className="text-right">
+            <span className="block text-xs font-extrabold text-[#5b6b80]">Αυτόν τον μήνα</span>
+            <span className="block text-2xl font-black tabular-nums tracking-tight underline decoration-dotted decoration-2 underline-offset-4">{formatMoney(globalSummary.currentMonthTotal)}</span>
+          </button>
         </header>
 
         {/* ------------------------------------------------ ADD */}
@@ -1064,7 +1074,8 @@ export default function ExpensesApp() {
             <div className="flex items-baseline justify-between px-1">
               <h2 className="text-lg font-black">Τι πλήρωσες;</h2>
               <p className="text-sm font-bold text-[#5b6b80]">
-                {formatMonthShort(thisMonth)}: <span className="tabular-nums">{formatMoney(accountMonthTotal)}</span>
+                {formatMonthShort(thisMonth)}:{" "}
+                <button type="button" onClick={() => showEntries(account)} title="Δες τις κινήσεις" className="tabular-nums underline decoration-dotted underline-offset-4">{formatMoney(accountMonthTotal)}</button>
               </p>
             </div>
 
@@ -1112,7 +1123,7 @@ export default function ExpensesApp() {
 
             <section className="rounded-3xl bg-white p-4 ring-1 ring-[#e3e9f0]">
               <p className="text-sm font-extrabold text-[#5b6b80]">Σύνολο {allMonths ? "όλων των μηνών" : formatMonthLong(month)}</p>
-              <p className="mt-0.5 text-4xl font-black tabular-nums tracking-tight">{formatMoney(periodSummary.filteredTotal)}</p>
+              <button type="button" onClick={() => showEntries()} title="Δες τις κινήσεις" className="mt-0.5 block text-left text-4xl font-black tabular-nums tracking-tight underline decoration-dotted decoration-2 underline-offset-8">{formatMoney(periodSummary.filteredTotal)}</button>
               <p className="mt-1 text-sm font-bold text-[#5b6b80]">
                 {periodSummary.filteredCount} {periodSummary.filteredCount === 1 ? "κίνηση" : "κινήσεις"}
                 {hasPreviousData && month >= shiftMonth(thisMonth, -11) ? (
@@ -1275,6 +1286,11 @@ export default function ExpensesApp() {
             <p className="px-1 text-sm font-bold text-[#5b6b80]">
               {periodSummary.filteredCount} κινήσεις · <span className="font-black text-[#1f2a3c] tabular-nums">{formatMoney(periodSummary.filteredTotal)}</span>
             </p>
+            {!periodLoading && periodExpenses.length < periodSummary.filteredCount ? (
+              <p className="rounded-2xl bg-[#fff4dc] px-4 py-3 text-sm font-bold text-[#92400e]">
+                Φαίνονται οι {periodExpenses.length} πιο πρόσφατες από τις {periodSummary.filteredCount}. Το σύνολο τις μετράει όλες. Διάλεξε μήνα για να τις δεις.
+              </p>
+            ) : null}
 
             {periodLoading && periodExpenses.length === 0 ? (
               <p className="p-8 text-center text-sm font-extrabold text-[#5b6b80]">Φόρτωση...</p>

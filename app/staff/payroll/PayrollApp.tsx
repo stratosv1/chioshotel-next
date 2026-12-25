@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import MoneyDialog from "../pyrgos/MoneyDialog";
 
 type WorkEntry = {
   id: string;
@@ -140,6 +141,7 @@ export default function PayrollApp() {
   const [manualRate, setManualRate] = useState("");
   const [workComments, setWorkComments] = useState("");
   const [quickComments, setQuickComments] = useState("");
+  const [breakdown, setBreakdown] = useState<PayrollBox | null>(null);
 
   async function loadPayroll() {
     setLoading(true);
@@ -348,25 +350,25 @@ export default function PayrollApp() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-3">
-          <div className={`rounded-2xl border p-5 shadow-sm ${state.summary.currentDebt > 0 ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50"}`}>
-            <p className="text-sm font-black text-[#5b6b80]">Τρέχουσα οφειλή</p>
+          <button type="button" title="Δες από πού βγαίνει" onClick={() => setBreakdown("debt")} className={`rounded-2xl border flex flex-col items-start p-5 text-left transition hover:brightness-95 shadow-sm ${state.summary.currentDebt > 0 ? "border-red-200 bg-red-50" : "border-green-200 bg-green-50"}`}>
+            <span className="block text-sm font-black text-[#5b6b80]">Τρέχουσα οφειλή</span>
             <strong className="mt-2 block text-3xl font-black">{money(state.summary.currentDebt)}</strong>
             <small className="mt-2 block font-bold text-[#5b6b80]">
               {state.summary.currentDays} ημέρες / {state.summary.currentHours.toFixed(2)} ώρες
             </small>
-          </div>
+          </button>
 
-          <div className="rounded-2xl border border-blue-200 bg-blue-50 p-5 shadow-sm">
-            <p className="text-sm font-black text-[#5b6b80]">Πιστωτικό υπόλοιπο</p>
+          <button type="button" title="Δες από πού βγαίνει" onClick={() => setBreakdown("credit")} className="rounded-2xl border border-blue-200 bg-blue-50 flex flex-col items-start p-5 text-left transition hover:brightness-95 shadow-sm">
+            <span className="block text-sm font-black text-[#5b6b80]">Πιστωτικό υπόλοιπο</span>
             <strong className="mt-2 block text-3xl font-black">{money(state.summary.creditBalance)}</strong>
             <small className="mt-2 block font-bold text-[#5b6b80]">Συμψηφίζεται με επόμενες ώρες</small>
-          </div>
+          </button>
 
-          <div className="rounded-2xl border border-[#e3e9f0] bg-white p-5 shadow-sm">
-            <p className="text-sm font-black text-[#5b6b80]">Πλήρες μισθολογικό κόστος</p>
+          <button type="button" title="Δες από πού βγαίνει" onClick={() => setBreakdown("cost")} className="rounded-2xl border border-[#e3e9f0] bg-white flex flex-col items-start p-5 text-left shadow-sm transition hover:brightness-95">
+            <span className="block text-sm font-black text-[#5b6b80]">Πλήρες μισθολογικό κόστος</span>
             <strong className="mt-2 block text-3xl font-black">{money(state.summary.fullPayrollCost)}</strong>
             <small className="mt-2 block font-bold text-[#5b6b80]">Εργασία + ΙΚΑ + Extra</small>
-          </div>
+          </button>
         </div>
 
         <div className="mt-4 rounded-2xl border border-[#e3e9f0] bg-white p-5 shadow-sm">
@@ -563,6 +565,102 @@ export default function PayrollApp() {
           </section>
         </div>
       </section>
+      {breakdown ? <PayrollBreakdown box={breakdown} state={state} onClose={() => setBreakdown(null)} /> : null}
     </main>
+  );
+}
+
+type PayrollBox = "debt" | "credit" | "cost";
+
+/** «Από πού βγαίνει» for the three totals: the same entries and payments the server adds up. */
+function PayrollBreakdown({ box, state, onClose }: { box: PayrollBox; state: PayrollState; onClose: () => void }) {
+  const { summary, workEntries } = state;
+  const ofKind = (category: Payment["category"]) => state.payments.filter((payment) => payment.category === category);
+  const unpaid = workEntries.filter((entry) => entry.status === "unpaid");
+
+  const work = (entries: WorkEntry[], debt: boolean) =>
+    entries.map((entry) => {
+      const expected = entry.hoursDecimal * entry.hourlyRate;
+      return {
+        id: `w${entry.id}`,
+        title: `${formatDate(entry.workDate)} · ${entry.clockIn}–${entry.clockOut || "ανοιχτό"}`,
+        note: [
+          `${entry.hoursDecimal.toFixed(2)} ώρες × ${money(entry.hourlyRate)}`,
+          debt && entry.paidAmount > 0 ? `κόστος ${money(entry.dailyCost)}, πληρωμένα ${money(entry.paidAmount)}` : "",
+          entry.comments,
+        ].filter(Boolean).join(" · "),
+        flag: !entry.clockOut
+          ? "Η βάρδια δεν έχει κλείσει, μετράει 0 €"
+          : Math.abs(expected - entry.dailyCost) > 0.05
+            ? `Ώρες × ωρομίσθιο = ${money(expected)}`
+            : "",
+        amount: debt ? entry.outstanding : entry.dailyCost,
+      };
+    });
+  const paid = (payments: Payment[]) =>
+    payments.map((payment) => ({
+      id: `p${payment.id}`,
+      title: formatDate(payment.paymentDate),
+      note: [paymentMethodLabel(payment.method), payment.comments].filter(Boolean).join(" · "),
+      flag: "",
+      amount: payment.amount,
+    }));
+
+  const view = {
+    debt: {
+      title: "Τρέχουσα οφειλή",
+      value: summary.currentDebt,
+      rule: "Οι πληρωμές μισθού σβήνουν τις μέρες εργασίας από την παλιότερη προς τη νεότερη. Οφειλή είναι ό,τι μένει απλήρωτο.",
+      groups: [{ label: "Απλήρωτες μέρες", total: summary.currentDebt, rows: work(unpaid, true) }],
+    },
+    credit: {
+      title: "Πιστωτικό υπόλοιπο",
+      value: summary.creditBalance,
+      rule: `Πληρωμές μισθού ${money(summary.salaryPaid)} − εργασία που καλύφθηκε ${money(summary.paidWorkCost)} = ${money(summary.creditBalance)}.`,
+      groups: [
+        { label: "Πληρωμές μισθού", total: summary.salaryPaid, rows: paid(ofKind("salary")) },
+        { label: "Εργασία (όλες οι μέρες)", total: summary.totalWorkCost, rows: work(workEntries, false) },
+      ],
+    },
+    cost: {
+      title: "Πλήρες μισθολογικό κόστος",
+      value: summary.fullPayrollCost,
+      rule: `Εργασία ${money(summary.totalWorkCost)} + ΙΚΑ ${money(summary.ikaTotal)} + Extra ${money(summary.extraTotal)}. Οι πληρωμές μισθού δεν προστίθενται, γιατί πληρώνουν την ίδια εργασία.`,
+      groups: [
+        { label: "Εργασία", total: summary.totalWorkCost, rows: work(workEntries, false) },
+        { label: "ΙΚΑ", total: summary.ikaTotal, rows: paid(ofKind("ika")) },
+        { label: "Extra", total: summary.extraTotal, rows: paid(ofKind("extra")) },
+      ],
+    },
+  }[box];
+
+  return (
+    <MoneyDialog title={view.title} onClose={onClose}>
+      <div className="rounded-2xl bg-[#f6f4ff] p-4">
+        <div className="text-3xl font-black">{money(view.value)}</div>
+        <p className="mt-1 text-sm">{view.rule}</p>
+      </div>
+      {view.groups.map((group) => (
+        <section key={group.label}>
+          <h3 className="flex justify-between gap-3 font-black">
+            <span>{group.label} ({group.rows.length})</span>
+            <span className="tabular-nums">{money(group.total)}</span>
+          </h3>
+          {group.rows.length === 0 ? <p className="py-2 text-sm text-[#5b6b80]">Καμία εγγραφή.</p> : null}
+          <ul className="divide-y divide-[#eef2f6]">
+            {group.rows.map((row) => (
+              <li key={row.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-2.5 text-sm">
+                <span className="min-w-0">
+                  <strong className="block">{row.title}</strong>
+                  <span className="block text-xs text-[#4b5b70]">{row.note}</span>
+                  {row.flag ? <span className="block text-xs font-bold text-[#92400e]">⚠️ {row.flag}</span> : null}
+                </span>
+                <strong className="tabular-nums">{money(row.amount)}</strong>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </MoneyDialog>
   );
 }

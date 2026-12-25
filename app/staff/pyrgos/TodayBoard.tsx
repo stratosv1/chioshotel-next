@@ -6,6 +6,7 @@ import type { HousekeepingTask, TodayData, TodayStay } from "@/lib/pyrgos/today"
 import PyrgosNav from "./PyrgosNav";
 import OpenTasksCard from "./OpenTasksCard";
 import StatsCard from "./StatsCard";
+import BreakdownButton from "./BreakdownButton";
 
 type BedSetup = "double" | "twin" | "double_single" | "double_two_singles";
 type Status = HousekeepingTask["status"];
@@ -261,50 +262,50 @@ export default function TodayBoard() {
                   <div className="mt-1 text-3xl font-black">{occupiedTonight} / {TOTAL_ROOMS}</div>
                   <div className="text-xs opacity-85">Πληρότητα {Math.round((occupiedTonight / TOTAL_ROOMS) * 100)}%</div>
                 </div>
-                <div className="rounded-2xl bg-[#d2f3f6] p-4 text-[#0b4d55]">
-                  <div className="text-sm font-semibold capitalize opacity-85">Έσοδα {data.month.label}</div>
-                  <div className="mt-1 text-3xl font-black">{euro(data.month.net)}</div>
-                  <div className="text-xs opacity-85">
+                <BreakdownButton query={`box=month&day=${data.day}`} shown={data.month.net} className="flex w-full flex-col items-start rounded-2xl bg-[#d2f3f6] p-4 text-[#0b4d55]">
+                  <span className="block text-sm font-semibold capitalize opacity-85">Έσοδα {data.month.label}</span>
+                  <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.month.net)}</span>
+                  <span className="block text-xs opacity-85">
                     καθαρά μετά προμήθειες · μικτά {euro(data.month.gross)}
                     {data.month.priced < data.month.bookings ? ` · ${data.month.bookings - data.month.priced} χωρίς τιμή` : ""}
-                  </div>
-                </div>
+                  </span>
+                </BreakdownButton>
                 {data.season ? (
-                  <div className="rounded-2xl bg-[#d9f2dd] p-4 text-[#1f5130]">
-                    <div className="text-sm font-semibold opacity-85">Έσοδα σεζόν {data.season.label}</div>
-                    <div className="mt-1 text-3xl font-black">{euro(data.season.net)}</div>
-                    <div className="text-xs opacity-85">
+                  <BreakdownButton query={`box=season&day=${data.day}`} shown={data.season.net} className="flex w-full flex-col items-start rounded-2xl bg-[#d9f2dd] p-4 text-[#1f5130]">
+                    <span className="block text-sm font-semibold opacity-85">Έσοδα σεζόν {data.season.label}</span>
+                    <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.season.net)}</span>
+                    <span className="block text-xs opacity-85">
                       καθαρά · μικτά {euro(data.season.gross)} · {data.season.bookings} κρατήσεις
                       {data.season.priced < data.season.bookings ? ` · ${data.season.bookings - data.season.priced} χωρίς τιμή` : ""}
-                    </div>
-                  </div>
+                    </span>
+                  </BreakdownButton>
                 ) : null}
                 {data.ahead ? (
-                  <div className="rounded-2xl bg-[#fde4ec] p-4 text-[#6b1d3a]">
-                    <div className="text-sm font-semibold opacity-85">Έσοδα από σήμερα και μετά</div>
-                    <div className="mt-1 text-3xl font-black">{euro(data.ahead.net)}</div>
-                    <div className="text-xs opacity-85">
+                  <BreakdownButton query={`box=ahead&day=${data.day}`} shown={data.ahead.net} className="flex w-full flex-col items-start rounded-2xl bg-[#fde4ec] p-4 text-[#6b1d3a]">
+                    <span className="block text-sm font-semibold opacity-85">Έσοδα από σήμερα και μετά</span>
+                    <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.ahead.net)}</span>
+                    <span className="block text-xs opacity-85">
                       καθαρά · μικτά {euro(data.ahead.gross)} · {data.ahead.bookings} κρατήσεις
                       {data.ahead.priced < data.ahead.bookings ? ` · ${data.ahead.bookings - data.ahead.priced} χωρίς τιμή` : ""}
-                    </div>
-                  </div>
+                    </span>
+                  </BreakdownButton>
                 ) : null}
                 {data.upsells ? (
                   <>
-                    <div className="rounded-2xl bg-[#fff3c4] p-4 text-[#5c4300]">
-                      <div className="text-sm font-semibold opacity-85">☕ Πρωινά σεζόν {data.season?.label}</div>
-                      <div className="mt-1 text-3xl font-black">{euro(data.upsells.breakfast.season)}</div>
-                      <div className="text-xs opacity-85">
+                    <BreakdownButton query={`box=breakfast&day=${data.day}`} shown={data.upsells.breakfast.season} className="flex w-full flex-col items-start rounded-2xl bg-[#fff3c4] p-4 text-[#5c4300]">
+                      <span className="block text-sm font-semibold opacity-85">☕ Πρωινά σεζόν {data.season?.label}</span>
+                      <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.upsells.breakfast.season)}</span>
+                      <span className="block text-xs opacity-85">
                         {data.month.label} {euro(data.upsells.breakfast.month)} · {data.upsells.breakfast.bookings} κρατήσεις · {data.upsells.breakfast.qty} μερίδες
-                      </div>
-                    </div>
-                    <div className="rounded-2xl bg-[#ffe1cc] p-4 text-[#6b2e0b]">
-                      <div className="text-sm font-semibold opacity-85">🍊 Μαρμελάδες σεζόν {data.season?.label}</div>
-                      <div className="mt-1 text-3xl font-black">{euro(data.upsells.marmalade.season)}</div>
-                      <div className="text-xs opacity-85">
+                      </span>
+                    </BreakdownButton>
+                    <BreakdownButton query={`box=marmalade&day=${data.day}`} shown={data.upsells.marmalade.season} className="flex w-full flex-col items-start rounded-2xl bg-[#ffe1cc] p-4 text-[#6b2e0b]">
+                      <span className="block text-sm font-semibold opacity-85">🍊 Μαρμελάδες σεζόν {data.season?.label}</span>
+                      <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.upsells.marmalade.season)}</span>
+                      <span className="block text-xs opacity-85">
                         {data.month.label} {euro(data.upsells.marmalade.month)} · {data.upsells.marmalade.bookings} κρατήσεις · {data.upsells.marmalade.qty} τεμ.
-                      </div>
-                    </div>
+                      </span>
+                    </BreakdownButton>
                   </>
                 ) : null}
               </section>
@@ -668,8 +669,12 @@ function HistoryCard({ onDone }: { onDone: () => void }) {
                   <td className="py-2 pr-3">{y.nights}</td>
                   <td className="py-2 pr-3">{y.cancelled}</td>
                   <td className="py-2 pr-3">{y.priced} / {y.bookings}</td>
-                  <td className="py-2 pr-3">{euro(y.gross)}</td>
-                  <td className="py-2 font-bold">{euro(y.net)}</td>
+                  <td className="py-2 pr-3">
+                    <BreakdownButton query={`box=year&year=${y.year}&metric=gross`} shown={y.gross} className="underline decoration-dotted underline-offset-4">{euro(y.gross)}</BreakdownButton>
+                  </td>
+                  <td className="py-2">
+                    <BreakdownButton query={`box=year&year=${y.year}&metric=net`} shown={y.net} className="underline decoration-dotted underline-offset-4 font-bold">{euro(y.net)}</BreakdownButton>
+                  </td>
                 </tr>
               ))}
             </tbody>
