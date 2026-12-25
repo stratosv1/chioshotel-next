@@ -390,13 +390,6 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
             <p className="text-sm text-[#5f4e41]">{t.nights(quote.nights)} · {t.guests}: {search.guests}</p>
           </div>
         </div>
-        <dl className="mt-5 border-t border-[#f0e7da] pt-3">
-          <div className={row}><dt>{t.roomPrice}</dt><dd>{money(quote.originalTotal)}</dd></div>
-          <div className={`${row} text-[#166534]`}><dt>{t.discount(quote.directDiscountPercent)}</dt><dd>−{money(Math.round((quote.originalTotal - quote.directTotal) * 100) / 100)}</dd></div>
-          <div className={row}><dt>{t.cityTax}</dt><dd>{money(tax)}</dd></div>
-          {breakfast ? <div className={row}><dt>{t.breakfastLine}</dt><dd>{money(breakfast)}</dd></div> : null}
-          <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
-        </dl>
         <form onSubmit={submit} className="mt-6 border-t border-[#f0e7da] pt-5">
           <h3 className="text-lg font-bold">{t.yourDetails}</h3>
           <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -436,6 +429,13 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
           </label>
           {error ? <p role="alert" className="mt-3 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
           {notice ? <p role="status" className="mt-3 rounded-2xl bg-[#e7f5ec] px-4 py-3 text-[15px] font-semibold text-[#14532d]">{notice}</p> : null}
+          <dl className="mt-5 border-t border-[#f0e7da] pt-3">
+            <div className={row}><dt>{t.roomPrice}</dt><dd>{money(quote.originalTotal)}</dd></div>
+            <div className={`${row} text-[#166534]`}><dt>{t.discount(quote.directDiscountPercent)}</dt><dd>−{money(Math.round((quote.originalTotal - quote.directTotal) * 100) / 100)}</dd></div>
+            <div className={row}><dt>{t.cityTax}</dt><dd>{money(tax)}</dd></div>
+            {breakfast ? <div className={row}><dt>{t.breakfastLine}</dt><dd>{money(breakfast)}</dd></div> : null}
+            <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
+          </dl>
           <button type="submit" disabled={opening} className={`${primary} mt-5 w-full`}>
             <Lock size={17} aria-hidden="true" />
             {opening ? t.opening : `${t.next} · ${money(total)}`}
