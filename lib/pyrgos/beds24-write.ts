@@ -136,8 +136,6 @@ export async function createBeds24Booking(
     total: number | null;
     notes: string;
     masterId?: string;
-    /** "request" keeps the room but is not a confirmed booking yet (Book now, before the card is checked). */
-    status?: "confirmed" | "request";
     referer?: string;
     language?: string;
     guestMessage?: string;
@@ -148,7 +146,7 @@ export async function createBeds24Booking(
     propertyId: PROPERTY_ID,
     roomId,
     unitId,
-    status: input.status ?? "confirmed",
+    status: "confirmed",
     arrival: input.arrival,
     departure: input.departure,
     firstName: input.firstName,

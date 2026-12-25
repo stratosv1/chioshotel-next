@@ -22,8 +22,9 @@ const cardUrl = (bookingId: string, language: string) =>
 
 /**
  * Book now (owner, 2026-12-25): creates the booking straight in the exact room the guest chose, then
- * hands the guest to Beds24 for the card. The booking stays a "request" (the room is held, no
- * confirmation emails go out) until the owner has seen the card. Card data never reaches this site.
+ * hands the guest to Beds24 for the card. Card data never reaches this site.
+ * The booking is "confirmed" at once: in this Beds24 account a "request" does NOT close the room
+ * (tested 2026-12-25: inventory stayed 2 with a request, went to 1 when confirmed).
  */
 export async function POST(request: NextRequest) {
   if (!isAllowedSiteOrigin(request)) return answer({ ok: false, code: "FORBIDDEN" }, 403);
@@ -95,7 +96,6 @@ export async function POST(request: NextRequest) {
       adults: guests - children,
       children,
       total: stay,
-      status: "request",
       referer: "Book now site",
       language,
       guestMessage: [arrivalTime && `Arrival: ${arrivalTime}`, message].filter(Boolean).join("\n"),
