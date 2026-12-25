@@ -7,7 +7,7 @@ import { bookNowCopy, type BookNowLocale } from "./book-now-copy";
 import { helpUrl, roomCopy, roomDetailsUrl } from "./room-texts";
 import { BookNowCalendar } from "./BookNowCalendar";
 import { ROOM_CARD_CATALOG } from "@/lib/ai-assistant/room-card-catalog";
-import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
+import { BREAKFAST_ADULT, BREAKFAST_CHILD, breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 
 type Quote = {
   roomId: string;
@@ -17,6 +17,7 @@ type Quote = {
   originalTotal: number;
   directTotal: number;
   directDiscountPercent: number;
+  nightlyPrices?: { effectivePrice: number }[];
 };
 
 type Search = { checkin: string; checkout: string; guests: number };
@@ -363,6 +364,15 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
 
   if (!room) return null;
   const copy = roomCopy(room, locale);
+  // How each amount comes out. Nights with the same price share a line; without a full set of nightly prices none is shown.
+  const byPrice = new Map<number, number>();
+  for (const { effectivePrice } of quote.nightlyPrices ?? []) byPrice.set(effectivePrice, (byPrice.get(effectivePrice) ?? 0) + 1);
+  const nightlySum = [...byPrice].reduce((sum, [price, nights]) => sum + price * nights, 0);
+  const stayLines = Math.abs(nightlySum - quote.originalTotal) < 0.01 ? [...byPrice].map(([price, nights]) => `${t.nights(nights)} × ${money(price)} ${t.perNight}`) : [];
+  const adults = search.guests - children;
+  const breakfastLines = [`${children ? t.adults(adults) : t.people(adults)} × ${money(BREAKFAST_ADULT)} × ${t.days(quote.nights)}`];
+  if (children) breakfastLines.push(`${t.kids(children)} × ${money(BREAKFAST_CHILD)} × ${t.days(quote.nights)}`);
+  const how = (lines: string[]) => lines.map((line) => <span key={line} className="block text-[13px] leading-5 text-[#6f6257]">{line}</span>);
   const row = "flex items-baseline justify-between gap-4 py-1.5 text-[15px]";
   const label = "grid content-start gap-1.5 text-sm font-semibold text-[#4a3b30]";
   const field = "min-h-12 w-full rounded-xl border border-[#cdbda8] bg-white px-3.5 text-base font-normal text-[#2f261f] focus:border-[#9a3412] focus:outline-none focus:ring-2 focus:ring-[#9a3412]/25";
@@ -430,10 +440,10 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
           {error ? <p role="alert" className="mt-3 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
           {notice ? <p role="status" className="mt-3 rounded-2xl bg-[#e7f5ec] px-4 py-3 text-[15px] font-semibold text-[#14532d]">{notice}</p> : null}
           <dl className="mt-5 border-t border-[#f0e7da] pt-3">
-            <div className={row}><dt>{t.roomPrice}</dt><dd>{money(quote.originalTotal)}</dd></div>
+            <div className={row}><dt>{t.roomPrice}{how(stayLines)}</dt><dd className="shrink-0">{money(quote.originalTotal)}</dd></div>
             <div className={`${row} text-[#166534]`}><dt>{t.discount(quote.directDiscountPercent)}</dt><dd>−{money(Math.round((quote.originalTotal - quote.directTotal) * 100) / 100)}</dd></div>
-            <div className={row}><dt>{t.cityTax}</dt><dd>{money(tax)}</dd></div>
-            {breakfast ? <div className={row}><dt>{t.breakfastLine}</dt><dd>{money(breakfast)}</dd></div> : null}
+            <div className={row}><dt>{t.cityTax}{how([`${t.nights(quote.nights)} × ${money(CITY_TAX_PER_NIGHT)} ${t.perNight}`])}</dt><dd className="shrink-0">{money(tax)}</dd></div>
+            {breakfast ? <div className={row}><dt>{t.breakfastLine}{how(breakfastLines)}</dt><dd className="shrink-0">{money(breakfast)}</dd></div> : null}
             <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
           </dl>
           <button type="submit" disabled={opening} className={`${primary} mt-5 w-full`}>

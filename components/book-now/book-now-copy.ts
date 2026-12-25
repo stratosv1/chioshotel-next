@@ -49,6 +49,10 @@ export type BookNowCopy = {
   addBreakfast: string;
   breakfastPrices: string;
   breakfastLine: string;
+  people: (n: number) => string;
+  adults: (n: number) => string;
+  kids: (n: number) => string;
+  days: (n: number) => string;
   agree: string;
   checkDetails: string;
   priceChanged: string;
@@ -95,6 +99,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Θέλω πρωινό",
     breakfastPrices: "€12 ο ενήλικας, €7 το παιδί, την ημέρα",
     breakfastLine: "Πρωινό",
+    people: (n) => night(n, "άτομο", "άτομα"),
+    adults: (n) => night(n, "ενήλικας", "ενήλικες"),
+    kids: (n) => night(n, "παιδί", "παιδιά"),
+    days: (n) => night(n, "ημέρα", "ημέρες"),
     agree: "Συμφωνώ ότι σε περίπτωση ακύρωσης δεν επιστρέφονται χρήματα.",
     checkDetails: "Ελέγξτε τα στοιχεία σας και δοκιμάστε ξανά.",
     priceChanged: "Η τιμή άλλαξε μόλις τώρα. Δείτε τη νέα τιμή πριν συνεχίσετε.",
@@ -134,6 +142,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Add breakfast",
     breakfastPrices: "€12 per adult, €7 per child, per day",
     breakfastLine: "Breakfast",
+    people: (n) => night(n, "person", "people"),
+    adults: (n) => night(n, "adult", "adults"),
+    kids: (n) => night(n, "child", "children"),
+    days: (n) => night(n, "day", "days"),
     agree: "I accept that the booking is non-refundable if I cancel.",
     checkDetails: "Please check your details and try again.",
     priceChanged: "The price has just changed. Please see the new price before you continue.",
@@ -173,6 +185,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Ajouter le petit-déjeuner",
     breakfastPrices: "12 € par adulte, 7 € par enfant, par jour",
     breakfastLine: "Petit-déjeuner",
+    people: (n) => night(n, "personne", "personnes"),
+    adults: (n) => night(n, "adulte", "adultes"),
+    kids: (n) => night(n, "enfant", "enfants"),
+    days: (n) => night(n, "jour", "jours"),
     agree: "J’accepte que la réservation ne soit pas remboursable en cas d’annulation.",
     checkDetails: "Vérifiez vos coordonnées et réessayez.",
     priceChanged: "Le prix vient de changer. Consultez le nouveau prix avant de continuer.",
@@ -212,6 +228,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Frühstück hinzufügen",
     breakfastPrices: "12 € pro Erwachsenem, 7 € pro Kind, pro Tag",
     breakfastLine: "Frühstück",
+    people: (n) => night(n, "Person", "Personen"),
+    adults: (n) => night(n, "Erwachsener", "Erwachsene"),
+    kids: (n) => night(n, "Kind", "Kinder"),
+    days: (n) => night(n, "Tag", "Tage"),
     agree: "Ich akzeptiere, dass die Buchung bei Stornierung nicht erstattet wird.",
     checkDetails: "Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.",
     priceChanged: "Der Preis hat sich gerade geändert. Bitte sehen Sie sich den neuen Preis an.",
@@ -251,6 +271,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Aggiungi la colazione",
     breakfastPrices: "12 € per adulto, 7 € per bambino, al giorno",
     breakfastLine: "Colazione",
+    people: (n) => night(n, "persona", "persone"),
+    adults: (n) => night(n, "adulto", "adulti"),
+    kids: (n) => night(n, "bambino", "bambini"),
+    days: (n) => night(n, "giorno", "giorni"),
     agree: "Accetto che la prenotazione non sia rimborsabile in caso di cancellazione.",
     checkDetails: "Controllate i dati e riprovate.",
     priceChanged: "Il prezzo è appena cambiato. Guardate il nuovo prezzo prima di continuare.",
@@ -290,6 +314,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Añadir desayuno",
     breakfastPrices: "12 € por adulto, 7 € por niño, por día",
     breakfastLine: "Desayuno",
+    people: (n) => night(n, "persona", "personas"),
+    adults: (n) => night(n, "adulto", "adultos"),
+    kids: (n) => night(n, "niño", "niños"),
+    days: (n) => night(n, "día", "días"),
     agree: "Acepto que la reserva no es reembolsable si cancelo.",
     checkDetails: "Revise sus datos e inténtelo de nuevo.",
     priceChanged: "El precio acaba de cambiar. Vea el nuevo precio antes de continuar.",
@@ -329,6 +357,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Kahvaltı ekle",
     breakfastPrices: "günlük yetişkin 12 €, çocuk 7 €",
     breakfastLine: "Kahvaltı",
+    people: (n) => `${n} kişi`,
+    adults: (n) => `${n} yetişkin`,
+    kids: (n) => `${n} çocuk`,
+    days: (n) => `${n} gün`,
     agree: "İptal edersem rezervasyon ücretinin iade edilmeyeceğini kabul ediyorum.",
     checkDetails: "Lütfen bilgilerinizi kontrol edip tekrar deneyin.",
     priceChanged: "Fiyat az önce değişti. Devam etmeden önce yeni fiyatı görün.",
@@ -368,6 +400,10 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     addBreakfast: "Dodaj śniadanie",
     breakfastPrices: "12 € za osobę dorosłą, 7 € za dziecko, dziennie",
     breakfastLine: "Śniadanie",
+    people: (n) => polish(n, "osoba", "osoby", "osób"),
+    adults: (n) => polish(n, "dorosły", "dorosłych", "dorosłych"),
+    kids: (n) => polish(n, "dziecko", "dzieci", "dzieci"),
+    days: (n) => polish(n, "dzień", "dni", "dni"),
     agree: "Akceptuję, że w razie anulowania rezerwacji opłata nie podlega zwrotowi.",
     checkDetails: "Sprawdź swoje dane i spróbuj ponownie.",
     priceChanged: "Cena właśnie się zmieniła. Zobacz nową cenę, zanim przejdziesz dalej.",
