@@ -2,11 +2,11 @@
 
 import Image from "next/image";
 import { ArrowLeft, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Lock, Minus, Plus, X } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { bookNowCopy, type BookNowLocale } from "./book-now-copy";
 import { BookNowCalendar } from "./BookNowCalendar";
 import { ROOM_CARD_CATALOG } from "@/lib/ai-assistant/room-card-catalog";
-import { CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
+import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 import { ROOM_FINDER_HREFS } from "@/lib/room-finder-cta-routing";
 
 type Quote = {
@@ -20,6 +20,21 @@ type Quote = {
 };
 
 type Search = { checkin: string; checkout: string; guests: number };
+type Details = { firstName: string; lastName: string; email: string; phone: string; children: number; arrivalTime: string; message: string; breakfast: boolean; website: string };
+/** A booking already made in this tab that still waits for its card. */
+type Pending = { url: string; room: number; until: number };
+
+const PENDING_KEY = "book-now-pending";
+const EMPTY: Details = { firstName: "", lastName: "", email: "", phone: "", children: 0, arrivalTime: "", message: "", breakfast: false, website: "" };
+
+function readPending(): Pending | null {
+  try {
+    const saved = JSON.parse(window.sessionStorage.getItem(PENDING_KEY) ?? "null") as Pending | null;
+    return saved && saved.until > Date.now() && saved.url.startsWith("https://beds24.com/") ? saved : null;
+  } catch {
+    return null;
+  }
+}
 
 const INTL: Record<BookNowLocale, string> = { en: "en-GB", el: "el-GR", fr: "fr-FR", de: "de-DE", it: "it-IT", es: "es-ES", tr: "tr-TR" };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -44,6 +59,9 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
   const [result, setResult] = useState<(Search & { rooms: Quote[] }) | null>(null);
   const [selected, setSelected] = useState<Quote | null>(null);
   const [opening, setOpening] = useState(false);
+  const [notice, setNotice] = useState("");
+  const [pending, setPending] = useState<Pending | null>(null);
+  const [details, setDetails] = useState<Details>(EMPTY);
   const resultsRef = useRef<HTMLElement>(null);
   const requestId = useRef(0);
 
@@ -93,30 +111,43 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
 
   // The browser's back button can bring the page back exactly as it was left: free the button again.
   useEffect(() => {
-    const reset = () => setOpening(false);
+    const reset = () => {
+      setOpening(false);
+      setPending(readPending());
+    };
+    reset();
     window.addEventListener("pageshow", reset);
     return () => window.removeEventListener("pageshow", reset);
   }, []);
 
-  async function continueToCard() {
-    if (!selected || !result) return;
+  async function reserve(total: number) {
+    if (!selected || !result || opening) return;
     setOpening(true);
     setError("");
+    setNotice("");
+    const query: Search = { checkin: result.checkin, checkout: result.checkout, guests: result.guests };
     try {
-      const params = new URLSearchParams({ room: String(selected.roomNumber), checkin: result.checkin, checkout: result.checkout, guests: String(result.guests), lang: locale });
-      const response = await fetch(`/api/booking/checkout/?${params}`, { cache: "no-store" });
+      const response = await fetch("/api/booking/reserve/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...query, ...details, room: selected.roomNumber, lang: locale, expectedTotal: total }),
+      });
       const payload = await response.json().catch(() => null);
       if (payload?.ok && payload.url) {
+        // Coming back without a card must lead to the same booking, not to a second one.
+        try {
+          window.sessionStorage.setItem(PENDING_KEY, JSON.stringify({ url: payload.url, room: selected.roomNumber, until: Date.now() + 60 * 60_000 }));
+        } catch {}
         window.location.assign(payload.url);
         return;
       }
       setOpening(false);
-      if (payload?.code === "TAKEN") {
-        await search({ checkin: result.checkin, checkout: result.checkout, guests: result.guests }, false);
-        setError(t.taken);
-      } else if (payload?.code === "REQUEST_ONLY") {
-        window.location.assign(ROOM_FINDER_HREFS[locale]);
-      } else setError(t.tryAgain);
+      if (payload?.ok && payload.dryRun) setNotice(t.dryRun(money(payload.total)));
+      else if (payload?.code === "TAKEN" || payload?.code === "PRICE_CHANGED") {
+        await search(query, false);
+        setError(payload.code === "TAKEN" ? t.taken : t.priceChanged);
+      } else if (payload?.code === "REQUEST_ONLY") window.location.assign(ROOM_FINDER_HREFS[locale]);
+      else setError(payload?.code === "BAD_DETAILS" ? t.checkDetails : payload?.code === "TOO_MANY" ? t.tooMany : t.tryAgain);
     } catch {
       setOpening(false);
       setError(t.tryAgain);
@@ -132,6 +163,16 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
         <h1 className="text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.03em] text-[#2f261f]">{t.title}</h1>
         <p className="mt-3 text-base leading-7 text-[#5f4e41] md:text-lg">{t.intro}</p>
       </header>
+
+      {pending ? (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#fbeee0] px-5 py-4 text-[#5b2a12]">
+          <p className="text-[15px]">
+            <strong className="block text-base">{t.finishTitle}</strong>
+            {t.finishText(catalog.get(pending.room)?.copy[locale].name ?? "")}
+          </p>
+          <a href={pending.url} className={`${primary} min-h-12`}>{t.finishButton}</a>
+        </div>
+      ) : null}
 
       <section className="mt-7 rounded-3xl border border-[#eadfce] bg-white p-4 md:p-6" aria-label={t.dates}>
         <div className="grid gap-3 md:grid-cols-[1fr_auto_auto] md:items-stretch">
@@ -203,7 +244,7 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
         ) : null}
       </section>
 
-      {error ? <p role="alert" className="mt-5 rounded-2xl bg-[#fdeceb] px-5 py-4 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
+      {error && !selected ? <p role="alert" className="mt-5 rounded-2xl bg-[#fdeceb] px-5 py-4 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
 
       <section ref={resultsRef} className={`scroll-mt-28 transition-opacity ${loading || stale ? "opacity-50" : ""}`} aria-live="polite" aria-busy={loading}>
         {result ? (
@@ -227,7 +268,7 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
                     eager={index < 3}
                     requestOnly={result.guests > MAX_ONLINE_GUESTS}
                     disabled={stale || loading}
-                    onSelect={() => setSelected(quote)}
+                    onSelect={() => { setError(""); setNotice(""); setSelected(quote); }}
                   />
                 ))}
               </ul>
@@ -239,7 +280,7 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
       </section>
 
       {selected && result ? (
-        <Summary locale={locale} quote={selected} search={result} money={money} day={day} opening={opening} error={error} onClose={() => setSelected(null)} onContinue={continueToCard} />
+        <Summary locale={locale} quote={selected} search={result} money={money} day={day} opening={opening} error={error} notice={notice} details={details} onDetails={setDetails} onClose={() => setSelected(null)} onReserve={reserve} />
       ) : null}
     </div>
   );
@@ -291,12 +332,21 @@ function RoomItem({ quote, locale, money, eager, requestOnly, disabled, onSelect
   );
 }
 
-function Summary({ locale, quote, search, money, day, opening, error, onClose, onContinue }: { locale: BookNowLocale; quote: Quote; search: Search; money: (value: number) => string; day: (iso: string) => string; opening: boolean; error: string; onClose: () => void; onContinue: () => void }) {
+function Summary({ locale, quote, search, money, day, opening, error, notice, details, onDetails, onClose, onReserve }: { locale: BookNowLocale; quote: Quote; search: Search; money: (value: number) => string; day: (iso: string) => string; opening: boolean; error: string; notice: string; details: Details; onDetails: (details: Details) => void; onClose: () => void; onReserve: (total: number) => void }) {
   const t = bookNowCopy[locale];
   const dialogRef = useRef<HTMLDialogElement>(null);
   const room = catalog.get(quote.roomNumber);
   const tax = CITY_TAX_PER_NIGHT * quote.nights;
-  const total = useMemo(() => Math.round((quote.directTotal + tax) * 100) / 100, [quote.directTotal, tax]);
+  const children = Math.min(details.children, search.guests - 1);
+  const breakfast = details.breakfast ? breakfastTotal(quote.nights, search.guests - children, children) : 0;
+  const total = Math.round((quote.directTotal + tax + breakfast) * 100) / 100;
+  const set = <K extends keyof Details>(key: K, value: Details[K]) => onDetails({ ...details, [key]: value });
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (children !== details.children) set("children", children);
+    onReserve(total);
+  }
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -311,6 +361,10 @@ function Summary({ locale, quote, search, money, day, opening, error, onClose, o
   if (!room) return null;
   const copy = room.copy[locale];
   const row = "flex items-baseline justify-between gap-4 py-1.5 text-[15px]";
+  const label = "grid content-start gap-1.5 text-sm font-semibold text-[#4a3b30]";
+  const field = "min-h-12 w-full rounded-xl border border-[#cdbda8] bg-white px-3.5 text-base font-normal text-[#2f261f] focus:border-[#9a3412] focus:outline-none focus:ring-2 focus:ring-[#9a3412]/25";
+  const check = "mt-4 flex cursor-pointer items-start gap-3 text-[15px] leading-6 text-[#2f261f]";
+  const box = "mt-0.5 h-5 w-5 shrink-0 accent-[#9a3412]";
   return (
     <dialog
       ref={dialogRef}
@@ -337,17 +391,54 @@ function Summary({ locale, quote, search, money, day, opening, error, onClose, o
           <div className={row}><dt>{t.roomPrice}</dt><dd>{money(quote.originalTotal)}</dd></div>
           <div className={`${row} text-[#166534]`}><dt>{t.discount(quote.directDiscountPercent)}</dt><dd>−{money(Math.round((quote.originalTotal - quote.directTotal) * 100) / 100)}</dd></div>
           <div className={row}><dt>{t.cityTax}</dt><dd>{money(tax)}</dd></div>
+          {breakfast ? <div className={row}><dt>{t.breakfastLine}</dt><dd>{money(breakfast)}</dd></div> : null}
           <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
         </dl>
-        <p className="mt-4 text-sm leading-6 text-[#5f4e41]">{t.categoryNote(copy.name)}</p>
-        <p className="text-sm leading-6 text-[#5f4e41]">{t.breakfast}</p>
-        <p className="text-sm font-semibold leading-6 text-[#4a3b30]">{t.policy}</p>
-        {error ? <p role="alert" className="mt-3 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
-        <button type="button" onClick={onContinue} disabled={opening} className={`${primary} mt-5 w-full`}>
-          <Lock size={17} aria-hidden="true" />
-          {opening ? t.opening : t.next}
-        </button>
-        <p className="mt-3 text-center text-[13px] leading-5 text-[#6f6257]">{t.secure}</p>
+        <form onSubmit={submit} className="mt-6 border-t border-[#f0e7da] pt-5">
+          <h3 className="text-lg font-bold">{t.yourDetails}</h3>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <label className={label}>{t.firstName}<input className={field} name="given-name" autoComplete="given-name" required maxLength={60} value={details.firstName} onChange={(e) => set("firstName", e.target.value)} /></label>
+            <label className={label}>{t.lastName}<input className={field} name="family-name" autoComplete="family-name" required maxLength={60} value={details.lastName} onChange={(e) => set("lastName", e.target.value)} /></label>
+            <label className={label}>{t.email}<input className={field} type="email" name="email" autoComplete="email" required maxLength={120} value={details.email} onChange={(e) => set("email", e.target.value)} /></label>
+            <label className={label}>
+              <span>{t.phone} <span className="font-normal text-[#6f6257]">({t.phoneHint})</span></span>
+              <input className={field} type="tel" name="tel" autoComplete="tel" inputMode="tel" required minLength={8} maxLength={30} value={details.phone} onChange={(e) => set("phone", e.target.value)} />
+            </label>
+            {search.guests > 1 ? (
+              <label className={label}>
+                {t.children}
+                <select className={field} value={children} onChange={(e) => set("children", Number(e.target.value))}>
+                  {Array.from({ length: search.guests }, (_, n) => <option key={n} value={n}>{n || t.noChildren}</option>)}
+                </select>
+              </label>
+            ) : null}
+            <label className={label}>
+              <span>{t.arrivalTime} <span className="font-normal text-[#6f6257]">({t.optional})</span></span>
+              <input className={field} maxLength={30} value={details.arrivalTime} onChange={(e) => set("arrivalTime", e.target.value)} />
+            </label>
+            <label className={`${label} sm:col-span-2`}>
+              <span>{t.message} <span className="font-normal text-[#6f6257]">({t.optional})</span></span>
+              <textarea className={`${field} min-h-20 py-2.5`} rows={2} maxLength={500} value={details.message} onChange={(e) => set("message", e.target.value)} />
+            </label>
+            {/* Trap for form-filling robots: people never see or reach it. */}
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-px w-px" value={details.website} onChange={(e) => set("website", e.target.value)} />
+          </div>
+          <label className={check}>
+            <input type="checkbox" className={box} checked={details.breakfast} onChange={(e) => set("breakfast", e.target.checked)} />
+            <span><strong>{t.addBreakfast}</strong><span className="block text-sm text-[#5f4e41]">{t.breakfastPrices}</span></span>
+          </label>
+          <label className={check}>
+            <input type="checkbox" className={box} required />
+            <span>{t.agree}</span>
+          </label>
+          {error ? <p role="alert" className="mt-3 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
+          {notice ? <p role="status" className="mt-3 rounded-2xl bg-[#e7f5ec] px-4 py-3 text-[15px] font-semibold text-[#14532d]">{notice}</p> : null}
+          <button type="submit" disabled={opening} className={`${primary} mt-5 w-full`}>
+            <Lock size={17} aria-hidden="true" />
+            {opening ? t.opening : `${t.next} · ${money(total)}`}
+          </button>
+          <p className="mt-3 text-center text-[13px] leading-5 text-[#6f6257]">{t.secure}</p>
+        </form>
         <button type="button" onClick={() => dialogRef.current?.close()} className="mx-auto mt-2 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#9a3412]"><ArrowLeft size={16} aria-hidden="true" />{t.back}</button>
       </div>
     </dialog>

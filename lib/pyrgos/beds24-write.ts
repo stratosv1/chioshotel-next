@@ -129,14 +129,26 @@ export type GuestFields = {
 };
 
 export async function createBeds24Booking(
-  input: GuestFields & { room: number; arrival: string; departure: string; total: number | null; notes: string; masterId?: string },
+  input: GuestFields & {
+    room: number;
+    arrival: string;
+    departure: string;
+    total: number | null;
+    notes: string;
+    masterId?: string;
+    /** "request" keeps the room but is not a confirmed booking yet (Book now, before the card is checked). */
+    status?: "confirmed" | "request";
+    referer?: string;
+    language?: string;
+    guestMessage?: string;
+  },
 ) {
   const { roomId, unitId } = await unitFor(input.room);
   const body: Record<string, unknown> = {
     propertyId: PROPERTY_ID,
     roomId,
     unitId,
-    status: "confirmed",
+    status: input.status ?? "confirmed",
     arrival: input.arrival,
     departure: input.departure,
     firstName: input.firstName,
@@ -148,7 +160,9 @@ export async function createBeds24Booking(
     numChild: input.children,
     ...(input.total !== null ? { price: input.total } : {}),
     ...(input.notes ? { notes: input.notes } : {}),
-    refererEditable: "Πύργος ελέγχου",
+    ...(input.language ? { lang: input.language } : {}),
+    ...(input.guestMessage ? { comments: input.guestMessage } : {}),
+    refererEditable: input.referer ?? "Πύργος ελέγχου",
   };
   let linked = false;
   let result: any;
