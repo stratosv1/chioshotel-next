@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 const tours = [
+  { roomId: "room-1", detailsHref: "/el/domatia-xios/diklina-triklina-domatia/" },
   { roomId: "room-2", detailsHref: "/el/domatia-xios/oikonomiko-diklino-domatio/" },
   { roomId: "room-6", detailsHref: "/el/domatia-xios/oikonomiko-diklino-domatio/" },
 ];

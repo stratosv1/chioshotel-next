@@ -55,6 +55,8 @@ export const tourLabels: Record<TourLanguage, { hint: string; hintMouse: string;
 /** Names used in more than one room. */
 const names = {
   bed: { en: "Bed", el: "Κρεβάτι", fr: "Lit", de: "Bett", it: "Letto", es: "Cama", tr: "Yatak", pl: "Łóżko" },
+  doubleBed: { en: "Double bed", el: "Διπλό κρεβάτι", fr: "Lit double", de: "Doppelbett", it: "Letto matrimoniale", es: "Cama doble", tr: "Çift kişilik yatak", pl: "Łóżko dwuosobowe" },
+  bedroom: { en: "Bedroom", el: "Υπνοδωμάτιο", fr: "Chambre à coucher", de: "Schlafbereich", it: "Zona notte", es: "Dormitorio", tr: "Yatak odası", pl: "Sypialnia" },
   fridge: { en: "Fridge", el: "Ψυγείο", fr: "Réfrigérateur", de: "Kühlschrank", it: "Frigorifero", es: "Nevera", tr: "Buzdolabı", pl: "Lodówka" },
   kettle: { en: "Kettle", el: "Βραστήρας", fr: "Bouilloire", de: "Wasserkocher", it: "Bollitore", es: "Hervidor", tr: "Su ısıtıcısı", pl: "Czajnik" },
   airConditioning: { en: "Air conditioning", el: "Κλιματισμός", fr: "Climatisation", de: "Klimaanlage", it: "Aria condizionata", es: "Aire acondicionado", tr: "Klima", pl: "Klimatyzacja" },
@@ -77,7 +79,75 @@ const otherEconomyDouble = (number: number): Localized => ({
   pl: `Chcesz zobaczyć też drugi pokój ekonomiczny, nr ${number}?`,
 });
 
+/** The two sofa beds of Room 1. */
+const sofaBed: Pick<TourMark, "title" | "text"> = { title: { en: "Sofa bed", el: "Καναπές-κρεβάτι", fr: "Canapé-lit", de: "Schlafsofa", it: "Divano letto", es: "Sofá cama", tr: "Kanepe-yatak", pl: "Sofa do spania" }, text: { en: "Single bed", el: "Μονό κρεβάτι", fr: "Lit simple", de: "Einzelbett", it: "Letto singolo", es: "Cama individual", tr: "Tek kişilik yatak", pl: "Łóżko jednoosobowe" } };
+
 export const roomTours: Record<string, RoomTour> = {
+  "room-1": {
+    first: "room",
+    scenes: {
+      room: {
+        src: "/images/panoramas/room-1-bedroom-chios-360.webp",
+        srcSmall: "/images/panoramas/room-1-bedroom-chios-360-4096.webp",
+        fov: 95,
+        fovTall: 92,
+        start: { yaw: 52, pitch: -13 },
+        startTall: { yaw: 57, pitch: -12 },
+        marks: [
+          { yaw: 46, pitch: -37, title: names.doubleBed },
+          { yaw: 88, pitch: -4, goTo: "sofas", title: { en: "Space with two sofa beds", el: "Χώρος με δύο καναπέδες-κρεβάτια", fr: "Espace avec deux canapés-lits", de: "Bereich mit zwei Schlafsofas", it: "Spazio con due divani letto", es: "Espacio con dos sofás cama", tr: "İki kanepe-yataklı bölüm", pl: "Część z dwiema sofami do spania" }, text: names.see360 },
+          { yaw: -24, pitch: -6, goTo: "bathroom", title: names.bathroom, text: names.see360 },
+          { yaw: -7, pitch: 1, title: { en: "Open wardrobe", el: "Ανοιχτή ντουλάπα", fr: "Penderie ouverte", de: "Offene Garderobe", it: "Guardaroba a vista", es: "Armario abierto", tr: "Açık gardırop", pl: "Otwarta garderoba" } },
+          { yaw: 160, pitch: -21, title: names.desk },
+          { yaw: -133, pitch: 32, title: names.airConditioning },
+          { yaw: -86, pitch: 2, title: { en: "TV", el: "Τηλεόραση", fr: "Télévision", de: "Fernseher", it: "TV", es: "Televisión", tr: "Televizyon", pl: "Telewizor" } },
+        ],
+        wall: {
+          yaw: -92, x: -0.98, y: 0.32, width: 0.8, height: 0.6,
+          title: { en: "Room 1", el: "Δωμάτιο 1", fr: "Chambre 1", de: "Zimmer 1", it: "Camera 1", es: "Habitación 1", tr: "Oda 1", pl: "Pokój 1" },
+          text: {
+            en: ["A room of 30–35 m² on the first floor, for up to 4 guests.", "Two connected spaces: one with a double bed, one with two sofa beds.", "Shared terrace, air conditioning, TV, fridge, kettle and your own bathroom with shower."],
+            el: ["Δωμάτιο 30–35 τ.μ. στον πρώτο όροφο, για έως 4 άτομα.", "Δύο ενωμένοι χώροι: ο ένας με διπλό κρεβάτι, ο άλλος με δύο καναπέδες-κρεβάτια.", "Κοινόχρηστη βεράντα, κλιματισμός, τηλεόραση, ψυγείο, βραστήρας και δικό σας μπάνιο με ντους."],
+            fr: ["Une chambre de 30–35 m² au premier étage, jusqu’à 4 personnes.", "Deux espaces reliés : l’un avec un lit double, l’autre avec deux canapés-lits.", "Terrasse partagée, climatisation, télévision, réfrigérateur, bouilloire et salle de bain privée avec douche."],
+            de: ["Ein Zimmer mit 30–35 m² im Obergeschoss, für bis zu 4 Gäste.", "Zwei verbundene Bereiche: einer mit Doppelbett, einer mit zwei Schlafsofas.", "Gemeinsame Terrasse, Klimaanlage, Fernseher, Kühlschrank, Wasserkocher und eigenes Bad mit Dusche."],
+            it: ["Una camera di 30–35 m² al primo piano, fino a 4 ospiti.", "Due spazi comunicanti: uno con letto matrimoniale, uno con due divani letto.", "Terrazza condivisa, aria condizionata, TV, frigorifero, bollitore e bagno privato con doccia."],
+            es: ["Una habitación de 30–35 m² en la primera planta, para hasta 4 personas.", "Dos espacios comunicados: uno con cama doble y otro con dos sofás cama.", "Terraza compartida, aire acondicionado, televisión, nevera, hervidor y baño privado con ducha."],
+            tr: ["Üst katta, 4 kişiye kadar 30–35 m² oda.", "Birbirine bağlı iki bölüm: birinde çift kişilik yatak, diğerinde iki kanepe-yatak.", "Ortak teras, klima, televizyon, buzdolabı, su ısıtıcısı ve duşlu özel banyo."],
+            pl: ["Pokój o powierzchni 30–35 m² na piętrze, dla maksymalnie 4 osób.", "Dwie połączone części: jedna z łóżkiem dwuosobowym, druga z dwiema sofami do spania.", "Wspólny taras, klimatyzacja, telewizor, lodówka, czajnik i prywatna łazienka z prysznicem."],
+          },
+        },
+      },
+      sofas: {
+        src: "/images/panoramas/room-1-sofas-chios-360.webp",
+        srcSmall: "/images/panoramas/room-1-sofas-chios-360-4096.webp",
+        fov: 100,
+        fovTall: 92,
+        start: { yaw: -112, pitch: -25 },
+        startTall: { yaw: -112, pitch: -18 },
+        marks: [
+          { yaw: -93, pitch: -28, ...sofaBed },
+          { yaw: 163, pitch: -30, ...sofaBed },
+          { yaw: -9, pitch: -4, title: { en: "Entrance", el: "Είσοδος", fr: "Entrée", de: "Eingang", it: "Ingresso", es: "Entrada", tr: "Giriş", pl: "Wejście" } },
+          { yaw: 49, pitch: -12, title: names.kettle },
+          { yaw: 46, pitch: -27, title: names.fridge },
+          { yaw: 91, pitch: -3, goTo: "room", title: names.bedroom, text: names.goBack },
+        ],
+      },
+      bathroom: {
+        src: "/images/panoramas/room-1-bathroom-chios-360.webp",
+        srcSmall: "/images/panoramas/room-1-bathroom-chios-360-4096.webp",
+        fov: 150,
+        fovTall: 112,
+        wide: 1,
+        start: { yaw: 14, pitch: -9 },
+        startTall: { yaw: 22, pitch: -10 },
+        marks: [
+          { yaw: -116, pitch: -4, title: { en: "Shower", el: "Ντους", fr: "Douche", de: "Dusche", it: "Doccia", es: "Ducha", tr: "Duş", pl: "Prysznic" } },
+          { yaw: 113, pitch: -8, goTo: "room", title: names.bedroom, text: names.goBack },
+        ],
+      },
+    },
+  },
   "room-2": {
     first: "room",
     scenes: {
@@ -138,7 +208,7 @@ export const roomTours: Record<string, RoomTour> = {
         startTall: { yaw: 20, pitch: -8 },
         back: { yaw: -100, pitch: -4 },
         marks: [
-          { yaw: 19, pitch: -25, title: { en: "Double bed", el: "Διπλό κρεβάτι", fr: "Lit double", de: "Doppelbett", it: "Letto matrimoniale", es: "Cama doble", tr: "Çift kişilik yatak", pl: "Łóżko dwuosobowe" }, text: { en: "1.6 × 2 m", el: "1,6 × 2 μ.", fr: "1,6 × 2 m", de: "1,6 × 2 m", it: "1,6 × 2 m", es: "1,6 × 2 m", tr: "1,6 × 2 m", pl: "1,6 × 2 m" } },
+          { yaw: 19, pitch: -25, title: names.doubleBed, text: { en: "1.6 × 2 m", el: "1,6 × 2 μ.", fr: "1,6 × 2 m", de: "1,6 × 2 m", it: "1,6 × 2 m", es: "1,6 × 2 m", tr: "1,6 × 2 m", pl: "1,6 × 2 m" } },
           { yaw: 50, pitch: 17.5, title: names.airConditioning },
           { yaw: 128, pitch: -22, title: names.desk },
           { yaw: 177, pitch: -8.5, title: names.kettle },

@@ -35,6 +35,79 @@ export type RoomTourCover = {
 };
 
 export const roomTourCovers: Record<string, RoomTourCover> = {
+  "room-1": {
+    cover: {
+      src: "/images/panoramas/double-room-1-voulamandis-house-chios.webp",
+      width: 1600,
+      height: 1000,
+    },
+    copy: {
+      en: {
+        open: "360° view",
+        kicker: "360° virtual tour",
+        title: "Step inside Room 1",
+        text: "Look around as if you were there: the double bed by the stone wall, the second space with two sofa beds and the private bathroom with shower. A room of 30–35\u00a0m² on the first floor for up to 4 guests, with a shared terrace, air conditioning, TV, fridge and kettle.",
+        details: "See the room",
+        alt: "Room 1 at Voulamandis House, Chios: double bed, stone wall and the space with the sofa beds",
+      },
+      el: {
+        open: "Περιήγηση 360°",
+        kicker: "Εικονική περιήγηση 360°",
+        title: "Μπείτε στο Δωμάτιο 1",
+        text: "Κοιτάξτε γύρω σας σαν να είστε εκεί: το διπλό κρεβάτι δίπλα στον πέτρινο τοίχο, τον δεύτερο χώρο με τους δύο καναπέδες-κρεβάτια και το ιδιωτικό μπάνιο με ντους. Δωμάτιο 30–35\u00a0τ.μ. στον πρώτο όροφο για έως 4 άτομα, με κοινόχρηστη βεράντα, κλιματισμό, τηλεόραση, ψυγείο και βραστήρα.",
+        details: "Δείτε το δωμάτιο",
+        alt: "Δωμάτιο 1 στο Voulamandis House, Χίος: διπλό κρεβάτι, πέτρινος τοίχος και ο χώρος με τους καναπέδες",
+      },
+      fr: {
+        open: "Visite 360°",
+        kicker: "Visite virtuelle à 360°",
+        title: "Entrez dans la chambre 1",
+        text: "Regardez autour de vous comme si vous y étiez : le lit double contre le mur en pierre, le second espace avec deux canapés-lits et la salle de bain privée avec douche. Une chambre de 30–35\u00a0m² au premier étage, jusqu’à 4 personnes, avec terrasse partagée, climatisation, télévision, réfrigérateur et bouilloire.",
+        details: "Voir la chambre",
+        alt: "Chambre 1 à Voulamandis House, Chios : lit double, mur en pierre et espace avec les canapés-lits",
+      },
+      de: {
+        open: "360°-Ansicht",
+        kicker: "Virtueller 360°-Rundgang",
+        title: "Treten Sie ein in Zimmer 1",
+        text: "Sehen Sie sich um, als wären Sie dort: das Doppelbett an der Steinwand, der zweite Bereich mit zwei Schlafsofas und das eigene Bad mit Dusche. Ein Zimmer mit 30–35\u00a0m² im Obergeschoss für bis zu 4 Gäste, mit gemeinsamer Terrasse, Klimaanlage, Fernseher, Kühlschrank und Wasserkocher.",
+        details: "Zimmer ansehen",
+        alt: "Zimmer 1 im Voulamandis House, Chios: Doppelbett, Steinwand und der Bereich mit den Schlafsofas",
+      },
+      it: {
+        open: "Vista 360°",
+        kicker: "Tour virtuale a 360°",
+        title: "Entra nella camera 1",
+        text: "Guardati intorno come se fossi lì: il letto matrimoniale accanto alla parete in pietra, il secondo spazio con due divani letto e il bagno privato con doccia. Una camera di 30–35\u00a0m² al primo piano, fino a 4 ospiti, con terrazza condivisa, aria condizionata, TV, frigorifero e bollitore.",
+        details: "Vedi la camera",
+        alt: "Camera 1 al Voulamandis House, Chios: letto matrimoniale, parete in pietra e lo spazio con i divani letto",
+      },
+      es: {
+        open: "Vista 360°",
+        kicker: "Visita virtual en 360°",
+        title: "Entra en la habitación 1",
+        text: "Mira a tu alrededor como si estuvieras allí: la cama doble junto a la pared de piedra, el segundo espacio con dos sofás cama y el baño privado con ducha. Una habitación de 30–35\u00a0m² en la primera planta para hasta 4 personas, con terraza compartida, aire acondicionado, televisión, nevera y hervidor.",
+        details: "Ver la habitación",
+        alt: "Habitación 1 en Voulamandis House, Quíos: cama doble, pared de piedra y el espacio con los sofás cama",
+      },
+      tr: {
+        open: "360° görünüm",
+        kicker: "360° sanal tur",
+        title: "Oda 1'e girin",
+        text: "Oradaymış gibi etrafınıza bakın: taş duvarın yanındaki çift kişilik yatak, iki kanepe-yataklı ikinci bölüm ve duşlu özel banyo. Üst katta, 4 kişiye kadar 30–35\u00a0m² oda; ortak teras, klima, televizyon, buzdolabı ve su ısıtıcısı var.",
+        details: "Odayı görün",
+        alt: "Voulamandis House, Sakız Adası, Oda 1: çift kişilik yatak, taş duvar ve kanepe-yataklı bölüm",
+      },
+      pl: {
+        open: "Widok 360°",
+        kicker: "Wirtualny spacer 360°",
+        title: "Wejdź do pokoju 1",
+        text: "Rozejrzyj się jak na miejscu: łóżko dwuosobowe przy kamiennej ścianie, druga część z dwiema sofami do spania i prywatna łazienka z prysznicem. Pokój o powierzchni 30–35\u00a0m² na piętrze, dla maksymalnie 4 osób, ze wspólnym tarasem, klimatyzacją, telewizorem, lodówką i czajnikiem.",
+        details: "Zobacz pokój",
+        alt: "Pokój 1 w Voulamandis House, Chios: łóżko dwuosobowe, kamienna ściana i część z sofami do spania",
+      },
+    },
+  },
   "room-2": {
     cover: {
       src: "/images/panoramas/economy-double-room-2-voulamandis-house-chios.webp",

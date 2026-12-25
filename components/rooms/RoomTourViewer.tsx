@@ -133,6 +133,11 @@ function sceneFov(scene: TourScene, width: number, height: number) {
   return (height > width && scene.fovTall) || scene.fov;
 }
 
+/** First view of a scene, framed for the shape of the window. */
+function startView(scene: TourScene, canvas: HTMLCanvasElement | null) {
+  return (canvas && canvas.clientHeight > canvas.clientWidth && scene.startTall) || scene.start;
+}
+
 /** Half of the longest screen side, on the projection plane. */
 function halfExtent(scene: TourScene, width: number, height: number) {
   const angle = (sceneFov(scene, width, height) * RAD) / 2;
@@ -204,6 +209,8 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     const dialog = dialogRef.current;
     if (!dialog) return;
     if (!dialog.open) dialog.showModal();
+    const firstTour = roomTours[firstRoomId];
+    Object.assign(viewRef.current, startView(firstTour.scenes[firstTour.first], canvasRef.current));
     canvasRef.current?.focus({ preventScroll: true });
     setMouse(window.matchMedia("(pointer: fine)").matches);
     const { overflow, paddingRight } = document.body.style;
@@ -214,7 +221,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
       Object.assign(document.body.style, { overflow, paddingRight });
       window.clearTimeout(closeTimer.current);
     };
-  }, []);
+  }, [firstRoomId]);
 
   const [hintOver, setHintOver] = useState(false);
   useEffect(() => {
@@ -441,9 +448,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     takeOver();
     window.clearTimeout(closeTimer.current);
     const next = tour.scenes[target];
-    const canvas = canvasRef.current;
-    const tall = canvas ? canvas.clientHeight > canvas.clientWidth : false;
-    Object.assign(viewRef.current, next.back ?? ((tall && next.startTall) || next.start));
+    Object.assign(viewRef.current, next.back ?? startView(next, canvasRef.current));
     setOpenMark(null);
     setStatus("loading");
     setSceneId(target);
@@ -453,7 +458,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     takeOver();
     window.clearTimeout(closeTimer.current);
     const next = roomTours[target];
-    Object.assign(viewRef.current, next.scenes[next.first].start);
+    Object.assign(viewRef.current, startView(next.scenes[next.first], canvasRef.current));
     setOpenMark(null);
     setStatus("loading");
     setRoomId(target);
@@ -564,7 +569,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
                 onClick={() => onMarkClick(mark, index)}
                 className="pointer-events-auto absolute z-10 -left-[22px] -top-[22px] flex h-11 w-11 touch-manipulation items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                {mark.goTo === "bathroom" ? (
+                {mark.goTo && mark.goTo !== tour.first ? (
                   <>
                     <span aria-hidden="true" className="absolute h-7 w-7 animate-ping rounded-full bg-[#f0a04b]/80 motion-reduce:animate-none" />
                     <span aria-hidden="true" className="relative h-[22px] w-[22px] rounded-full bg-[#f0a04b] shadow-[0_0_0_2.5px_#fff,0_0_0_4px_rgba(43,33,26,0.4)]" />
