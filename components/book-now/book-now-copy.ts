@@ -1,8 +1,6 @@
-export type BookNowLocale = "en" | "el" | "fr" | "de" | "it" | "es" | "tr";
+export type BookNowLocale = "en" | "el" | "fr" | "de" | "it" | "es" | "tr" | "pl";
 
 export type BookNowCopy = {
-  title: string;
-  intro: string;
   dates: string;
   pickDates: string;
   checkin: string;
@@ -36,6 +34,7 @@ export type BookNowCopy = {
   back: string;
   taken: string;
   tryAgain: string;
+  codeNote: string;
   yourDetails: string;
   firstName: string;
   lastName: string;
@@ -61,11 +60,11 @@ export type BookNowCopy = {
 };
 
 const night = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const polish = (n: number, one: string, few: string, many: string) =>
+  `${n} ${n === 1 ? one : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? few : many}`;
 
 export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   el: {
-    title: "Κλείστε το δωμάτιό σας",
-    intro: "Διαλέξτε ημερομηνίες και δείτε ποια δωμάτια είναι ελεύθερα, ένα προς ένα, με την τελική απευθείας τιμή.",
     dates: "Ημερομηνίες", pickDates: "Διαλέξτε ημερομηνίες",
     checkin: "Άφιξη", checkout: "Αναχώρηση", pickCheckout: "Διαλέξτε τώρα αναχώρηση",
     guests: "Άτομα", guestsHint: "μαζί με τα παιδιά",
@@ -81,6 +80,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Συνέχεια στην κάρτα", secure: "Η κάρτα καταχωρείται στην ασφαλή σελίδα του Beds24. Δεν τη βλέπει ούτε την αποθηκεύει αυτό το site.",
     opening: "Κρατάμε το δωμάτιό σας…", back: "Αλλαγή δωματίου",
     taken: "Το δωμάτιο μόλις κλείστηκε. Διαλέξτε κάποιο από τα υπόλοιπα.", tryAgain: "Κάτι δεν πήγε καλά. Δοκιμάστε ξανά σε λίγο.",
+    codeNote: "Έχετε τον κωδικό WELCOME10; Δεν χρειάζεται να τον γράψετε: η έκπτωση υπάρχει ήδη στις τιμές.",
     yourDetails: "Τα στοιχεία σας",
     firstName: "Όνομα",
     lastName: "Επώνυμο",
@@ -105,8 +105,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     dryRun: (total) => `ΔΟΚΙΜΗ: οι έλεγχοι του site πέρασαν, σύνολο ${total}. Δεν έγινε κράτηση.`,
   },
   en: {
-    title: "Book your room",
-    intro: "Choose your dates and see which rooms are free, one by one, with the final direct price.",
     dates: "Dates", pickDates: "Choose your dates",
     checkin: "Check-in", checkout: "Check-out", pickCheckout: "Now choose your check-out",
     guests: "Guests", guestsHint: "including children",
@@ -121,6 +119,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Continue to card", secure: "Your card is entered on Beds24’s secure page. This site never sees or stores it.",
     opening: "Holding your room…", back: "Change room",
     taken: "This room has just been booked. Please choose another one.", tryAgain: "Something went wrong. Please try again shortly.",
+    codeNote: "Have the WELCOME10 code? No need to enter it: the discount is already in the prices.",
     yourDetails: "Your details",
     firstName: "First name",
     lastName: "Last name",
@@ -145,8 +144,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     dryRun: (total) => `TEST: the site’s checks passed, total ${total}. No booking was made.`,
   },
   fr: {
-    title: "Réservez votre chambre",
-    intro: "Choisissez vos dates et voyez quelles chambres sont libres, une par une, avec le prix direct final.",
     dates: "Dates", pickDates: "Choisissez vos dates",
     checkin: "Arrivée", checkout: "Départ", pickCheckout: "Choisissez maintenant le départ",
     guests: "Personnes", guestsHint: "enfants compris",
@@ -161,6 +158,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Continuer vers la carte", secure: "La carte est saisie sur la page sécurisée de Beds24. Ce site ne la voit pas et ne la conserve pas.",
     opening: "Nous réservons votre chambre…", back: "Changer de chambre",
     taken: "Cette chambre vient d’être réservée. Choisissez-en une autre.", tryAgain: "Un problème est survenu. Réessayez dans un instant.",
+    codeNote: "Vous avez le code WELCOME10 ? Inutile de le saisir : la remise est déjà dans les prix.",
     yourDetails: "Vos coordonnées",
     firstName: "Prénom",
     lastName: "Nom",
@@ -185,8 +183,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     dryRun: (total) => `TEST : les contrôles du site sont corrects, total ${total}. Aucune réservation n’a été faite.`,
   },
   de: {
-    title: "Buchen Sie Ihr Zimmer",
-    intro: "Wählen Sie Ihre Daten und sehen Sie jedes freie Zimmer einzeln, mit dem endgültigen Direktpreis.",
     dates: "Reisedaten", pickDates: "Daten wählen",
     checkin: "Anreise", checkout: "Abreise", pickCheckout: "Jetzt Abreise wählen",
     guests: "Gäste", guestsHint: "Kinder mitgezählt",
@@ -201,6 +197,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Weiter zur Karte", secure: "Ihre Karte geben Sie auf der sicheren Seite von Beds24 ein. Diese Website sieht und speichert sie nicht.",
     opening: "Ihr Zimmer wird reserviert…", back: "Zimmer ändern",
     taken: "Dieses Zimmer wurde gerade gebucht. Bitte wählen Sie ein anderes.", tryAgain: "Etwas ist schiefgelaufen. Bitte versuchen Sie es gleich noch einmal.",
+    codeNote: "Sie haben den Code WELCOME10? Sie müssen ihn nicht eingeben: Der Rabatt ist in den Preisen schon enthalten.",
     yourDetails: "Ihre Angaben",
     firstName: "Vorname",
     lastName: "Nachname",
@@ -225,8 +222,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     dryRun: (total) => `TEST: Prüfungen der Website bestanden, Gesamt ${total}. Es wurde nichts gebucht.`,
   },
   it: {
-    title: "Prenotate la vostra camera",
-    intro: "Scegliete le date e vedete quali camere sono libere, una per una, con il prezzo diretto finale.",
     dates: "Date", pickDates: "Scegliete le date",
     checkin: "Arrivo", checkout: "Partenza", pickCheckout: "Ora scegliete la partenza",
     guests: "Ospiti", guestsHint: "bambini compresi",
@@ -241,6 +236,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Continua con la carta", secure: "La carta si inserisce nella pagina sicura di Beds24. Questo sito non la vede e non la conserva.",
     opening: "Stiamo riservando la camera…", back: "Cambia camera",
     taken: "Questa camera è stata appena prenotata. Sceglietene un’altra.", tryAgain: "Qualcosa è andato storto. Riprovate tra poco.",
+    codeNote: "Avete il codice WELCOME10? Non serve inserirlo: lo sconto è già compreso nei prezzi.",
     yourDetails: "I vostri dati",
     firstName: "Nome",
     lastName: "Cognome",
@@ -265,8 +261,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     dryRun: (total) => `TEST: controlli del sito riusciti, totale ${total}. Nessuna prenotazione effettuata.`,
   },
   es: {
-    title: "Reserve su habitación",
-    intro: "Elija sus fechas y vea qué habitaciones están libres, una por una, con el precio directo final.",
     dates: "Fechas", pickDates: "Elija sus fechas",
     checkin: "Llegada", checkout: "Salida", pickCheckout: "Ahora elija la salida",
     guests: "Personas", guestsHint: "niños incluidos",
@@ -281,6 +275,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Continuar a la tarjeta", secure: "La tarjeta se introduce en la página segura de Beds24. Este sitio no la ve ni la guarda.",
     opening: "Guardando su habitación…", back: "Cambiar habitación",
     taken: "Esta habitación se acaba de reservar. Elija otra.", tryAgain: "Algo ha fallado. Inténtelo de nuevo en un momento.",
+    codeNote: "¿Tiene el código WELCOME10? No hace falta introducirlo: el descuento ya está en los precios.",
     yourDetails: "Sus datos",
     firstName: "Nombre",
     lastName: "Apellidos",
@@ -305,8 +300,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     dryRun: (total) => `PRUEBA: comprobaciones del sitio correctas, total ${total}. No se ha hecho ninguna reserva.`,
   },
   tr: {
-    title: "Odanızı ayırtın",
-    intro: "Tarihlerinizi seçin, boş odaları tek tek ve son doğrudan fiyatıyla görün.",
     dates: "Tarihler", pickDates: "Tarihlerinizi seçin",
     checkin: "Giriş", checkout: "Çıkış", pickCheckout: "Şimdi çıkış tarihini seçin",
     guests: "Kişi", guestsHint: "çocuklar dahil",
@@ -321,6 +314,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     next: "Karta devam", secure: "Kart bilgileri Beds24’ün güvenli sayfasında girilir. Bu site kartınızı görmez ve saklamaz.",
     opening: "Odanız ayrılıyor…", back: "Odayı değiştir",
     taken: "Bu oda az önce rezerve edildi. Lütfen başka bir oda seçin.", tryAgain: "Bir sorun oluştu. Lütfen birazdan tekrar deneyin.",
+    codeNote: "WELCOME10 kodunuz mu var? Girmenize gerek yok: indirim fiyatlara zaten dahil.",
     yourDetails: "Bilgileriniz",
     firstName: "Ad",
     lastName: "Soyad",
@@ -343,5 +337,44 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     finishText: (room) => `Sizin için kısa bir süre ayırdık: ${room}. Zaten girdiyseniz başka bir şey yapmanız gerekmez.`,
     finishButton: "Kartı gir",
     dryRun: (total) => `TEST: sitenin kontrolleri tamam, toplam ${total}. Rezervasyon yapılmadı.`,
+  },
+  pl: {
+    dates: "Daty", pickDates: "Wybierz daty",
+    checkin: "Przyjazd", checkout: "Wyjazd", pickCheckout: "Teraz wybierz datę wyjazdu",
+    guests: "Osoby", guestsHint: "razem z dziećmi",
+    search: "Pokaż wolne pokoje", searching: "Sprawdzamy dostępność…",
+    prevMonth: "Poprzedni miesiąc", nextMonth: "Następny miesiąc",
+    roomsFree: (n) => polish(n, "wolny pokój", "wolne pokoje", "wolnych pokoi"),
+    noRooms: "Brak wolnych pokoi w tym terminie.", noRoomsHelp: "Zapytaj nas na WhatsApp",
+    nights: (n) => polish(n, "noc", "noce", "nocy"), perNight: "za noc", discount: (p) => `-${p}% bezpośrednio`,
+    book: "Rezerwuj", request: "Wyślij zapytanie", requestNote: "Pobyt dla 5 osób potwierdzamy osobiście.",
+    details: "Zobacz pokój", prevPhoto: "Poprzednie zdjęcie", nextPhoto: "Następne zdjęcie",
+    yourBooking: "Twoja rezerwacja", roomPrice: "Pobyt", cityTax: "Podatek pobytowy", total: "Razem",
+    next: "Przejdź do karty", secure: "Dane karty podajesz na bezpiecznej stronie Beds24. Ta strona ich nie widzi ani nie zapisuje.",
+    opening: "Rezerwujemy Twój pokój…", back: "Zmień pokój",
+    taken: "Ten pokój został właśnie zarezerwowany. Wybierz inny.", tryAgain: "Coś poszło nie tak. Spróbuj ponownie za chwilę.",
+    codeNote: "Masz kod WELCOME10? Nie musisz go wpisywać: rabat jest już w cenach.",
+    yourDetails: "Twoje dane",
+    firstName: "Imię",
+    lastName: "Nazwisko",
+    email: "E-mail",
+    phone: "Telefon komórkowy",
+    phoneHint: "z kierunkowym, np. +48",
+    children: "W tym dzieci",
+    noChildren: "Brak",
+    arrivalTime: "Godzina przyjazdu",
+    message: "Wiadomość",
+    optional: "opcjonalnie",
+    addBreakfast: "Dodaj śniadanie",
+    breakfastPrices: "12 € za osobę dorosłą, 7 € za dziecko, dziennie",
+    breakfastLine: "Śniadanie",
+    agree: "Akceptuję, że w razie anulowania rezerwacji opłata nie podlega zwrotowi.",
+    checkDetails: "Sprawdź swoje dane i spróbuj ponownie.",
+    priceChanged: "Cena właśnie się zmieniła. Zobacz nową cenę, zanim przejdziesz dalej.",
+    tooMany: "Zbyt wiele prób. Spróbuj ponownie za godzinę lub napisz do nas.",
+    finishTitle: "Karta jeszcze niepodana?",
+    finishText: (room) => `Przez krótki czas trzymamy dla Ciebie: ${room}. Jeśli karta jest już podana, wszystko gotowe.`,
+    finishButton: "Podaj dane karty",
+    dryRun: (total) => `TEST: kontrole strony zakończone pomyślnie, razem ${total}. Rezerwacja nie została utworzona.`,
   },
 };

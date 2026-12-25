@@ -4,10 +4,10 @@ import Image from "next/image";
 import { ArrowLeft, CalendarDays, ChevronDown, ChevronLeft, ChevronRight, Lock, Minus, Plus, X } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { bookNowCopy, type BookNowLocale } from "./book-now-copy";
+import { helpUrl, roomCopy, roomDetailsUrl } from "./room-texts";
 import { BookNowCalendar } from "./BookNowCalendar";
 import { ROOM_CARD_CATALOG } from "@/lib/ai-assistant/room-card-catalog";
 import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
-import { ROOM_FINDER_HREFS } from "@/lib/room-finder-cta-routing";
 
 type Quote = {
   roomId: string;
@@ -36,12 +36,16 @@ function readPending(): Pending | null {
   }
 }
 
-const INTL: Record<BookNowLocale, string> = { en: "en-GB", el: "el-GR", fr: "fr-FR", de: "de-DE", it: "it-IT", es: "es-ES", tr: "tr-TR" };
+const INTL: Record<BookNowLocale, string> = { en: "en-GB", el: "el-GR", fr: "fr-FR", de: "de-DE", it: "it-IT", es: "es-ES", tr: "tr-TR", pl: "pl-PL" };
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 const catalog = new Map(ROOM_CARD_CATALOG.map((room) => [room.roomNumber, room]));
 const primary = "inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-[#9a3412] px-6 text-base font-bold !text-white transition hover:bg-[#7c2d12] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#9a3412]/30 disabled:opacity-60";
 
-export function BookNow({ locale, today }: { locale: BookNowLocale; today: string }) {
+const athensToday = () => new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date());
+
+/** The page around it has the title. It is cached, so its `today` can be old: the browser corrects it. */
+export function BookNow({ locale, today: renderedToday }: { locale: BookNowLocale; today: string }) {
+  const [today, setToday] = useState(renderedToday);
   const t = bookNowCopy[locale];
   const intl = INTL[locale];
   const money = useCallback(
@@ -97,17 +101,19 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
   );
 
   useEffect(() => {
+    const now = athensToday();
+    setToday(now);
     const q = new URLSearchParams(window.location.search);
     const from = q.get("checkin") ?? "";
     const to = q.get("checkout") ?? "";
     const people = Math.min(5, Math.max(1, Number(q.get("guests")) || 2));
-    if (!ISO.test(from) || !ISO.test(to) || from < today || to <= from) return;
+    if (!ISO.test(from) || !ISO.test(to) || from < now || to <= from) return;
     setCheckin(from);
     setCheckout(to);
     setGuests(people);
     setCalendarOpen(false);
     void search({ checkin: from, checkout: to, guests: people }, false);
-  }, [search, today]);
+  }, [search]);
 
   // The browser's back button can bring the page back exactly as it was left: free the button again.
   useEffect(() => {
@@ -147,7 +153,7 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
       else if (payload?.code === "TAKEN" || payload?.code === "PRICE_CHANGED") {
         await search(query, false);
         setError(payload.code === "TAKEN" ? t.taken : t.priceChanged);
-      } else if (payload?.code === "REQUEST_ONLY") window.location.assign(ROOM_FINDER_HREFS[locale]);
+      } else if (payload?.code === "REQUEST_ONLY") window.location.assign(helpUrl(locale));
       else setError(payload?.code === "BAD_DETAILS" ? t.checkDetails : payload?.code === "TOO_MANY" ? t.tooMany : t.tryAgain);
     } catch {
       setOpening(false);
@@ -156,26 +162,22 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
   }
 
   const ready = Boolean(checkin && checkout);
+  const pendingRoom = pending ? catalog.get(pending.room) : undefined;
   const stale = Boolean(result && (result.checkin !== checkin || result.checkout !== checkout || result.guests !== guests));
 
   return (
-    <div className="mx-auto w-[min(1180px,calc(100%-32px))] pb-24 pt-8 md:pt-12">
-      <header className="max-w-[720px]">
-        <h1 className="text-[clamp(32px,5vw,52px)] font-bold leading-[1.08] tracking-[-0.03em] text-[#2f261f]">{t.title}</h1>
-        <p className="mt-3 text-base leading-7 text-[#5f4e41] md:text-lg">{t.intro}</p>
-      </header>
-
+    <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
       {pending ? (
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#fbeee0] px-5 py-4 text-[#5b2a12]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-3xl bg-[#fbeee0] px-5 py-4 text-[#5b2a12]">
           <p className="text-[15px]">
             <strong className="block text-base">{t.finishTitle}</strong>
-            {t.finishText(catalog.get(pending.room)?.copy[locale].name ?? "")}
+            {t.finishText(pendingRoom ? roomCopy(pendingRoom, locale).name : "")}
           </p>
           <a href={pending.url} className={`${primary} min-h-12`}>{t.finishButton}</a>
         </div>
       ) : null}
 
-      <section className="mt-7 rounded-3xl border border-[#eadfce] bg-white p-4 md:p-6" aria-label={t.dates}>
+      <section className="rounded-3xl border border-[#eadfce] bg-white p-4 shadow-xl shadow-stone-900/5 md:p-6" aria-label={t.dates}>
         <div className="grid gap-3 md:grid-cols-[1fr_auto_auto] md:items-stretch">
           <button
             type="button"
@@ -274,8 +276,9 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
                 ))}
               </ul>
             ) : (
-              <a href={ROOM_FINDER_HREFS[locale]} className={primary}>{t.noRoomsHelp}</a>
+              <a href={helpUrl(locale)} className={primary}>{t.noRoomsHelp}</a>
             )}
+            {result.rooms.length ? <p className="mt-5 text-center text-sm text-[#5f4e41]">{t.codeNote}</p> : null}
           </>
         ) : null}
       </section>
@@ -292,7 +295,7 @@ function RoomItem({ quote, locale, money, eager, requestOnly, disabled, onSelect
   const room = catalog.get(quote.roomNumber);
   const [photo, setPhoto] = useState(0);
   if (!room) return null;
-  const copy = room.copy[locale];
+  const copy = roomCopy(room, locale);
   const photos = room.gallery.length ? room.gallery : [room.image];
   const arrow = "absolute top-1/2 inline-flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-[#2f261f] shadow transition hover:bg-white";
 
@@ -312,7 +315,7 @@ function RoomItem({ quote, locale, money, eager, requestOnly, disabled, onSelect
         <p className="mt-0.5 text-[15px] text-[#5f4e41]">{copy.category}</p>
         <p className="mt-3 text-sm font-semibold text-[#4a3b30]">{copy.floor}</p>
         <p className="mt-1 text-sm leading-6 text-[#5f4e41]">{copy.features.join(" · ")}</p>
-        <a href={room.detailsUrl[locale]} target="_blank" rel="noopener" className="mt-2 inline-flex min-h-10 w-fit items-center text-sm font-semibold text-[#9a3412] underline underline-offset-4">{t.details}</a>
+        <a href={roomDetailsUrl(room, locale)} target="_blank" rel="noopener" className="mt-2 inline-flex min-h-10 w-fit items-center text-sm font-semibold text-[#9a3412] underline underline-offset-4">{t.details}</a>
         <div className="mt-auto flex items-end justify-between gap-3 border-t border-[#f0e7da] pt-4">
           <div>
             <p className="text-[13px] font-semibold text-[#166534]">{t.discount(quote.directDiscountPercent)}</p>
@@ -323,7 +326,7 @@ function RoomItem({ quote, locale, money, eager, requestOnly, disabled, onSelect
             <p className="text-[13px] text-[#6f6257]">{t.nights(quote.nights)} · {money(Math.round(quote.directTotal / quote.nights))} {t.perNight}</p>
           </div>
           {requestOnly ? (
-            <a href={ROOM_FINDER_HREFS[locale]} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#fbeee0] px-5 text-[15px] font-bold !text-[#7c2d12] transition hover:bg-[#f7e0c8]">{t.request}</a>
+            <a href={helpUrl(locale)} className="inline-flex min-h-12 shrink-0 items-center justify-center rounded-full bg-[#fbeee0] px-5 text-[15px] font-bold !text-[#7c2d12] transition hover:bg-[#f7e0c8]">{t.request}</a>
           ) : (
             <button type="button" disabled={disabled} onClick={onSelect} className={`${primary} min-h-12 shrink-0`}>{t.book}</button>
           )}
@@ -360,7 +363,7 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
   }, []);
 
   if (!room) return null;
-  const copy = room.copy[locale];
+  const copy = roomCopy(room, locale);
   const row = "flex items-baseline justify-between gap-4 py-1.5 text-[15px]";
   const label = "grid content-start gap-1.5 text-sm font-semibold text-[#4a3b30]";
   const field = "min-h-12 w-full rounded-xl border border-[#cdbda8] bg-white px-3.5 text-base font-normal text-[#2f261f] focus:border-[#9a3412] focus:outline-none focus:ring-2 focus:ring-[#9a3412]/25";
