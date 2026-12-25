@@ -2,8 +2,9 @@ import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
 import { isAllowedSiteOrigin } from "@/lib/ai-assistant/email-endpoint-guard";
 import { checkGlobalHourlyLimit, checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
+import { BOOK_NOW_REFERER } from "@/lib/direct-booking/card-first";
 import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
-import { cancelBeds24Booking, createBeds24Booking, ensureInvoiceBase, liveOverlap } from "@/lib/pyrgos/beds24-write";
+import { createBeds24Booking, ensureInvoiceBase, liveOverlap } from "@/lib/pyrgos/beds24-write";
 import { applyBreakfastToNewBooking } from "@/lib/pyrgos/breakfast";
 
 export const runtime = "nodejs";
@@ -21,10 +22,10 @@ const cardUrl = (bookingId: string, language: string) =>
   `https://beds24.com/bookpay.php?${new URLSearchParams({ bookid: bookingId, g: "cc", pay: "na", lang: language })}`;
 
 /**
- * Book now (owner, 2026-12-25): creates the booking straight in the exact room the guest chose, then
- * hands the guest to Beds24 for the card. Card data never reaches this site.
- * The booking is "confirmed" at once: in this Beds24 account a "request" does NOT close the room
- * (tested 2026-12-25: inventory stayed 2 with a request, went to 1 when confirmed).
+ * Book now (owner, 2026-12-25): every booking must have a card. This stores the guest's details in the
+ * exact room as an "inquiry", which is not a booking and closes no room, then hands the guest to
+ * Beds24 for the card. Once Beds24 has the card, /api/beds24/booking/ turns it into a confirmed
+ * booking (lib/direct-booking/card-first.ts). Card data never reaches this site.
  */
 export async function POST(request: NextRequest) {
   if (!isAllowedSiteOrigin(request)) return answer({ ok: false, code: "FORBIDDEN" }, 403);
@@ -55,7 +56,6 @@ export async function POST(request: NextRequest) {
   if (!Number.isInteger(children) || children < 0 || children >= guests) return answer({ ok: false, code: "BAD_GUESTS" }, 400);
   if (!firstName || !lastName || !EMAIL.test(email) || phone.replace(/\D/g, "").length < 8) return answer({ ok: false, code: "BAD_DETAILS" }, 400);
 
-  // Every booking closes a room on all channels, so the limits are tight.
   const { limited } = await checkPublicRateLimit(request, "book-now:reserve", { perMinute: 3, perHour: 6 });
   if (limited || !(await checkGlobalHourlyLimit("book-now:reserve", 20))) return answer({ ok: false, code: "TOO_MANY" }, 429);
 
@@ -96,22 +96,14 @@ export async function POST(request: NextRequest) {
       adults: guests - children,
       children,
       total: stay,
-      // Two Beds24 Auto Actions depend on this exact text: 659144 cancels after one hour without a card,
-      // 659145 emails the guest once Beds24 has noted "Card Collect Accepted".
-      referer: "Book now site",
+      status: "inquiry",
+      referer: BOOK_NOW_REFERER,
       language,
       guestMessage: [arrivalTime && `Arrival: ${arrivalTime}`, message].filter(Boolean).join("\n"),
       notes: `Book now από το site: Δωμάτιο ${room}, σύνολο €${total}. Περιμένει κάρτα.`,
     });
 
-    // Two guests in the same second: the later booking gives way.
-    const rival = await liveOverlap(room, checkin, checkout, [id]).catch(() => null);
-    if (rival && Number(rival.id) < Number(id)) {
-      await cancelBeds24Booking(id);
-      return answer({ ok: false, code: "TAKEN" }, 409);
-    }
-
-    // The booking exists: a charge line that fails must not stop the guest.
+    // The details are in: a charge line that fails must not stop the guest.
     await ensureInvoiceBase(id, nights).catch((error) => console.error("Book now: charge lines failed", id, error));
     if (breakfast) await applyBreakfastToNewBooking({ bookingId: id, amount: breakfastAmount, nights, guests });
 

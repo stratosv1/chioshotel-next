@@ -139,6 +139,8 @@ export async function createBeds24Booking(
     referer?: string;
     language?: string;
     guestMessage?: string;
+    /** "inquiry" is not a booking and closes no room; it becomes one with confirmBeds24Inquiry. */
+    status?: "confirmed" | "inquiry";
   },
 ) {
   const { roomId, unitId } = await unitFor(input.room);
@@ -146,7 +148,7 @@ export async function createBeds24Booking(
     propertyId: PROPERTY_ID,
     roomId,
     unitId,
-    status: "confirmed",
+    status: input.status ?? "confirmed",
     arrival: input.arrival,
     departure: input.departure,
     firstName: input.firstName,
@@ -196,6 +198,11 @@ export async function modifyBeds24Booking(
   if (changes.children !== undefined) body.numChild = changes.children;
   if (changes.total !== undefined && changes.total !== null) body.price = changes.total;
   await post(body);
+}
+
+/** Turns an inquiry into a real booking in the same unit: from here on the room is closed on all channels. */
+export async function confirmBeds24Inquiry(id: string, roomNumber: number) {
+  await post({ id: Number(id), status: "confirmed", ...(await unitFor(roomNumber)) });
 }
 
 export async function cancelBeds24Booking(id: string) {
