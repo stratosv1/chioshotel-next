@@ -38,11 +38,16 @@ export type DealsPageData = {
     /** ISO date-time when this offer stops; null/undefined = no end date. */
     validUntil?: string | null;
   }[];
+  /** The common direct-booking discount by length of stay, from the booking engine settings. */
+  directPolicy?: DirectPolicyTier[];
   /** Room offers declared from the staff booking plan (filled at request time). */
   planDeals?: PlanDeal[];
   /** Weekend / weekday offers by month from /staff/offers (filled at request time). */
   periodDeals?: PeriodDeal[];
 };
+
+/** One step of the direct-booking discount: "3–4" nights → 12 (%). */
+export type DirectPolicyTier = { nights: string; percent: number };
 
 /** A weekend or weekday offer for whole months, ready for the public deals page. */
 export type PeriodDeal = {
@@ -161,7 +166,7 @@ export const dealsPageEn: DealsPageData = {
       discountLabel: "Garden access offer",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=en",
-      roomPageHref: "/chios-rooms/standard-double-room/",
+      roomPageHref: "/chios-rooms/ground-floor-rooms/",
     },
     {
       id: "first-floor-double",
@@ -265,7 +270,7 @@ export const dealsPageEl: DealsPageData = {
       discountLabel: "Προσφορά με πρόσβαση στον κήπο",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=el",
-      roomPageHref: "/el/domatia-xios/diklina-triklina-domatia/",
+      roomPageHref: "/el/domatia-xios/isogeia-domatia/",
     },
     {
       id: "first-floor-double",
@@ -361,7 +366,7 @@ export const dealsPageFr: DealsPageData = {
       discountLabel: "Offre accès jardin",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=fr",
-      roomPageHref: "/fr/chambres-a-chios/chambres-doubles-standard/",
+      roomPageHref: "/fr/chambres-a-chios/chambres-rez-de-chaussee/",
     },
     {
       id: "first-floor-double",
@@ -457,7 +462,7 @@ export const dealsPageDe: DealsPageData = {
       discountLabel: "Angebot mit Gartenzugang",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=de",
-      roomPageHref: "/de/zimmer-chios/standard-doppelzimmer-auf-chios/",
+      roomPageHref: "/de/zimmer-chios/erdgeschoss-zimmer/",
     },
     {
       id: "first-floor-double",
@@ -552,7 +557,7 @@ export const dealsPageIt: DealsPageData = {
       discountLabel: "Offerta accesso giardino",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=it",
-      roomPageHref: "/it/stanze-a-chios/camere-doppie-standard-chios/",
+      roomPageHref: "/it/stanze-a-chios/camere-piano-terra/",
     },
     {
       id: "first-floor-double",
@@ -648,7 +653,7 @@ export const dealsPageEs: DealsPageData = {
       discountLabel: "Oferta acceso al jardín",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=es",
-      roomPageHref: "/es/habitaciones-en-chios/habitaciones-dobles-estandar/",
+      roomPageHref: "/es/habitaciones-en-chios/habitaciones-planta-baja/",
     },
     {
       id: "first-floor-double",
@@ -745,7 +750,7 @@ export const dealsPageTr: DealsPageData = {
       discountLabel: "Bahçe erişimi fırsatı",
       bookingHref:
         "https://beds24.com/booking.php?propid=117813&roomid=626129&lang=tr",
-      roomPageHref: "/tr/chios-odalari/standart-cift-kisilik-odalar/",
+      roomPageHref: "/tr/chios-odalari/zemin-kat-odalari/",
     },
     {
       id: "first-floor-double",

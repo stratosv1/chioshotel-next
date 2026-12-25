@@ -58,7 +58,10 @@ export function roomImageChoices() {
   return OFFER_ROOM_KEYS.map((key) => ({ key, label: ROOM_LABELS[key], image: roomDefaults(key, "en").image }));
 }
 
-/** The four offers that were hard-coded before the staff panel; used to seed the table and as a fallback. */
+/**
+ * The four offers that were hard-coded before the staff panel; only used to seed an empty table.
+ * Switched off (owner, 2026-12-25): their 10% codes were never better than the direct-booking policy.
+ */
 export function buildSeedOffers(): StoredOffer[] {
   return OFFER_ROOM_KEYS.map((roomKey, index) => {
     const translations: Partial<Record<OfferLanguage, OfferTranslation>> = {};
@@ -83,7 +86,7 @@ export function buildSeedOffers(): StoredOffer[] {
       image: null,
       validFrom: null,
       validUntil: null,
-      active: true,
+      active: false,
       sortOrder: index,
       translations,
     };

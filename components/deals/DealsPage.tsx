@@ -13,6 +13,7 @@ import { CHIOS_HOTELS_GUIDE_PATHS } from "@/lib/chios-hotels-guide-i18n";
 import { NewsletterSignupForm } from "@/components/newsletter/NewsletterSignupForm";
 import { PlanDealsSection } from "@/components/deals/PlanDealsSection";
 import { PeriodDealsSection } from "@/components/deals/PeriodDealsSection";
+import { DirectPolicySection } from "@/components/deals/DirectPolicySection";
 
 type DealsPageProps = {
   data: DealsPageData;
@@ -91,7 +92,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Last minute",
     lastMinuteTitle: "Last-minute rooms for the coming 7 days",
     lastMinuteText: "Live availability and direct prices for this week, updated automatically.",
-    searchNote: "Planning further ahead? Check your own dates below and enter the offer code at the last booking step.",
+    searchNote: "Planning further ahead? Check your own dates below: the prices already include the direct-booking discount.",
     newsletterKicker: "Newsletter",
     newsletterTitle: "Get our offers first",
     newsletterText: "A few emails a year with new offers and direct-booking codes for Voulamandis House. No spam.",
@@ -127,7 +128,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Last minute",
     lastMinuteTitle: "Last minute δωμάτια για τις επόμενες 7 ημέρες",
     lastMinuteText: "Ζωντανή διαθεσιμότητα και απευθείας τιμές της εβδομάδας, που ενημερώνονται αυτόματα.",
-    searchNote: "Σχεδιάζετε για αργότερα; Δείτε τιμές για τις δικές σας ημερομηνίες και βάλτε τον κωδικό της προσφοράς στο τελευταίο βήμα της κράτησης.",
+    searchNote: "Σχεδιάζετε για αργότερα; Δείτε παρακάτω τις δικές σας ημερομηνίες: οι τιμές έχουν ήδη μέσα την έκπτωση απευθείας κράτησης.",
     newsletterKicker: "Newsletter",
     newsletterTitle: "Μάθετε πρώτοι τις προσφορές μας",
     newsletterText: "Λίγα email τον χρόνο με νέες προσφορές και κωδικούς απευθείας κράτησης για το Voulamandis House. Χωρίς spam.",
@@ -163,7 +164,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Dernière minute",
     lastMinuteTitle: "Chambres de dernière minute pour les 7 prochains jours",
     lastMinuteText: "Disponibilité en direct et tarifs directs de la semaine, mis à jour automatiquement.",
-    searchNote: "Vous prévoyez plus tard ? Vérifiez vos dates ci-dessous et saisissez le code de l’offre à la dernière étape de la réservation.",
+    searchNote: "Vous prévoyez plus tard ? Vérifiez vos dates ci-dessous : les prix comprennent déjà la remise pour réservation directe.",
     newsletterKicker: "Newsletter",
     newsletterTitle: "Recevez nos offres en premier",
     newsletterText: "Quelques e-mails par an avec de nouvelles offres et des codes de réservation directe. Pas de spam.",
@@ -199,7 +200,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Last Minute",
     lastMinuteTitle: "Last-Minute-Zimmer für die nächsten 7 Tage",
     lastMinuteText: "Live-Verfügbarkeit und Direktpreise dieser Woche, automatisch aktualisiert.",
-    searchNote: "Sie planen weiter im Voraus? Prüfen Sie unten Ihre Daten und geben Sie den Angebotscode im letzten Buchungsschritt ein.",
+    searchNote: "Sie planen weiter im Voraus? Prüfen Sie unten Ihre Daten: Der Direktbucher-Rabatt ist in den Preisen bereits enthalten.",
     newsletterKicker: "Newsletter",
     newsletterTitle: "Unsere Angebote zuerst erhalten",
     newsletterText: "Wenige E-Mails im Jahr mit neuen Angeboten und Direktbuchungscodes. Kein Spam.",
@@ -235,7 +236,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Last minute",
     lastMinuteTitle: "Camere last minute per i prossimi 7 giorni",
     lastMinuteText: "Disponibilità in tempo reale e prezzi diretti della settimana, aggiornati automaticamente.",
-    searchNote: "Pianifichi più avanti? Controlla le tue date qui sotto e inserisci il codice all’ultimo passaggio della prenotazione.",
+    searchNote: "Pianifichi più avanti? Controlla le tue date qui sotto: i prezzi includono già lo sconto per prenotazione diretta.",
     newsletterKicker: "Newsletter",
     newsletterTitle: "Ricevi le nostre offerte per primo",
     newsletterText: "Poche email all’anno con nuove offerte e codici di prenotazione diretta. Niente spam.",
@@ -271,7 +272,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Última hora",
     lastMinuteTitle: "Habitaciones de última hora para los próximos 7 días",
     lastMinuteText: "Disponibilidad en directo y precios directos de la semana, actualizados automáticamente.",
-    searchNote: "¿Planifica para más adelante? Consulte sus fechas abajo e introduzca el código en el último paso de la reserva.",
+    searchNote: "¿Planifica para más adelante? Consulte sus fechas abajo: los precios ya incluyen el descuento por reserva directa.",
     newsletterKicker: "Newsletter",
     newsletterTitle: "Reciba nuestras ofertas primero",
     newsletterText: "Pocos emails al año con nuevas ofertas y códigos de reserva directa. Sin spam.",
@@ -307,7 +308,7 @@ const uiCopy: Record<Locale, DealsUiCopy> = {
     lastMinuteKicker: "Son dakika",
     lastMinuteTitle: "Önümüzdeki 7 gün için son dakika odaları",
     lastMinuteText: "Bu haftanın canlı müsaitliği ve doğrudan fiyatları, otomatik güncellenir.",
-    searchNote: "Daha ileri bir tarih mi planlıyorsunuz? Tarihlerinizi aşağıdan kontrol edin ve fırsat kodunu rezervasyonun son adımında girin.",
+    searchNote: "Daha ileri bir tarih mi planlıyorsunuz? Tarihlerinizi aşağıdan kontrol edin: fiyatlara doğrudan rezervasyon indirimi dahildir.",
     newsletterKicker: "Bülten",
     newsletterTitle: "Fırsatlarımızdan ilk siz haberdar olun",
     newsletterText: "Yılda birkaç e-posta: yeni fırsatlar ve doğrudan rezervasyon kodları. Spam yok.",
@@ -409,7 +410,9 @@ function StatusStrip({ data, labels, offerCount }: { data: DealsPageData; labels
       className="relative z-10 mx-auto -mt-10 flex w-[min(720px,calc(100%-32px))] flex-col items-center justify-center gap-3 rounded-[2rem] border border-amber-800/15 bg-white px-5 py-5 shadow-2xl shadow-stone-900/10 md:flex-row md:gap-6 md:rounded-full md:px-7"
       role="status"
     >
-      {offerCount > 0 ? live : <span className="text-sm font-black text-amber-800">{labels.emptyTitle}</span>}
+      {offerCount > 0 ? live : (
+        <span className="text-center text-sm font-black text-amber-800">{data.directPolicy?.length ? labels.noCommission : labels.emptyTitle}</span>
+      )}
       {target && countdown && !countdown.expired ? (
         <div className="flex items-center gap-3">
           <span className="hidden text-[10px] font-black uppercase tracking-[0.12em] text-amber-800 md:inline">{labels.nextExpiry}</span>
@@ -464,6 +467,7 @@ export function DealsPage({ data, lastMinute }: DealsPageProps) {
   const guideLink = hotelsGuideLink[locale];
   const guideHref = CHIOS_HOTELS_GUIDE_PATHS[locale];
   const offerCount = data.offers.length;
+  const directPolicy = data.directPolicy ?? [];
 
   // Newsletter / social links point to #offer-<slug>: bring that offer into view and highlight it.
   useEffect(() => {
@@ -557,13 +561,15 @@ export function DealsPage({ data, lastMinute }: DealsPageProps) {
             ) : null}
           </header>
 
-          {offerCount === 0 ? (
+          <DirectPolicySection tiers={directPolicy} locale={locale} onTrack={emit} />
+
+          {offerCount === 0 ? (directPolicy.length ? null : (
             <div className="mx-auto max-w-[680px] rounded-[2rem] border border-amber-800/15 bg-white p-8 text-center shadow-xl shadow-stone-900/5">
               <h3 className="text-2xl font-black text-amber-800">{labels.emptyTitle}</h3>
               <p className="mt-3 text-[15px] leading-7 text-stone-600">{labels.emptyText}</p>
             </div>
-          ) : (
-            <>
+          )) : (
+            <div className={directPolicy.length ? "mt-12 md:mt-16" : undefined}>
               {offerCount > 1 ? (
                 <div className="mb-4 flex items-center justify-between lg:hidden">
                   <p className="text-[10px] font-black uppercase tracking-[0.14em] text-amber-800">{labels.swipe}</p>
@@ -662,7 +668,7 @@ export function DealsPage({ data, lastMinute }: DealsPageProps) {
                   );
                 })}
               </div>
-            </>
+            </div>
           )}
         </div>
       </section>

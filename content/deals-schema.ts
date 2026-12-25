@@ -136,9 +136,8 @@ function buildDealsCollectionPageSchema(
     about: {
       "@id": hotelId(),
     },
-    mainEntity: {
-      "@id": schemaId(canonicalPath, "offer-catalog"),
-    },
+    // No offer cards → no (empty) offer catalog to point to.
+    ...(data.offers.length ? { mainEntity: { "@id": schemaId(canonicalPath, "offer-catalog") } } : {}),
     primaryImageOfPage: {
       "@id": primaryImageId(canonicalPath),
     },
@@ -284,9 +283,9 @@ function buildDealsHotelSchema(data: DealsPageData): SchemaObject {
   return {
     ...buildHotelSchema({ path: data.seo.canonicalPath }),
     telephone: normalizeTelephone(data.hero.phoneHref),
-    makesOffer: data.offers.map((offer) => ({
-      "@id": schemaId(data.seo.canonicalPath, `offer-${offer.id}`),
-    })),
+    ...(data.offers.length
+      ? { makesOffer: data.offers.map((offer) => ({ "@id": schemaId(data.seo.canonicalPath, `offer-${offer.id}`) })) }
+      : {}),
   };
 }
 
@@ -340,10 +339,14 @@ export function buildDealsSchema(data: DealsPageData) {
     buildWebsiteSchema(),
     ...buildCommercialImageObjectSchemas(canonicalPath, images),
     buildDealsCollectionPageSchema(data, imageReferences),
-    buildOfferCatalogSchema(data),
-    buildDealsItemListSchema(data),
-    ...data.offers.map((offer) => buildDealOfferSchema(data, offer)),
-    buildDealsReservationActionSchema(data),
+    ...(data.offers.length
+      ? [
+          buildOfferCatalogSchema(data),
+          buildDealsItemListSchema(data),
+          ...data.offers.map((offer) => buildDealOfferSchema(data, offer)),
+          buildDealsReservationActionSchema(data),
+        ]
+      : []),
     buildBreadcrumbSchema(canonicalPath, [
       {
         name: data.hero.title,
