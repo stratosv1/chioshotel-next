@@ -416,8 +416,9 @@ export function RatesPage({ data }: RatesPageProps) {
             <div className="hidden w-full bg-stone-50 md:block md:rounded-[1.5rem] md:border md:border-stone-200">
               <iframe
                 src={data.booking.iframeSrc}
-                className="block h-[5600px] w-full border-0 xl:h-[5200px]"
-                style={{ minHeight: "5200px" }}
+                // Screen-high on purpose: Beds24's date/"Book" bar is sticky only when the frame itself scrolls,
+                // and each booking step then opens in view instead of thousands of pixels above.
+                className="block h-[calc(100vh-120px)] min-h-[640px] w-full border-0"
                 scrolling="yes"
                 loading="lazy"
                 title={data.booking.iframeTitle}
