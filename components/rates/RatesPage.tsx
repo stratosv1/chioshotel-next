@@ -100,7 +100,7 @@ export async function RatesPage({ data }: { data: RatesPageData }) {
                 {tiers.map(([nights, value]) => (
                   <li key={nights} className="rounded-2xl bg-[#f8f1e6] px-3 py-5 text-center">
                     <strong className="block text-4xl font-black leading-none tracking-[-0.03em] text-[#8a4a24]">{percent(value, locale)}</strong>
-                    <span className="mt-2 block text-[15px] font-bold text-stone-700">{nights} {NIGHTS[locale]}</span>
+                    <span className="mt-2 block text-[15px] font-bold text-stone-700">{nights} {locale === "pl" && /[24]$/.test(nights) ? "noce" : NIGHTS[locale]}</span>
                   </li>
                 ))}
               </ul>
