@@ -1,7 +1,7 @@
 import "server-only";
 import { neon } from "@neondatabase/serverless";
 import { fetchBeds24BookingById } from "@/lib/beds24/api-v2-booking";
-import { appendBookingNote, getBeds24WriteToken } from "@/lib/crm/booking-notes";
+import { appendBookingNote, getBeds24WriteToken, getInternalNotes } from "@/lib/crm/booking-notes";
 import { buildGuestSms } from "@/lib/crm/ota-message-text";
 import { isVirtualEmail } from "@/lib/crm/store";
 
@@ -220,6 +220,7 @@ export async function saveManualArrival(bookingIds: string[], time: string, deta
 }
 
 export async function getBookingNotes(bookingId: string) {
-  const lookup = await fetchBeds24BookingById(bookingId);
-  return lookup.ok ? String(lookup.booking?.notes ?? "") : null;
+  const [lookup, internal] = await Promise.all([fetchBeds24BookingById(bookingId), getInternalNotes(bookingId)]);
+  if (!lookup.ok && internal === null) return null;
+  return [...(internal ?? []), String(lookup.booking?.notes ?? "").trim()].filter(Boolean).join("\n");
 }

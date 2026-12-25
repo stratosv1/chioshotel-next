@@ -1,8 +1,10 @@
 import "server-only";
+import { neon } from "@neondatabase/serverless";
 import { askClaudeForJson } from "@/lib/ai/claude-json";
 import { fetchBeds24BookingById } from "@/lib/beds24/api-v2-booking";
 
 const beds24BaseUrl = "https://beds24.com/api/v2";
+const internalNotesUrl = "https://api.beds24.com/v2/bookings/messages";
 const beds24PropertyId = String(process.env.BEDS24_PROPERTY_ID || "117813");
 const clean = (value: unknown) => String(value ?? "").trim();
 
@@ -92,25 +94,71 @@ export const noteDate = (iso: string) => {
   return date.toLocaleDateString("el-GR", { day: "2-digit", month: "2-digit", timeZone: "Europe/Athens" });
 };
 
-/** Appends a line to the internal Beds24 notes. Existing notes are always kept. */
+/**
+ * The booking's "Internal Notes" in Beds24 (Info tab), oldest first; null when they could not be read.
+ * Owner, 2026-12-25: everything internal lives there, never in "Notes" / "Guest Comments".
+ */
+export async function getInternalNotes(bookingId: string): Promise<string[] | null> {
+  const token = process.env.BEDS24_API_TOKEN?.trim();
+  if (!token) return null;
+  const url = new URL(internalNotesUrl);
+  url.searchParams.set("source", "internalNote");
+  url.searchParams.set("bookingId", bookingId);
+  try {
+    const response = await fetch(url, { headers: { accept: "application/json", token }, cache: "no-store", signal: AbortSignal.timeout(8_000) });
+    if (!response.ok) return null;
+    const payload = (await response.json().catch(() => null)) as any;
+    if (!Array.isArray(payload?.data)) return null;
+    return payload.data
+      .filter((item: any) => item?.source === "internalNote" && clean(item?.bookingId) === bookingId && clean(item?.message))
+      .sort((a: any, b: any) => clean(a.time).localeCompare(clean(b.time)))
+      .map((item: any) => clean(item.message));
+  } catch (error) {
+    console.error("[booking-notes] internal notes read failed", error);
+    return null;
+  }
+}
+
+/**
+ * Adds one Internal Note. The same endpoint also sends messages to guests, so `source` is
+ * hard-coded here: without "internalNote" the text would be delivered to the guest.
+ */
+export async function writeInternalNote(bookingId: string, note: string, token: string): Promise<"written" | string> {
+  const response = await fetch(internalNotesUrl, {
+    method: "POST",
+    headers: { accept: "application/json", "Content-Type": "application/json", token },
+    body: JSON.stringify([{ bookingId: Number(bookingId), message: note, source: "internalNote" }]),
+    cache: "no-store",
+    signal: AbortSignal.timeout(12_000),
+  });
+  const result = await response.json().catch(() => null);
+  const success = Array.isArray(result) ? result.length > 0 && result[0]?.success !== false : response.ok && result?.success !== false;
+  if (!response.ok || !success) {
+    console.error("[booking-notes] Beds24 internal note failed", { bookingId, status: response.status });
+    return `beds24_http_${response.status}`;
+  }
+  await mirrorInternalNote(bookingId, note);
+  return "written";
+}
+
+/** Keeps the copy shown on the control tower plan in step; Beds24 stays the source of truth. */
+async function mirrorInternalNote(bookingId: string, note: string) {
+  const url = process.env.DATABASE_URL?.trim();
+  if (!url) return;
+  try {
+    await neon(url)`update public.pyrgos_bookings set internal_notes = concat_ws(chr(10), nullif(internal_notes, ''), ${note}::text)
+      where booking_id = ${bookingId}`;
+  } catch (error) {
+    console.error("[booking-notes] local copy failed", error);
+  }
+}
+
+/** Adds a line to the Beds24 Internal Notes, unless the booking already has it (old "Notes" included). */
 export async function appendBookingNote(bookingId: string, line: string, dedupeText: string, token: string): Promise<"written" | "already_noted" | "other_property" | string> {
   const lookup = await fetchBeds24BookingById(bookingId);
   if (!lookup.ok || !lookup.booking) return lookup.reason || "lookup_failed";
   if (clean(lookup.booking.propertyId) && clean(lookup.booking.propertyId) !== beds24PropertyId) return "other_property";
-  const existingNotes = clean(lookup.booking.notes);
-  if (existingNotes.includes(dedupeText)) return "already_noted";
-
-  const response = await fetch(`${beds24BaseUrl}/bookings`, {
-    method: "POST",
-    headers: { accept: "application/json", "Content-Type": "application/json", token },
-    body: JSON.stringify([{ id: Number(bookingId), notes: existingNotes ? `${existingNotes}\n${line}` : line }]),
-    cache: "no-store",
-  });
-  const result = await response.json().catch(() => null);
-  const success = Array.isArray(result) ? result[0]?.success !== false : response.ok;
-  if (!response.ok || !success) {
-    console.error("[booking-notes] Beds24 update failed", { bookingId, status: response.status });
-    return `beds24_http_${response.status}`;
-  }
-  return "written";
+  const internal = (await getInternalNotes(bookingId)) ?? [];
+  if ([clean(lookup.booking.notes), ...internal].some((text) => text.includes(dedupeText))) return "already_noted";
+  return writeInternalNote(bookingId, line, token);
 }

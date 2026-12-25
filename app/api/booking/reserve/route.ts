@@ -99,8 +99,12 @@ export async function POST(request: NextRequest) {
       status: "inquiry",
       referer: BOOK_NOW_REFERER,
       language,
-      guestMessage: [arrivalTime && `Arrival: ${arrivalTime}`, message].filter(Boolean).join("\n"),
-      notes: `${BOOK_NOW_NOTE}: Δωμάτιο ${room}, σύνολο €${total}. Περιμένει κάρτα.`,
+      // Everything goes to Internal Notes, the guest's own words too (owner, 2026-12-25).
+      notes: [
+        `${BOOK_NOW_NOTE}: Δωμάτιο ${room}, σύνολο €${total}. Κλείνει μόλις μπει κάρτα.`,
+        arrivalTime && `Ώρα άφιξης: ${arrivalTime}`,
+        message && `Μήνυμα επισκέπτη: ${message}`,
+      ].filter(Boolean).join("\n"),
     });
 
     // The details are in: a charge line that fails must not stop the guest.

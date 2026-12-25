@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
 import { todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
+import { writeInternalNote } from "@/lib/crm/booking-notes";
 import { applyBreakfastToNewBooking } from "@/lib/pyrgos/breakfast";
 import { ensureStayCharge } from "@/lib/pyrgos/beds24-write";
 
@@ -321,7 +322,6 @@ export async function POST(request: NextRequest) {
       numChild: children,
       price,
       message: comments,
-      notes,
       nights,
       apiMessage: overrideAvailability
         ? "Voulamandis Staff AI Booking Assistant (closed room, availability check skipped by staff)"
@@ -349,6 +349,17 @@ export async function POST(request: NextRequest) {
     const bookingId = extractBookingId(result);
     if (!bookingId) return json({ message: "Beds24 did not return a booking id.", details: result }, 502);
 
+    // Internal notes go to the Beds24 "Internal Notes", never to "Notes" (owner, 2026-12-25).
+    let internalNote = "none";
+    if (notes) {
+      try {
+        internalNote = await writeInternalNote(String(bookingId), notes, token);
+      } catch (error) {
+        console.error("[booker] internal note failed", error);
+        internalNote = "failed";
+      }
+    }
+
     // Beds24 totals invoice lines only: the stay needs its own line next to breakfast and fees.
     if (price !== null && price > 0) {
       try {
@@ -372,6 +383,7 @@ export async function POST(request: NextRequest) {
       roomLabel: room.label,
       categoryLabel: room.categoryLabel,
       breakfast: breakfastOutcome,
+      internalNoteFailed: internalNote !== "none" && internalNote !== "written",
       whatsappUrl: digits ? `https://wa.me/${digits}?text=${whatsappText}` : "",
     });
   } catch (error) {

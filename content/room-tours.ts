@@ -63,6 +63,9 @@ const names = {
   bathroom: { en: "Bathroom", el: "Μπάνιο", fr: "Salle de bain", de: "Bad", it: "Bagno", es: "Baño", tr: "Banyo", pl: "Łazienka" },
   desk: { en: "Desk", el: "Γραφείο εργασίας", fr: "Bureau", de: "Schreibtisch", it: "Scrivania", es: "Escritorio", tr: "Çalışma masası", pl: "Biurko" },
   room: { en: "Room", el: "Δωμάτιο", fr: "Chambre", de: "Zimmer", it: "Camera", es: "Habitación", tr: "Oda", pl: "Pokój" },
+  shower: { en: "Shower", el: "Ντους", fr: "Douche", de: "Dusche", it: "Doccia", es: "Ducha", tr: "Duş", pl: "Prysznic" },
+  tv: { en: "TV", el: "Τηλεόραση", fr: "Télévision", de: "Fernseher", it: "TV", es: "Televisión", tr: "Televizyon", pl: "Telewizor" },
+  sofaBed: { en: "Sofa bed", el: "Καναπές-κρεβάτι", fr: "Canapé-lit", de: "Schlafsofa", it: "Divano letto", es: "Sofá cama", tr: "Kanepe-yatak", pl: "Sofa do spania" },
   see360: { en: "See it in 360°", el: "Δείτε το σε 360°", fr: "Voir en 360°", de: "In 360° ansehen", it: "Vedilo a 360°", es: "Verlo en 360°", tr: "360° görün", pl: "Zobacz w 360°" },
   goBack: { en: "Go back", el: "Επιστροφή", fr: "Retour", de: "Zurück", it: "Torna indietro", es: "Volver", tr: "Geri dön", pl: "Powrót" },
 } satisfies Record<string, Localized>;
@@ -80,7 +83,7 @@ const otherEconomyDouble = (number: number): Localized => ({
 });
 
 /** The two sofa beds of Room 1. */
-const sofaBed: Pick<TourMark, "title" | "text"> = { title: { en: "Sofa bed", el: "Καναπές-κρεβάτι", fr: "Canapé-lit", de: "Schlafsofa", it: "Divano letto", es: "Sofá cama", tr: "Kanepe-yatak", pl: "Sofa do spania" }, text: { en: "Single bed", el: "Μονό κρεβάτι", fr: "Lit simple", de: "Einzelbett", it: "Letto singolo", es: "Cama individual", tr: "Tek kişilik yatak", pl: "Łóżko jednoosobowe" } };
+const sofaBed: Pick<TourMark, "title" | "text"> = { title: names.sofaBed, text: { en: "Single bed", el: "Μονό κρεβάτι", fr: "Lit simple", de: "Einzelbett", it: "Letto singolo", es: "Cama individual", tr: "Tek kişilik yatak", pl: "Łóżko jednoosobowe" } };
 
 export const roomTours: Record<string, RoomTour> = {
   "room-1": {
@@ -100,7 +103,7 @@ export const roomTours: Record<string, RoomTour> = {
           { yaw: -7, pitch: 1, title: { en: "Open wardrobe", el: "Ανοιχτή ντουλάπα", fr: "Penderie ouverte", de: "Offene Garderobe", it: "Guardaroba a vista", es: "Armario abierto", tr: "Açık gardırop", pl: "Otwarta garderoba" } },
           { yaw: 160, pitch: -21, title: names.desk },
           { yaw: -133, pitch: 32, title: names.airConditioning },
-          { yaw: -86, pitch: 2, title: { en: "TV", el: "Τηλεόραση", fr: "Télévision", de: "Fernseher", it: "TV", es: "Televisión", tr: "Televizyon", pl: "Telewizor" } },
+          { yaw: -86, pitch: 2, title: names.tv },
         ],
         wall: {
           yaw: -92, x: -0.98, y: 0.32, width: 0.8, height: 0.6,
@@ -142,7 +145,7 @@ export const roomTours: Record<string, RoomTour> = {
         start: { yaw: 14, pitch: -9 },
         startTall: { yaw: 22, pitch: -10 },
         marks: [
-          { yaw: -116, pitch: -4, title: { en: "Shower", el: "Ντους", fr: "Douche", de: "Dusche", it: "Doccia", es: "Ducha", tr: "Duş", pl: "Prysznic" } },
+          { yaw: -116, pitch: -4, title: names.shower },
           { yaw: 113, pitch: -8, goTo: "room", title: names.bedroom, text: names.goBack },
         ],
       },
@@ -193,6 +196,76 @@ export const roomTours: Record<string, RoomTour> = {
         startTall: { yaw: 154, pitch: -5 },
         marks: [
           { yaw: 31, pitch: -8, goTo: "room", title: names.room, text: names.goBack },
+        ],
+      },
+    },
+  },
+  "room-3": {
+    first: "room",
+    scenes: {
+      room: {
+        src: "/images/panoramas/room-3-bedroom-chios-360.webp",
+        srcSmall: "/images/panoramas/room-3-bedroom-chios-360-4096.webp",
+        fov: 102,
+        fovTall: 92,
+        start: { yaw: 158, pitch: -12 },
+        startTall: { yaw: 178, pitch: -13 },
+        marks: [
+          { yaw: -178, pitch: -17, title: names.doubleBed },
+          { yaw: 177.5, pitch: -30.5, title: { en: "Tray with lemonade, biscuits and fruit", el: "Δίσκος με λεμονάδα, κουλουράκια και φρούτα", fr: "Plateau avec limonade, biscuits et fruits", de: "Tablett mit Limonade, Keksen und Obst", it: "Vassoio con limonata, biscotti e frutta", es: "Bandeja con limonada, galletas y fruta", tr: "Limonata, kurabiye ve meyve tepsisi", pl: "Taca z lemoniadą, ciasteczkami i owocami" } },
+          { yaw: 151, pitch: -9, title: { en: "Clothes rail and shelves on the stone wall", el: "Κρεμάστρα και ράφια στον πέτρινο τοίχο", fr: "Portant et étagères sur le mur en pierre", de: "Kleiderstange und Regale an der Steinwand", it: "Appendiabiti e mensole sulla parete in pietra", es: "Perchero y estantes en la pared de piedra", tr: "Taş duvarda askılık ve raflar", pl: "Wieszak i półki na kamiennej ścianie" } },
+          { yaw: -153, pitch: -13, title: { en: "Bedside table with lamp", el: "Κομοδίνο με φωτιστικό", fr: "Table de chevet avec lampe", de: "Nachttisch mit Lampe", it: "Comodino con lampada", es: "Mesita de noche con lámpara", tr: "Lambalı komodin", pl: "Szafka nocna z lampką" } },
+          { yaw: 77, pitch: -15, title: { en: "Antique console table with mirror", el: "Κονσόλα αντίκα με καθρέφτη", fr: "Console ancienne avec miroir", de: "Antiker Konsolentisch mit Spiegel", it: "Consolle antica con specchio", es: "Consola antigua con espejo", tr: "Aynalı antika konsol", pl: "Zabytkowa konsola z lustrem" } },
+          { yaw: -45, pitch: -3, title: { en: "Wooden wardrobe", el: "Ξύλινη ντουλάπα", fr: "Armoire en bois", de: "Kleiderschrank aus Holz", it: "Armadio in legno", es: "Armario de madera", tr: "Ahşap gardırop", pl: "Drewniana szafa" } },
+          { yaw: 34, pitch: 2, title: { en: "Window with lace curtain", el: "Παράθυρο με δαντελένια κουρτίνα", fr: "Fenêtre avec rideau en dentelle", de: "Fenster mit Spitzenvorhang", it: "Finestra con tenda di pizzo", es: "Ventana con cortina de encaje", tr: "Dantel perdeli pencere", pl: "Okno z koronkową zasłoną" } },
+          { yaw: 113, pitch: -7, goTo: "kitchen", title: { en: "Kitchenette and sofa bed", el: "Μικρή κουζίνα και καναπές-κρεβάτι", fr: "Kitchenette et canapé-lit", de: "Kleine Küche und Schlafsofa", it: "Angolo cottura e divano letto", es: "Cocina pequeña y sofá cama", tr: "Mini mutfak ve kanepe-yatak", pl: "Aneks kuchenny i sofa do spania" }, text: names.see360 },
+        ],
+        wall: {
+          yaw: -90, x: -0.72, y: 0.4, width: 0.92, height: 0.69,
+          title: { en: "Room 3", el: "Δωμάτιο 3", fr: "Chambre 3", de: "Zimmer 3", it: "Camera 3", es: "Habitación 3", tr: "Oda 3", pl: "Pokój 3" },
+          text: {
+            en: ["A room of 30–35 m² on the first floor, for up to 3 guests.", "Two connected spaces: one with a double bed, one with a sofa bed and a kitchenette.", "Shared terrace, air conditioning, TV, fridge, kettle and your own bathroom with shower."],
+            el: ["Δωμάτιο 30–35 τ.μ. στον πρώτο όροφο, για έως 3 άτομα.", "Δύο ενωμένοι χώροι: ο ένας με διπλό κρεβάτι, ο άλλος με καναπέ-κρεβάτι και μικρή κουζίνα.", "Κοινόχρηστη βεράντα, κλιματισμός, τηλεόραση, ψυγείο, βραστήρας και δικό σας μπάνιο με ντους."],
+            fr: ["Une chambre de 30–35 m² au premier étage, jusqu’à 3 personnes.", "Deux espaces reliés : l’un avec un lit double, l’autre avec un canapé-lit et une kitchenette.", "Terrasse partagée, climatisation, télévision, réfrigérateur, bouilloire et salle de bain privée avec douche."],
+            de: ["Ein Zimmer mit 30–35 m² im Obergeschoss, für bis zu 3 Gäste.", "Zwei verbundene Bereiche: einer mit Doppelbett, einer mit Schlafsofa und kleiner Küche.", "Gemeinsame Terrasse, Klimaanlage, Fernseher, Kühlschrank, Wasserkocher und eigenes Bad mit Dusche."],
+            it: ["Una camera di 30–35 m² al primo piano, fino a 3 ospiti.", "Due spazi comunicanti: uno con letto matrimoniale, uno con divano letto e angolo cottura.", "Terrazza condivisa, aria condizionata, TV, frigorifero, bollitore e bagno privato con doccia."],
+            es: ["Una habitación de 30–35 m² en la primera planta, para hasta 3 personas.", "Dos espacios comunicados: uno con cama doble y otro con sofá cama y cocina pequeña.", "Terraza compartida, aire acondicionado, televisión, nevera, hervidor y baño privado con ducha."],
+            tr: ["Üst katta, 3 kişiye kadar 30–35 m² oda.", "Birbirine bağlı iki bölüm: birinde çift kişilik yatak, diğerinde kanepe-yatak ve mini mutfak.", "Ortak teras, klima, televizyon, buzdolabı, su ısıtıcısı ve duşlu özel banyo."],
+            pl: ["Pokój o powierzchni 30–35 m² na piętrze, dla maksymalnie 3 osób.", "Dwie połączone części: jedna z łóżkiem dwuosobowym, druga z sofą do spania i aneksem kuchennym.", "Wspólny taras, klimatyzacja, telewizor, lodówka, czajnik i prywatna łazienka z prysznicem."],
+          },
+        },
+      },
+      kitchen: {
+        src: "/images/panoramas/room-3-kitchen-chios-360.webp",
+        srcSmall: "/images/panoramas/room-3-kitchen-chios-360-4096.webp",
+        fov: 106,
+        fovTall: 92,
+        start: { yaw: 0, pitch: -11 },
+        startTall: { yaw: 8, pitch: -13 },
+        marks: [
+          { yaw: -13, pitch: -17, title: names.sofaBed },
+          { yaw: 0, pitch: 26, title: names.airConditioning },
+          { yaw: 15, pitch: -3, title: names.kettle },
+          { yaw: 22.5, pitch: -3.5, title: { en: "Hobs", el: "Εστίες", fr: "Plaques de cuisson", de: "Kochplatten", it: "Piastre di cottura", es: "Placas de cocina", tr: "Ocak gözleri", pl: "Płyta grzewcza" } },
+          { yaw: 18, pitch: -13, title: names.fridge },
+          { yaw: 30, pitch: -14, title: { en: "Kitchen cupboards", el: "Ντουλάπια κουζίνας", fr: "Placards de cuisine", de: "Küchenschränke", it: "Mobiletti della cucina", es: "Armarios de cocina", tr: "Mutfak dolapları", pl: "Szafki kuchenne" } },
+          { yaw: 61, pitch: 12, title: names.tv },
+          { yaw: 150, pitch: -13, goTo: "room", title: names.bedroom, text: names.goBack },
+          { yaw: -48, pitch: -8, goTo: "bathroom", title: names.bathroom, text: names.see360 },
+        ],
+      },
+      bathroom: {
+        src: "/images/panoramas/room-3-bathroom-chios-360.webp",
+        srcSmall: "/images/panoramas/room-3-bathroom-chios-360-4096.webp",
+        fov: 118,
+        fovTall: 100,
+        start: { yaw: 160, pitch: -12 },
+        startTall: { yaw: 166, pitch: -14 },
+        marks: [
+          { yaw: 167, pitch: -31, title: { en: "Washbasin", el: "Νιπτήρας", fr: "Lavabo", de: "Waschbecken", it: "Lavabo", es: "Lavabo", tr: "Lavabo", pl: "Umywalka" } },
+          { yaw: 109, pitch: -7, title: { en: "Clean towels", el: "Καθαρές πετσέτες", fr: "Serviettes propres", de: "Frische Handtücher", it: "Asciugamani puliti", es: "Toallas limpias", tr: "Temiz havlular", pl: "Czyste ręczniki" } },
+          { yaw: -95, pitch: -4, title: names.shower },
+          { yaw: 49, pitch: -4, goTo: "kitchen", title: { en: "Kitchenette and sofa bed", el: "Μικρή κουζίνα και καναπές-κρεβάτι", fr: "Kitchenette et canapé-lit", de: "Kleine Küche und Schlafsofa", it: "Angolo cottura e divano letto", es: "Cocina pequeña y sofá cama", tr: "Mini mutfak ve kanepe-yatak", pl: "Aneks kuchenny i sofa do spania" }, text: names.goBack },
         ],
       },
     },

@@ -328,8 +328,8 @@ export async function POST(request: Request) {
     const apiLookup = await fetchBeds24BookingById(bookingId);
     let resolvedBody = resolveBookingPayload(body, apiLookup);
 
-    // An inquiry is not a booking: it must not close a room, enter the lists or notify anyone.
-    // A Book now inquiry whose card has arrived becomes a confirmed booking here and goes on below.
+    // A Book now inquiry is not a booking: it must not close a room, enter the lists or notify anyone.
+    // Other inquiries go on as before. A Book now inquiry whose card has arrived becomes a confirmed booking here and goes on below.
     if (isInquiry(resolvedBody.status)) {
       let outcome: string;
       try {
@@ -344,9 +344,11 @@ export async function POST(request: Request) {
       } else if (outcome === "failed") {
         await sendBookingEmail(resolvedBody, "Δεν μπόρεσα να ελέγξω αν αυτό το αίτημα έχει κάρτα. Άνοιξέ το στο Beds24: αν γράφει Card Collect Accepted, κάν' το Confirmed.");
       }
-      if (outcome !== "confirmed") return NextResponse.json({ ok: true, received: true, inquiry: outcome, booking_id: bookingId });
-      if (apiLookup.booking) apiLookup.booking.status = "confirmed";
-      resolvedBody = { ...resolvedBody, status: "confirmed" };
+      if (outcome !== "confirmed" && outcome !== "not_ours") return NextResponse.json({ ok: true, received: true, inquiry: outcome, booking_id: bookingId });
+      if (outcome === "confirmed") {
+        if (apiLookup.booking) apiLookup.booking.status = "confirmed";
+        resolvedBody = { ...resolvedBody, status: "confirmed" };
+      }
     }
 
     const stored = await saveBookingToDatabase(resolvedBody);

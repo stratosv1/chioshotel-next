@@ -1107,6 +1107,10 @@ function BookingPanel({
   const [arrivalInitial, setArrivalInitial] = useState<{ time: string; details: string } | null>(null);
   const [missing, setMissing] = useState<string[]>([]);
   const [guestKey, setGuestKey] = useState(0);
+  // Charges wait here until the one «Αποθήκευση», like every other change (owner, 2026-12-25).
+  const [newCharges, setNewCharges] = useState<PendingCharge[]>([]);
+  const [removedCharges, setRemovedCharges] = useState<string[]>([]);
+  const initialRef = useRef<any>(null);
   const onGuestProfile = useCallback((p: GuestProfile) => {
     const a = { time: p.arrivalTime ?? "", details: p.arrivalDetails ?? "" };
     setArrival(a);
@@ -1114,7 +1118,8 @@ function BookingPanel({
     setMissing(p.missing);
   }, []);
 
-  const reload = useCallback(async () => {
+  /** `keepEdits`: refresh the booking without losing what is typed but not saved yet. */
+  const reload = useCallback(async (keepEdits = false) => {
     const json = await api(`/api/staff/pyrgos/plan/?id=${encodeURIComponent(id)}`);
     if (!json.ok) {
       setError(json.error || "Δεν φόρτωσε η κράτηση.");
@@ -1153,7 +1158,14 @@ function BookingPanel({
       note: "",
     };
     setData({ ...json, initial: next });
-    setForm(next);
+    const before = initialRef.current;
+    initialRef.current = next;
+    setForm((current: any) => {
+      if (!keepEdits || !current || !before) return next;
+      const merged: any = { ...next };
+      for (const key of Object.keys(next)) if (String(current[key] ?? "") !== String(before[key] ?? "")) merged[key] = current[key];
+      return merged;
+    });
   }, [id]);
 
   useEffect(() => {
@@ -1161,6 +1173,9 @@ function BookingPanel({
     setArrival(null);
     setArrivalInitial(null);
     setMissing([]);
+    setNewCharges([]);
+    setRemovedCharges([]);
+    initialRef.current = null;
     reload();
   }, [reload]);
 
@@ -1181,7 +1196,10 @@ function BookingPanel({
   const totalNum = Number(form.total) || 0;
   const depositNum = Number(form.deposit) || 0;
   const climateFee = nights > 0 ? nights * CLIMATE_FEE_PER_NIGHT : 0;
-  const grandTotal = form.total || b.chargesTotal ? Math.round((totalNum + climateFee + b.chargesTotal) * 100) / 100 : null;
+  const chargesTotal =
+    b.charges.filter((c) => !removedCharges.includes(String(c.id))).reduce((sum, c) => sum + c.amount, 0) +
+    newCharges.reduce((sum, c) => sum + c.qty * c.unitPrice, 0);
+  const grandTotal = form.total || chargesTotal ? Math.round((totalNum + climateFee + chargesTotal) * 100) / 100 : null;
   const balance = grandTotal !== null ? Math.round((grandTotal - depositNum) * 100) / 100 : null;
   const style = channelStyle(b);
   const set = (patch: Record<string, unknown>) => setForm({ ...form, ...patch });
@@ -1257,7 +1275,9 @@ function BookingPanel({
   const moneyDirty = !b.masterId && changed(MONEY_KEYS);
   const bedsDirty = changed(BEDS_KEYS);
   const arrivalDirty = Boolean(arrival && arrivalInitial && (arrival.time !== arrivalInitial.time || arrival.details !== arrivalInitial.details));
-  const dirty = stayDirty || moneyDirty || bedsDirty || arrivalDirty;
+  const noteDirty = Boolean(form.note.trim());
+  const chargesDirty = newCharges.length > 0 || removedCharges.length > 0;
+  const dirty = stayDirty || moneyDirty || bedsDirty || arrivalDirty || noteDirty || chargesDirty;
   dirtyRef.current = dirty;
   const roomWarning = Number(form.room) !== b.room ? categoryWarning(b, Number(form.room)) : undefined;
   const groupOthers = data.group.filter((g) => g.id !== b.id);
@@ -1287,6 +1307,9 @@ function BookingPanel({
       if (form.guestNote !== initial.guestNote) lines.push(form.guestNote.trim() ? `Σημείωση επιβεβαίωσης: «${form.guestNote.trim().slice(0, 120)}»` : "Σημείωση επιβεβαίωσης: —");
     }
     if (arrivalDirty && arrival) lines.push(`Άφιξη: ${arrival.time || "—"}${arrival.details ? ` · ${arrival.details}` : ""}`);
+    for (const c of newCharges) lines.push(`Νέα χρέωση: ${c.description} · ${c.qty} × ${euro(c.unitPrice)} = ${euro(c.qty * c.unitPrice)}`);
+    for (const c of b.charges.filter((x) => removedCharges.includes(String(x.id)))) lines.push(`Διαγραφή χρέωσης: ${c.description} · ${euro(c.amount)} (στο Beds24 μπαίνει γραμμή «Ακύρωση»)`);
+    if (noteDirty) lines.push(`Εσωτερική σημείωση: «${form.note.trim().slice(0, 160)}»`);
     return lines;
   }
 
@@ -1332,11 +1355,28 @@ function BookingPanel({
           });
           if (!json.ok) failed.push(json.error || "Δεν αποθηκεύτηκε η ώρα άφιξης");
         }
+        // Each saved charge leaves the waiting list at once, so a second «Αποθήκευση» never charges twice.
+        for (const charge of newCharges) {
+          const json = await post({ action: "charge_add", id: b.id, description: charge.description, qty: charge.qty, unitPrice: charge.unitPrice });
+          if (json.ok) setNewCharges((list) => list.filter((c) => c !== charge));
+          else failed.push(`Χρέωση «${charge.description}»: ${json.error || "απέτυχε"}`);
+        }
+        for (const chargeId of removedCharges) {
+          const json = await post({ action: "charge_remove", id: b.id, chargeId });
+          if (json.ok) setRemovedCharges((list) => list.filter((c) => c !== chargeId));
+          else failed.push(json.error || "Δεν διαγράφηκε η χρέωση");
+        }
+        if (noteDirty) {
+          const json = await post({ action: "note", id: b.id, note: form.note });
+          if (json.ok) setForm((current: any) => ({ ...current, note: "" }));
+          else failed.push(json.error || "Δεν αποθηκεύτηκε η εσωτερική σημείωση");
+        }
         if (failed.length) setError(failed.join(" · "));
         else setError("");
         onChanged(failed.length ? "Κάποιες αλλαγές δεν αποθηκεύτηκαν" : "Αποθηκεύτηκε · Beds24 ✓");
-        await reload();
-        setGuestKey((k) => k + 1);
+        // After a failure the unsaved fields stay on screen, ready for another try.
+        await reload(failed.length > 0);
+        if (!failed.length) setGuestKey((k) => k + 1);
       },
     });
   }
@@ -1356,7 +1396,8 @@ function BookingPanel({
   const savedStay = b.totalPrice ?? b.beds24Price;
   const savedGrand = savedStay !== null || b.chargesTotal ? round2((savedStay ?? 0) + b.nights * CLIMATE_FEE_PER_NIGHT + b.chargesTotal) : null;
   const savedBalance = savedGrand !== null ? Math.max(round2(savedGrand - (b.deposit ?? 0)), 0) : null;
-  const breakfastCharged = b.charges.some((c) => /πρωιν|breakfast/i.test(c.description));
+  const chargeProps = { added: newCharges, onAdded: setNewCharges, removed: removedCharges, onRemoved: setRemovedCharges };
+  const breakfastCharged = [...b.charges, ...newCharges].some((c) => /πρωιν|breakfast/i.test(c.description));
 
   return (
     <div className="fixed inset-0 z-[60] flex items-start justify-center bg-[#1f2a3c]/40 p-4" role="dialog" aria-modal="true" aria-labelledby="bk-title">
@@ -1405,7 +1446,16 @@ function BookingPanel({
                 🔔 Υπενθύμιση{openReminders(b).length ? ` · ${openReminders(b).length}` : ""}
               </button>
             )}
-            <button type="button" onClick={onClose} aria-label="Κλείσιμο" className="h-10 w-10 shrink-0 rounded-full bg-[#f4f7fa] text-xl">×</button>
+            <button
+              type="button"
+              onClick={() => {
+                if (!dirty || window.confirm("Υπάρχουν αλλαγές που δεν αποθηκεύτηκαν. Κλείσιμο χωρίς αποθήκευση;")) onClose();
+              }}
+              aria-label="Κλείσιμο"
+              className="h-10 w-10 shrink-0 rounded-full bg-[#f4f7fa] text-xl"
+            >
+              ×
+            </button>
           </div>
         </div>
       </div>
@@ -1417,11 +1467,11 @@ function BookingPanel({
             b={b}
             formOpen={reminderOpen}
             setFormOpen={setReminderOpen}
-            onDone={async (text) => { await reload(); onChanged(text); }}
+            onDone={async (text) => { await reload(true); onChanged(text); }}
             setError={setError}
           />
         )}
-        {b.hold && <HoldSection b={b} onDone={async (text) => { await reload(); onChanged(text); }} setError={setError} />}
+        {b.hold && <HoldSection b={b} onDone={async (text) => { await reload(true); onChanged(text); }} setError={setError} />}
         {ota && (
           <p className="rounded-xl bg-[#fff8e8] px-3 py-2 text-xs font-semibold text-[#92400e]">
             Κράτηση {b.channel}: ημερομηνίες, τιμή και ακύρωση αλλάζουν μόνο από το {b.channel}. Εδώ μπορείς να αλλάξεις δωμάτιο, άτομα και στοιχεία.
@@ -1518,7 +1568,7 @@ function BookingPanel({
           {b.masterId ? (
             <>
               <p className="text-sm text-[#5b6b80]">Μέρος group: η τιμή και η πληρωμή είναι στην κύρια κράτηση #{b.masterId}. Οι χρεώσεις που προσθέτεις εδώ πάνε εκεί.</p>
-              <Charges booking={b} setConfirm={setConfirm} run={run} grandTotal={null} nights={b.nights} stayTotal={null} />
+              <Charges booking={b} {...chargeProps} grandTotal={null} nights={b.nights} stayTotal={null} />
             </>
           ) : (
             <>
@@ -1541,7 +1591,7 @@ function BookingPanel({
                 <input type="checkbox" className="h-5 w-5" checked={form.paid} onChange={(e) => set({ paid: e.target.checked })} /> Εξοφλήθηκε
                 {b.paidAt ? <span className="text-xs font-normal text-[#5b6b80]">({b.paidAt})</span> : null}
               </label>
-              <Charges booking={b} setConfirm={setConfirm} run={run} grandTotal={grandTotal} nights={nights} stayTotal={form.total ? totalNum : null} nightPrice={form.night ? Number(form.night) : null} />
+              <Charges booking={b} {...chargeProps} grandTotal={grandTotal} nights={nights} stayTotal={form.total ? totalNum : null} nightPrice={form.night ? Number(form.night) : null} />
             </>
           )}
         </FormSection>
@@ -1590,17 +1640,10 @@ function BookingPanel({
         {/* 8. Internal notes */}
         <FormSection tone="slate" title="📝 Εσωτερικές σημειώσεις">
           {b.notes ? <p className="whitespace-pre-line rounded-lg bg-[#fff8e8] p-3 text-sm">{b.notes}</p> : null}
-          <div className="flex gap-2">
-            <input value={form.note} onChange={(e) => set({ note: e.target.value })} placeholder="Μόνο για εσάς" aria-label="Νέα σημείωση" className={`${input} mt-0`} />
-            <button
-              type="button"
-              disabled={!form.note.trim()}
-              onClick={() => run({ action: "note", id: b.id, note: form.note }, "Η σημείωση μπήκε και στο Beds24")}
-              className="min-h-11 shrink-0 rounded-full border border-[#cfd9e4] px-4 text-sm font-bold disabled:opacity-50"
-            >
-              Προσθήκη
-            </button>
-          </div>
+          <label className="block text-xs font-bold">
+            Νέα σημείωση <span className="font-normal text-[#5b6b80]">· μόνο για εμάς, μπαίνει στα Internal Notes του Beds24 με την «Αποθήκευση»</span>
+            <textarea rows={2} maxLength={2000} value={form.note} onChange={(e) => set({ note: e.target.value })} className={input} />
+          </label>
         </FormSection>
 
         {/* 9. Changes to the booking (move, swap, hold, split) */}
@@ -1628,7 +1671,7 @@ function BookingPanel({
               ))}
             </select>
           )}
-          {!b.hold && <HoldSection b={b} onDone={async (text) => { await reload(); onChanged(text); }} setError={setError} />}
+          {!b.hold && <HoldSection b={b} onDone={async (text) => { await reload(true); onChanged(text); }} setError={setError} />}
           {b.nights >= 2 && b.status !== "black" && OTA.has(b.channel) && (
             <p className="text-xs text-[#5b6b80]">↔ Split stay: όχι σε κράτηση {b.channel} (το κανάλι κρατά την κράτηση ολόκληρη). Μετακίνησε όλη την κράτηση, ή άλλαξε πρώτα τις ημερομηνίες στο {b.channel}.</p>
           )}
@@ -1717,6 +1760,8 @@ function BookingPanel({
               type="button"
               onClick={() => {
                 setForm({ ...initial });
+                setNewCharges([]);
+                setRemovedCharges([]);
                 if (arrivalInitial) setArrival({ ...arrivalInitial });
               }}
               className="min-h-11 rounded-full border border-[#cfd9e4] px-4 text-sm font-bold text-[#4b5b70]"
@@ -1975,18 +2020,25 @@ function AutoLines({ nights, stayTotal, nightPrice }: { nights: number; stayTota
   );
 }
 
+type PendingCharge = { description: string; qty: number; unitPrice: number };
+
+/** Adding or deleting a charge only marks it; it is written with the panel's «Αποθήκευση». */
 function Charges({
   booking: b,
-  setConfirm,
-  run,
+  added,
+  onAdded,
+  removed,
+  onRemoved,
   grandTotal,
   nights,
   stayTotal,
   nightPrice,
 }: {
   booking: PlanBooking;
-  setConfirm: (c: ConfirmState) => void;
-  run: (body: Record<string, unknown>, okText: string) => Promise<void>;
+  added: PendingCharge[];
+  onAdded: (list: PendingCharge[]) => void;
+  removed: string[];
+  onRemoved: (list: string[]) => void;
   grandTotal: number | null;
   nights: number;
   stayTotal: number | null;
@@ -2003,32 +2055,42 @@ function Charges({
         <span className="text-xs font-black uppercase tracking-wide text-[#5b6b80]">Ανάλυση λογαριασμού</span>
       </div>
       {!b.masterId && <AutoLines nights={nights} stayTotal={stayTotal} nightPrice={nightPrice} />}
-      {b.charges.length === 0 && <p className="text-xs text-[#5b6b80]">Χωρίς επιπλέον χρεώσεις.</p>}
+      {b.charges.length === 0 && added.length === 0 && <p className="text-xs text-[#5b6b80]">Χωρίς επιπλέον χρεώσεις.</p>}
       <ul className="divide-y divide-[#eef2f6] text-sm">
-        {b.charges.map((c) => (
-          <li key={c.id} className="flex items-center justify-between gap-2 py-1.5">
+        {b.charges.map((c) => {
+          const id = String(c.id);
+          const off = removed.includes(id);
+          return (
+            <li key={id} className="flex items-center justify-between gap-2 py-1.5">
+              <span className="min-w-0">
+                <span className={`font-semibold ${off ? "line-through" : ""}`}>{c.description}</span>
+                <span className="text-xs text-[#5b6b80]"> · {c.qty} × {euro(c.unitPrice)} · {c.at}{c.beds24 === "failed" ? " · ⚠️ σημείωση στο Beds24" : ""}</span>
+                {off ? <span className="block text-xs font-bold text-[#92400e]">Θα διαγραφεί με την «Αποθήκευση»</span> : null}
+              </span>
+              <span className="flex shrink-0 items-center gap-2">
+                <strong className={off ? "line-through" : ""}>{euro(c.amount)}</strong>
+                <button
+                  type="button"
+                  aria-label={off ? `Επαναφορά χρέωσης ${c.description}` : `Διαγραφή χρέωσης ${c.description}`}
+                  onClick={() => onRemoved(off ? removed.filter((x) => x !== id) : [...removed, id])}
+                  className="h-8 w-8 rounded-full text-[#5b6b80] hover:bg-[#f4f7fa]"
+                >
+                  {off ? "↺" : "×"}
+                </button>
+              </span>
+            </li>
+          );
+        })}
+        {added.map((c, i) => (
+          <li key={`new-${i}`} className="flex items-center justify-between gap-2 py-1.5">
             <span className="min-w-0">
               <span className="font-semibold">{c.description}</span>
-              <span className="text-xs text-[#5b6b80]"> · {c.qty} × {euro(c.unitPrice)} · {c.at}{c.beds24 === "failed" ? " · ⚠️ σημείωση στο Beds24" : ""}</span>
+              <span className="text-xs text-[#5b6b80]"> · {c.qty} × {euro(c.unitPrice)}</span>
+              <span className="block text-xs font-bold text-[#92400e]">Θα μπει με την «Αποθήκευση»</span>
             </span>
             <span className="flex shrink-0 items-center gap-2">
-              <strong>{euro(c.amount)}</strong>
-              <button
-                type="button"
-                aria-label={`Διαγραφή χρέωσης ${c.description}`}
-                onClick={() =>
-                  setConfirm({
-                    title: "Διαγραφή χρέωσης",
-                    lines: [`${c.description} · ${euro(c.amount)}`, "Στο Beds24 μπαίνει αντίστροφη γραμμή «Ακύρωση»."],
-                    danger: true,
-                    confirmLabel: "Διαγραφή",
-                    onConfirm: () => run({ action: "charge_remove", id: b.id, chargeId: c.id }, "Η χρέωση διαγράφηκε"),
-                  })
-                }
-                className="h-8 w-8 rounded-full text-[#5b6b80] hover:bg-[#f4f7fa]"
-              >
-                ×
-              </button>
+              <strong>{euro(c.qty * c.unitPrice)}</strong>
+              <button type="button" aria-label={`Αφαίρεση ${c.description}`} onClick={() => onAdded(added.filter((_, j) => j !== i))} className="h-8 w-8 rounded-full text-[#5b6b80] hover:bg-[#f4f7fa]">×</button>
             </span>
           </li>
         ))}
@@ -2049,19 +2111,12 @@ function Charges({
       <button
         type="button"
         disabled={!desc.trim() || amount <= 0}
-        onClick={() =>
-          setConfirm({
-            title: "Νέα χρέωση",
-            lines: [`${desc} · ${qty} × ${euro(Number(price.replace(",", ".")))} = ${euro(amount)}`, b.masterId ? "Μπαίνει στην κύρια κράτηση του group." : "", "Μπαίνει και στο τιμολόγιο του Beds24."].filter(Boolean),
-            confirmLabel: "Προσθήκη",
-            onConfirm: async () => {
-              await run({ action: "charge_add", id: b.id, description: desc, qty, unitPrice: price }, `Χρέωση ${euro(amount)} προστέθηκε`);
-              setDesc("");
-              setQty("1");
-              setPrice("");
-            },
-          })
-        }
+        onClick={() => {
+          onAdded([...added, { description: desc.trim(), qty: Number(qty.replace(",", ".")), unitPrice: Number(price.replace(",", ".")) }]);
+          setDesc("");
+          setQty("1");
+          setPrice("");
+        }}
         className="min-h-11 w-full rounded-full border border-[#cfd9e4] text-sm font-bold disabled:opacity-50"
       >
         + Προσθήκη χρέωσης{amount > 0 ? ` (${euro(amount)})` : ""}

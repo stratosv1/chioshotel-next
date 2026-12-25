@@ -1,5 +1,5 @@
 import "server-only";
-import { getBeds24WriteToken } from "@/lib/crm/booking-notes";
+import { getBeds24WriteToken, writeInternalNote } from "@/lib/crm/booking-notes";
 import { CLIMATE_FEE_LABEL, CLIMATE_FEE_PER_NIGHT, roomByNumber } from "./rooms";
 
 // Writes bookings to Beds24 for the control tower: create, modify (dates, room, guest,
@@ -138,7 +138,6 @@ export async function createBeds24Booking(
     masterId?: string;
     referer?: string;
     language?: string;
-    guestMessage?: string;
     /** "inquiry" is not a booking and closes no room; it becomes one with confirmBeds24Inquiry. */
     status?: "confirmed" | "inquiry";
   },
@@ -159,12 +158,11 @@ export async function createBeds24Booking(
     numAdult: input.adults,
     numChild: input.children,
     ...(input.total !== null ? { price: input.total } : {}),
-    ...(input.notes ? { notes: input.notes } : {}),
     ...(input.language ? { lang: input.language } : {}),
-    ...(input.guestMessage ? { comments: input.guestMessage } : {}),
     refererEditable: input.referer ?? "Πύργος ελέγχου",
   };
   let linked = false;
+  let notes = input.notes;
   let result: any;
   if (input.masterId) {
     // Link to the group (master booking); if Beds24 refuses the link, create it unlinked with a note.
@@ -173,13 +171,23 @@ export async function createBeds24Booking(
       linked = true;
     } catch (error) {
       console.error("[pyrgos] group link refused, creating unlinked", error);
-      body.notes = [body.notes, `Μαζί με την κράτηση #${input.masterId}`].filter(Boolean).join("\n");
+      notes = [notes, `Μαζί με την κράτηση #${input.masterId}`].filter(Boolean).join("\n");
     }
   }
   if (!result) result = await post(body);
   const id = text(result?.new?.id ?? result?.id ?? result?.info?.[0]?.id);
   if (!id) throw new Error("Το Beds24 δεν έδωσε αριθμό κράτησης.");
-  return { id, linked };
+  // Internal Notes are a separate call; the booking already exists, so a failure is only reported.
+  let noted = true;
+  if (notes) {
+    try {
+      noted = (await writeInternalNote(id, notes, await getBeds24WriteToken())) === "written";
+    } catch (error) {
+      console.error("[pyrgos] internal note on new booking failed", error);
+      noted = false;
+    }
+  }
+  return { id, linked, noted };
 }
 
 export async function modifyBeds24Booking(

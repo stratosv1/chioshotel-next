@@ -68,6 +68,7 @@ type BookingResult = {
   bookingId?: string | number;
   roomLabel?: string;
   categoryLabel?: string;
+  internalNoteFailed?: boolean;
   whatsappUrl?: string;
 };
 
@@ -1175,6 +1176,7 @@ export default function BookerApp() {
     setResult(data);
     setMode("done");
     push(assistant(`✓ Η κράτηση δημιουργήθηκε στο Beds24 (#${data.bookingId}).`));
+    if (data.internalNoteFailed) push(assistant("⚠️ Η εσωτερική σημείωση δεν μπήκε στο Beds24. Πέρασέ την από τον Πύργο."));
     if (data.breakfast) {
       const failed = [
         data.breakfast.extras === "failed" ? "το τικ «Πρωινό» στον Πύργο" : "",

@@ -93,6 +93,10 @@ export async function ensureBookingsTable() {
   const cols = (await sql`select 1 from information_schema.columns
     where table_schema = 'public' and table_name = 'pyrgos_bookings' and column_name = 'notes'`) as unknown[];
   if (!cols.length) await sql`alter table public.pyrgos_bookings add column if not exists notes text`;
+  // Added 2026-12-25: copy of the Beds24 Internal Notes, refreshed when a booking is opened.
+  const internalCol = (await sql`select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'pyrgos_bookings' and column_name = 'internal_notes'`) as unknown[];
+  if (!internalCol.length) await sql`alter table public.pyrgos_bookings add column if not exists internal_notes text`;
   // Added 2026-12-13 for «Τέτοια μέρα πέρσι»: when a booking was cancelled, so last year's
   // comparison can still count bookings that were on the books that day and were cancelled later.
   const cancelCol = (await sql`select 1 from information_schema.columns
