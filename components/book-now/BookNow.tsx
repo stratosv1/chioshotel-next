@@ -145,7 +145,7 @@ export function BookNow({ locale, today }: { locale: BookNowLocale; today: strin
             <span className="min-w-0 flex-1">
               <span className="block text-[13px] text-[#6f6257]">{t.checkin} – {t.checkout}</span>
               <span className="block truncate text-base font-bold text-[#2f261f]">
-                {ready ? `${day(checkin)} – ${day(checkout)}` : checkin ? `${day(checkin)} – …` : "…"}
+                {ready ? `${day(checkin)} – ${day(checkout)}` : checkin ? `${day(checkin)} – …` : t.pickDates}
               </span>
             </span>
             <ChevronDown size={18} className={`shrink-0 text-[#6f6257] transition ${calendarOpen ? "rotate-180" : ""}`} aria-hidden="true" />
@@ -339,7 +339,8 @@ function Summary({ locale, quote, search, money, day, opening, error, onClose, o
           <div className={row}><dt>{t.cityTax}</dt><dd>{money(tax)}</dd></div>
           <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
         </dl>
-        <p className="mt-4 text-sm leading-6 text-[#5f4e41]">{t.breakfast}</p>
+        <p className="mt-4 text-sm leading-6 text-[#5f4e41]">{t.categoryNote(copy.name)}</p>
+        <p className="text-sm leading-6 text-[#5f4e41]">{t.breakfast}</p>
         <p className="text-sm font-semibold leading-6 text-[#4a3b30]">{t.policy}</p>
         {error ? <p role="alert" className="mt-3 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
         <button type="button" onClick={onContinue} disabled={opening} className={`${primary} mt-5 w-full`}>

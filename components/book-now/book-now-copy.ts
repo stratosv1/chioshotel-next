@@ -4,6 +4,8 @@ export type BookNowCopy = {
   title: string;
   intro: string;
   dates: string;
+  pickDates: string;
+  categoryNote: (room: string) => string;
   checkin: string;
   checkout: string;
   pickCheckout: string;
@@ -45,7 +47,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   el: {
     title: "Κλείστε το δωμάτιό σας",
     intro: "Διαλέξτε ημερομηνίες και δείτε ποια δωμάτια είναι ελεύθερα, ένα προς ένα, με την τελική απευθείας τιμή.",
-    dates: "Ημερομηνίες", checkin: "Άφιξη", checkout: "Αναχώρηση", pickCheckout: "Διαλέξτε τώρα αναχώρηση",
+    dates: "Ημερομηνίες", pickDates: "Διαλέξτε ημερομηνίες",
+    categoryNote: (room) => `Στη σελίδα της κάρτας θα δείτε μόνο την κατηγορία. Σημειώνουμε ότι διαλέξατε: ${room}.`,
+    checkin: "Άφιξη", checkout: "Αναχώρηση", pickCheckout: "Διαλέξτε τώρα αναχώρηση",
     guests: "Άτομα", guestsHint: "μαζί με τα παιδιά",
     search: "Δείτε ελεύθερα δωμάτια", searching: "Έλεγχος διαθεσιμότητας…",
     prevMonth: "Προηγούμενος μήνας", nextMonth: "Επόμενος μήνας",
@@ -57,7 +61,7 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     details: "Δείτε το δωμάτιο", prevPhoto: "Προηγούμενη φωτογραφία", nextPhoto: "Επόμενη φωτογραφία",
     yourBooking: "Η κράτησή σας", roomPrice: "Διαμονή", cityTax: "Φόρος διαμονής", total: "Σύνολο",
     breakfast: "Πρωινό: €12 ανά άτομο την ημέρα. Το προσθέτετε στο επόμενο βήμα.",
-    policy: "Η κράτηση δεν επιστρέφεται σε περίπτωση ακύρωσης.",
+    policy: "Σε περίπτωση ακύρωσης δεν επιστρέφονται χρήματα.",
     next: "Συνέχεια σε στοιχεία και κάρτα", secure: "Η κάρτα καταχωρείται στην ασφαλή σελίδα του Beds24. Δεν τη βλέπει ούτε την αποθηκεύει αυτό το site.",
     opening: "Τελευταίος έλεγχος…", back: "Αλλαγή δωματίου",
     taken: "Το δωμάτιο μόλις κλείστηκε. Διαλέξτε κάποιο από τα υπόλοιπα.", tryAgain: "Κάτι δεν πήγε καλά. Δοκιμάστε ξανά σε λίγο.",
@@ -65,7 +69,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   en: {
     title: "Book your room",
     intro: "Choose your dates and see which rooms are free, one by one, with the final direct price.",
-    dates: "Dates", checkin: "Check-in", checkout: "Check-out", pickCheckout: "Now choose your check-out",
+    dates: "Dates", pickDates: "Choose your dates",
+    categoryNote: (room) => `The card page shows only the room category. We note that you chose: ${room}.`,
+    checkin: "Check-in", checkout: "Check-out", pickCheckout: "Now choose your check-out",
     guests: "Guests", guestsHint: "including children",
     search: "See free rooms", searching: "Checking availability…",
     prevMonth: "Previous month", nextMonth: "Next month",
@@ -84,7 +90,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   fr: {
     title: "Réservez votre chambre",
     intro: "Choisissez vos dates et voyez quelles chambres sont libres, une par une, avec le prix direct final.",
-    dates: "Dates", checkin: "Arrivée", checkout: "Départ", pickCheckout: "Choisissez maintenant le départ",
+    dates: "Dates", pickDates: "Choisissez vos dates",
+    categoryNote: (room) => `La page de la carte n’indique que la catégorie. Nous notons que vous avez choisi : ${room}.`,
+    checkin: "Arrivée", checkout: "Départ", pickCheckout: "Choisissez maintenant le départ",
     guests: "Personnes", guestsHint: "enfants compris",
     search: "Voir les chambres libres", searching: "Vérification des disponibilités…",
     prevMonth: "Mois précédent", nextMonth: "Mois suivant",
@@ -103,7 +111,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   de: {
     title: "Buchen Sie Ihr Zimmer",
     intro: "Wählen Sie Ihre Daten und sehen Sie jedes freie Zimmer einzeln, mit dem endgültigen Direktpreis.",
-    dates: "Reisedaten", checkin: "Anreise", checkout: "Abreise", pickCheckout: "Jetzt Abreise wählen",
+    dates: "Reisedaten", pickDates: "Daten wählen",
+    categoryNote: (room) => `Auf der Kartenseite sehen Sie nur die Zimmerkategorie. Wir vermerken Ihre Wahl: ${room}.`,
+    checkin: "Anreise", checkout: "Abreise", pickCheckout: "Jetzt Abreise wählen",
     guests: "Gäste", guestsHint: "Kinder mitgezählt",
     search: "Freie Zimmer ansehen", searching: "Verfügbarkeit wird geprüft…",
     prevMonth: "Vorheriger Monat", nextMonth: "Nächster Monat",
@@ -122,7 +132,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   it: {
     title: "Prenotate la vostra camera",
     intro: "Scegliete le date e vedete quali camere sono libere, una per una, con il prezzo diretto finale.",
-    dates: "Date", checkin: "Arrivo", checkout: "Partenza", pickCheckout: "Ora scegliete la partenza",
+    dates: "Date", pickDates: "Scegliete le date",
+    categoryNote: (room) => `Nella pagina della carta vedrete solo la categoria. Annotiamo la vostra scelta: ${room}.`,
+    checkin: "Arrivo", checkout: "Partenza", pickCheckout: "Ora scegliete la partenza",
     guests: "Ospiti", guestsHint: "bambini compresi",
     search: "Vedi le camere libere", searching: "Verifica disponibilità…",
     prevMonth: "Mese precedente", nextMonth: "Mese successivo",
@@ -141,7 +153,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   es: {
     title: "Reserve su habitación",
     intro: "Elija sus fechas y vea qué habitaciones están libres, una por una, con el precio directo final.",
-    dates: "Fechas", checkin: "Llegada", checkout: "Salida", pickCheckout: "Ahora elija la salida",
+    dates: "Fechas", pickDates: "Elija sus fechas",
+    categoryNote: (room) => `En la página de la tarjeta verá solo la categoría. Anotamos su elección: ${room}.`,
+    checkin: "Llegada", checkout: "Salida", pickCheckout: "Ahora elija la salida",
     guests: "Personas", guestsHint: "niños incluidos",
     search: "Ver habitaciones libres", searching: "Comprobando disponibilidad…",
     prevMonth: "Mes anterior", nextMonth: "Mes siguiente",
@@ -160,7 +174,9 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
   tr: {
     title: "Odanızı ayırtın",
     intro: "Tarihlerinizi seçin, boş odaları tek tek ve son doğrudan fiyatıyla görün.",
-    dates: "Tarihler", checkin: "Giriş", checkout: "Çıkış", pickCheckout: "Şimdi çıkış tarihini seçin",
+    dates: "Tarihler", pickDates: "Tarihlerinizi seçin",
+    categoryNote: (room) => `Kart sayfasında yalnızca oda kategorisi görünür. Seçiminizi not ediyoruz: ${room}.`,
+    checkin: "Giriş", checkout: "Çıkış", pickCheckout: "Şimdi çıkış tarihini seçin",
     guests: "Kişi", guestsHint: "çocuklar dahil",
     search: "Boş odaları gör", searching: "Müsaitlik kontrol ediliyor…",
     prevMonth: "Önceki ay", nextMonth: "Sonraki ay",
