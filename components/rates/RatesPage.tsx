@@ -234,6 +234,9 @@ export function RatesPage({ data }: RatesPageProps) {
   const mobileBooking = mobileBookingByLocale[locale];
   const beds24Url = new URL(data.booking.iframeSrc);
   const beds24Action = `${beds24Url.origin}${beds24Url.pathname}`;
+  // Open Beds24 in the page's language; without it Beds24 guesses from the browser or the last visit.
+  beds24Url.searchParams.set("lang", locale);
+  const beds24Src = beds24Url.toString();
   const beds24PropId = beds24Url.searchParams.get("propid") ?? "";
   const faqLanguage = isLanguageCode(locale) ? locale : null;
 
@@ -345,7 +348,7 @@ export function RatesPage({ data }: RatesPageProps) {
 
               <a
                 className="hidden min-h-12 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-[#efe6d8] px-5 text-[11px] font-black uppercase tracking-[0.1em] text-[#a15d33] md:inline-flex"
-                href={data.booking.fallbackHref}
+                href={beds24Src}
               >
                 {ui.openBooking}
               </a>
@@ -415,7 +418,7 @@ export function RatesPage({ data }: RatesPageProps) {
 
             <div className="hidden w-full bg-stone-50 md:block md:rounded-[1.5rem] md:border md:border-stone-200">
               <iframe
-                src={data.booking.iframeSrc}
+                src={beds24Src}
                 // Screen-high on purpose: Beds24's date/"Book" bar is sticky only when the frame itself scrolls,
                 // and each booking step then opens in view instead of thousands of pixels above.
                 className="block h-[calc(100vh-120px)] min-h-[640px] w-full border-0"
