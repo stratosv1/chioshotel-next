@@ -85,7 +85,7 @@ const villageImages = {
   mesta:
     "/images/villages/mesta-chios-hd.webp",
   vessa:
-    "/images/villages/vessa-chios-hd.webp",
+    "/images/villages/vessa-chios-village.webp",
   olympoi:
     "/images/villages/olympoi-chios-hd.webp",
   volissos:

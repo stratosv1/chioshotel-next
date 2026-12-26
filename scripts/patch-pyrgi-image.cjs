@@ -5,7 +5,7 @@ const ROOT = process.cwd();
 const WRONG_VESSA_IMAGE =
   "/images/villages/29651245457_aa8f702ef7_b-768x432.webp";
 
-const VESSA_HD_IMAGE = "/images/villages/vessa-chios-hd.webp";
+const VESSA_HD_IMAGE = "/images/villages/vessa-chios-village.webp";
 
 // Public-domain Pyrgi photo (Wikimedia Commons, Pyrgi house1.JPG).
 // Use one central URL everywhere Pyrgi is rendered or exposed in metadata.

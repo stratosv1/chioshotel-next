@@ -19,7 +19,6 @@ const beachThumbIds = new Set<string>([
   "managros",
   "mavra-volia",
   "nagos",
-  "salagona",
   "tigani",
   "trachili-west",
   "vroulidia",

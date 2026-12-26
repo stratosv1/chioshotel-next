@@ -1,3 +1,5 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
+import { beachThumb } from "@/content/beach-thumbs";
 import { chiosMapBeachLinkLabels, chiosMapIsPublic, chiosMapPaths } from "@/content/chios-map/launch";
 import Image from "next/image";
 import type { ChiosBeachesPageData } from "@/content/chios-beaches";
@@ -475,6 +477,7 @@ export function ChiosBeachesPageTailwind({ data }: ChiosBeachesPageProps) {
           </div>
         </section>
       ) : null}
+      <PhotoCredits images={[data.hero.image, ...data.beaches.map((beach) => beach.image), beachThumb("elinta")]} path={data.seo.canonicalPath} />
     </main>
   );
 }

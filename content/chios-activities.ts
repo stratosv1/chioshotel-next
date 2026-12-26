@@ -33,6 +33,8 @@ export type ChiosActivitiesPageData = {
     subtitle: string;
     image?: string;
     imageAlt?: string;
+    /** The photo is upright, so show it whole instead of cropping it. */
+    imagePortrait?: boolean;
   };
   intro?: {
     title: string;
@@ -140,7 +142,7 @@ const bookingLinks: Record<LanguageCode, string> = {
 const images = {
   hubHero:
     "/images/activities/ChatGPT-Image-Feb-13-2026-06_09_19-PM.webp",
-  mostra: "/images/activities/maxresdefault.webp",
+  mostra: "/images/placeholders/culture.webp",
   greekCourses:
     "/images/activities/chios-church-1024x576-1.webp",
   hiking:
@@ -153,7 +155,7 @@ const images = {
     "/images/activities/the-thermal-baths-center-1.webp",
   rocketWar: "/images/activities/chios1_b-1.webp",
   orchids:
-    "/images/activities/chios-orchids-e1645969063573.webp",
+    "/images/activities/ophrys-orchid-voulamandis.webp",
   orchidTours:
     "/images/activities/OrchidToursChios-1.webp",
   orchidClose:
@@ -220,7 +222,7 @@ const hubCardCopy: Record<
       title: "Chios Orchids",
       description:
         "Discover the wild orchids, spring flowers and botanical landscapes that make Chios a unique nature destination.",
-      imageAlt: "Wild orchids of Chios",
+      imageAlt: "Wild Ophrys orchid in bloom",
       buttonLabel: "Discover Chios Orchids",
     },
   },
@@ -264,7 +266,7 @@ const hubCardCopy: Record<
       title: "Ορχιδέες της Χίου",
       description:
         "Ανακαλύψτε τις άγριες ορχιδέες, τα ανοιξιάτικα λουλούδια και τη βοτανική ομορφιά της Χίου.",
-      imageAlt: "Άγριες ορχιδέες της Χίου",
+      imageAlt: "Άγρια ορχιδέα Ophrys σε άνθιση",
       buttonLabel: "Δείτε τις Ορχιδέες",
     },
   },
@@ -308,7 +310,7 @@ const hubCardCopy: Record<
       title: "Orchidées de Chios",
       description:
         "Découvrez les orchidées sauvages, les fleurs printanières et les paysages botaniques de Chios.",
-      imageAlt: "Orchidées sauvages de Chios",
+      imageAlt: "Orchidée sauvage Ophrys en fleur",
       buttonLabel: "Voir les orchidées",
     },
   },
@@ -352,7 +354,7 @@ const hubCardCopy: Record<
       title: "Orchideen auf Chios",
       description:
         "Entdecken Sie wilde Orchideen, Frühlingsblumen und die botanische Schönheit von Chios.",
-      imageAlt: "Wilde Orchideen auf Chios",
+      imageAlt: "Blühende wilde Ophrys-Orchidee",
       buttonLabel: "Orchideen ansehen",
     },
   },
@@ -396,7 +398,7 @@ const hubCardCopy: Record<
       title: "Orchidee di Chios",
       description:
         "Scopri le orchidee selvatiche, i fiori primaverili e i paesaggi botanici di Chios.",
-      imageAlt: "Orchidee selvatiche di Chios",
+      imageAlt: "Orchidea selvatica Ophrys in fiore",
       buttonLabel: "Vedi le orchidee",
     },
   },
@@ -440,7 +442,7 @@ const hubCardCopy: Record<
       title: "Orquídeas de Quíos",
       description:
         "Descubre las orquídeas silvestres, las flores de primavera y los paisajes botánicos de Quíos.",
-      imageAlt: "Orquídeas silvestres de Quíos",
+      imageAlt: "Orquídea silvestre Ophrys en flor",
       buttonLabel: "Ver orquídeas",
     },
   },
@@ -484,7 +486,7 @@ const hubCardCopy: Record<
       title: "Sakız Adası orkideleri",
       description:
         "Sakız Adası'nın yabani orkidelerini, bahar çiçeklerini ve botanik manzaralarını keşfedin.",
-      imageAlt: "Sakız Adası yabani orkideleri",
+      imageAlt: "Çiçek açmış yabani Ophrys orkidesi",
       buttonLabel: "Orkideleri gör",
     },
   },
@@ -922,7 +924,8 @@ const englishPages: Record<ChiosActivityKey, ChiosActivitiesPageData> = {
       subtitle:
         "Discover the wild flowers, rare orchids and botanical beauty of Chios.",
       image: images.orchids,
-      imageAlt: "Wild orchids of Chios",
+      imageAlt: "Wild Ophrys orchid in bloom",
+      imagePortrait: true,
     },
     sections: [
       {

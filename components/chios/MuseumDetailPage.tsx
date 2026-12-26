@@ -1,3 +1,4 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import Image from "next/image";
 import type { MuseumDetailData } from "@/content/museum-details";
 import { localizedMuseumDetails, museumDetails } from "@/content/museum-details";
@@ -285,6 +286,7 @@ export function MuseumDetailPage({ museum }: MuseumDetailPageProps) {
           </div>
         </div>
       </section>
+      <PhotoCredits images={[museum.hero.image, ...relatedMuseums.map((related) => related.hero.image)]} path={museum.seo.canonicalPath} />
     </main>
   );
 }

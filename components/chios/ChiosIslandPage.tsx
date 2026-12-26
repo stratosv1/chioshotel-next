@@ -1,3 +1,4 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import Image from "next/image";
 import { MobileStickyContact } from "@/components/home/MobileStickyContact";
 import { ChiosCollectionImageGallery } from "@/components/chios/ChiosCollectionImageGallery";
@@ -307,6 +308,7 @@ export function ChiosIslandPage({ data }: ChiosIslandPageProps) {
         call={{ label: ui.call, href: "tel:+306944764654" }}
         chat={{ label: "💬 WhatsApp", href: data.sticky.whatsappHref }}
       />
+      <PhotoCredits images={data.experiences.items.flatMap((item) => [item.image, item.cardImage])} path={data.seo.canonicalPath} />
     </main>
   );
 }

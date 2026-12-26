@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import { useEffect, useRef, useState } from "react";
 
 type QuizLocale = "en" | "el" | "fr" | "de" | "it" | "es" | "tr";
@@ -2982,6 +2983,7 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
           </section>
         )}
       </article>
+      <PhotoCredits images={[tipImage]} path={currentLocale} />
     </main>
   );
 }

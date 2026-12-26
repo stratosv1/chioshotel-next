@@ -81,7 +81,7 @@ const museumImages = {
   maritime:
     "/images/museums/IMG_1203-Medium-min-768x487.webp",
   folklore:
-    "/images/museums/2-1-768x512.webp",
+    "/images/placeholders/culture.webp",
 };
 
 export const chiosMuseumsPageEn: ChiosMuseumsPageData = {

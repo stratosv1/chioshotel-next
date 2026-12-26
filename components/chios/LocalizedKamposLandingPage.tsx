@@ -1,3 +1,4 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import Image from "next/image";
 import { ChiosCollectionImageGallery } from "@/components/chios/ChiosCollectionImageGallery";
 import type { ReactNode } from "react";
@@ -354,6 +355,7 @@ export function LocalizedKamposLandingPage({ data }: Props) {
       </section>
 
       <section className="px-4 py-7 sm:px-6 sm:py-12 lg:px-8"><div className="relative mx-auto max-w-7xl overflow-hidden rounded-[1.6rem] bg-[#e8ddd2] px-5 py-8 shadow-xl shadow-[#6f5949]/10 sm:rounded-[2.5rem] sm:px-10 sm:py-14"><Image src={data.gallery[1].image} alt={data.gallery[1].imageAlt} fill className="object-cover opacity-20" sizes="100vw" /><div className="absolute inset-0 bg-gradient-to-r from-[#f4ede5]/95 via-[#efe5dc]/90 to-[#eadfd4]/75" /><div className="relative z-10 grid gap-5 lg:grid-cols-[1fr_auto] lg:items-end"><div className="max-w-3xl"><p className={eyebrow}>{data.stay.kicker}</p><h2 className={`${heading} mt-3`}>{data.stay.title}</h2><p className={`${body} mt-3`}>{data.stay.text}</p></div><div className="grid grid-cols-1 gap-2.5 min-[430px]:grid-cols-2 sm:flex"><Cta href={data.stay.primaryCta.href}>{data.stay.primaryCta.label}</Cta><Cta href={data.stay.secondaryCta.href} secondary>{data.stay.secondaryCta.label}</Cta></div></div></div></section>
+      <PhotoCredits images={data.sections.slice(0, 2).map((section) => section.image)} path={data.seo.canonicalPath} />
     </main>
   );
 }
