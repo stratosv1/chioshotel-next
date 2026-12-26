@@ -352,7 +352,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
       lastTime = time;
       if (ready && !touchedRef.current && !holdRef.current && !reducedMotion) view.yaw += AUTO_ROTATE_SPEED * delta;
 
-      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      const ratio = Math.min(window.devicePixelRatio || 1, 3);
       const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
       const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
       if (canvas.width !== width || canvas.height !== height) {
@@ -396,7 +396,8 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     image.onerror = () => {
       if (!disposed) setStatus("unsupported");
     };
-    image.src = Math.max(window.innerWidth, window.innerHeight) < 1000 ? scene.srcSmall : scene.src;
+    // Phones get the full photo too, unless their GPU cannot hold it.
+    image.src = (gl.getParameter(gl.MAX_TEXTURE_SIZE) as number) >= 6080 ? scene.src : scene.srcSmall;
 
     const wall = scene.wall;
     if (wall) {
