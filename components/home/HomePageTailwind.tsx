@@ -19,6 +19,7 @@ import { offSeasonSpringYear } from "@/lib/season";
 import { NewsletterSignupCard, type NewsletterLocale } from "@/components/newsletter/NewsletterSignupForm";
 import { MobileStickyContact } from "@/components/home/MobileStickyContact";
 import { HeroChiosMenu } from "@/components/home/HeroChiosMenu";
+import { HeroVideo } from "@/components/home/HeroVideo";
 import { HomeLineIcon, stripEmoji } from "@/components/home/HomeLineIcon";
 import {
   homeGuideImages,
@@ -111,6 +112,17 @@ function HeroPicture({
     </picture>
   );
 }
+
+const heroVideoLabels: Record<LocaleCode, { playLabel: string; pauseLabel: string }> = {
+  en: { playLabel: "Play background video", pauseLabel: "Pause background video" },
+  el: { playLabel: "Αναπαραγωγή βίντεο φόντου", pauseLabel: "Παύση βίντεο φόντου" },
+  fr: { playLabel: "Lire la vidéo d’arrière-plan", pauseLabel: "Mettre en pause la vidéo d’arrière-plan" },
+  de: { playLabel: "Hintergrundvideo abspielen", pauseLabel: "Hintergrundvideo anhalten" },
+  it: { playLabel: "Riproduci il video di sfondo", pauseLabel: "Metti in pausa il video di sfondo" },
+  es: { playLabel: "Reproducir el vídeo de fondo", pauseLabel: "Pausar el vídeo de fondo" },
+  tr: { playLabel: "Arka plan videosunu oynat", pauseLabel: "Arka plan videosunu duraklat" },
+  pl: { playLabel: "Odtwórz film w tle", pauseLabel: "Wstrzymaj film w tle" },
+};
 
 function getLocale(canonicalPath: string): LocaleCode {
   const segment = canonicalPath.split("/").filter(Boolean)[0];
@@ -415,6 +427,7 @@ export function HomePageTailwind({ data }: HomePageTailwindProps) {
             mobileHeight={data.hero.mobileImageHeight}
             alt={data.hero.imageAlt}
           />
+          <HeroVideo {...heroVideoLabels[locale]} />
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-[linear-gradient(to_top,rgba(12,10,9,0.92)_0%,rgba(12,10,9,0.62)_18%,rgba(12,10,9,0.16)_38%,transparent_54%)] md:bg-[linear-gradient(to_top,rgba(12,10,9,0.72)_0%,rgba(12,10,9,0.32)_25%,rgba(12,10,9,0.06)_46%,transparent_64%)]"
