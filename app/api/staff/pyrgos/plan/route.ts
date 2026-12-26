@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { closedRooms, freeRooms, getBookingPanel, getPlan, searchBookings, suggestedNightPrice } from "@/lib/pyrgos/plan";
+import { closedRooms, freeRooms, getBookingPanel, getPlan, listCancelledBookings, searchBookings, suggestedNightPrice } from "@/lib/pyrgos/plan";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -20,6 +20,9 @@ export async function GET(request: NextRequest) {
       return detail ? NextResponse.json({ ok: true, ...detail }, { headers }) : fail("Η κράτηση δεν βρέθηκε.", 404);
     }
     const q = p.get("q");
+    if (p.get("cancelled") !== null) {
+      return NextResponse.json({ ok: true, ...(await listCancelledBookings((q ?? "").slice(0, 60))) }, { headers });
+    }
     if (q !== null) {
       if (q.trim().length < 2) return NextResponse.json({ ok: true, results: [] }, { headers });
       return NextResponse.json({ ok: true, results: await searchBookings(q.slice(0, 60)) }, { headers });

@@ -315,9 +315,13 @@ export async function updateBooking(body: any) {
 
 export async function cancelBooking(body: any) {
   const id = clean(body.id, 20);
+  // Owner, 2026-12-26: no cancellation without a written reason.
+  const reason = clean(body.reason, 500);
+  if (reason.length < 3) throw new ActionError("Γράψε τον λόγο της ακύρωσης.", 400, "reason");
   const detail = await getBookingDetail(id);
   const current = detail?.booking;
   if (!detail || !current) throw new ActionError("Η κράτηση δεν βρέθηκε.", 404);
+  if (current.status === "cancelled") throw new ActionError("Η κράτηση είναι ήδη ακυρωμένη.", 409);
   if (OTA.has(current.channel)) {
     throw new ActionError(`Κράτηση ${current.channel}: ακυρώνεται από το ${current.channel}, όχι από εδώ.`);
   }
@@ -344,9 +348,12 @@ export async function cancelBooking(body: any) {
         502,
       );
     }
-    await getSql()`update public.pyrgos_bookings set status = 'cancelled', cancelled_at = now(), updated_at = now() where booking_id = ${b.id}`;
-    await logHistory(b.id, "Ακύρωση", `${roomLabel(b.room)} · ${b.checkin}–${b.checkout}${isMaster ? " · όλο το group" : ""}`, "ok");
+    await getSql()`update public.pyrgos_bookings set status = 'cancelled', cancelled_at = now(), cancel_reason = ${reason}, updated_at = now() where booking_id = ${b.id}`;
+    await logHistory(b.id, "Ακύρωση", `${roomLabel(b.room)} · ${b.checkin}–${b.checkout}${isMaster ? " · όλο το group" : ""} · Λόγος: ${reason}`, "ok");
     await closeHold(b.id, "cancelled");
+    // The reason is already saved here; a refused Beds24 note must not make the cancellation look failed.
+    const noted = await noteToBeds24(b.id, `Λόγος ακύρωσης: ${reason}`);
+    if (noted !== "ok") await logHistory(b.id, "Λόγος ακύρωσης", "δεν μπήκε στα Internal Notes", "failed").catch(() => undefined);
     done.push(b.id);
   }
   return { id, cancelled: done };

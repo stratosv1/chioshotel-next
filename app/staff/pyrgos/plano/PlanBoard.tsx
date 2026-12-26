@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { Fragment, useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import type { PlanBooking, PlanCell } from "@/lib/pyrgos/plan";
 import { useBeds24Sync } from "../useBeds24Sync";
 import { CLIMATE_FEE_LABEL, CLIMATE_FEE_PER_NIGHT, PYRGOS_ROOMS, isCategoryChange, roomByNumber } from "@/lib/pyrgos/rooms";
@@ -109,15 +109,21 @@ type ConfirmState = {
   requireCheck?: string;
   confirmLabel?: string;
   danger?: boolean;
-  onConfirm: () => Promise<void> | void;
+  /** Required text (e.g. the cancellation reason); passed to onConfirm. */
+  askText?: { label: string; placeholder?: string; initial?: string };
+  onConfirm: (text: string) => Promise<void> | void;
 } | null;
 
 function ConfirmDialog({ state, onClose }: { state: ConfirmState; onClose: () => void }) {
   const [checked, setChecked] = useState(false);
   const [busy, setBusy] = useState(false);
-  useEffect(() => setChecked(false), [state]);
+  const [text, setText] = useState("");
+  useEffect(() => {
+    setChecked(false);
+    setText(state?.askText?.initial ?? "");
+  }, [state]);
   if (!state) return null;
-  const blocked = Boolean(state.requireCheck) && !checked;
+  const blocked = (Boolean(state.requireCheck) && !checked) || (Boolean(state.askText) && text.trim().length < 3);
   return (
     <div className="fixed inset-0 z-[70] flex items-center justify-center bg-[#1f2a3c]/40 p-4" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
       <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
@@ -136,6 +142,21 @@ function ConfirmDialog({ state, onClose }: { state: ConfirmState; onClose: () =>
             {state.requireCheck}
           </label>
         )}
+        {state.askText && (
+          <label className="mt-3 block text-sm font-bold">
+            {state.askText.label} <span className="font-normal text-[#991b1b]">· υποχρεωτικό</span>
+            <textarea
+              autoFocus
+              required
+              rows={3}
+              maxLength={500}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder={state.askText.placeholder}
+              className={input}
+            />
+          </label>
+        )}
         <div className="mt-5 flex justify-end gap-2">
           <button type="button" onClick={onClose} disabled={busy} className="min-h-11 rounded-full px-4 text-sm font-bold text-[#4b5b70]">Άκυρο</button>
           <button
@@ -144,7 +165,7 @@ function ConfirmDialog({ state, onClose }: { state: ConfirmState; onClose: () =>
             onClick={async () => {
               setBusy(true);
               try {
-                await state.onConfirm();
+                await state.onConfirm(text.trim());
               } finally {
                 setBusy(false);
                 onClose();
@@ -244,6 +265,7 @@ export default function PlanBoard() {
   const [toast, setToast] = useState<{ text: string; undo?: () => void } | null>(null);
   const [confirm, setConfirm] = useState<ConfirmState>(null);
   const [openId, setOpenId] = useState<string | null>(null);
+  const [cancelledOpen, setCancelledOpen] = useState(false);
   // Deep link from Σήμερα / reminder email: ?open=<id>&from=<checkin>
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
@@ -265,12 +287,13 @@ export default function PlanBoard() {
         if (leave()) setNewBooking(null);
       } else if (openId) {
         if (leave()) setOpenId(null);
-      } else return;
+      } else if (cancelledOpen) setCancelledOpen(false);
+      else return;
       e.preventDefault();
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [confirm, rangePick, offerDraft, newBooking, openId]);
+  }, [confirm, rangePick, offerDraft, newBooking, openId, cancelledOpen]);
   useEffect(() => {
     dialogDirty.current = false;
   }, [newBooking, openId]);
@@ -578,6 +601,9 @@ export default function PlanBoard() {
               >
                 ⟳ Συγχρονισμός
               </button>
+              <button type="button" onClick={() => setCancelledOpen(true)} title="Όλες οι ακυρωμένες κρατήσεις και ο λόγος" className="h-10 rounded-full border border-[#dbe3ec] bg-white px-3 text-sm font-bold">
+                Ακυρωμένες
+              </button>
               {syncInfo && <span className="text-xs font-semibold text-[#5b6b80]">{syncInfo}</span>}
               <button type="button" onClick={() => newOffer(1, today, addDays(today, 3))} title="Προσφορά δωματίου για τη σελίδα Προσφορών (WhatsApp)" className="h-10 rounded-full bg-[#fef3c7] px-4 text-sm font-bold text-[#92400e]">+ Προσφορά</button>
               <button type="button" onClick={() => setNewBooking({ room: 0, checkin: month && `${month}-01` > today ? `${month}-01` : !month && start > today ? start : today })} className="h-10 rounded-full bg-[#e9e4fe] px-4 text-sm font-bold text-[#3b2f8a]">+ Νέα κράτηση</button>
@@ -861,6 +887,8 @@ export default function PlanBoard() {
         </main>
       </div>
 
+      {cancelledOpen && <CancelledDialog onClose={() => setCancelledOpen(false)} onPick={setOpenId} />}
+
       {openId && (
         <BookingPanel
           id={openId}
@@ -976,7 +1004,7 @@ function SearchBox({ onPick }: { onPick: (b: PlanBooking) => void }) {
     }
     const t = setTimeout(async () => {
       const json = await api(`/api/staff/pyrgos/plan/?q=${encodeURIComponent(q)}`);
-      if (json.ok) setResults([...json.results].sort((a: PlanBooking, b: PlanBooking) => a.checkin.localeCompare(b.checkin) || a.room - b.room));
+      if (json.ok) setResults([...json.results].sort((a: PlanBooking, b: PlanBooking) => Number(a.status === "cancelled") - Number(b.status === "cancelled") || a.checkin.localeCompare(b.checkin) || a.room - b.room));
     }, 300);
     return () => clearTimeout(t);
   }, [q]);
@@ -1004,6 +1032,7 @@ function SearchBox({ onPick }: { onPick: (b: PlanBooking) => void }) {
                 className="w-full px-4 py-2.5 text-left text-sm hover:bg-[#f4f7fa]"
               >
                 <strong>{b.firstName} {b.lastName}</strong> · {roomLabel(b.room)}
+                {b.status === "cancelled" && <span className="ml-1.5 rounded-md bg-[#fee2e2] px-1.5 py-0.5 text-xs font-bold text-[#991b1b]">Ακυρωμένη</span>}
                 <br />
                 <span className="text-xs text-[#5b6b80]">{dm(b.checkin)}/{b.checkin.slice(0, 4)} – {dm(b.checkout)} · {b.channel} · #{b.id}</span>
               </button>
@@ -1011,6 +1040,125 @@ function SearchBox({ onPick }: { onPick: (b: PlanBooking) => void }) {
           ))}
         </ul>
       )}
+    </div>
+  );
+}
+
+// ---------- cancelled bookings (owner, 2026-12-26) ----------
+
+function CancelledDialog({ onClose, onPick }: { onClose: () => void; onPick: (id: string) => void }) {
+  const [q, setQ] = useState("");
+  const [data, setData] = useState<{ results: PlanBooking[]; total: number } | null>(null);
+  const [error, setError] = useState("");
+  useEffect(() => {
+    let stale = false;
+    const t = setTimeout(async () => {
+      const json = await api(`/api/staff/pyrgos/plan/?cancelled=1&q=${encodeURIComponent(q)}`);
+      if (stale) return;
+      if (json.ok) setData({ results: json.results, total: json.total });
+      setError(json.ok ? "" : json.error || "Δεν φόρτωσαν οι ακυρωμένες.");
+    }, q ? 300 : 0);
+    return () => {
+      stale = true;
+      clearTimeout(t);
+    };
+  }, [q]);
+  return (
+    <div className="fixed inset-0 z-[55] flex items-start justify-center bg-[#1f2a3c]/40 p-4" role="dialog" aria-modal="true" aria-labelledby="cancelled-title">
+      <div className="flex max-h-[calc(100dvh-2rem)] w-full max-w-2xl flex-col overflow-hidden rounded-2xl bg-white shadow-xl">
+        <div className="border-b border-[#eef2f6] p-4">
+          <div className="flex items-center justify-between gap-2">
+            <h2 id="cancelled-title" className="text-xl font-black">Ακυρωμένες κρατήσεις{data ? ` (${data.total})` : ""}</h2>
+            <button type="button" onClick={onClose} aria-label="Κλείσιμο" className="h-10 w-10 shrink-0 rounded-full bg-[#f4f7fa] text-xl">×</button>
+          </div>
+          <input
+            type="search"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="Όνομα, τηλέφωνο, email, αρ. κράτησης ή λόγος"
+            aria-label="Αναζήτηση στις ακυρωμένες"
+            className={input}
+          />
+        </div>
+        <div className="flex-1 overflow-y-auto">
+          {error && <p className="m-4 rounded-xl bg-[#fff4dc] px-3 py-2 text-sm font-semibold text-[#92400e]">{error}</p>}
+          {!data && !error && <p className="p-4 text-sm text-[#5b6b80]">Φόρτωση…</p>}
+          {data && data.results.length === 0 && <p className="p-4 text-sm text-[#5b6b80]">Δεν βρέθηκε ακυρωμένη κράτηση.</p>}
+          <ul className="divide-y divide-[#eef2f6]">
+            {(data?.results ?? []).map((b) => (
+              <li key={b.id}>
+                <button type="button" onClick={() => onPick(b.id)} className="w-full px-4 py-3 text-left text-sm hover:bg-[#f4f7fa]">
+                  <strong>{`${b.firstName} ${b.lastName}`.trim() || "Χωρίς όνομα"}</strong> · {roomLabel(b.room)}
+                  <span className="block text-xs text-[#5b6b80]">
+                    {dmy(b.checkin)} – {dmy(b.checkout)} · {b.channel} · #{b.id}
+                  </span>
+                  <span className="mt-0.5 block text-xs text-[#991b1b]">
+                    Ακυρώθηκε{b.cancelledAt ? ` ${b.cancelledAt}` : ""}
+                    {b.cancelReason ? <> · <strong>{b.cancelReason}</strong></> : " · χωρίς καταγεγραμμένο λόγο"}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+          {data && data.total > data.results.length && (
+            <p className="p-4 text-xs text-[#5b6b80]">Φαίνονται οι {data.results.length} πιο πρόσφατες. Για παλιότερες, ψάξε με όνομα ή αριθμό.</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** A cancelled booking opens read-only: nothing here may write to Beds24. */
+function CancelledBooking({ b, history, onClose }: { b: PlanBooking; history: { time: string; action: string; detail: string | null }[]; onClose: () => void }) {
+  const total = b.totalPrice ?? b.beds24Price;
+  const rows: [string, string][] = [
+    ["Δωμάτιο", roomLabel(b.room)],
+    ["Διαμονή", `${dmy(b.checkin)} – ${dmy(b.checkout)} · ${b.nights} νύχτες`],
+    ["Άτομα", people(b)],
+    ["Τηλέφωνο", b.phone],
+    ["Email", b.email],
+    ["Τιμή διαμονής", total !== null ? euro(total) : ""],
+    ["Προκαταβολή", b.deposit ? euro(b.deposit) : ""],
+    ["Χρεώσεις", b.charges.map((c) => `${c.description} ${euro(c.amount)}`).join(" · ")],
+  ];
+  return (
+    <div className="fixed inset-0 z-[60] flex items-start justify-center overflow-y-auto bg-[#1f2a3c]/40 p-4" role="dialog" aria-modal="true" aria-labelledby="cx-title">
+      <div className="w-full max-w-2xl space-y-4 rounded-2xl bg-white p-5 shadow-xl">
+        <div className="flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <span className="rounded-md bg-[#fee2e2] px-2 py-0.5 text-xs font-bold text-[#991b1b]">Ακυρωμένη · {b.channel} · #{b.id}</span>
+            <h2 id="cx-title" className="mt-1 text-xl font-black">{`${b.firstName} ${b.lastName}`.trim() || "Χωρίς όνομα"}</h2>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Κλείσιμο" className="h-10 w-10 shrink-0 rounded-full bg-[#f4f7fa] text-xl">×</button>
+        </div>
+        <div className="rounded-xl bg-[#fef2f2] p-3 text-sm text-[#991b1b]">
+          <strong>Λόγος ακύρωσης{b.cancelledAt ? ` (${b.cancelledAt})` : ""}</strong>
+          <p className="mt-1 whitespace-pre-line">{b.cancelReason || "Δεν έχει καταγραφεί λόγος."}</p>
+        </div>
+        <dl className="grid grid-cols-[8rem_1fr] gap-y-2 text-sm">
+          {rows.filter(([, value]) => value).map(([label, value]) => (
+            <Fragment key={label}>
+              <dt className="text-[#5b6b80]">{label}</dt>
+              <dd className="break-words font-semibold">{value}</dd>
+            </Fragment>
+          ))}
+        </dl>
+        {b.notes && <p className="whitespace-pre-line rounded-lg bg-[#fff8e8] p-3 text-sm">{b.notes}</p>}
+        {history.length > 0 && (
+          <details>
+            <summary className="cursor-pointer text-sm font-black">Ιστορικό ({history.length})</summary>
+            <ul className="divide-y divide-[#eef2f6] text-sm">
+              {history.map((h, i) => (
+                <li key={i} className="py-2">
+                  <span className="text-xs text-[#5b6b80]">{h.time}</span> · <strong>{h.action}</strong>
+                  {h.detail ? <div className="text-xs text-[#3d4b5e]">{h.detail}</div> : null}
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
     </div>
   );
 }
@@ -1188,6 +1336,10 @@ function BookingPanel({
         </div>
       </div>
     );
+  }
+
+  if (data.booking.status === "cancelled") {
+    return <CancelledBooking b={data.booking} history={data.history} onClose={onClose} />;
   }
 
   const b = data.booking;
@@ -1707,11 +1859,12 @@ function BookingPanel({
               onClick={() =>
                 setConfirm({
                   title: "Ακύρωση κράτησης",
-                  lines: [`${b.firstName} ${b.lastName}`, `${roomLabel(b.room)} · ${dm(b.checkin)}–${dm(b.checkout)}`, "Θα ακυρωθεί και στο Beds24."],
+                  lines: [`${b.firstName} ${b.lastName}`, `${roomLabel(b.room)} · ${dm(b.checkin)}–${dm(b.checkout)}`, "Θα ακυρωθεί και στο Beds24. Θα τη βρίσκεις στις «Ακυρωμένες»."],
                   danger: true,
+                  askText: { label: "Λόγος ακύρωσης", placeholder: "π.χ. Άλλαξε η πτήση του πελάτη" },
                   confirmLabel: "Ακύρωση κράτησης",
-                  onConfirm: async () => {
-                    const json = await post({ action: "cancel", id: b.id });
+                  onConfirm: async (reason) => {
+                    const json = await post({ action: "cancel", id: b.id, reason });
                     if (!json.ok && json.code === "group") {
                       // Master of a group: it carries the price of every room, so the whole group goes.
                       // (Opened on the next tick: the current dialog closes itself after this returns.)
@@ -1719,9 +1872,10 @@ function BookingPanel({
                         title: "Ακύρωση όλου του group",
                         lines: [json.error, "Θα ακυρωθούν όλα τα δωμάτια του group, και στο Beds24."],
                         danger: true,
+                        askText: { label: "Λόγος ακύρωσης", initial: reason },
                         confirmLabel: "Ακύρωση όλου του group",
-                        onConfirm: async () => {
-                          const all = await post({ action: "cancel", id: b.id, wholeGroup: true });
+                        onConfirm: async (groupReason) => {
+                          const all = await post({ action: "cancel", id: b.id, wholeGroup: true, reason: groupReason });
                           if (!all.ok) {
                             setError(all.error || "Η ακύρωση απέτυχε.");
                             return;
