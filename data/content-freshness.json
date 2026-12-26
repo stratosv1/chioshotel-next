@@ -3,8 +3,8 @@
   "site": "https://chioshotel.gr",
   "pages": {
     "/": {
-      "hash": "cc5a96fbc7c643b8e5e6",
-      "modified": "2026-12-24"
+      "hash": "c6768d10de5430a29abd",
+      "modified": "2026-12-26"
     },
     "/agents/rooms/": {
       "hash": "c04e7309326bdfeb23aa",
@@ -31,8 +31,8 @@
       "modified": "2026-11-08"
     },
     "/chios-beach-lovers/": {
-      "hash": "2e98136c3ec2e9594373",
-      "modified": "2026-11-08"
+      "hash": "d859c6bf115c75d1e43f",
+      "modified": "2026-12-26"
     },
     "/chios-explorer/": {
       "hash": "d67c200727e5051f23c1",
@@ -63,8 +63,8 @@
       "modified": "2026-11-08"
     },
     "/chios-island/": {
-      "hash": "2a410037a8d2ae29545e",
-      "modified": "2026-11-09"
+      "hash": "dd0a62a1e1e83af4bd9c",
+      "modified": "2026-12-26"
     },
     "/chios-mastic-villages/": {
       "hash": "c44362a3e495b5ff0d19",
@@ -83,8 +83,8 @@
       "modified": "2026-11-08"
     },
     "/chios-quiet-beaches/": {
-      "hash": "3cd0f83b03dc73e8c3df",
-      "modified": "2026-11-08"
+      "hash": "948364d74ee5850cff30",
+      "modified": "2026-12-26"
     },
     "/chios-rooms/": {
       "hash": "3c273cd42e72c6ce9567",
@@ -115,100 +115,100 @@
       "modified": "2026-11-08"
     },
     "/chios-sheltered-beaches/": {
-      "hash": "e18b9bc0b982f04e4d3a",
-      "modified": "2026-11-08"
+      "hash": "3171263e289c97aad0c5",
+      "modified": "2026-12-26"
     },
     "/chios-thermal-baths/": {
       "hash": "ececa83c1f7612366523",
       "modified": "2026-11-08"
     },
     "/chios/chios-beaches/": {
-      "hash": "b3725df8620775612b82",
-      "modified": "2026-12-19"
+      "hash": "aa6a9022297c35d19de7",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/agia-dynami-beach-chios/": {
-      "hash": "6827052b946d9c6409a3",
-      "modified": "2026-12-16"
+      "hash": "7aa456dc645e34bf8a07",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/agia-fotia-beach/": {
-      "hash": "818ecd6183ea3b068448",
-      "modified": "2026-12-16"
+      "hash": "016c1e15c7bab8bbe5a8",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/avlonia-beach/": {
-      "hash": "fa933f20c0d970174751",
-      "modified": "2026-12-16"
+      "hash": "cc163b186ca096846490",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/elinta-beach/": {
-      "hash": "50c88ab09b605fb03471",
-      "modified": "2026-12-16"
+      "hash": "76eebad5b9b45d54dc75",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/karfas-beach/": {
-      "hash": "5e4a065ab5c47f87af62",
-      "modified": "2026-12-16"
+      "hash": "14d4f071155c4a2f0334",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/kato-fana-beach/": {
-      "hash": "de3f39ae4f46c9f27bd7",
-      "modified": "2026-12-16"
+      "hash": "ae707b9c11cf22797ae3",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/komi-beach/": {
-      "hash": "dee6e9f8eeda5247da5e",
-      "modified": "2026-12-16"
+      "hash": "aa88f7635485592a86c8",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/lefkathia-beach/": {
-      "hash": "3d35f9850b1ca64fc3bf",
-      "modified": "2026-12-16"
+      "hash": "9d73d65546d8e4897770",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/lithi-beach/": {
-      "hash": "02096db933a9121e6b46",
-      "modified": "2026-12-16"
+      "hash": "e144730f1501ad8b467e",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/mavra-volia-beach/": {
-      "hash": "fdbdfb91d2bdc7278f83",
-      "modified": "2026-12-16"
+      "hash": "63880350566de47e9907",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/nagos-beach/": {
-      "hash": "9d032b35bd1589388e3f",
-      "modified": "2026-12-16"
+      "hash": "65bfbefd6cbcaa74f4b0",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/salagona-beach/": {
-      "hash": "e12868cf487fbc5bad88",
-      "modified": "2026-12-16"
+      "hash": "cc1d60212d47839243d7",
+      "modified": "2026-12-26"
     },
     "/chios/chios-beaches/vroulidia-beach/": {
-      "hash": "f9eccc7f228c9e61637f",
-      "modified": "2026-12-16"
+      "hash": "3488c19a0da22cb542e1",
+      "modified": "2026-12-26"
     },
     "/chios/chios-map/": {
       "hash": "93c47bd0547d236e465c",
       "modified": "2026-12-19"
     },
     "/chios/chios-museums/": {
-      "hash": "c6f4cd0fd8d9068e50db",
-      "modified": "2026-11-08"
+      "hash": "b30143759a8b5c8c4dff",
+      "modified": "2026-12-26"
     },
     "/chios/chios-museums/archaeological-museum-chios/": {
-      "hash": "5b973d4d10b4fca4b67d",
-      "modified": "2026-11-08"
+      "hash": "abc88b2e1e6d6be37d4d",
+      "modified": "2026-12-26"
     },
     "/chios/chios-museums/chios-byzantine-museum/": {
-      "hash": "eee22946951c52ced370",
-      "modified": "2026-11-08"
+      "hash": "ae3f1c3b3f738fd61642",
+      "modified": "2026-12-26"
     },
     "/chios/chios-museums/chios-maritime-museum/": {
-      "hash": "ddaa04ce8e9482ae01e2",
-      "modified": "2026-11-08"
+      "hash": "0ca1d3d152e17a785985",
+      "modified": "2026-12-26"
     },
     "/chios/chios-museums/kallimasia-folklore-museum/": {
-      "hash": "76178c641b0086abcc77",
-      "modified": "2026-11-08"
+      "hash": "6b4dfdacddd87fa73b6c",
+      "modified": "2026-12-26"
     },
     "/chios/chios-museums/koraes-library-chios/": {
-      "hash": "6d4714b671d09ce15b11",
-      "modified": "2026-11-08"
+      "hash": "be18f9253d5634a8e191",
+      "modified": "2026-12-26"
     },
     "/chios/chios-museums/the-mastic-museum-chios/": {
-      "hash": "347fd8381f6b40675eb5",
-      "modified": "2026-11-08"
+      "hash": "5dad74d53aad31306b0d",
+      "modified": "2026-12-26"
     },
     "/chios/chios-villages/": {
       "hash": "8b3e5c44781f0fd6c032",
@@ -251,12 +251,12 @@
       "modified": "2026-11-08"
     },
     "/chios/kampos-chios/": {
-      "hash": "e555f99ed51d0ebdeba8",
-      "modified": "2026-11-08"
+      "hash": "981cf9c98c548ce0a16b",
+      "modified": "2026-12-26"
     },
     "/de/": {
-      "hash": "5ea1036e6f6695beef13",
-      "modified": "2026-12-24"
+      "hash": "28beb067507fa186d11d",
+      "modified": "2026-12-26"
     },
     "/de/agents/rooms/": {
       "hash": "745b622f23938cbd0eb8",
@@ -283,12 +283,12 @@
       "modified": "2026-11-08"
     },
     "/de/chios-fuer-strandliebhaber/": {
-      "hash": "98834121289bead1329c",
-      "modified": "2026-11-08"
+      "hash": "abeb2ea6ae5a7dfa6d8e",
+      "modified": "2026-12-26"
     },
     "/de/chios-insel/": {
-      "hash": "369d697d5f2158c4824e",
-      "modified": "2026-11-09"
+      "hash": "0f72e31c9f24a78dd3c1",
+      "modified": "2026-12-26"
     },
     "/de/chios-karte/": {
       "hash": "297ddb62e53be0c1847a",
@@ -311,8 +311,8 @@
       "modified": "2026-12-16"
     },
     "/de/chios/kampos-chios/": {
-      "hash": "0d441c805fd740e47b3f",
-      "modified": "2026-11-08"
+      "hash": "e4a080d2f1ba662d32ca",
+      "modified": "2026-12-26"
     },
     "/de/doerfer-chios/": {
       "hash": "94680857d20c93624890",
@@ -359,8 +359,8 @@
       "modified": "2026-11-08"
     },
     "/de/geschuetzte-straende-chios/": {
-      "hash": "45946aefb2c4278ba3cf",
-      "modified": "2026-11-08"
+      "hash": "dca7670afd74b0a75b2f",
+      "modified": "2026-12-26"
     },
     "/de/griechischkurse-auf-chios/": {
       "hash": "488426aa53b0a4e5eec5",
@@ -399,32 +399,32 @@
       "modified": "2026-11-08"
     },
     "/de/museen-chios/": {
-      "hash": "313760249be051762797",
-      "modified": "2026-11-08"
+      "hash": "3688f93e8efe5ac41656",
+      "modified": "2026-12-26"
     },
     "/de/museen-chios/archaeologisches-museum-chios/": {
-      "hash": "94d3c2337ed79b3ae64d",
-      "modified": "2026-11-08"
+      "hash": "aedaf56fba0c6a52f873",
+      "modified": "2026-12-26"
     },
     "/de/museen-chios/byzantinisches-museum-chios/": {
-      "hash": "a99f3a7dc259a815e223",
-      "modified": "2026-11-08"
+      "hash": "a4e0764ed30ba338f051",
+      "modified": "2026-12-26"
     },
     "/de/museen-chios/korais-bibliothek-chios/": {
-      "hash": "f2fac672d9613775522f",
-      "modified": "2026-11-08"
+      "hash": "7d8d06e36de2d41592ed",
+      "modified": "2026-12-26"
     },
     "/de/museen-chios/mastix-museum-chios/": {
-      "hash": "412dd19fb8b3a53ae30a",
-      "modified": "2026-11-08"
+      "hash": "5d3ff3f7803b7cc0bf81",
+      "modified": "2026-12-26"
     },
     "/de/museen-chios/schifffahrtsmuseum-chios/": {
-      "hash": "86cd670874204238b239",
-      "modified": "2026-11-08"
+      "hash": "2fdc41e0be181a9de888",
+      "modified": "2026-12-26"
     },
     "/de/museen-chios/volkskundemuseum-kallimasia/": {
-      "hash": "a88d240ed998ca28c26c",
-      "modified": "2026-11-08"
+      "hash": "d232eb235099d7e967d7",
+      "modified": "2026-12-26"
     },
     "/de/orchideen-auf-chios/": {
       "hash": "c76fd807b6b48b6e989c",
@@ -443,68 +443,68 @@
       "modified": "2026-11-08"
     },
     "/de/ruhige-straende-chios/": {
-      "hash": "5c4866ca8a6d1bda1ded",
-      "modified": "2026-11-08"
+      "hash": "087ba81b046f61150064",
+      "modified": "2026-12-26"
     },
     "/de/sandstraende-chios/": {
       "hash": "66918884574c36e0f104",
       "modified": "2026-11-08"
     },
     "/de/straende-chios/": {
-      "hash": "af034a9b5749b8a7f66f",
-      "modified": "2026-12-19"
+      "hash": "ed48f3c2817342aa1658",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/agia-dynami-strand/": {
-      "hash": "7a4086892fea4f633be9",
-      "modified": "2026-12-16"
+      "hash": "ad884a715fe3c6c4be3b",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/agia-fotia-strand/": {
-      "hash": "2558e04c43aa2c0e528f",
-      "modified": "2026-12-16"
+      "hash": "7f4839393b45c321d826",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/avlonia-strand/": {
-      "hash": "7eeaa34d528cee097950",
-      "modified": "2026-12-16"
+      "hash": "9d91e9b7ec8f8718fd0f",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/elinta-strand/": {
-      "hash": "2c8d161dfe128440d2f9",
-      "modified": "2026-12-16"
+      "hash": "4b98d453a4c894da93a1",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/karfas-strand/": {
-      "hash": "48f958982e4e790ffdbd",
-      "modified": "2026-12-16"
+      "hash": "045f9f37e16cb8558213",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/kato-fana-strand/": {
-      "hash": "b56145520b8ea106c788",
-      "modified": "2026-12-16"
+      "hash": "57141f1f59e9f661c5c5",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/komi-strand/": {
-      "hash": "9b8b1b520df9667acb33",
-      "modified": "2026-12-16"
+      "hash": "984f34a77f8f08e33cfd",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/lefkathia-strand/": {
-      "hash": "3d28955b885d55e75f63",
-      "modified": "2026-12-16"
+      "hash": "dde65c643fcaddb233f8",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/lithi-strand/": {
-      "hash": "5924ae5f45593731d164",
-      "modified": "2026-12-16"
+      "hash": "50755d2c231f3743c8a5",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/mavra-volia-strand/": {
-      "hash": "86de630ad4e9577f6185",
-      "modified": "2026-12-16"
+      "hash": "8b68ff3289180fbe1a21",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/nagos-strand/": {
-      "hash": "9cefbe6b04bb3a0ea914",
-      "modified": "2026-12-16"
+      "hash": "84dc237fa66a86c2c3ed",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/salagona-strand/": {
-      "hash": "14ba8760a2efa6b1cead",
-      "modified": "2026-12-16"
+      "hash": "1a0e7503fadf299d9050",
+      "modified": "2026-12-26"
     },
     "/de/straende-chios/vroulidia-strand/": {
-      "hash": "708aa4188324bf1b6979",
-      "modified": "2026-12-16"
+      "hash": "53cf91e74d91fe789d83",
+      "modified": "2026-12-26"
     },
     "/de/straende-nahe-voulamandis-house/": {
       "hash": "7f3b1eec1931ec1dbbd2",
@@ -535,8 +535,8 @@
       "modified": "2026-11-08"
     },
     "/el/": {
-      "hash": "692af61055264c6f370d",
-      "modified": "2026-12-24"
+      "hash": "dd25244452c88a450baa",
+      "modified": "2026-12-26"
     },
     "/el/agents/rooms/": {
       "hash": "0d440542a05d4effa99c",
@@ -551,8 +551,8 @@
       "modified": "2026-12-25"
     },
     "/el/apanemes-paralies-xios/": {
-      "hash": "959a3780e7131045673b",
-      "modified": "2026-11-08"
+      "hash": "a2607916eac09a6b2dc3",
+      "modified": "2026-12-26"
     },
     "/el/chios/kampos-chios/": {
       "hash": "b4cc319caa4e5172700d",
@@ -615,8 +615,8 @@
       "modified": "2026-11-08"
     },
     "/el/isixes-paralies-xios/": {
-      "hash": "65a926f95f50efd54dd1",
-      "modified": "2026-11-08"
+      "hash": "23877b5a0414cf4307db",
+      "modified": "2026-12-26"
     },
     "/el/kontines-paralies-voulamandis-house/": {
       "hash": "13acf17d2c7dbce5a002",
@@ -635,32 +635,32 @@
       "modified": "2026-11-08"
     },
     "/el/mouseia-xios/": {
-      "hash": "e6a48b65705a9306b8c6",
-      "modified": "2026-11-08"
+      "hash": "7707a1d904ce9a71e27b",
+      "modified": "2026-12-26"
     },
     "/el/mouseia-xios/arxaiologiko-mouseio-xios/": {
-      "hash": "788f4b9b0a858dd25cef",
-      "modified": "2026-11-08"
+      "hash": "94aea1a15b826d049555",
+      "modified": "2026-12-26"
     },
     "/el/mouseia-xios/laografiko-mouseio-kallimasias/": {
-      "hash": "ce1fd68bca6d9d842755",
-      "modified": "2026-11-08"
+      "hash": "4c37ea3cd6edb1f43dc5",
+      "modified": "2026-12-26"
     },
     "/el/mouseia-xios/mouseio-mastichas-xios/": {
-      "hash": "ebda3ccf89f22ee9f7c7",
-      "modified": "2026-11-08"
+      "hash": "670f534d00be09a556a5",
+      "modified": "2026-12-26"
     },
     "/el/mouseia-xios/naftiko-mouseio-xios/": {
-      "hash": "9e27fcbbed609e2e23e3",
-      "modified": "2026-11-08"
+      "hash": "cbe2e1cb347622d6d86a",
+      "modified": "2026-12-26"
     },
     "/el/mouseia-xios/vivliothiki-korai-xios/": {
-      "hash": "9499efc078b3ab48d8e9",
-      "modified": "2026-11-08"
+      "hash": "cbd528b46b4a16e7eaec",
+      "modified": "2026-12-26"
     },
     "/el/mouseia-xios/vyzantino-mouseio-xios/": {
-      "hash": "011e652b65c7f8881ff3",
-      "modified": "2026-11-08"
+      "hash": "a42548e6571b5b77b3a6",
+      "modified": "2026-12-26"
     },
     "/el/oikogeneiakes-diakopes-sti-xio/": {
       "hash": "780acae26cca347b424c",
@@ -683,60 +683,60 @@
       "modified": "2026-11-08"
     },
     "/el/paralies-xios/": {
-      "hash": "d283fe1f0972050866a6",
-      "modified": "2026-12-19"
+      "hash": "0bf949715a0a51f666c8",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-agia-dynami/": {
-      "hash": "ef0ae37bde5d51525b54",
-      "modified": "2026-12-16"
+      "hash": "4fc990a4eef536b6361d",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-agia-fotia/": {
-      "hash": "97d60a08a1f702ffb6e4",
-      "modified": "2026-12-16"
+      "hash": "dacbce2aa8f9c8600eac",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-avlonia/": {
-      "hash": "c9557222fd8fbd8ed24c",
-      "modified": "2026-12-16"
+      "hash": "064974c0aaa529a88a71",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-elinta/": {
-      "hash": "094623d31429461a66bc",
-      "modified": "2026-12-16"
+      "hash": "bdb8b057718c74b7139f",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-karfas/": {
-      "hash": "ac1b623298d13ff04fc8",
-      "modified": "2026-12-16"
+      "hash": "4097fa0746ce16b8790d",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-kato-fana/": {
-      "hash": "ee321d5e6bb7f848955a",
-      "modified": "2026-12-16"
+      "hash": "63bee7f37ef46f318086",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-komi/": {
-      "hash": "c3d46fe4c8c8b96e6065",
-      "modified": "2026-12-16"
+      "hash": "b36ac34523ba616c6970",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-lefkathia/": {
-      "hash": "d01119cac638abb1a1b3",
-      "modified": "2026-12-16"
+      "hash": "62ee0374371253a024a8",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-lithi/": {
-      "hash": "c1f4097d155a3cc8b10f",
-      "modified": "2026-12-16"
+      "hash": "77c1bfd093beeaf37247",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-mavra-volia/": {
-      "hash": "1d283f1b9b158d50e80c",
-      "modified": "2026-12-16"
+      "hash": "6b25d7cff06770a961c5",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-nagos/": {
-      "hash": "0fc551585347e7ab00ee",
-      "modified": "2026-12-16"
+      "hash": "4302234602656a154672",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-salagona/": {
-      "hash": "d3b679f648888e6aa4ae",
-      "modified": "2026-12-16"
+      "hash": "68a0a828fa7c74d6429d",
+      "modified": "2026-12-26"
     },
     "/el/paralies-xios/paralia-vroulidia/": {
-      "hash": "08e734122092a5b77327",
-      "modified": "2026-12-16"
+      "hash": "b63fa34f596f3b116bc8",
+      "modified": "2026-12-26"
     },
     "/el/parathalassia-xoria-xios/": {
       "hash": "f6aed04f7dbe7f435d8b",
@@ -759,8 +759,8 @@
       "modified": "2026-11-13"
     },
     "/el/ti-na-do-sti-xio/": {
-      "hash": "ab9864a629407877f6d2",
-      "modified": "2026-11-09"
+      "hash": "1236fd6927d5b1a98d6b",
+      "modified": "2026-12-26"
     },
     "/el/xartis-xios/": {
       "hash": "58a7431e6037b084be73",
@@ -771,8 +771,8 @@
       "modified": "2026-11-08"
     },
     "/el/xios-gia-latreis-paralias/": {
-      "hash": "3333df336e6345d08096",
-      "modified": "2026-11-08"
+      "hash": "619afda96f76d7e9662e",
+      "modified": "2026-12-26"
     },
     "/el/xoria-xios/": {
       "hash": "4d0714c24068a0af54b6",
@@ -815,8 +815,8 @@
       "modified": "2026-11-08"
     },
     "/es/": {
-      "hash": "57b0ec4813cc347dd50b",
-      "modified": "2026-12-24"
+      "hash": "b465aad27324b3bbf49b",
+      "modified": "2026-12-26"
     },
     "/es/actividades-en-quios/": {
       "hash": "38f54c2e21cef30839fd",
@@ -839,12 +839,12 @@
       "modified": "2026-11-08"
     },
     "/es/chios-en-grecia/": {
-      "hash": "7d2c59f696de4deea56b",
-      "modified": "2026-11-09"
+      "hash": "826bbe4417dc7caeea13",
+      "modified": "2026-12-26"
     },
     "/es/chios/kampos-chios/": {
-      "hash": "f95e7cc0c99750693b85",
-      "modified": "2026-11-08"
+      "hash": "693fbc5f2d153fdc42cf",
+      "modified": "2026-12-26"
     },
     "/es/contacta-con-voulamandis-house/": {
       "hash": "98444b3991ff88258864",
@@ -907,32 +907,32 @@
       "modified": "2026-12-25"
     },
     "/es/museos-chios/": {
-      "hash": "3e98828503183e043d08",
-      "modified": "2026-11-08"
+      "hash": "f45a08e8ab59bba26204",
+      "modified": "2026-12-26"
     },
     "/es/museos-chios/biblioteca-korais-chios/": {
-      "hash": "c52416d334996f010e78",
-      "modified": "2026-11-08"
+      "hash": "88beee4d35bfd7afeebf",
+      "modified": "2026-12-26"
     },
     "/es/museos-chios/museo-arqueologico-chios/": {
-      "hash": "96fba86ae66e51ba0648",
-      "modified": "2026-11-08"
+      "hash": "99e8a302105ec6017b9e",
+      "modified": "2026-12-26"
     },
     "/es/museos-chios/museo-bizantino-chios/": {
-      "hash": "178883ca8f98ee423473",
-      "modified": "2026-11-08"
+      "hash": "95fdc31d31df516da37c",
+      "modified": "2026-12-26"
     },
     "/es/museos-chios/museo-folclorico-kallimasia/": {
-      "hash": "00d5e1797ced371bf690",
-      "modified": "2026-11-08"
+      "hash": "7ded8fbf3b5a383d4d87",
+      "modified": "2026-12-26"
     },
     "/es/museos-chios/museo-maritimo-chios/": {
-      "hash": "c1ecc768d698fe7d6301",
-      "modified": "2026-11-08"
+      "hash": "2d534b9dbeeada10e09d",
+      "modified": "2026-12-26"
     },
     "/es/museos-chios/museo-mastiha-chios/": {
-      "hash": "87cbd1ed4691fcdd24c4",
-      "modified": "2026-11-08"
+      "hash": "4c1cd165c3c124c221bc",
+      "modified": "2026-12-26"
     },
     "/es/orquideas-de-quios/": {
       "hash": "c936d0df361d428b274a",
@@ -943,60 +943,60 @@
       "modified": "2026-11-08"
     },
     "/es/playas-chios/": {
-      "hash": "3eb6d4731fe57923539e",
-      "modified": "2026-12-19"
+      "hash": "299c61bf54b8ca55687a",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-agia-dynami/": {
-      "hash": "8a40c7ce62448223ece1",
-      "modified": "2026-12-16"
+      "hash": "c10cf4df9e501861cf55",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-agia-fotia/": {
-      "hash": "9e8e997562ee94c8c16b",
-      "modified": "2026-12-16"
+      "hash": "f7b6493c19afb540b777",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-avlonia/": {
-      "hash": "14f86a91b2d04920d050",
-      "modified": "2026-12-16"
+      "hash": "6bdc9a2716c34fed2f23",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-elinta/": {
-      "hash": "7e99e3e68e90bc01cb34",
-      "modified": "2026-12-16"
+      "hash": "803b5fbd0940cf0f93be",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-karfas/": {
-      "hash": "d86adee67fca6198bc48",
-      "modified": "2026-12-16"
+      "hash": "26b1d323007af1fa3cbe",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-kato-fana/": {
-      "hash": "4e99420e6226d82ab335",
-      "modified": "2026-12-16"
+      "hash": "7c9eee2c73887f3775c1",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-komi/": {
-      "hash": "5905daed16559e04b1b0",
-      "modified": "2026-12-16"
+      "hash": "7da08c341a963719adc5",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-lefkathia/": {
-      "hash": "2f3b3447218db2fe8d2a",
-      "modified": "2026-12-16"
+      "hash": "ca80ad0297048eceec36",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-lithi/": {
-      "hash": "ed0bc0a09b37178c5992",
-      "modified": "2026-12-16"
+      "hash": "3189f7711b8747403f25",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-mavra-volia/": {
-      "hash": "d891d7f0bd9071c166ab",
-      "modified": "2026-12-16"
+      "hash": "8297ecc14a6c07fe9278",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-nagos/": {
-      "hash": "257abfa932d04cc7c15a",
-      "modified": "2026-12-16"
+      "hash": "9eac8348a5331828d7f2",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-salagona/": {
-      "hash": "1805606ed517800b9e0d",
-      "modified": "2026-12-16"
+      "hash": "018297b057802d15d05a",
+      "modified": "2026-12-26"
     },
     "/es/playas-chios/playa-vroulidia/": {
-      "hash": "61e088f865850bdf7534",
-      "modified": "2026-12-16"
+      "hash": "f770fefd8c1ecd7e4a00",
+      "modified": "2026-12-26"
     },
     "/es/playas-de-arena-quios/": {
       "hash": "16aaeeea4e22fa26d943",
@@ -1011,12 +1011,12 @@
       "modified": "2026-11-08"
     },
     "/es/playas-resguardadas-quios/": {
-      "hash": "070279af8a7d4a833564",
-      "modified": "2026-11-08"
+      "hash": "2d9d15d9666998d22d2e",
+      "modified": "2026-12-26"
     },
     "/es/playas-tranquilas-quios/": {
-      "hash": "111c911afd221a476ce3",
-      "modified": "2026-11-08"
+      "hash": "479930df3c42a8410a47",
+      "modified": "2026-12-26"
     },
     "/es/preguntas-frecuentes/": {
       "hash": "0da7d4a240fff6719a92",
@@ -1075,8 +1075,8 @@
       "modified": "2026-11-08"
     },
     "/es/quios-para-amantes-de-la-playa/": {
-      "hash": "c1e99183b81d8ac5be1e",
-      "modified": "2026-11-08"
+      "hash": "6aa513bf709944ad9a86",
+      "modified": "2026-12-26"
     },
     "/es/quiz-vacaciones-en-quios/": {
       "hash": "960aa5412f03e39671ba",
@@ -1099,8 +1099,8 @@
       "modified": "2026-11-08"
     },
     "/fr/": {
-      "hash": "51a68d91681b7fb871a7",
-      "modified": "2026-12-24"
+      "hash": "c85c889c69b6942d891d",
+      "modified": "2026-12-26"
     },
     "/fr/activites-a-chios/": {
       "hash": "6de67f2f3fee500dc5fc",
@@ -1139,16 +1139,16 @@
       "modified": "2026-11-08"
     },
     "/fr/chios-en-grece/": {
-      "hash": "8d07ad7e383c9a5588d9",
-      "modified": "2026-11-09"
+      "hash": "a0fa768210bfc074181a",
+      "modified": "2026-12-26"
     },
     "/fr/chios-pour-amoureux-de-plage/": {
-      "hash": "eee98b890dffb389cd48",
-      "modified": "2026-11-08"
+      "hash": "7666a1b1c67b63d55192",
+      "modified": "2026-12-26"
     },
     "/fr/chios/kampos-chios/": {
-      "hash": "4d632f3420963b6af056",
-      "modified": "2026-11-08"
+      "hash": "f74301b8d66a7969e78d",
+      "modified": "2026-12-26"
     },
     "/fr/contactez-nous/": {
       "hash": "337497c46aa9bf8caf0d",
@@ -1179,32 +1179,32 @@
       "modified": "2026-11-08"
     },
     "/fr/musees-de-chios/": {
-      "hash": "15e821203bfc4151ffd5",
-      "modified": "2026-11-08"
+      "hash": "d0dc00339a0c049ab5d5",
+      "modified": "2026-12-26"
     },
     "/fr/musees-de-chios/bibliotheque-korais-chios/": {
-      "hash": "fd7b15164650c08640f9",
-      "modified": "2026-11-08"
+      "hash": "f7453152dae7ac3c410a",
+      "modified": "2026-12-26"
     },
     "/fr/musees-de-chios/musee-archeologique-chios/": {
-      "hash": "d8032939792051837961",
-      "modified": "2026-11-08"
+      "hash": "f80a48c6d436f56ee003",
+      "modified": "2026-12-26"
     },
     "/fr/musees-de-chios/musee-byzantin-chios/": {
-      "hash": "fdce48fc36b9e3a2c3bf",
-      "modified": "2026-11-08"
+      "hash": "7a6ad567e17ab8254360",
+      "modified": "2026-12-26"
     },
     "/fr/musees-de-chios/musee-du-mastic-chios/": {
-      "hash": "86e886231d8420adffc8",
-      "modified": "2026-11-08"
+      "hash": "011f14b4747b141aa0b3",
+      "modified": "2026-12-26"
     },
     "/fr/musees-de-chios/musee-folklorique-kallimasia/": {
-      "hash": "b350f0c90e4ea15cf5ab",
-      "modified": "2026-11-08"
+      "hash": "7fefedf00538aac932b5",
+      "modified": "2026-12-26"
     },
     "/fr/musees-de-chios/musee-maritime-chios/": {
-      "hash": "b91fdb482c191681c7c6",
-      "modified": "2026-11-08"
+      "hash": "3ad50635a1a1e336b7e3",
+      "modified": "2026-12-26"
     },
     "/fr/offres-de-voyage-pour-les-hotels-a-chios/": {
       "hash": "564004c6c71a0c1e9fff",
@@ -1215,72 +1215,72 @@
       "modified": "2026-11-08"
     },
     "/fr/plages-abritees-chios/": {
-      "hash": "8c44d97f57942045da70",
-      "modified": "2026-11-08"
+      "hash": "872a496a8cf93eef0ca5",
+      "modified": "2026-12-26"
     },
     "/fr/plages-calmes-chios/": {
-      "hash": "4920ee8151839555a3dd",
-      "modified": "2026-11-08"
+      "hash": "10f53e631be0dcbcc3d5",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios-pour-enfants/": {
       "hash": "4d7363274a7ff5bef48a",
       "modified": "2026-11-08"
     },
     "/fr/plages-de-chios/": {
-      "hash": "18808f04e10349369ec7",
-      "modified": "2026-12-19"
+      "hash": "8b1c6f9b5999792663b9",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-agia-dynami/": {
-      "hash": "7a0caef2cb9dcc024d59",
-      "modified": "2026-12-16"
+      "hash": "0b5a225b111677d290cd",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-agia-fotia/": {
-      "hash": "030bc7af633494ca35f2",
-      "modified": "2026-12-16"
+      "hash": "8bacee2b437587a744aa",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-avlonia/": {
-      "hash": "0c0eab9089ea9b31d36b",
-      "modified": "2026-12-16"
+      "hash": "7feeb34e9c046192fcbf",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-elinta/": {
-      "hash": "30e908298ff65e2e496f",
-      "modified": "2026-12-16"
+      "hash": "bd0095bb88b132b7319d",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-karfas/": {
-      "hash": "59512da99fe805e11799",
-      "modified": "2026-12-16"
+      "hash": "603af0019733985553cf",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-kato-fana/": {
-      "hash": "2ba023b487d8fa73ad91",
-      "modified": "2026-12-16"
+      "hash": "b1e513b42c5606d3968f",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-komi/": {
-      "hash": "a905606f08a84168314b",
-      "modified": "2026-12-16"
+      "hash": "727e0d67c8e7f8e55ba4",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-lefkathia/": {
-      "hash": "a623a89bda7cdb341abf",
-      "modified": "2026-12-16"
+      "hash": "04c10acf35205afb68bc",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-lithi/": {
-      "hash": "e534302355377ef60860",
-      "modified": "2026-12-16"
+      "hash": "4bbb086f656308c2171a",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-mavra-volia/": {
-      "hash": "a9bc14511ae0ec8148a3",
-      "modified": "2026-12-16"
+      "hash": "a2a9c48bef556b0539b5",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-nagos/": {
-      "hash": "f79963bf9f9935f52947",
-      "modified": "2026-12-16"
+      "hash": "5908d1337a4a4806d965",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-salagona/": {
-      "hash": "0dcb9eb8c848804a64a1",
-      "modified": "2026-12-16"
+      "hash": "844e306053d63c70b727",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-chios/plage-vroulidia/": {
-      "hash": "b6107cc09e70d6197d72",
-      "modified": "2026-12-16"
+      "hash": "4171f806152530a53dea",
+      "modified": "2026-12-26"
     },
     "/fr/plages-de-sable-chios/": {
       "hash": "0460b93d99e4cd5ba143",
@@ -1387,8 +1387,8 @@
       "modified": "2026-11-08"
     },
     "/it/": {
-      "hash": "6c96b217a31ba1f422d9",
-      "modified": "2026-12-24"
+      "hash": "f55836c54500099a384f",
+      "modified": "2026-12-26"
     },
     "/it/agents/rooms/": {
       "hash": "8618fd69e3d0f6320311",
@@ -1411,16 +1411,16 @@
       "modified": "2026-12-16"
     },
     "/it/chios-lisola-in-grecia/": {
-      "hash": "291a7085dea7f125306d",
-      "modified": "2026-11-09"
+      "hash": "3705f4a3e92d2d63fcf2",
+      "modified": "2026-12-26"
     },
     "/it/chios-per-amanti-del-mare/": {
-      "hash": "752ee866ed7465b88874",
-      "modified": "2026-11-08"
+      "hash": "9a33c4dfe1f3a66fc979",
+      "modified": "2026-12-26"
     },
     "/it/chios/kampos-chios/": {
-      "hash": "63fdb942f919f3920609",
-      "modified": "2026-11-08"
+      "hash": "2c1782f070aa511f4adb",
+      "modified": "2026-12-26"
     },
     "/it/contattaci-voulamandis-house/": {
       "hash": "20fd4724e54fa77e4ec8",
@@ -1455,32 +1455,32 @@
       "modified": "2026-12-19"
     },
     "/it/musei-chios/": {
-      "hash": "cf335919cc7dbd36b146",
-      "modified": "2026-11-08"
+      "hash": "23d6591fee98e9132066",
+      "modified": "2026-12-26"
     },
     "/it/musei-chios/biblioteca-korais-chios/": {
-      "hash": "d010a537214c650c52a0",
-      "modified": "2026-11-08"
+      "hash": "5ee3db87812352f31188",
+      "modified": "2026-12-26"
     },
     "/it/musei-chios/museo-archeologico-chios/": {
-      "hash": "c52f687ed0e15c914fda",
-      "modified": "2026-11-08"
+      "hash": "240367e9c94f87b6bac9",
+      "modified": "2026-12-26"
     },
     "/it/musei-chios/museo-bizantino-chios/": {
-      "hash": "a93d94150cdea84b262e",
-      "modified": "2026-11-08"
+      "hash": "e8148a072a3aa98c2ef7",
+      "modified": "2026-12-26"
     },
     "/it/musei-chios/museo-del-mastice-chios/": {
-      "hash": "c6d6476ca9551b5e9c75",
-      "modified": "2026-11-08"
+      "hash": "4d911c3670068ceb4383",
+      "modified": "2026-12-26"
     },
     "/it/musei-chios/museo-folkloristico-kallimasia/": {
-      "hash": "dc9df9a1b47676135119",
-      "modified": "2026-11-08"
+      "hash": "508acd279689f33b31ce",
+      "modified": "2026-12-26"
     },
     "/it/musei-chios/museo-marittimo-chios/": {
-      "hash": "1a6e1357f6a49e579e91",
-      "modified": "2026-11-08"
+      "hash": "f915ec0ac851035d2ba8",
+      "modified": "2026-12-26"
     },
     "/it/offerte-di-viaggio-hotels-chios/": {
       "hash": "48ef6c2f33bc07f6821a",
@@ -1515,72 +1515,72 @@
       "modified": "2026-11-08"
     },
     "/it/spiagge-chios/": {
-      "hash": "652295e25e138dde9102",
-      "modified": "2026-12-19"
+      "hash": "3445c14e2b22343a60b4",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-agia-dynami/": {
-      "hash": "a3e65f267b5925686bb5",
-      "modified": "2026-12-16"
+      "hash": "48cbe6d88b27c153bbda",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-agia-fotia/": {
-      "hash": "0bacb58fc166a8dfe8f9",
-      "modified": "2026-12-16"
+      "hash": "e98282742c4f43811898",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-avlonia/": {
-      "hash": "7e4086d797775f3caf20",
-      "modified": "2026-12-16"
+      "hash": "b183b913e06501837ac0",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-elinta/": {
-      "hash": "7c5a993e18fc860484b6",
-      "modified": "2026-12-16"
+      "hash": "e30b498ba64df283c84b",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-karfas/": {
-      "hash": "ff856a97e749fe9b0d40",
-      "modified": "2026-12-16"
+      "hash": "4687ddff0bb94421278a",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-kato-fana/": {
-      "hash": "f9f5cc70850003e1f479",
-      "modified": "2026-12-16"
+      "hash": "556e292bd41866605714",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-komi/": {
-      "hash": "95378ac2d7faa8279fd8",
-      "modified": "2026-12-16"
+      "hash": "6dba5dd94a8165b44e85",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-lefkathia/": {
-      "hash": "dab1c1ffa59374ff0115",
-      "modified": "2026-12-16"
+      "hash": "c4ab33f7595889cbddcd",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-lithi/": {
-      "hash": "0c1e2be02942bae1ea71",
-      "modified": "2026-12-16"
+      "hash": "835e3c80c057326d6f1e",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-mavra-volia/": {
-      "hash": "6ce8543b438d6bd99e10",
-      "modified": "2026-12-16"
+      "hash": "99780832f1856b9905d6",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-nagos/": {
-      "hash": "d0a82b7f97ce391c5631",
-      "modified": "2026-12-16"
+      "hash": "126fe40ffc1cf0f6888a",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-salagona/": {
-      "hash": "74c11f1a1f88bc218f7e",
-      "modified": "2026-12-16"
+      "hash": "8855504fe942d96d5262",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-chios/spiaggia-vroulidia/": {
-      "hash": "e0643902dfa4066c6d45",
-      "modified": "2026-12-16"
+      "hash": "f4e1b3b728972823bc76",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-di-sabbia-chios/": {
       "hash": "95b2b88dbe7e41a8e357",
       "modified": "2026-11-08"
     },
     "/it/spiagge-riparate-chios/": {
-      "hash": "968e004407351843e4bb",
-      "modified": "2026-11-08"
+      "hash": "3e09f6380df716a1aab8",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-tranquille-chios/": {
-      "hash": "3c42d7f459bfe8fa53ff",
-      "modified": "2026-11-08"
+      "hash": "87ca644affc511260cd8",
+      "modified": "2026-12-26"
     },
     "/it/spiagge-vicine-voulamandis-house/": {
       "hash": "b4ed2d0bf726c00dd49c",
@@ -1667,8 +1667,8 @@
       "modified": "2026-11-08"
     },
     "/pl/": {
-      "hash": "8001999e626fba7ea853",
-      "modified": "2026-12-24"
+      "hash": "df9bf6083f068dfab31f",
+      "modified": "2026-12-26"
     },
     "/pl/apartamenty-na-chios/": {
       "hash": "60ae909846a13d88f6c5",
@@ -1679,8 +1679,8 @@
       "modified": "2026-11-08"
     },
     "/pl/kambos-chios/": {
-      "hash": "fc76dfef4befc4d2e15b",
-      "modified": "2026-11-08"
+      "hash": "24cb53a3744ebefd70bd",
+      "modified": "2026-12-26"
     },
     "/pl/noclegi-chios/": {
       "hash": "ebca7a3620ff158557d3",
@@ -1715,8 +1715,8 @@
       "modified": "2026-11-08"
     },
     "/tr/": {
-      "hash": "43d0feec178443f77435",
-      "modified": "2026-12-24"
+      "hash": "1804c72f45c7f8a718f8",
+      "modified": "2026-12-26"
     },
     "/tr/agents/rooms/": {
       "hash": "da10ad33da481615504e",
@@ -1743,16 +1743,16 @@
       "modified": "2026-11-08"
     },
     "/tr/chios/kampos-chios/": {
-      "hash": "9451421f5bada6b6c21e",
-      "modified": "2026-11-08"
+      "hash": "c17636bc0375d35595b9",
+      "modified": "2026-12-26"
     },
     "/tr/cocuklar-icin-sakiz-adasi-plajlari/": {
       "hash": "06b24fd0b9243dbae4c1",
       "modified": "2026-11-29"
     },
     "/tr/plaj-severler-icin-sakiz-adasi/": {
-      "hash": "2f625235c01f29c5e79a",
-      "modified": "2026-11-08"
+      "hash": "eba92bafe0e898391546",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-aile-tatili/": {
       "hash": "19098c6d86a386c8160b",
@@ -1779,8 +1779,8 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-korunakli-plajlar/": {
-      "hash": "bedc1086a8b5cc185511",
-      "modified": "2026-11-08"
+      "hash": "ec0dd93dc67b03602627",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-koyleri/": {
       "hash": "6844e3158b7c1f904258",
@@ -1839,32 +1839,32 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-muzeleri/": {
-      "hash": "d84cf959516e35cacab7",
-      "modified": "2026-11-08"
+      "hash": "3fdb1f55df8cc83ba338",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-muzeleri/arkeoloji-muzesi-sakiz/": {
-      "hash": "d4d1706a2370e08d8901",
-      "modified": "2026-11-08"
+      "hash": "0bb3b69de1d53d50b470",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-muzeleri/bizans-muzesi-sakiz/": {
-      "hash": "a8e5a9f4adedb7402471",
-      "modified": "2026-11-08"
+      "hash": "2798054d636bfce24c06",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-muzeleri/denizcilik-muzesi-sakiz/": {
-      "hash": "982aaf01c18fdc3f8f54",
-      "modified": "2026-11-08"
+      "hash": "ad075c1bc9894f978150",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-muzeleri/kallimasia-folklor-muzesi/": {
-      "hash": "962418e8a750d57715c9",
-      "modified": "2026-11-08"
+      "hash": "5039b607856a51d94214",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-muzeleri/korais-kutuphanesi-sakiz/": {
-      "hash": "18ba77c12c9ea68d22e3",
-      "modified": "2026-11-08"
+      "hash": "761103c530a62fec1151",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-muzeleri/sakiz-mastik-muzesi/": {
-      "hash": "b9640e4345ff07033f88",
-      "modified": "2026-11-08"
+      "hash": "6b35cc4827a39395fdee",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-odalari/": {
       "hash": "97ba10788c92d4cb566e",
@@ -1891,60 +1891,60 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-plajlari/": {
-      "hash": "c9616e74bab1969ce705",
-      "modified": "2026-12-19"
+      "hash": "230cd5856eecd5fac513",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/agia-dynami-plaji/": {
-      "hash": "11d1a90c933cdc748e98",
-      "modified": "2026-12-16"
+      "hash": "e278168a1d16799a7a9d",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/agia-fotia-plaji/": {
-      "hash": "58a3a2da144f943601c2",
-      "modified": "2026-12-16"
+      "hash": "2773f4456fddb36f526c",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/avlonia-plaji/": {
-      "hash": "196c9116795f68d7de56",
-      "modified": "2026-12-16"
+      "hash": "57efa804295de9805f3d",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/elinta-plaji/": {
-      "hash": "480e2258b0656df7045c",
-      "modified": "2026-12-16"
+      "hash": "ed03dc1d765601f1a0d0",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/karfas-plaji/": {
-      "hash": "49fbd68bb1268c677b8d",
-      "modified": "2026-12-16"
+      "hash": "a90f46d738df87e76b65",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/kato-fana-plaji/": {
-      "hash": "69ad14313df8ee2f54c5",
-      "modified": "2026-12-16"
+      "hash": "cd05b1853bffecc21da2",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/komi-plaji/": {
-      "hash": "05e4fe5284ca244e7c61",
-      "modified": "2026-12-16"
+      "hash": "655810fcc18651e45bdc",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/lefkathia-plaji/": {
-      "hash": "ee0ef034ce7d6f0c83b4",
-      "modified": "2026-12-16"
+      "hash": "787804472ee4d4359198",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/lithi-plaji/": {
-      "hash": "f09f8c71bae45a879d2a",
-      "modified": "2026-12-16"
+      "hash": "449ff91b8d9ec6e546d6",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/mavra-volia-plaji/": {
-      "hash": "5e0467df1a80806734f5",
-      "modified": "2026-12-16"
+      "hash": "5d3e0d0b693c1fc9bf33",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/nagos-plaji/": {
-      "hash": "de9646d4f21582a42879",
-      "modified": "2026-12-16"
+      "hash": "10899b21a1a7ab38e850",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/salagona-plaji/": {
-      "hash": "5d8b481dba337b9d0c93",
-      "modified": "2026-12-16"
+      "hash": "fa2efaba1b55cf07cb2c",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-plajlari/vroulidia-plaji/": {
-      "hash": "cd87923657f5306b2fdc",
-      "modified": "2026-12-16"
+      "hash": "fe8a30d2cc688cb0a5b1",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-rezervasyon/": {
       "hash": "05dcee56a29f9f34549d",
@@ -1963,8 +1963,8 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-sakin-plajlar/": {
-      "hash": "ca5380dba4f3d5b026e6",
-      "modified": "2026-11-08"
+      "hash": "fe8e1aecbf1d821a5960",
+      "modified": "2026-12-26"
     },
     "/tr/sakiz-adasi-tatil-testi/": {
       "hash": "2a010ee210df68c8d3f3",
@@ -1983,8 +1983,8 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi/": {
-      "hash": "380d3343d0a553d8d8f1",
-      "modified": "2026-11-09"
+      "hash": "47ca8b25d4ae6a1214b3",
+      "modified": "2026-12-26"
     },
     "/tr/sik-sorulan-sorular/": {
       "hash": "3ab351ca323c1794638f",
