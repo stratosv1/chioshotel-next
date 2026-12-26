@@ -102,6 +102,10 @@ export async function ensureBookingsTable() {
   const cancelCol = (await sql`select 1 from information_schema.columns
     where table_schema = 'public' and table_name = 'pyrgos_bookings' and column_name = 'cancelled_at'`) as unknown[];
   if (!cancelCol.length) await sql`alter table public.pyrgos_bookings add column if not exists cancelled_at timestamptz`;
+  // Added 2026-12-26: why staff cancelled it (required in the control tower). Never overwritten by the Beds24 sync.
+  const reasonCol = (await sql`select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'pyrgos_bookings' and column_name = 'cancel_reason'`) as unknown[];
+  if (!reasonCol.length) await sql`alter table public.pyrgos_bookings add column if not exists cancel_reason text`;
   ready = true;
 }
 

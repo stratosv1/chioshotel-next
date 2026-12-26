@@ -43,6 +43,9 @@ export type PlanBooking = {
   hold: Hold | null;
   /** Reminders on the booking (open first). */
   reminders: Reminder[];
+  /** DD/MM/YYYY, only for cancelled bookings; null when it was cancelled before 2026-12-13 (not recorded). */
+  cancelledAt: string | null;
+  cancelReason: string;
 };
 
 export type PlanCell = { room: number; day: string; price: number | null; closed: boolean };
@@ -88,12 +91,15 @@ function mapRow(row: any, extras: Map<string, any>, money: Map<string, any>, cha
     chargesTotal: Math.round((charges.get(id) ?? []).reduce((sum, c) => sum + c.amount, 0) * 100) / 100,
     hold: holds.get(id) ?? null,
     reminders: reminders.get(id) ?? [],
+    cancelledAt: row.status === "cancelled" ? (row.cancelled_on ?? null) : null,
+    cancelReason: row.status === "cancelled" ? (row.cancel_reason ?? "") : "",
   };
 }
 
 const COLUMNS = `booking_id, master_id, status, channel, room_number, to_char(checkin, 'YYYY-MM-DD') as checkin,
   to_char(checkout, 'YYYY-MM-DD') as checkout, nights, adults, children, first_name, last_name, email, phone, country,
-  price, notes, internal_notes`;
+  price, notes, internal_notes, cancel_reason,
+  to_char(cancelled_at at time zone 'Europe/Athens', 'DD/MM/YYYY') as cancelled_on`;
 
 async function enrich(rows: any[]) {
   const ids = rows.map((row) => String(row.booking_id));
@@ -180,15 +186,34 @@ export async function searchBookings(query: string) {
   const digits = query.replace(/\D/g, "");
   const rows = (await getSql().query(
     `select ${COLUMNS} from public.pyrgos_bookings
-     where status in ('confirmed', 'new', 'request')
+     where status in ('confirmed', 'new', 'request', 'cancelled')
        and (lower(coalesce(first_name, '') || ' ' || coalesce(last_name, '')) like $1
          or lower(coalesce(email, '')) like $1
          or booking_id = $2
          or ($3 <> '' and length($3) >= 6 and regexp_replace(coalesce(phone, ''), '[^0-9]', '', 'g') like '%' || $3 || '%'))
-     order by checkin desc limit 20`,
+     order by (status = 'cancelled'), checkin desc limit 20`,
     [q, query.trim(), digits],
   )) as any[];
   return enrich(rows);
+}
+
+/** Cancelled bookings (owner, 2026-12-26): never deleted, latest cancellation first. */
+export async function listCancelledBookings(query: string, limit = 300) {
+  await ensureBookingsTable();
+  const text = query.trim().toLowerCase();
+  const digits = query.replace(/\D/g, "");
+  const rows = (await getSql().query(
+    `select ${COLUMNS}, count(*) over () as total_count from public.pyrgos_bookings
+     where status = 'cancelled'
+       and ($1 = '' or lower(coalesce(first_name, '') || ' ' || coalesce(last_name, '')) like '%' || $1 || '%'
+         or lower(coalesce(email, '')) like '%' || $1 || '%'
+         or lower(coalesce(cancel_reason, '')) like '%' || $1 || '%'
+         or booking_id = $1
+         or (length($2) >= 6 and regexp_replace(coalesce(phone, ''), '[^0-9]', '', 'g') like '%' || $2 || '%'))
+     order by cancelled_at desc nulls last, checkin desc limit $3`,
+    [text, digits, limit],
+  )) as any[];
+  return { results: await enrich(rows), total: Number(rows[0]?.total_count ?? 0) };
 }
 
 /**
