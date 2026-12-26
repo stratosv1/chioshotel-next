@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 const WIDE_SRC = "/images/hero/voulamandis-house-hero-loop-wide.mp4";
 const TALL_SRC = "/images/hero/voulamandis-house-hero-loop-tall.mp4";
-const START_DELAY_MS = 2500;
+const START_DELAY_MS = 300;
 
 type NetworkInformation = { saveData?: boolean; effectiveType?: string };
 
