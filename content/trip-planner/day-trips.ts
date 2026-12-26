@@ -131,6 +131,7 @@ export const dayTripAreaById = Object.fromEntries(dayTripAreas.map((area) => [ar
  * upscaled thumbnail.
  */
 export const plannerPhotoById: Record<string, string> = {
+  "agia-dynami": "/images/beaches/agia-dynami-bay-chios.webp",
   "agia-fotia": "/images/beaches/agia-fotia-beach-chios.webp",
   avlonia: "/images/beaches/avlonia-1024x768.webp",
   vroulidia: "/images/beaches/vroulidia-2-1.jpg",

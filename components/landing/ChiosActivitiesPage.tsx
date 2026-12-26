@@ -112,7 +112,11 @@ export default function ChiosActivitiesPage({ data }: ChiosActivitiesPageProps) 
         </div>
 
         {data.hero.image ? (
-          <div className="relative min-h-[300px] overflow-hidden rounded-[2rem] bg-[#e8dfcf] shadow-2xl shadow-stone-900/10 md:min-h-[420px]">
+          <div
+            className={`relative overflow-hidden rounded-[2rem] bg-[#e8dfcf] shadow-2xl shadow-stone-900/10 ${
+              data.hero.imagePortrait ? "mx-auto aspect-[3/4] w-full max-w-[480px]" : "min-h-[300px] md:min-h-[420px]"
+            }`}
+          >
             <Image
               src={data.hero.image}
               alt={data.hero.imageAlt || data.hero.title}

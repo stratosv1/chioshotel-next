@@ -2584,7 +2584,7 @@ const tipImages: Record<QuestType, (string | null)[]> = {
   ],
   beaches: [
     "/images/beaches/thumbs/karfas.webp",
-    null,
+    "/images/beaches/thumbs/agia-dynami.webp",
     "/images/beaches/thumbs/elinta.webp",
     "/images/beaches/thumbs/managros.webp",
     "/images/trip-planner/beaches/apothika.webp",

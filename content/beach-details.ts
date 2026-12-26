@@ -54,7 +54,7 @@ export const beachDetails: BeachDetailData[] = [
       description:
         "Discover Agia Dynami Beach in southern Chios, a small dreamy beach near Olympoi with emerald waters, fine sand, small pebbles and natural shade.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Southern Chios • Near Olympoi",
@@ -62,7 +62,7 @@ export const beachDetails: BeachDetailData[] = [
       description:
         "A small, dreamy beach in southern Chios with incredible clarity and waters of a unique emerald color. The picturesque chapel completes the ultimate Greek landscape.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#agia_dynami", "#emerald_waters", "#olympoi", "#hidden_treasure"],
     },
     details: [
@@ -807,7 +807,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Ανακαλύψτε την παραλία Αγία Δύναμη στη νότια Χίο, έναν μικρό ονειρικό όρμο κοντά στους Ολύμπους με σμαραγδένια νερά, ψιλή άμμο, βότσαλο και φυσική σκιά.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Νότια Χίος • Κοντά στους Ολύμπους",
@@ -815,7 +815,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Μια μικρή, ονειρική παραλία στη νότια Χίο με απίστευτη διαύγεια και νερά σε μοναδικό σμαραγδένιο χρώμα. Το γραφικό εκκλησάκι συμπληρώνει ένα αυθεντικό ελληνικό τοπίο.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#αγία_δύναμη", "#σμαραγδένια_νερά", "#ολύμποι", "#κρυμμένος_θησαυρός"],
     },
     details: [
@@ -876,7 +876,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Découvrez la plage d’Agia Dynami au sud de Chios, une petite crique de rêve près d’Olympoi avec des eaux émeraude, du sable fin, de petits galets et de l’ombre naturelle.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Sud de Chios • Près d’Olympoi",
@@ -884,7 +884,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Une petite plage de rêve au sud de Chios, avec une clarté exceptionnelle et des eaux d’une couleur émeraude unique. La petite chapelle pittoresque complète ce paysage grec authentique.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#agia_dynami", "#eaux_emeraude", "#olympoi", "#tresor_cache"],
     },
     details: [
@@ -945,7 +945,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Entdecken Sie den Agia Dynami Strand im Süden von Chios, eine kleine traumhafte Bucht nahe Olympoi mit smaragdgrünem Wasser, feinem Sand, kleinen Kieseln und natürlichem Schatten.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Süd-Chios • Nahe Olympoi",
@@ -953,7 +953,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Ein kleiner Traumstrand im Süden von Chios mit außergewöhnlich klarem Wasser in einzigartigem Smaragdton. Die malerische Kapelle ergänzt die authentische griechische Landschaft.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#agia_dynami", "#smaragdgruenes_wasser", "#olympoi", "#versteckter_schatz"],
     },
     details: [
@@ -1014,7 +1014,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Scopri la spiaggia di Agia Dynami nel sud di Chios, una piccola baia da sogno vicino a Olympoi con acque color smeraldo, sabbia fine, piccoli ciottoli e ombra naturale.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Chios meridionale • Vicino a Olympoi",
@@ -1022,7 +1022,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Una piccola spiaggia da sogno nel sud di Chios, con una trasparenza incredibile e acque di un colore smeraldo unico. La pittoresca cappella completa un paesaggio greco autentico.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#agia_dynami", "#acque_smeraldo", "#olympoi", "#tesoro_nascosto"],
     },
     details: [
@@ -1083,7 +1083,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Descubre la playa de Agia Dynami en el sur de Chios, una pequeña cala de ensueño cerca de Olympoi con aguas esmeralda, arena fina, pequeños guijarros y sombra natural.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Sur de Chios • Cerca de Olympoi",
@@ -1091,7 +1091,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Una pequeña playa de ensueño en el sur de Chios, con una claridad increíble y aguas de un color esmeralda único. La pintoresca capilla completa este auténtico paisaje griego.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#agia_dynami", "#aguas_esmeralda", "#olympoi", "#tesoro_escondido"],
     },
     details: [
@@ -1152,7 +1152,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Sakız Adası’nın güneyindeki Agia Dynami Plajı’nı keşfedin: Olympoi yakınlarında zümrüt renkli suları, ince kumu, küçük çakılları ve doğal gölgesiyle küçük bir rüya koyu.",
       ogImage:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
     },
     hero: {
       kicker: "Güney Sakız • Olympoi yakınında",
@@ -1160,7 +1160,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Sakız Adası’nın güneyinde, olağanüstü berraklığa ve benzersiz zümrüt tonlarında sulara sahip küçük bir rüya plajı. Pitoresk şapel bu otantik Yunan manzarasını tamamlar.",
       image:
-        "/images/placeholders/beach.webp",
+        "/images/beaches/agia-dynami-bay-chios.webp",
       tags: ["#agia_dynami", "#zumrut_sular", "#olympoi", "#gizli_hazine"],
     },
     details: [
@@ -5374,7 +5374,7 @@ export const relatedBeachCards = [
     description: "Turquoise waters and a small hidden cove in southern Chios.",
     href: "/chios/chios-beaches/agia-dynami-beach-chios/",
     image:
-      "/images/placeholders/beach.webp",
+      "/images/beaches/agia-dynami-bay-chios.webp",
     imageAlt: "Agia Dynami beach in Chios with emerald waters",
     badge: "Exotic",
     size: "wide",

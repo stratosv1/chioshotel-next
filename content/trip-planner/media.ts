@@ -10,7 +10,7 @@ import type { VillageMaster } from "./villages";
  * verified place-to-image match.
  */
 export const tripPlannerBeachImages: Readonly<Record<string, string>> = {
-  "agia-dynami": "/images/placeholders/beach.webp",
+  "agia-dynami": "/images/beaches/agia-dynami-bay-chios.webp",
   "agia-fotia": "/images/beaches/agia-fotia-beach-chios.webp",
   apothika: "/images/trip-planner/beaches/apothika.webp",
   avlonia: "/images/beaches/avlonia-1024x768.webp",

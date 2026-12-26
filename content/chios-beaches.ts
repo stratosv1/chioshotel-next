@@ -88,7 +88,7 @@ const beachImages = {
   lithi:
     "/images/beaches/lithi-beach-chios.webp",
   agiaDynami:
-    "/images/placeholders/beach.webp",
+    "/images/beaches/agia-dynami-bay-chios.webp",
   avlonia:
     "/images/beaches/avlonia-1024x768.webp",
   lefkathia: "/images/beaches/lefkathia-2-hd.webp",
