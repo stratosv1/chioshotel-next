@@ -1,8 +1,9 @@
 import { neon } from "@neondatabase/serverless";
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { isAllowedSiteOrigin } from "@/lib/ai-assistant/email-endpoint-guard";
 import { checkGlobalHourlyLimit, checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
 import { BOOK_NOW_NOTE, BOOK_NOW_REFERER } from "@/lib/direct-booking/card-first";
+import { alertFailedBookNow } from "@/lib/direct-booking/failure-alert";
 import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 import { createBeds24Booking, ensureInvoiceBase, liveOverlap } from "@/lib/pyrgos/beds24-write";
 import { applyBreakfastToNewBooking } from "@/lib/pyrgos/breakfast";
@@ -56,15 +57,27 @@ export async function POST(request: NextRequest) {
   if (!Number.isInteger(children) || children < 0 || children >= guests) return answer({ ok: false, code: "BAD_GUESTS" }, 400);
   if (!firstName || !lastName || !EMAIL.test(email) || phone.replace(/\D/g, "").length < 8) return answer({ ok: false, code: "BAD_DETAILS" }, 400);
 
+  // The guest did everything right and we failed: the owner gets the details by email, after the answer has left.
+  const alertOwner = (reason: string) =>
+    after(() => alertFailedBookNow({ reason, room, checkin, checkout, guests, children, breakfast, total: expectedTotal, language, firstName, lastName, email, phone, arrivalTime, message }));
+
   const { limited } = await checkPublicRateLimit(request, "book-now:reserve", { perMinute: 3, perHour: 6 });
-  if (limited || !(await checkGlobalHourlyLimit("book-now:reserve", 20))) return answer({ ok: false, code: "TOO_MANY" }, 429);
+  if (limited) return answer({ ok: false, code: "TOO_MANY" }, 429);
+  if (!(await checkGlobalHourlyLimit("book-now:reserve", 20))) {
+    // Also refused when the database cannot be reached, which would turn every guest away.
+    alertOwner("Πάνω από 20 προσπάθειες στο site μέσα στην ώρα, ή η βάση δεν απαντά.");
+    return answer({ ok: false, code: "TOO_MANY" }, 429);
+  }
 
   try {
     const databaseUrl = process.env.DATABASE_URL;
     if (!databaseUrl) throw new Error("DATABASE_URL is missing");
     const sql = neon(databaseUrl);
     const [status] = (await sql`select status from booking_core.inventory_status(${checkin}::date, ${checkout}::date)`) as any[];
-    if (status?.status !== "READY") return answer({ ok: false, code: "TRY_AGAIN" }, 503);
+    if (status?.status !== "READY") {
+      alertOwner(`Η διαθεσιμότητα δεν είναι ενημερωμένη (${status?.status ?? "άγνωστο"}).`);
+      return answer({ ok: false, code: "TRY_AGAIN" }, 503);
+    }
     const rows = (await sql`select * from booking_core.search_availability(${checkin}::date, ${checkout}::date, ${guests})`) as any[];
     const quote = rows.find((row) => Number(row.room_number) === room);
     if (!quote) return answer({ ok: false, code: "TAKEN" }, 409);
@@ -114,6 +127,7 @@ export async function POST(request: NextRequest) {
     return answer({ ok: true, bookingId: id, url: cardUrl(id, language), total });
   } catch (error) {
     console.error("Book now reserve failed", error);
+    alertOwner(error instanceof Error ? error.message : String(error));
     return answer({ ok: false, code: "TRY_AGAIN" }, 503);
   }
 }
