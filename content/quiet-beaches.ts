@@ -3,7 +3,7 @@ import { absoluteUrl } from "@/lib/seo";
 import type { OrganizedBeachesPageData, OrganizedBeachCard } from "@/content/organized-beaches";
 
 const images = {
-  hero: "/images/beaches/salagona-beach-chios.webp",
+  hero: "/images/placeholders/beach.webp",
   elinta: "/images/beaches/elinta-beach-chios.jpg",
   vroulidia: "/images/beaches/vroulidia-2-1.jpg",
   nagos: "/images/beaches/nagos-beach-chios.webp",

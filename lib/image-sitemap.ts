@@ -161,7 +161,7 @@ const polishCustomPages: readonly ImageSitemapEntry[] = [
     images: [
       "/images/kampos/kambos-chios.jpg",
       "/images/kampos/kampos-chios-mansion-garden-hd.webp",
-      "/images/kampos/antouaniko-kampos-chios.webp",
+      "/images/kampos/kambos-mansion-arches-flioukas.webp",
       ...polishRoomCardImages,
       "/images/kampos/kampos-chios-stone-mansion-hd.webp",
       "/images/kampos/kampos-chios-citrus-estate-hd.webp",

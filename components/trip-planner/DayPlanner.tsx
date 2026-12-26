@@ -1,9 +1,10 @@
 "use client";
 
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { track } from "@vercel/analytics";
-import { dayTripAreaById, dayTripAreas, type StopKind } from "@/content/trip-planner/day-trips";
+import { dayTripAreaById, dayTripAreas, plannerPhotoById, type StopKind } from "@/content/trip-planner/day-trips";
 import {
   buildDayPlan,
   defaultPicks,
@@ -440,6 +441,7 @@ export function DayPlanner({ seaDays, nowMinutes, source }: Props) {
           </a>
           <p className="mt-4 text-[12px] leading-5 text-[#8b7f75]">{t.disclaimer}</p>
         </div>
+        <PhotoCredits images={[plannerPhotoById.elinta]} path="el" />
       </main>
     );
   }
@@ -705,6 +707,7 @@ export function DayPlanner({ seaDays, nowMinutes, source }: Props) {
           </div>
         </div>
       ) : null}
+      <PhotoCredits images={[plannerPhotoById.elinta]} path="el" />
     </main>
   );
 }

@@ -10,7 +10,7 @@ import type { VillageMaster } from "./villages";
  * verified place-to-image match.
  */
 export const tripPlannerBeachImages: Readonly<Record<string, string>> = {
-  "agia-dynami": "/images/beaches/agia-dynami-beach-chios.webp",
+  "agia-dynami": "/images/placeholders/beach.webp",
   "agia-fotia": "/images/beaches/agia-fotia-beach-chios.webp",
   apothika: "/images/trip-planner/beaches/apothika.webp",
   avlonia: "/images/beaches/avlonia-1024x768.webp",
@@ -19,7 +19,7 @@ export const tripPlannerBeachImages: Readonly<Record<string, string>> = {
   komi: "/images/beaches/komi-sandy-beach-chios-hd.webp",
   lilikas: "/images/trip-planner/beaches/lilikas.webp",
   "mavra-volia": "/images/beaches/mavra-volia-beach-chios-hd.webp",
-  salagona: "/images/beaches/salagona-beach-chios.webp",
+  salagona: "/images/placeholders/beach.webp",
   karfas: "/images/beaches/karfas-beach-chios.jpg",
   "megas-limnionas": "/images/trip-planner/beaches/megas-limnionas.webp",
   daskalopetra: "/images/beaches/daskalopetra-beach-chios.webp",
@@ -39,7 +39,7 @@ export const tripPlannerBeachImages: Readonly<Record<string, string>> = {
 };
 
 export const tripPlannerVillageImages: Readonly<Record<string, string>> = {
-  vessa: "/images/trip-planner/villages/vessa.webp",
+  vessa: "/images/trip-planner/villages/vessa-village.webp",
   anavatos: "/images/trip-planner/villages/anavatos.webp",
   avgonyma: "/images/trip-planner/villages/avgonyma.webp",
   kalamoti: "/images/trip-planner/villages/kalamoti.webp",

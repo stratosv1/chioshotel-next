@@ -3,7 +3,6 @@
  * Beaches not listed here have no photo large enough yet and get a neutral tile instead.
  */
 const beachThumbIds = new Set<string>([
-  "agia-dynami",
   "agia-fotia",
   "agia-markella",
   "avlonia",
@@ -19,7 +18,6 @@ const beachThumbIds = new Set<string>([
   "managros",
   "mavra-volia",
   "nagos",
-  "salagona",
   "tigani",
   "trachili-west",
   "vroulidia",

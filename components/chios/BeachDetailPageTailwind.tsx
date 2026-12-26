@@ -1,3 +1,4 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import Image from "next/image";
 import type { BeachDetailData } from "@/content/beach-details";
 import { BeachSeaConditionsDetail } from "@/components/chios/BeachSeaConditions";
@@ -604,6 +605,7 @@ export function BeachDetailPageTailwind({ beach }: BeachDetailPageProps) {
           </div>
         </div>
       </section>
+      <PhotoCredits images={[beach.hero.image, ...relatedBeaches.map((related) => related.image)]} path={beach.seo.canonicalPath} />
     </main>
   );
 }

@@ -1,7 +1,7 @@
 (async function(){
 'use strict';
 {
-const D=await fetch('/chios-map/places.json?v=5f7cead6').then(r=>r.json());D.sea=JSON.parse(document.getElementById('chios-map-sea').textContent);
+const D=await fetch('/chios-map/places.json?v=5b2c29c6').then(r=>r.json());D.sea=JSON.parse(document.getElementById('chios-map-sea').textContent);
 const byId=Object.fromEntries([...D.beaches,...D.areas].map(b=>[b.id,b]));
 const FORK='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 3v7a3 3 0 0 0 6 0V3M10 3v18M17 3c-1.7 1.2-2.5 3.5-2.5 6.5V13H17v8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const KL={beach:'● Beach',village:'◆ Village',taverna:'■ Taverna',museum:'▲ Museum',sight:'✦ Sight',bar:'● Drinks'};

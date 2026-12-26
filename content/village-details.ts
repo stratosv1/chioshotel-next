@@ -273,7 +273,7 @@ export const villageDetails: VillageDetailData[] = [
       description:
         "Discover Vessa in Chios, a quiet traditional mastic village with medieval character, authentic atmosphere and easy access toward Lithi Beach.",
       ogImage:
-        "/images/villages/vessa-chios-hd.webp",
+        "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "South Chios • Quiet mastic village",
@@ -281,7 +281,7 @@ export const villageDetails: VillageDetailData[] = [
       description:
         "A peaceful mastic village in southern Chios, known for its traditional character, medieval roots and slower local atmosphere.",
       image:
-        "/images/villages/vessa-chios-hd.webp",
+        "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#mastic_village", "#quiet_chios", "#medieval_village"],
     },
     details: [
@@ -985,13 +985,13 @@ export const localizedVillageDetails: VillageDetailData[] = [
       canonicalPath: "/el/xoria-xios/vessa-xios/",
       title: "Βέσσα Χίος | Ήσυχο μεσαιωνικό Μαστιχοχώρι",
       description: "Ανακαλύψτε τη Βέσσα στη Χίο, ένα ήσυχο μεσαιωνικό Μαστιχοχώρι με αυθεντική ατμόσφαιρα, πέτρινα στενά και χαμηλούς ρυθμούς.",
-      ogImage: "/images/villages/vessa-chios-hd.webp",
+      ogImage: "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "Νότια Χίος • Ήσυχο Μαστιχοχώρι",
       title: "Βέσσα: ήσυχο μεσαιωνικό Μαστιχοχώρι",
       description: "Ανακαλύψτε τη Βέσσα στη Χίο, ένα ήσυχο μεσαιωνικό Μαστιχοχώρι με αυθεντική ατμόσφαιρα, πέτρινα στενά και χαμηλούς ρυθμούς.",
-      image: "/images/villages/vessa-chios-hd.webp",
+      image: "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#quiet_village", "#mastichochoria", "#authentic_chios"],
     },
     details: [
@@ -1525,13 +1525,13 @@ export const localizedVillageDetails: VillageDetailData[] = [
       canonicalPath: "/fr/villages-de-chios/village-vessa/",
       title: "Vessa Chios | Village médiéval tranquille du mastic",
       description: "Découvrez Vessa à Chios, un village médiéval du mastic paisible, avec atmosphère authentique, ruelles en pierre et rythme lent.",
-      ogImage: "/images/villages/vessa-chios-hd.webp",
+      ogImage: "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "Sud de Chios • Village calme",
       title: "Vessa : village médiéval paisible",
       description: "Découvrez Vessa à Chios, un village médiéval du mastic paisible, avec atmosphère authentique, ruelles en pierre et rythme lent.",
-      image: "/images/villages/vessa-chios-hd.webp",
+      image: "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#quiet_village", "#mastichochoria", "#authentic_chios"],
     },
     details: [
@@ -2065,13 +2065,13 @@ export const localizedVillageDetails: VillageDetailData[] = [
       canonicalPath: "/de/doerfer-chios/vessa-dorf/",
       title: "Vessa Chios | Ruhiges mittelalterliches Mastixdorf",
       description: "Entdecken Sie Vessa auf Chios, ein ruhiges mittelalterliches Mastixdorf mit authentischer Atmosphäre, Steingassen und langsamem Rhythmus.",
-      ogImage: "/images/villages/vessa-chios-hd.webp",
+      ogImage: "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "Süd-Chios • Ruhiges Mastixdorf",
       title: "Vessa: ruhiges mittelalterliches Mastixdorf",
       description: "Entdecken Sie Vessa auf Chios, ein ruhiges mittelalterliches Mastixdorf mit authentischer Atmosphäre, Steingassen und langsamem Rhythmus.",
-      image: "/images/villages/vessa-chios-hd.webp",
+      image: "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#quiet_village", "#mastichochoria", "#authentic_chios"],
     },
     details: [
@@ -2605,13 +2605,13 @@ export const localizedVillageDetails: VillageDetailData[] = [
       canonicalPath: "/it/villaggi-chios/villaggio-vessa/",
       title: "Vessa Chios | Tranquillo villaggio medievale del mastice",
       description: "Scopri Vessa a Chios, un tranquillo villaggio medievale del mastice con atmosfera autentica, vicoli in pietra e ritmi lenti.",
-      ogImage: "/images/villages/vessa-chios-hd.webp",
+      ogImage: "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "Chios meridionale • Villaggio tranquillo",
       title: "Vessa: tranquillo villaggio medievale",
       description: "Scopri Vessa a Chios, un tranquillo villaggio medievale del mastice con atmosfera autentica, vicoli in pietra e ritmi lenti.",
-      image: "/images/villages/vessa-chios-hd.webp",
+      image: "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#quiet_village", "#mastichochoria", "#authentic_chios"],
     },
     details: [
@@ -3145,13 +3145,13 @@ export const localizedVillageDetails: VillageDetailData[] = [
       canonicalPath: "/es/pueblos-chios/pueblo-vessa/",
       title: "Vessa Chios | Tranquilo pueblo medieval del mastiha",
       description: "Descubre Vessa en Chios, un tranquilo pueblo medieval del mastiha con atmósfera auténtica, calles de piedra y ritmo pausado.",
-      ogImage: "/images/villages/vessa-chios-hd.webp",
+      ogImage: "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "Sur de Chios • Pueblo tranquilo",
       title: "Vessa: pueblo medieval tranquilo",
       description: "Descubre Vessa en Chios, un tranquilo pueblo medieval del mastiha con atmósfera auténtica, calles de piedra y ritmo pausado.",
-      image: "/images/villages/vessa-chios-hd.webp",
+      image: "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#quiet_village", "#mastichochoria", "#authentic_chios"],
     },
     details: [
@@ -3685,13 +3685,13 @@ export const localizedVillageDetails: VillageDetailData[] = [
       canonicalPath: "/tr/sakiz-adasi-koyleri/vessa-koyu/",
       title: "Vessa Sakız Adası | Sakin Orta Çağ mastik köyü",
       description: "Sakız Adası’ndaki Vessa’yı keşfedin: otantik atmosferi, taş sokakları ve sakin temposuyla huzurlu bir Orta Çağ mastik köyü.",
-      ogImage: "/images/villages/vessa-chios-hd.webp",
+      ogImage: "/images/villages/vessa-chios-village.webp",
     },
     hero: {
       kicker: "Güney Sakız • Sakin mastik köyü",
       title: "Vessa: sakin Orta Çağ mastik köyü",
       description: "Sakız Adası’ndaki Vessa’yı keşfedin: otantik atmosferi, taş sokakları ve sakin temposuyla huzurlu bir Orta Çağ mastik köyü.",
-      image: "/images/villages/vessa-chios-hd.webp",
+      image: "/images/villages/vessa-chios-village.webp",
       tags: ["#vessa", "#quiet_village", "#mastichochoria", "#authentic_chios"],
     },
     details: [
@@ -4099,7 +4099,7 @@ export const relatedVillageCards = [
     description: "A quieter mastic village with medieval roots and authentic local atmosphere.",
     href: "/chios/chios-villages/vessa-chios/",
     image:
-      "/images/villages/vessa-chios-hd.webp",
+      "/images/villages/vessa-chios-village.webp",
     imageAlt: "Vessa village in Chios with traditional mastic village character",
     badge: "Quiet",
     size: "normal",

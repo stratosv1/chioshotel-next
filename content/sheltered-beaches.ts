@@ -3,9 +3,9 @@ import { absoluteUrl } from "@/lib/seo";
 import type { OrganizedBeachesPageData, OrganizedBeachCard } from "@/content/organized-beaches";
 
 const images = {
-  hero: "/images/beaches/salagona-beach-chios.webp",
-  salagona: "/images/beaches/salagona-beach-chios.webp",
-  agiaDynami: "/images/beaches/agia-dynami-beach-chios.webp",
+  hero: "/images/placeholders/beach.webp",
+  salagona: "/images/placeholders/beach.webp",
+  agiaDynami: "/images/placeholders/beach.webp",
   vroulidia: "/images/beaches/vroulidia-2-1.jpg",
   katoFana: "/images/beaches/kato-fana-beach-chios.webp",
   elinta: "/images/beaches/elinta-beach-chios.jpg",

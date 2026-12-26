@@ -14,7 +14,6 @@ const targets = [
   "public/images/beaches/avlonia-1024x768.webp",
   "public/images/activities/ChatGPT-Image-Feb-13-2026-06_09_19-PM.webp",
   "public/images/chios-guide/anavatos-1.jpg",
-  "public/images/kampos/antouaniko-kampos-chios.webp",
   "public/images/kampos/kambos-chios.jpg",
 ];
 

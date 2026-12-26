@@ -54,7 +54,7 @@ export const beachDetails: BeachDetailData[] = [
       description:
         "Discover Agia Dynami Beach in southern Chios, a small dreamy beach near Olympoi with emerald waters, fine sand, small pebbles and natural shade.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Southern Chios • Near Olympoi",
@@ -62,7 +62,7 @@ export const beachDetails: BeachDetailData[] = [
       description:
         "A small, dreamy beach in southern Chios with incredible clarity and waters of a unique emerald color. The picturesque chapel completes the ultimate Greek landscape.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#agia_dynami", "#emerald_waters", "#olympoi", "#hidden_treasure"],
     },
     details: [
@@ -397,7 +397,7 @@ export const beachDetails: BeachDetailData[] = [
       description:
         "Discover Salagona Beach in southwestern Chios, a quiet bay near the medieval villages with turquoise waters, fine pebbles and excellent snorkeling.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Southwestern Chios • Quiet beach",
@@ -405,7 +405,7 @@ export const beachDetails: BeachDetailData[] = [
       description:
         "Avoid the crowds in this magical southwestern bay with crystal-clear turquoise waters and fine pebbles, ideal for relaxation and seabed exploration.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#southwestern_chios", "#quiet_beach", "#fine_pebbles", "#seabed_exploration"],
     },
     details: [
@@ -807,7 +807,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Ανακαλύψτε την παραλία Αγία Δύναμη στη νότια Χίο, έναν μικρό ονειρικό όρμο κοντά στους Ολύμπους με σμαραγδένια νερά, ψιλή άμμο, βότσαλο και φυσική σκιά.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Νότια Χίος • Κοντά στους Ολύμπους",
@@ -815,7 +815,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Μια μικρή, ονειρική παραλία στη νότια Χίο με απίστευτη διαύγεια και νερά σε μοναδικό σμαραγδένιο χρώμα. Το γραφικό εκκλησάκι συμπληρώνει ένα αυθεντικό ελληνικό τοπίο.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#αγία_δύναμη", "#σμαραγδένια_νερά", "#ολύμποι", "#κρυμμένος_θησαυρός"],
     },
     details: [
@@ -876,7 +876,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Découvrez la plage d’Agia Dynami au sud de Chios, une petite crique de rêve près d’Olympoi avec des eaux émeraude, du sable fin, de petits galets et de l’ombre naturelle.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Sud de Chios • Près d’Olympoi",
@@ -884,7 +884,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Une petite plage de rêve au sud de Chios, avec une clarté exceptionnelle et des eaux d’une couleur émeraude unique. La petite chapelle pittoresque complète ce paysage grec authentique.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#agia_dynami", "#eaux_emeraude", "#olympoi", "#tresor_cache"],
     },
     details: [
@@ -945,7 +945,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Entdecken Sie den Agia Dynami Strand im Süden von Chios, eine kleine traumhafte Bucht nahe Olympoi mit smaragdgrünem Wasser, feinem Sand, kleinen Kieseln und natürlichem Schatten.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Süd-Chios • Nahe Olympoi",
@@ -953,7 +953,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Ein kleiner Traumstrand im Süden von Chios mit außergewöhnlich klarem Wasser in einzigartigem Smaragdton. Die malerische Kapelle ergänzt die authentische griechische Landschaft.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#agia_dynami", "#smaragdgruenes_wasser", "#olympoi", "#versteckter_schatz"],
     },
     details: [
@@ -1014,7 +1014,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Scopri la spiaggia di Agia Dynami nel sud di Chios, una piccola baia da sogno vicino a Olympoi con acque color smeraldo, sabbia fine, piccoli ciottoli e ombra naturale.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Chios meridionale • Vicino a Olympoi",
@@ -1022,7 +1022,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Una piccola spiaggia da sogno nel sud di Chios, con una trasparenza incredibile e acque di un colore smeraldo unico. La pittoresca cappella completa un paesaggio greco autentico.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#agia_dynami", "#acque_smeraldo", "#olympoi", "#tesoro_nascosto"],
     },
     details: [
@@ -1083,7 +1083,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Descubre la playa de Agia Dynami en el sur de Chios, una pequeña cala de ensueño cerca de Olympoi con aguas esmeralda, arena fina, pequeños guijarros y sombra natural.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Sur de Chios • Cerca de Olympoi",
@@ -1091,7 +1091,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Una pequeña playa de ensueño en el sur de Chios, con una claridad increíble y aguas de un color esmeralda único. La pintoresca capilla completa este auténtico paisaje griego.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#agia_dynami", "#aguas_esmeralda", "#olympoi", "#tesoro_escondido"],
     },
     details: [
@@ -1152,7 +1152,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Sakız Adası’nın güneyindeki Agia Dynami Plajı’nı keşfedin: Olympoi yakınlarında zümrüt renkli suları, ince kumu, küçük çakılları ve doğal gölgesiyle küçük bir rüya koyu.",
       ogImage:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Güney Sakız • Olympoi yakınında",
@@ -1160,7 +1160,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Sakız Adası’nın güneyinde, olağanüstü berraklığa ve benzersiz zümrüt tonlarında sulara sahip küçük bir rüya plajı. Pitoresk şapel bu otantik Yunan manzarasını tamamlar.",
       image:
-        "/images/beaches/agia-dynami-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#agia_dynami", "#zumrut_sular", "#olympoi", "#gizli_hazine"],
     },
     details: [
@@ -2898,7 +2898,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Ανακαλύψτε την παραλία Σαλάγωνα στη νοτιοδυτική Χίο, έναν ήσυχο κόλπο κοντά στα μεσαιωνικά χωριά με τιρκουάζ νερά, ψιλό βότσαλο και εξαιρετικό βυθό για snorkeling.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Νοτιοδυτική Χίος • Ήσυχη παραλία",
@@ -2906,7 +2906,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Αποφύγετε την πολυκοσμία σε αυτόν τον μαγικό νοτιοδυτικό κόλπο με πεντακάθαρα τιρκουάζ νερά και ψιλό βότσαλο, ιδανικό για χαλάρωση και εξερεύνηση του βυθού.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#νοτιοδυτική_χίος", "#ήσυχη_παραλία", "#ψιλό_βότσαλο", "#snorkeling"],
     },
     details: [
@@ -2967,7 +2967,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Découvrez la plage de Salagona au sud-ouest de Chios, une baie tranquille près des villages médiévaux avec des eaux turquoise, de fins galets et un excellent fond marin pour le snorkeling.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Sud-ouest de Chios • Plage tranquille",
@@ -2975,7 +2975,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Évitez la foule dans cette baie magique du sud-ouest, aux eaux turquoise cristallines et aux fins galets, idéale pour la détente et l’exploration du fond marin.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#sud_ouest_chios", "#plage_tranquille", "#galets_fins", "#snorkeling"],
     },
     details: [
@@ -3036,7 +3036,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Entdecken Sie den Salagona Strand im Südwesten von Chios, eine ruhige Bucht nahe den mittelalterlichen Dörfern mit türkisfarbenem Wasser, feinen Kieseln und idealem Meeresboden zum Schnorcheln.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Südwest-Chios • Ruhiger Strand",
@@ -3044,7 +3044,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Meiden Sie die Menschenmassen in dieser magischen südwestlichen Bucht mit kristallklarem türkisfarbenem Wasser und feinen Kieseln, ideal zum Entspannen und Schnorcheln.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#suedwest_chios", "#ruhiger_strand", "#feine_kiesel", "#schnorcheln"],
     },
     details: [
@@ -3105,7 +3105,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Scopri la spiaggia di Salagona nel sud-ovest di Chios, una baia tranquilla vicino ai villaggi medievali con acque turchesi, piccoli ciottoli e fondale ideale per lo snorkeling.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Sud-ovest di Chios • Spiaggia tranquilla",
@@ -3113,7 +3113,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Evita la folla in questa magica baia sud-occidentale con acque turchesi cristalline e piccoli ciottoli, ideale per il relax e l’esplorazione del fondale.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#sud_ovest_chios", "#spiaggia_tranquilla", "#piccoli_ciottoli", "#snorkeling"],
     },
     details: [
@@ -3174,7 +3174,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Descubre la playa de Salagona en el suroeste de Chios, una bahía tranquila cerca de los pueblos medievales con aguas turquesas, guijarros finos y excelente fondo marino para snorkel.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Suroeste de Chios • Playa tranquila",
@@ -3182,7 +3182,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Evita las multitudes en esta mágica bahía del suroeste con aguas turquesas cristalinas y guijarros finos, ideal para relajarse y explorar el fondo marino.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#suroeste_de_chios", "#playa_tranquila", "#guijarros_finos", "#snorkel"],
     },
     details: [
@@ -3243,7 +3243,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Sakız Adası’nın güneybatısındaki Salagona Plajı’nı keşfedin: Orta Çağ köyleri yakınında turkuaz suları, ince çakılları ve şnorkel için harika deniz tabanıyla sakin bir koy.",
       ogImage:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
     },
     hero: {
       kicker: "Güneybatı Sakız • Sakin plaj",
@@ -3251,7 +3251,7 @@ export const localizedBeachDetails: BeachDetailData[] = [
       description:
         "Kalabalıktan uzak, kristal turkuaz suları ve ince çakıllarıyla dinlenmek ve deniz tabanını keşfetmek için ideal büyülü bir güneybatı koyu.",
       image:
-        "/images/beaches/salagona-beach-chios.webp",
+        "/images/placeholders/beach.webp",
       tags: ["#guneybati_sakiz", "#sakin_plaj", "#ince_cakil", "#snorkel"],
     },
     details: [
@@ -5374,7 +5374,7 @@ export const relatedBeachCards = [
     description: "Turquoise waters and a small hidden cove in southern Chios.",
     href: "/chios/chios-beaches/agia-dynami-beach-chios/",
     image:
-      "/images/beaches/agia-dynami-beach-chios.webp",
+      "/images/placeholders/beach.webp",
     imageAlt: "Agia Dynami beach in Chios with emerald waters",
     badge: "Exotic",
     size: "wide",
@@ -5417,7 +5417,7 @@ export const relatedBeachCards = [
     description: "A quiet turquoise treasure for relaxation and snorkeling.",
     href: "/chios/chios-beaches/salagona-beach/",
     image:
-      "/images/beaches/salagona-beach-chios.webp",
+      "/images/placeholders/beach.webp",
     imageAlt: "Salagona beach in Chios with turquoise waters",
     badge: "Hidden",
     size: "normal",

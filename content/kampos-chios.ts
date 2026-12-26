@@ -56,10 +56,10 @@
 
 const heroImage = "/images/kampos/kambos-chios.jpg";
 const mansionGardenImage = "/images/kampos/kampos-chios-mansion-garden-hd.webp";
-const antouanikoImage = "/images/kampos/antouaniko-kampos-chios.webp";
+const mansionArchesImage = "/images/kampos/kambos-mansion-arches-flioukas.webp";
 const citrusEstateImage = "/images/kampos/kampos-chios-citrus-estate-hd.webp";
 const stoneMansionImage = "/images/kampos/kampos-chios-stone-mansion-hd.webp";
-const citrusPathImage = "/images/kampos/kampos-chios-citrus-garden-path-hd.webp";
+const gardenGateImage = "/images/kampos/kambos-garden-gate-flioukas.webp";
 const historicEstateImage = "/images/kampos/kampos-chios-historic-estate-hd.webp";
 
 import { kamposChiosPaths } from "./kampos-chios-paths";
@@ -111,8 +111,8 @@ export const kamposChiosPageEn: KamposChiosPageData = {
       title: "A living piece of Chios history",
       text:
         "From the Genoese period and the old aristocratic families of Chios, Kambos developed into an area of refined houses, arched doors, painted ceilings, marble yards and impressive garden entrances.",
-      image: antouanikoImage,
-      imageAlt: "Antouaniko mansion in Kambos Chios with historic architecture",
+      image: mansionArchesImage,
+      imageAlt: "Arches and pebble mosaic floor of an old mansion in Kambos Chios",
     },
     {
       title: "From Genoese gardens to the Chios tangerine",
@@ -125,8 +125,8 @@ export const kamposChiosPageEn: KamposChiosPageData = {
       title: "Perfect for slow walks and quiet discovery",
       text:
         "Kambos is not a beach. It is a historic residential area made for slow walks, citrus aromas, hidden courtyards and a deeper sense of place before heading out to the beaches, villages and museums of Chios.",
-      image: citrusPathImage,
-      imageAlt: "Citrus garden path in the historic Kambos area of Chios",
+      image: gardenGateImage,
+      imageAlt: "Stone wall and old garden gate in the historic Kambos area of Chios",
     },
   ],
   highlights: [
@@ -202,8 +202,8 @@ export const kamposChiosPageEl: KamposChiosPageData = {
       title: "Ένα ζωντανό κομμάτι της ιστορίας της Χίου",
       text:
         "Από την εποχή των Γενουατών και των παλιών αρχοντικών οικογενειών, ο Κάμπος εξελίχθηκε σε περιοχή με κομψές κατοικίες, καμάρες, ζωγραφιστά ταβάνια, μαρμάρινες αυλές και επιβλητικές αυλόπορτες.",
-      image: antouanikoImage,
-      imageAlt: "Αντουάνικο αρχοντικό στον Κάμπο της Χίου με ιστορική αρχιτεκτονική",
+      image: mansionArchesImage,
+      imageAlt: "Καμάρες και βοτσαλωτό δάπεδο σε παλιό αρχοντικό στον Κάμπο της Χίου",
     },
     {
       title: "Από τα γενουάτικα περιβόλια στο μανταρίνι Χίου",
@@ -216,8 +216,8 @@ export const kamposChiosPageEl: KamposChiosPageData = {
       title: "Ιδανικός για περίπατο και ήρεμη ανακάλυψη",
       text:
         "Ο Κάμπος δεν είναι παραλία. Είναι μια ιστορική κατοικημένη περιοχή για αργούς περιπάτους, αρώματα εσπεριδοειδών, κρυμμένες αυλές και αυθεντική αίσθηση τόπου πριν εξερευνήσετε παραλίες, χωριά και μουσεία της Χίου.",
-      image: citrusPathImage,
-      imageAlt: "Μονοπάτι μέσα σε περιβόλι εσπεριδοειδών στον ιστορικό Κάμπο της Χίου",
+      image: gardenGateImage,
+      imageAlt: "Πέτρινος τοίχος και παλιά πόρτα κήπου στον ιστορικό Κάμπο της Χίου",
     },
   ],
   highlights: [
@@ -288,8 +288,8 @@ export const kamposChiosPageFr: KamposChiosPageData = {
       title: "Un morceau vivant de l’histoire de Chios",
       text:
         "Depuis la période génoise et les anciennes familles de Chios, Kambos s’est développé comme un quartier de maisons raffinées, portes arquées, plafonds peints, cours en marbre et entrées de jardins impressionnantes.",
-      image: antouanikoImage,
-      imageAlt: "Demeure Antouaniko à Kambos Chios avec architecture historique",
+      image: mansionArchesImage,
+      imageAlt: "Arcades et sol en mosaïque de galets d’une ancienne demeure à Kambos Chios",
     },
     {
       title: "Des jardins génois à la mandarine de Chios",
@@ -302,8 +302,8 @@ export const kamposChiosPageFr: KamposChiosPageData = {
       title: "Parfait pour les promenades lentes et la découverte",
       text:
         "Kambos n’est pas une plage. C’est un quartier résidentiel historique, idéal pour marcher lentement, sentir les agrumes, découvrir des cours cachées et ressentir l’identité de Chios avant de partir vers les plages, villages et musées.",
-      image: citrusPathImage,
-      imageAlt: "Chemin dans un jardin d’agrumes du quartier historique de Kambos à Chios",
+      image: gardenGateImage,
+      imageAlt: "Mur de pierre et ancienne porte de jardin dans le quartier historique de Kambos à Chios",
     },
   ],
   highlights: [
@@ -374,8 +374,8 @@ export const kamposChiosPageDe: KamposChiosPageData = {
       title: "Ein lebendiges Stück Geschichte von Chios",
       text:
         "Seit der genuesischen Zeit und den alten Familien von Chios entwickelte sich Kambos zu einer Gegend mit eleganten Häusern, Bogentüren, bemalten Decken, Marmorböden und eindrucksvollen Garteneingängen.",
-      image: antouanikoImage,
-      imageAlt: "Antouaniko-Herrenhaus in Kambos auf Chios mit historischer Architektur",
+      image: mansionArchesImage,
+      imageAlt: "Bögen und Kieselmosaikboden eines alten Herrenhauses in Kambos auf Chios",
     },
     {
       title: "Von genuesischen Gärten zur Chios-Mandarine",
@@ -388,8 +388,8 @@ export const kamposChiosPageDe: KamposChiosPageData = {
       title: "Perfekt für ruhige Spaziergänge und Entdeckungen",
       text:
         "Kambos ist kein Strand. Es ist ein historisches Wohnviertel für langsame Spaziergänge, Zitrusdüfte, versteckte Höfe und ein tieferes Gefühl für Chios, bevor Sie Strände, Dörfer und Museen erkunden.",
-      image: citrusPathImage,
-      imageAlt: "Weg durch einen Zitrusgarten im historischen Kambos auf Chios",
+      image: gardenGateImage,
+      imageAlt: "Steinmauer und altes Gartentor im historischen Kambos auf Chios",
     },
   ],
   highlights: [
@@ -460,8 +460,8 @@ export const kamposChiosPageIt: KamposChiosPageData = {
       title: "Un pezzo vivo della storia di Chios",
       text:
         "Dal periodo genovese e dalle antiche famiglie di Chios, Kambos si è sviluppato come area di case raffinate, porte ad arco, soffitti dipinti, cortili in marmo e ingressi monumentali ai giardini.",
-      image: antouanikoImage,
-      imageAlt: "Dimora Antouaniko a Kambos Chios con architettura storica",
+      image: mansionArchesImage,
+      imageAlt: "Archi e pavimento a mosaico di ciottoli di un’antica dimora a Kambos Chios",
     },
     {
       title: "Dai giardini genovesi al mandarino di Chios",
@@ -474,8 +474,8 @@ export const kamposChiosPageIt: KamposChiosPageData = {
       title: "Perfetto per passeggiate lente e scoperte tranquille",
       text:
         "Kambos non è una spiaggia. È un quartiere residenziale storico, ideale per camminare lentamente, sentire il profumo degli agrumi, scoprire cortili nascosti e percepire l’identità di Chios prima di visitare spiagge, villaggi e musei.",
-      image: citrusPathImage,
-      imageAlt: "Sentiero in un giardino di agrumi nello storico Kambos di Chios",
+      image: gardenGateImage,
+      imageAlt: "Muro in pietra e vecchio cancello di giardino nello storico Kambos di Chios",
     },
   ],
   highlights: [
@@ -546,8 +546,8 @@ export const kamposChiosPageEs: KamposChiosPageData = {
       title: "Una parte viva de la historia de Chios",
       text:
         "Desde la época genovesa y las antiguas familias de Chios, Kambos se desarrolló como una zona de casas refinadas, puertas arqueadas, techos pintados, patios de mármol y entradas monumentales a jardines.",
-      image: antouanikoImage,
-      imageAlt: "Mansión Antouaniko en Kambos de Chios con arquitectura histórica",
+      image: mansionArchesImage,
+      imageAlt: "Arcos y suelo de mosaico de guijarros de una antigua mansión en Kambos de Chios",
     },
     {
       title: "De los jardines genoveses a la mandarina de Quíos",
@@ -560,8 +560,8 @@ export const kamposChiosPageEs: KamposChiosPageData = {
       title: "Perfecto para paseos lentos y descubrimientos tranquilos",
       text:
         "Kambos no es una playa. Es una zona residencial histórica para caminar despacio, sentir el aroma de los cítricos, descubrir patios ocultos y conectar con la identidad de Chios antes de explorar playas, pueblos y museos.",
-      image: citrusPathImage,
-      imageAlt: "Camino en un jardín cítrico del histórico Kambos de Chios",
+      image: gardenGateImage,
+      imageAlt: "Muro de piedra y antigua puerta de jardín en el histórico Kambos de Chios",
     },
   ],
   highlights: [
@@ -632,8 +632,8 @@ export const kamposChiosPageTr: KamposChiosPageData = {
       title: "Sakız Adası tarihinin yaşayan bir parçası",
       text:
         "Ceneviz döneminden ve Sakız Adası’nın eski ailelerinden itibaren Kambos; zarif evleri, kemerli kapıları, boyalı tavanları, mermer avluları ve etkileyici bahçe girişleriyle özel bir yerleşim alanı olarak gelişmiştir.",
-      image: antouanikoImage,
-      imageAlt: "Sakız Adası Kambos bölgesinde tarihi mimariye sahip Antouaniko konağı",
+      image: mansionArchesImage,
+      imageAlt: "Sakız Adası Kambos bölgesinde eski bir konağın kemerleri ve çakıl mozaik zemini",
     },
     {
       title: "Ceneviz bahçelerinden Sakız mandalinasına",
@@ -646,8 +646,8 @@ export const kamposChiosPageTr: KamposChiosPageData = {
       title: "Yavaş yürüyüşler ve sakin keşifler için ideal",
       text:
         "Kambos bir plaj değildir. Narenciye kokuları, gizli avlular, sessiz yollar ve Sakız Adası’nın kimliğini hissettiren tarihi bir yerleşim alanıdır; plajlara, köylere ve müzelere gitmeden önce keşfetmek için idealdir.",
-      image: citrusPathImage,
-      imageAlt: "Sakız Adası Kambos bölgesindeki tarihi narenciye bahçesinde yürüyüş yolu",
+      image: gardenGateImage,
+      imageAlt: "Sakız Adası’nın tarihi Kambos bölgesinde taş duvar ve eski bahçe kapısı",
     },
   ],
   highlights: [

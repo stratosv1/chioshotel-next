@@ -1,5 +1,6 @@
 "use client";
 
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import { useEffect, useRef, useState } from "react";
 
 type QuizLocale = "en" | "el" | "fr" | "de" | "it" | "es" | "tr";
@@ -2583,7 +2584,7 @@ const tipImages: Record<QuestType, (string | null)[]> = {
   ],
   beaches: [
     "/images/beaches/thumbs/karfas.webp",
-    "/images/beaches/thumbs/agia-dynami.webp",
+    null,
     "/images/beaches/thumbs/elinta.webp",
     "/images/beaches/thumbs/managros.webp",
     "/images/trip-planner/beaches/apothika.webp",
@@ -2982,6 +2983,7 @@ export function ChiosHolidayQuizPage({ locale = "en" }: ChiosHolidayQuizPageProp
           </section>
         )}
       </article>
+      <PhotoCredits images={[tipImage]} path={currentLocale} />
     </main>
   );
 }

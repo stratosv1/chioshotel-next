@@ -505,7 +505,7 @@ export const museumDetails: MuseumDetailData[] = [
       description:
         "Explore the Kallimasia Folklore Museum in Chios and discover everyday village life, local traditions, tools, clothing and cultural memory.",
       ogImage:
-        "/images/museums/2-1-768x512.webp",
+        "/images/placeholders/culture.webp",
     },
     hero: {
       kicker: "Kallimasia • Folklore",
@@ -513,7 +513,7 @@ export const museumDetails: MuseumDetailData[] = [
       description:
         "A museum that brings everyday Chios village life into focus through traditional objects, tools, clothing and local cultural memory.",
       image:
-        "/images/museums/2-1-768x512.webp",
+        "/images/placeholders/culture.webp",
       tags: ["#folklore_museum", "#kallimasia", "#village_life", "#tradition"],
     },
     details: [
@@ -3056,13 +3056,13 @@ export const localizedMuseumDetails: MuseumDetailData[] = [
       "canonicalPath": "/el/mouseia-xios/laografiko-mouseio-kallimasias/",
       "title": "Λαογραφικό Μουσείο Καλλιμασιάς | Πολιτιστικός οδηγός Χίου",
       "description": "Επισκεφθείτε Λαογραφικό Μουσείο Καλλιμασιάς και ανακαλύψτε την καθημερινή ζωή, τα εργαλεία, τα έθιμα και τη λαϊκή μνήμη της Χίου.",
-      "ogImage": "/images/museums/2-1-768x512.webp"
+      "ogImage": "/images/placeholders/culture.webp"
     },
     "hero": {
       "kicker": "Καλλιμασιά • Λαογραφία",
       "title": "Λαογραφικό Μουσείο Καλλιμασιάς",
       "description": "Επισκεφθείτε Λαογραφικό Μουσείο Καλλιμασιάς και ανακαλύψτε την καθημερινή ζωή, τα εργαλεία, τα έθιμα και τη λαϊκή μνήμη της Χίου.",
-      "image": "/images/museums/2-1-768x512.webp",
+      "image": "/images/placeholders/culture.webp",
       "tags": [
         "#folklore_museum",
         "#kallimasia",
@@ -3138,13 +3138,13 @@ export const localizedMuseumDetails: MuseumDetailData[] = [
       "canonicalPath": "/fr/musees-de-chios/musee-folklorique-kallimasia/",
       "title": "Musée folklorique de Kallimasia | Guide culturel de Chios",
       "description": "Visitez Musée folklorique de Kallimasia et découvrez la vie quotidienne, les outils, les coutumes et la mémoire locale de Chios.",
-      "ogImage": "/images/museums/2-1-768x512.webp"
+      "ogImage": "/images/placeholders/culture.webp"
     },
     "hero": {
       "kicker": "Kallimasia • Folklore",
       "title": "Musée folklorique de Kallimasia",
       "description": "Visitez Musée folklorique de Kallimasia et découvrez la vie quotidienne, les outils, les coutumes et la mémoire locale de Chios.",
-      "image": "/images/museums/2-1-768x512.webp",
+      "image": "/images/placeholders/culture.webp",
       "tags": [
         "#folklore_museum",
         "#kallimasia",
@@ -3220,13 +3220,13 @@ export const localizedMuseumDetails: MuseumDetailData[] = [
       "canonicalPath": "/de/museen-chios/volkskundemuseum-kallimasia/",
       "title": "Volkskundemuseum Kallimasia | Kulturführer für Chios",
       "description": "Besuchen Sie Volkskundemuseum Kallimasia und entdecken Sie Alltagsleben, Werkzeuge, Bräuche und lokale Erinnerung auf Chios.",
-      "ogImage": "/images/museums/2-1-768x512.webp"
+      "ogImage": "/images/placeholders/culture.webp"
     },
     "hero": {
       "kicker": "Kallimasia • Volkskunde",
       "title": "Volkskundemuseum Kallimasia",
       "description": "Besuchen Sie Volkskundemuseum Kallimasia und entdecken Sie Alltagsleben, Werkzeuge, Bräuche und lokale Erinnerung auf Chios.",
-      "image": "/images/museums/2-1-768x512.webp",
+      "image": "/images/placeholders/culture.webp",
       "tags": [
         "#folklore_museum",
         "#kallimasia",
@@ -3302,13 +3302,13 @@ export const localizedMuseumDetails: MuseumDetailData[] = [
       "canonicalPath": "/it/musei-chios/museo-folkloristico-kallimasia/",
       "title": "Museo Folkloristico di Kallimasia | Guida culturale di Chios",
       "description": "Visita Museo Folkloristico di Kallimasia e scopri la vita quotidiana, gli strumenti, le usanze e la memoria locale di Chios.",
-      "ogImage": "/images/museums/2-1-768x512.webp"
+      "ogImage": "/images/placeholders/culture.webp"
     },
     "hero": {
       "kicker": "Kallimasia • Folklore",
       "title": "Museo Folkloristico di Kallimasia",
       "description": "Visita Museo Folkloristico di Kallimasia e scopri la vita quotidiana, gli strumenti, le usanze e la memoria locale di Chios.",
-      "image": "/images/museums/2-1-768x512.webp",
+      "image": "/images/placeholders/culture.webp",
       "tags": [
         "#folklore_museum",
         "#kallimasia",
@@ -3384,13 +3384,13 @@ export const localizedMuseumDetails: MuseumDetailData[] = [
       "canonicalPath": "/es/museos-chios/museo-folclorico-kallimasia/",
       "title": "Museo Folclórico de Kallimasia | Guía cultural de Chios",
       "description": "Visita Museo Folclórico de Kallimasia y descubre la vida cotidiana, las herramientas, las costumbres y la memoria local de Chios.",
-      "ogImage": "/images/museums/2-1-768x512.webp"
+      "ogImage": "/images/placeholders/culture.webp"
     },
     "hero": {
       "kicker": "Kallimasia • Folclore",
       "title": "Museo Folclórico de Kallimasia",
       "description": "Visita Museo Folclórico de Kallimasia y descubre la vida cotidiana, las herramientas, las costumbres y la memoria local de Chios.",
-      "image": "/images/museums/2-1-768x512.webp",
+      "image": "/images/placeholders/culture.webp",
       "tags": [
         "#folklore_museum",
         "#kallimasia",
@@ -3466,13 +3466,13 @@ export const localizedMuseumDetails: MuseumDetailData[] = [
       "canonicalPath": "/tr/sakiz-adasi-muzeleri/kallimasia-folklor-muzesi/",
       "title": "Kallimasia Folklor Müzesi | Sakız Adası kültür rehberi",
       "description": "Ziyaret edin Kallimasia Folklor Müzesi ve keşfedin Sakız’ın günlük yaşamını, araçlarını, geleneklerini ve yerel hafızasını.",
-      "ogImage": "/images/museums/2-1-768x512.webp"
+      "ogImage": "/images/placeholders/culture.webp"
     },
     "hero": {
       "kicker": "Kallimasia • Folklor",
       "title": "Kallimasia Folklor Müzesi",
       "description": "Ziyaret edin Kallimasia Folklor Müzesi ve keşfedin Sakız’ın günlük yaşamını, araçlarını, geleneklerini ve yerel hafızasını.",
-      "image": "/images/museums/2-1-768x512.webp",
+      "image": "/images/placeholders/culture.webp",
       "tags": [
         "#folklore_museum",
         "#kallimasia",
@@ -3614,7 +3614,7 @@ export const relatedMuseumCards = [
     description: "Village life, tools, customs and local memory.",
     href: "/chios/chios-museums/kallimasia-folklore-museum/",
     image:
-      "/images/museums/2-1-768x512.webp",
+      "/images/placeholders/culture.webp",
     imageAlt: "Kallimasia Folklore Museum in Chios",
     badge: "Folklore",
     size: "wide",

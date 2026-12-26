@@ -50,7 +50,7 @@ const images = {
     "/images/beaches/mavra-volia-beach-chios-hd.webp",
   agiaFotia: "/images/beaches/agia-fotia-beach-chios.webp",
   komi: "/images/beaches/komi-beach-chios.webp",
-  salagona: "/images/beaches/salagona-beach-chios.webp",
+  salagona: "/images/placeholders/beach.webp",
   vroulidia: "/images/beaches/vroulidia-2-1.jpg",
   katoFana: "/images/beaches/kato-fana-beach-chios.webp",
   voulamandis:

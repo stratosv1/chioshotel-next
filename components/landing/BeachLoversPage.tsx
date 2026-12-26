@@ -1,3 +1,5 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
+import { beachThumb } from "@/content/beach-thumbs";
 import Image from "next/image";
 import Link from "next/link";
 import type { BeachLoversPageData } from "@/content/beach-lovers";
@@ -376,6 +378,7 @@ export function BeachLoversPage({ data }: BeachLoversPageProps) {
           </Link>
         </div>
       </section>
+      <PhotoCredits images={[data.hero.image, beachThumb("elinta")]} path={data.seo.canonicalPath} />
     </main>
   );
 }

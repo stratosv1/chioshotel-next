@@ -140,7 +140,7 @@ const bookingLinks: Record<LanguageCode, string> = {
 const images = {
   hubHero:
     "/images/activities/ChatGPT-Image-Feb-13-2026-06_09_19-PM.webp",
-  mostra: "/images/activities/maxresdefault.webp",
+  mostra: "/images/placeholders/culture.webp",
   greekCourses:
     "/images/activities/chios-church-1024x576-1.webp",
   hiking:
@@ -153,7 +153,7 @@ const images = {
     "/images/activities/the-thermal-baths-center-1.webp",
   rocketWar: "/images/activities/chios1_b-1.webp",
   orchids:
-    "/images/activities/chios-orchids-e1645969063573.webp",
+    "/images/placeholders/orchid.webp",
   orchidTours:
     "/images/activities/OrchidToursChios-1.webp",
   orchidClose:

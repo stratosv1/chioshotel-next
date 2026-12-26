@@ -1,3 +1,4 @@
+import { PhotoCredits } from "@/components/common/PhotoCredits";
 import Image from "next/image";
 import type { OrganizedBeachesPageData } from "@/content/organized-beaches";
 
@@ -141,6 +142,7 @@ export function OrganizedBeachesPage({ data }: OrganizedBeachesPageProps) {
           </div>
         </div>
       </section>
+      <PhotoCredits images={[data.hero.image.src, ...data.highlights.cards.map((beach) => beach.image)]} path={data.seo.canonicalPath} />
     </main>
   );
 }

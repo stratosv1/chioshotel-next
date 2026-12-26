@@ -84,11 +84,11 @@ const beachImages = {
   komi:
     "/images/beaches/komi-sandy-beach-chios-hd.webp",
   salagona:
-    "/images/beaches/salagona-beach-chios.webp",
+    "/images/placeholders/beach.webp",
   lithi:
     "/images/beaches/lithi-beach-chios.webp",
   agiaDynami:
-    "/images/beaches/agia-dynami-beach-chios.webp",
+    "/images/placeholders/beach.webp",
   avlonia:
     "/images/beaches/avlonia-1024x768.webp",
   lefkathia: "/images/beaches/lefkathia-2-hd.webp",
