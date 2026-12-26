@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import type { StatsResponse } from "@/lib/pyrgos/stats";
+import BreakdownButton from "./BreakdownButton";
 
 // Στατιστικά σεζόν, embedded in «Σήμερα» (owner, 2026-12-13) — replaces /staff/statistics.
 
@@ -17,6 +18,8 @@ const roomName = (room: number) => (room === 11 ? "Apt 11" : room >= 8 ? `Δια
 const date = (day: string) =>
   new Intl.DateTimeFormat("el-GR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
 const delta = (n: number) => (n > 0 ? "text-[#15803d]" : n < 0 ? "text-[#b91c1c]" : "text-[#5b6b80]");
+
+const dotted = "underline decoration-dotted underline-offset-4";
 
 type Payload = StatsResponse & { ok: boolean; error?: string };
 
@@ -109,8 +112,17 @@ export default function StatsCard() {
                     ).map(([label, now, last, fmt, diffFmt]) => (
                       <div key={label} className="rounded-xl bg-[#f6f4ff] px-2 py-3">
                         <div className="text-xs font-bold text-[#5b6b80]">{label}</div>
-                        <div className="text-2xl font-black text-[#3b2f8a]">{fmt(now)}</div>
-                        <div className="text-xs text-[#5b6b80]">πέρσι {fmt(last)}</div>
+                        <div className="text-2xl font-black text-[#3b2f8a]">
+                          {label === "Έσοδα" ? (
+                            <BreakdownButton query={`box=pace&season=${data.season}&when=now`} shown={now} className={dotted}>{fmt(now)}</BreakdownButton>
+                          ) : fmt(now)}
+                        </div>
+                        <div className="text-xs text-[#5b6b80]">
+                          πέρσι{" "}
+                          {label === "Έσοδα" ? (
+                            <BreakdownButton query={`box=pace&season=${data.season}&when=last`} shown={last} className={dotted}>{fmt(last)}</BreakdownButton>
+                          ) : fmt(last)}
+                        </div>
                         <div className={`text-sm font-bold ${delta(now - last)}`}>{diffFmt(now - last)}</div>
                       </div>
                     ))}
@@ -127,6 +139,8 @@ export default function StatsCard() {
                   diffText={(n) => signed(n, " μον.")}
                 />
                 <Kpi
+                  query={`box=stats&season=${data.season}`}
+                  shown={t.gross}
                   label="Μικτά έσοδα"
                   value={euro(t.gross)}
                   note={`καθαρά ${euro(t.net)}${prev ? ` · ${prev.season}: ${euro(prev.totals.gross)}` : ""}`}
@@ -141,6 +155,8 @@ export default function StatsCard() {
                   diffText={(n) => signed(n)}
                 />
                 <Kpi
+                  query={`box=stats&season=${data.season}&metric=adr`}
+                  shown={t.adr}
                   label="Μέση τιμή / νύχτα"
                   value={euro(t.adr)}
                   note={prev ? `${prev.season}: ${euro(prev.totals.adr)}` : "μόνο κρατήσεις με τιμή"}
@@ -165,7 +181,8 @@ export default function StatsCard() {
                         <div className="flex items-baseline justify-between gap-3 text-sm">
                           <span className="font-bold">{MONTHS[m.month]}</span>
                           <span>
-                            <b>{pct(occ)}</b> · {euro(m.gross)}
+                            <b>{pct(occ)}</b> ·{" "}
+                            <BreakdownButton query={`box=stats&season=${data.season}&month=${m.month}`} shown={m.gross} className={dotted}>{euro(m.gross)}</BreakdownButton>
                           </span>
                         </div>
                         <div className="mt-1 h-2 overflow-hidden rounded-full bg-[#e9e4fe]">
@@ -190,14 +207,14 @@ export default function StatsCard() {
                     .map((r) => {
                       const old = prev?.roomStats.find((row) => row.room === r.room);
                       return (
-                        <div key={r.room} className="rounded-xl border border-[#e3e9f0] p-3">
-                          <div className="text-xs font-bold text-[#5b6b80]">{roomName(r.room)}</div>
-                          <div className="text-xl font-black">{euro(r.gross)}</div>
-                          <div className="text-xs text-[#5b6b80]">
+                        <BreakdownButton key={r.room} query={`box=stats&season=${data.season}&room=${r.room}`} shown={r.gross} className="flex w-full flex-col items-start rounded-xl border border-[#e3e9f0] p-3">
+                          <span className="block text-xs font-bold text-[#5b6b80]">{roomName(r.room)}</span>
+                          <span className="block text-xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(r.gross)}</span>
+                          <span className="block text-xs text-[#5b6b80]">
                             {pct(r.capacity ? r.nights / r.capacity : 0)} · {r.nights} νύχτες
                             {old ? ` · ${prev?.season}: ${euro(old.gross)}` : ""}
-                          </div>
-                        </div>
+                          </span>
+                        </BreakdownButton>
                       );
                     })}
                 </div>
@@ -213,7 +230,7 @@ export default function StatsCard() {
                         <span className="text-xs text-[#5b6b80]"> · {c.bookings} κρατήσεις · {c.nights} νύχτες</span>
                       </span>
                       <span className="text-right">
-                        <b>{euro(c.gross)}</b>
+                        <BreakdownButton query={`box=stats&season=${data.season}&channel=${encodeURIComponent(c.channel)}`} shown={c.gross} className={`font-bold ${dotted}`}>{euro(c.gross)}</BreakdownButton>
                         <span className="block text-xs text-[#5b6b80]">
                           {t.gross ? pct(c.gross / t.gross) : "0%"} · καθαρά {euro(c.net)}
                         </span>
@@ -241,24 +258,35 @@ export default function StatsCard() {
 }
 
 function Kpi({
+  query,
+  shown,
   label,
   value,
   note,
   diff,
   diffText,
 }: {
+  /** Money figures open the bookings behind them. */
+  query?: string;
+  shown?: number;
   label: string;
   value: string;
   note: string;
   diff: number | null;
   diffText: (n: number) => string;
 }) {
-  return (
-    <div className="rounded-2xl bg-[#f6f4ff] p-4 text-[#1f2a3c]">
-      <div className="text-sm font-semibold text-[#5b6b80]">{label}</div>
-      <div className="mt-1 text-2xl font-black">{value}</div>
-      {diff !== null && <div className={`text-xs font-bold ${delta(diff)}`}>{diffText(diff)}</div>}
-      <div className="text-xs text-[#5b6b80]">{note}</div>
-    </div>
+  const box = "rounded-2xl bg-[#f6f4ff] p-4 text-[#1f2a3c]";
+  const body = (
+    <>
+      <span className="block text-sm font-semibold text-[#5b6b80]">{label}</span>
+      <span className={`mt-1 block text-2xl font-black ${query ? "underline decoration-dotted decoration-1 underline-offset-4" : ""}`}>{value}</span>
+      {diff !== null && <span className={`block text-xs font-bold ${delta(diff)}`}>{diffText(diff)}</span>}
+      <span className="block text-xs text-[#5b6b80]">{note}</span>
+    </>
+  );
+  return query ? (
+    <BreakdownButton query={query} shown={shown ?? 0} className={`flex w-full flex-col items-start ${box}`}>{body}</BreakdownButton>
+  ) : (
+    <div className={box}>{body}</div>
   );
 }
