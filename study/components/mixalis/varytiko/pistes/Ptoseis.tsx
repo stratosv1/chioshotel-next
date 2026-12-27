@@ -205,8 +205,8 @@ function Relation({ fam, x, old, oldN }: { fam: AnyFamily; x: Case; old?: Case; 
           <>
             {r.first && (
               <p className="mb-1 text-[15px]">
-                <b>Πρώτα, στη διάσπαση: </b>
-                <span className="rounded-lg bg-[#fde7c7] px-2 py-1 font-semibold">
+                <b>{r.firstName ?? "Πρώτα, στη διάσπαση"}: </b>
+                <span className="inline-block rounded-lg bg-[#fde7c7] px-2 py-1 font-semibold">
                   <MBlock t={r.first} />
                 </span>
               </p>

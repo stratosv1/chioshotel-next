@@ -6,23 +6,29 @@ import { STEPS_3 } from "./steps3";
 import { STEPS_5 } from "./steps5";
 import { FAMILY_1 } from "./elxeis1";
 import { FAMILY_2 } from "./pedio2";
+import { FAMILY_3 } from "./diafygi3";
 import { DRILLS_FALL, DRILLS_PULL } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 import type { AnyFamily } from "./family";
 import { SOLVED_1 } from "./lymenes1";
 import { SOLVED_2 } from "./lymenes2";
+import { SOLVED_3 } from "./lymenes3";
 import { SOLVED_4, type Solved } from "./lymenes4";
 import { MAXI_1 } from "./maxi1";
 import { MAXI_2 } from "./maxi2";
+import { MAXI_3 } from "./maxi3";
 import { MAXI_4, type ThemaPair } from "./maxi4";
 import { FAMILY_4 } from "./ptoseis4";
 import { PULL_GROUPS } from "./scenaria1";
 import { FIELD_GROUPS } from "./scenaria2";
+import { UP_GROUPS } from "./scenaria3";
 import { THEMATA_1 } from "./themata1";
 import { THEMATA_2 } from "./themata2";
+import { THEMATA_3 } from "./themata3";
 import { THEMATA_4, type ThemaD } from "./themata4";
 import { TOOLS_1 } from "./tools1";
 import { TOOLS_2 } from "./tools2";
+import { TOOLS_3 } from "./tools3";
 import { TOOLS_4, type ToolGame } from "./tools4";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
@@ -113,11 +119,11 @@ export const PISTES: Pista[] = [
     intro: "Η Γη δημιουργεί γύρω της ένα πεδίο: όπου κι αν βάλεις ένα σώμα, το τραβάει. Θα το περιγράψουμε με δύο αριθμούς για κάθε σημείο: την ένταση g (πόσο δυνατά τραβάει κάθε κιλό) και το δυναμικό V (πόση δυναμική ενέργεια έχει κάθε κιλό). Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς στις ασκήσεις.", theory: [113], problems: [204],
   },
   {
-    id: "p3", steps: STEPS_3, short: "Διαφυγή", title: "Το πετάω προς τα πάνω: γυρίζει ή φεύγει;",
+    id: "p3", steps: STEPS_3, short: "Διαφυγή", title: "Γυρίζει ή φεύγει;",
     goal: "Διατήρηση της ενέργειας, μέγιστο ύψος και ταχύτητα διαφυγής.",
-    beats: [[2, [0, 1, 2, 3, 4, 5, 6, 7]]], cards: ["vivlio-12"], types: [10, 12, 13],
+    beats: [[2, [0, 1, 2, 3, 4, 5, 6, 7]]], cards: ["vivlio-12"], types: [10, 12, 13], groups: UP_GROUPS, family: FAMILY_3, tools: TOOLS_3, solved: SOLVED_3, themata: THEMATA_3, themataName: "🎯 Μεγάλες ασκήσεις", maxi: MAXI_3,
     quiz: ["E10", "M5", "M12", "M13", "D5", "D6", "D11", "A4"], drills: [12],
-    intro: "Πετάμε ένα σώμα κατακόρυφα προς τα πάνω, χωρίς αέρα. Η ερώτηση είναι πάντα: θα γυρίσει ή θα φύγει; Την απάντηση τη δίνει η ολική ενέργεια. Αρνητική: γυρίζει. Μηδέν ή θετική: φεύγει για πάντα.", theory: [107, 108], problems: [205, 206, 207],
+    intro: "Πετάμε ένα σώμα κατακόρυφα προς τα πάνω, χωρίς αέρα. Η ερώτηση είναι πάντα: θα γυρίσει ή θα φύγει; Την απάντηση τη δίνει η ολική ενέργεια. Αρνητική: γυρίζει. Μηδέν ή θετική: φεύγει για πάντα.", theory: [107, 108], problems: [207],
   },
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",

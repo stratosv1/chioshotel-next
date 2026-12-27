@@ -104,9 +104,9 @@ export function motionOf(scene: Ptosi["scene"]) {
 /* ─────────── σχέδια ─────────── */
 
 /** Δείκτες στο SVG: R_Γ, υ_{αρχ}. */
-function T({ t }: { t: string }) {
+export function T({ t }: { t: string }) {
   let down = false;
-  return t.split(/(_\{[^}]+\}|_[ΓΠΣF])/).map((x, k) => {
+  return t.split(/(_\{[^}]+\}|_[ΓΠΣFδ∞])/).map((x, k) => {
     const sub = x[0] === "_";
     const dy = sub === down ? undefined : sub ? "4" : "-4";
     if (x) down = sub;
@@ -118,7 +118,7 @@ function T({ t }: { t: string }) {
   });
 }
 
-function Shape({ look, x, y, s = 1, faint, fire }: { look: FarScene["look"]; x: number; y: number; s?: number; faint?: boolean; fire?: boolean }) {
+export function Shape({ look, x, y, s = 1, faint, fire }: { look: FarScene["look"]; x: number; y: number; s?: number; faint?: boolean; fire?: boolean }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`} opacity={faint ? 0.4 : 1}>
       {/* Το (0,0) είναι το κάτω άκρο, ώστε στο έδαφος να πατάει. */}
@@ -144,12 +144,12 @@ function Shape({ look, x, y, s = 1, faint, fire }: { look: FarScene["look"]; x: 
 }
 
 /** Χοντρό βέλος για τα μικρά σχήματα του χάρτη. */
-function MiniArrow({ x, y1, y2, color }: { x: number; y1: number; y2: number; color: string }) {
+export function MiniArrow({ x, y1, y2, color }: { x: number; y1: number; y2: number; color: string }) {
   const s = y2 > y1 ? 1 : -1;
   return <path d={`M${x - 5} ${y1} H${x + 5} V${y2 - 32 * s} H${x + 19} L${x} ${y2} L${x - 19} ${y2 - 32 * s} H${x - 5} Z`} fill={color} />;
 }
 
-const BODY = {
+export const BODY = {
   earth: { fill: "#3d7fd6", spot: "#7fb36a", name: "Γη" },
   planet: { fill: "#c98a4b", spot: "#a9692f", name: "πλανήτης" },
   star: { fill: "#8f7bd1", spot: "#b9aae8", name: "άστρο" },

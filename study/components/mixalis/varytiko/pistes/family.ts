@@ -7,7 +7,7 @@ import type { Wrong } from "../stories/data";
  * Η σχέση. now: όρος κάτω από όρο (στήλες: heads της οικογένειας), για να φαίνεται τι άλλαξε.
  * hi: όροι που άλλαξαν, un: ο όρος με το άγνωστο. free: όταν η σχέση δεν χωράει στις στήλες.
  */
-export type Rel = { now: string[][]; first?: string; after?: string; hi: number[]; un: number | number[] } | { free: string[] };
+export type Rel = { now: string[][]; first?: string; /** Τι είναι η πρώτη γραμμή. Χωρίς αυτό: «Πρώτα, στη διάσπαση». */ firstName?: string; after?: string; hi: number[]; un: number | number[] } | { free: string[] };
 
 export type Case<S = unknown> = {
   id: string;

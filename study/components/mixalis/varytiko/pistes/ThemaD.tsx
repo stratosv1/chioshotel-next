@@ -524,7 +524,7 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
                   <ul className="list-disc pl-5">
                     <li>Έγραψες σε κάθε ερώτημα ποιον νόμο βάζεις και γιατί ισχύει;</li>
                     {"pull" in x.fig ? <li>Έκανες σχήμα, με ένα βέλος για κάθε έλξη;</li> : null}
-                    {x.parts.some((p) => p.form) ? (
+                    {x.parts.some((p) => p.form && !/^(J|km|%|· U)$/.test(p.form[1])) ? (
                       <>
                         {"pull" in x.fig ? null : (
                           <li>
