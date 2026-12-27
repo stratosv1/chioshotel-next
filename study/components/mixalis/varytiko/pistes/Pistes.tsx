@@ -28,10 +28,11 @@ import { Diagnosi, diagnosiDone } from "./Diagnosi";
 import { FallStep } from "./FallStep";
 import { Lymenes, type SolvedMemory } from "./Lymenes";
 import { Ptoseis, type PtoseisMemory } from "./Ptoseis";
+import { ThemataD } from "./ThemaD";
 import { ToolTable, WhichTool, type ToolMemory } from "./WhichTool";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
-type Level = "src" | "easy" | "mid" | "hard";
+type Level = "whole" | "src" | "easy" | "mid" | "hard";
 type Tab = "diag" | "th" | "ex" | "battle" | "tool" | "solved" | "ask";
 type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
 
@@ -269,19 +270,20 @@ function Examples({ ns }: { ns: number[] }) {
 
 /* ------------------------------------------------ ασκήσεις */
 
-const LEVEL_NAMES = { src: "📚 Σενάρια από τα βοηθήματα", easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
+const LEVEL_NAMES = { whole: "🎯 Ολόκληρα Θέματα Δ", src: "📚 Σενάρια από τα βοηθήματα", easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
 
 function Exercises({ p, level, setLevel, onRead }: { p: Pista; level: Level | null; setLevel: (l: Level) => void; onRead: (beat: number) => void }) {
-  const have = (["src", "easy", "mid", "hard"] as const).filter((l) => (l === "src" ? p.groups?.length : l === "easy" ? p.drills.length + (p.extraDrills?.length ?? 0) : l === "mid" ? p.theory.length : p.problems.length));
+  const have = (["whole", "src", "easy", "mid", "hard"] as const).filter((l) => (l === "whole" ? p.themata?.length : l === "src" ? p.groups?.length : l === "easy" ? p.drills.length + (p.extraDrills?.length ?? 0) : l === "mid" ? p.theory.length : p.problems.length));
   if (!have.length) return <p className="text-[#5c534c]">Αυτή η πίστα εξασκείται με το παράδειγμα και τη μάχη.</p>;
   const cur = level && have.includes(level) ? level : have[0];
+  const guide = p.tools ? (
+    <Fold title="🧰 Δεν ξέρεις από πού να αρχίσεις; Δες ποιο εργαλείο πότε">
+      <ToolTable rows={p.tools.rows} onRead={onRead} />
+    </Fold>
+  ) : null;
   return (
     <div className="space-y-5">
-      {p.tools ? (
-        <Fold title="🧰 Δεν ξέρεις από πού να αρχίσεις; Δες ποιο εργαλείο πότε">
-          <ToolTable rows={p.tools.rows} onRead={onRead} />
-        </Fold>
-      ) : null}
+      {cur !== "whole" ? guide : null}
       <div className="flex flex-wrap gap-2">
         {have.map((l) => (
           <button key={l} type="button" aria-pressed={l === cur} onClick={() => setLevel(l)} className={`rounded-full border-2 px-4 py-2 font-semibold ${l === cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
@@ -289,6 +291,12 @@ function Exercises({ p, level, setLevel, onRead }: { p: Pista; level: Level | nu
           </button>
         ))}
       </div>
+      {cur === "whole" && (
+        <>
+          <ThemataD items={p.themata!} onRead={onRead} />
+          {guide}
+        </>
+      )}
       {cur === "src" && <Scenarios groups={p.groups!} />}
       {cur === "easy" && <Drills only={p.drills} extra={p.extraDrills} />}
       {cur === "mid" && <SomeCases ns={p.theory} kind="theory" />}
@@ -543,6 +551,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}
               onAsk={() => {
+                setLevel("src");
                 setTab("ask");
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}

@@ -11,6 +11,7 @@ import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./fall
 import { SOLVED_4, type Solved } from "./lymenes4";
 import { MAXI_4, type ThemaPair } from "./maxi4";
 import { PTOSEIS_4, type Ptosi } from "./ptoseis4";
+import { THEMATA_4, type ThemaD } from "./themata4";
 import { TOOLS_4, type ToolGame } from "./tools4";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
@@ -38,6 +39,8 @@ export type Pista = {
   extraDrills?: Drill[];
   /** Ομάδες σεναρίων από τα βοηθήματα. */
   groups?: ScenarioGroup[];
+  /** Ολόκληρα Θέματα Δ, πρώτα μέσα στις Ασκήσεις. */
+  themata?: ThemaD[];
   /** «Ποιο εργαλείο;»: διαλέγει νόμο από τη φράση της άσκησης, πριν από τις ασκήσεις. */
   tools?: ToolGame;
   /** «Λυμένες ασκήσεις»: λύνονται μαζί με τον μαθητή, στάδιο στάδιο. */
@@ -102,7 +105,7 @@ export const PISTES: Pista[] = [
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",
     goal: "Η δυναμική ενέργεια γίνεται κινητική.",
-    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS, family: PTOSEIS_4, tools: TOOLS_4, solved: SOLVED_4, maxi: MAXI_4, add: FALL_SCENES, edit: FALL_EDITS,
+    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS, family: PTOSEIS_4, tools: TOOLS_4, solved: SOLVED_4, themata: THEMATA_4, maxi: MAXI_4, add: FALL_SCENES, edit: FALL_EDITS,
     intro: "Η Γη τραβάει το σώμα προς τα κάτω. Η ερώτηση είναι σχεδόν πάντα η ίδια: με πόση ταχύτητα φτάνει; Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς με την ίδια σειρά στις ασκήσεις.",
     quiz: ["D4", "F1", "F2", "F5", "F6", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },
