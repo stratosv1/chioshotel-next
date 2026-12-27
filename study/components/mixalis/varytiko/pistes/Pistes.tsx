@@ -28,7 +28,7 @@ import { Diagnosi, diagnosiDone } from "./Diagnosi";
 import { FallStep } from "./FallStep";
 import { Lymenes, type SolvedMemory } from "./Lymenes";
 import { Ptoseis, type PtoseisMemory } from "./Ptoseis";
-import { ThemataD } from "./ThemaD";
+import { openThema, ThemataD } from "./ThemaD";
 import { ToolTable, WhichTool, type ToolMemory } from "./WhichTool";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
@@ -550,8 +550,9 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
                 setTab("solved");
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}
-              onAsk={() => {
-                setLevel("src");
+              onAsk={(thema) => {
+                if (thema) openThema(thema);
+                setLevel(thema ? "whole" : "src");
                 setTab("ask");
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}

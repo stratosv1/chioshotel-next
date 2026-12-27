@@ -55,6 +55,10 @@ export type Pista = {
   add?: Record<string, Scene[]>;
 };
 
+/** Ό,τι λύνεται μέσα σε ολόκληρο θέμα δεν ξαναμπαίνει κομμάτι κομμάτι στα «Σενάρια». */
+const inThema = (src: string) => THEMATA_4.some((t) => src.startsWith(`${t.src.split(" · ")[0]} `));
+const SCENARIA_4 = FALL_GROUPS.map((g) => ({ ...g, items: g.items.filter((x) => !inThema(x.src)) })).filter((g) => g.items.length);
+
 export const PISTES: Pista[] = [
   {
     id: "p1", steps: STEPS_1, short: "Η έλξη", title: "Δύο μάζες τραβιούνται",
@@ -105,8 +109,8 @@ export const PISTES: Pista[] = [
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",
     goal: "Η δυναμική ενέργεια γίνεται κινητική.",
-    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS, family: PTOSEIS_4, tools: TOOLS_4, solved: SOLVED_4, themata: THEMATA_4, maxi: MAXI_4, add: FALL_SCENES, edit: FALL_EDITS,
-    intro: "Η Γη τραβάει το σώμα προς τα κάτω. Η ερώτηση είναι σχεδόν πάντα η ίδια: με πόση ταχύτητα φτάνει; Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς με την ίδια σειρά στις ασκήσεις.",
+    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: SCENARIA_4, family: PTOSEIS_4, tools: TOOLS_4, solved: SOLVED_4, themata: THEMATA_4, maxi: MAXI_4, add: FALL_SCENES, edit: FALL_EDITS,
+    intro: "Η Γη τραβάει το σώμα προς τα κάτω. Η ερώτηση είναι σχεδόν πάντα η ίδια: με πόση ταχύτητα φτάνει; Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς στις ασκήσεις.",
     quiz: ["D4", "F1", "F2", "F5", "F6", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },
   {

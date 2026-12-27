@@ -325,7 +325,7 @@ function Family({ items, seen, onOpen, onDone }: { items: Ptosi[]; seen: number[
 
 /* ─────────── μία πτώση ─────────── */
 
-export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: { id: string; items: Ptosi[]; memory: Record<string, PtoseisMemory>; onRead: (beat: number) => void; onSolved: (src: string) => void; onAsk: () => void; onDone: () => void }) {
+export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: { id: string; items: Ptosi[]; memory: Record<string, PtoseisMemory>; onRead: (beat: number) => void; onSolved: (src: string) => void; onAsk: (thema?: string) => void; onDone: () => void }) {
   const [st, setSt] = useState<PtoseisMemory>(memory[id] ?? { cur: null, part: 0, seen: [] });
   const top = useRef<HTMLDivElement>(null);
   const save = (n: PtoseisMemory) => {
@@ -441,8 +441,8 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
                 Δες τη λυμένη, με τις πράξεις
               </button>
             ) : (
-              <button type="button" onClick={onAsk} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
-                Τις πράξεις θα τις κάνεις στις Ασκήσεις
+              <button type="button" onClick={() => onAsk("thema" in x.go! ? x.go.thema : undefined)} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
+                {"thema" in x.go ? `Λύσε το στις Ασκήσεις, μέσα στο ολόκληρο θέμα (ερώτημα ${x.go.part})` : "Τις πράξεις θα τις κάνεις στις Ασκήσεις"}
               </button>
             )}
           </p>

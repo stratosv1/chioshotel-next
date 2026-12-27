@@ -18,7 +18,7 @@ export const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹�
 
 /** Κείμενο του σχήματος, με μικρό δείκτη. */
 export function Label({ t }: { t: string }) {
-  return t.split(/(_[ΓΠ])/).map((x, k) =>
+  return t.split(/(_[ΓΠΔ])/).map((x, k) =>
     x[0] === "_" ? (
       <tspan key={k} dy="4" fontSize="11">
         {x[1]}
