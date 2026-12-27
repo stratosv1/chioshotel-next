@@ -21,6 +21,7 @@ import { SomeCases } from "../VarytikoCases";
 import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
 import { Battle, type BattleMemory } from "./Battle";
+import { BattleB, type ThemaMemory } from "./BattleB";
 import { Scenarios } from "./Scenarios";
 import { OneAtATime, showItem } from "../OneAtATime";
 import { Diagnosi, diagnosiDone } from "./Diagnosi";
@@ -320,6 +321,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   const main = useRef<HTMLDivElement>(null);
   /** Πού σταμάτησε κάθε μάχη, για να μη χάνεται όταν πάει στη θεωρία και γυρίσει. */
   const battleMemory = useRef<Record<string, BattleMemory>>({});
+  const themaMemory = useRef<Record<string, ThemaMemory>>({});
   const toolMemory = useRef<Record<string, ToolMemory>>({});
   const solvedMemory = useRef<Record<string, SolvedMemory>>({});
   /** Από πού ήρθε στη θεωρία (Μάχη, εργαλεία ή Ασκήσεις), για το κουμπί επιστροφής. */
@@ -525,7 +527,8 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
             </>
           )}
           {L && tab === "ex" && <Examples ns={L.types} />}
-          {L && tab === "battle" && <Battle key={L.id} p={L} stars={stars[L.id] ?? 0} onStars={(n) => saveStars(L.id, n)} memory={battleMemory.current} onRead={(b) => readStep(p, b)} />}
+          {L?.maxi && tab === "battle" && <BattleB key={L.id} id={L.id} items={L.maxi} stars={stars[L.id] ?? 0} onStars={(n) => saveStars(L.id, n)} memory={themaMemory.current} onRead={(b) => readStep(p, b)} />}
+          {L && !L.maxi && tab === "battle" && <Battle key={L.id} p={L} stars={stars[L.id] ?? 0} onStars={(n) => saveStars(L.id, n)} memory={battleMemory.current} onRead={(b) => readStep(p, b)} />}
           {L?.tools && tab === "tool" && <WhichTool key={L.id} id={L.id} game={L.tools} memory={toolMemory.current} onRead={(b) => readStep(p, b)} doneLabel={L.solved ? "📝 Πάμε στις λυμένες ασκήσεις ▶" : "✏️ Πάμε στις ασκήσεις ▶"} onDone={toNext} />}
           {L?.solved && tab === "solved" && <Lymenes key={L.id} id={L.id} items={L.solved} memory={solvedMemory.current} onRead={(b) => readStep(p, b)} onDone={toNext} />}
           {L && tab === "ask" && <Exercises p={L} level={level} setLevel={setLevel} onRead={(b) => readStep(p, b)} />}
