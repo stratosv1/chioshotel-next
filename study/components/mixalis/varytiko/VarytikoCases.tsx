@@ -51,11 +51,11 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
   );
 }
 
-/** Μόνο όσες περιπτώσεις ζητηθούν (με το n τους), για τις πίστες. */
-export function SomeCases({ ns, kind }: { ns: number[]; kind: "theory" | "problem" }) {
+/** Μόνο όσες περιπτώσεις ζητηθούν (με το n τους), για τις πίστες. skip: όσες «ίδιες ασκήσεις» λύνονται ήδη αλλού στην πίστα. */
+export function SomeCases({ ns, kind, skip }: { ns: number[]; kind: "theory" | "problem"; skip?: (src: string) => boolean }) {
   const all = kind === "theory" ? THEORY_CASES : PROBLEM_CASES;
   const accent = kind === "theory" ? "#6a4c93" : "#1f6fd1";
-  const cases = all.filter(({ c }) => ns.includes(c.n));
+  const cases = all.filter(({ c }) => ns.includes(c.n)).map(({ c, practice }) => ({ c, practice: skip ? practice.filter((x) => !skip(x.src)) : practice }));
   return <OneAtATime key={kind} color={accent} items={cases.map(({ c, practice }) => ({ id: `k${c.n}`, label: `${c.badge} · ${c.kind}`, node: <CaseRow c={c} practice={practice} accent={accent} /> }))} />;
 }
 

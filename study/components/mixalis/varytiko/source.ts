@@ -49,6 +49,12 @@ export function describeSrc(src: string): SrcInfo {
   const own = OWN[src];
   if (own) return { ...own, short: `${own.from}: ${src}` };
 
+  if (src.startsWith("Τράπεζα Θεμάτων (χωρίς αριθμό)")) return { from: "Τράπεζα Θεμάτων", num: "Θέμα Β (το φυλλάδιο που το έχει δεν γράφει αριθμό)", short: "Τράπεζα Θεμάτων, Θέμα Β" };
+  const quiz = src.match(/^Quiz της σελίδας μας · (.+)$/);
+  if (quiz) return { from: "Quiz της σελίδας μας", num: `δική μας ερώτηση, «${quiz[1]}»`, short: "Quiz της σελίδας μας" };
+  const other = src.match(/^(Σαββάλας|Φυλλάδιο|Καρατζίκος) ([\d.]+)(?: · (.+))?$/);
+  if (other) return { from: other[1] === "Φυλλάδιο" ? "Φυλλάδιο Φυσικής Β΄ Λυκείου, β΄ τόμος" : other[1], num: `${other[2]}${other[3] ? `, ${other[3]}` : ""}`, short: `${other[1]} ${other[2]}` };
+
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
     const rest = book[1];

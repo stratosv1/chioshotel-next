@@ -7,6 +7,7 @@ import { MBlock } from "../MathText";
 import { Reveal } from "../Reveal";
 import { Rich as RichText } from "../thema2/Thema2Gym";
 import { STAGES, type Solved } from "./lymenes4";
+import { PullFigure } from "./PullVis";
 
 /** Άσκηση που είναι ανοιχτή, στάδιο κάθε άσκησης, και απαντήσεις (−1 = «Δεν ξέρω»). */
 export type SolvedMemory = { cur: number; at: Record<string, number>; picks: Record<string, number[]> };
@@ -18,10 +19,10 @@ export const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹�
 
 /** Κείμενο του σχήματος, με μικρό δείκτη. */
 export function Label({ t }: { t: string }) {
-  return t.split(/(_[ΓΠΔ])/).map((x, k) =>
+  return t.split(/(_(?:ολ|αρχ|τελ|[Α-Ω]))/).map((x, k) =>
     x[0] === "_" ? (
       <tspan key={k} dy="4" fontSize="11">
-        {x[1]}
+        {x.slice(1)}
       </tspan>
     ) : (
       <tspan key={k} dy={k ? "-4" : undefined}>
@@ -33,6 +34,7 @@ export function Label({ t }: { t: string }) {
 
 /** Το σχήμα γεμίζει όσο ο μαθητής ερμηνεύει τις λέξεις. */
 function Figure({ fig, done }: { fig: Solved["fig"]; done: number }) {
+  if ("pull" in fig) return <PullFigure fig={fig} seen={(on) => done > on} />;
   const text = { fontSize: 15, fill: "#2c2825" } as const;
   if ("height" in fig) {
     const [h, v] = fig.after;

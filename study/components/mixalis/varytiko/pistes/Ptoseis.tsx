@@ -1,28 +1,26 @@
 "use client";
 
-// «Παραδείγματα»: οι πτώσεις ως μία οικογένεια. Πρώτα ο χάρτης της οικογένειας, μετά κάθε πτώση με κίνηση,
-// τι άλλαξε από μια άλλη πτώση, και πώς αυτό αλλάζει τη σχέση. Αριθμητικές πράξεις δεν έχει: αυτές είναι στις ασκήσεις.
+// «Παραδείγματα»: οι περιπτώσεις μιας πίστας ως μία οικογένεια. Πρώτα ο χάρτης της, μετά κάθε περίπτωση με κίνηση,
+// τι άλλαξε από μια άλλη, και πώς αυτό αλλάζει τη σχέση. Αριθμητικές πράξεις δεν έχει: αυτές είναι στις ασκήσεις.
+// Κοινή οθόνη: τα λόγια, οι περιπτώσεις και το σχήμα έρχονται από την οικογένεια (family.ts).
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { MBlock } from "../MathText";
 import { WrongThought } from "../Reveal";
 import { Rich } from "./Lymenes";
-import { barMax, hasBar, motionOf, PtosiVis } from "./PtosiVis";
-import { FAMILY, TRAITS, type Ptosi, type Rel } from "./ptoseis4";
+import { Dot } from "./Dot";
+import type { AnyFamily, Case, Moment, Motion, Rel } from "./family";
 
 const LETTERS = "ΑΒΓΔΕ";
 const COLORS = ["#c2551f", "#1f7a63", "#3b6fb6", "#a33a2c", "#6a4c93"];
-const SIDES = ["Κινητική στην αρχή", "Δυναμική στην αρχή", "Κινητική στο τέλος", "Δυναμική στο τέλος", "Θερμότητα"];
 
 export type PtoseisMemory = { cur: number | null; part: number; seen: number[] };
 
 /* ─────────── κίνηση ─────────── */
 
-type Motion = ReturnType<typeof motionOf>;
-
 /** Οι χρόνοι στους οποίους η κίνηση φτάνει σε στάση. */
-const stopTimes = (m: Motion) => Array.from({ length: m.legs }, (_, k) => m.ms(k)).reduce<number[]>((a, ms) => [...a, a[a.length - 1] + ms], [0]);
+const stopTimes = (m: Motion<Moment>) => Array.from({ length: m.legs }, (_, k) => m.ms(k)).reduce<number[]>((a, ms) => [...a, a[a.length - 1] + ms], [0]);
 
-function nowAt(m: Motion, times: number[], t: number) {
+function nowAt(m: Motion<Moment>, times: number[], t: number) {
   const last = times.length - 1;
   if (t >= times[last]) return m.at(last, 0);
   const leg = Math.max(0, times.findIndex((x) => x > t) - 1);
@@ -41,7 +39,8 @@ function useRun(stops: number[]) {
     let x = t;
     const goal = stops.find((s) => s > x + 0.5) ?? end;
     const tick = (n: number) => {
-      x = Math.min(x + Math.min(n - prev, 100), goal);
+      // Το πρώτο καρέ μπορεί να έχει ώρα λίγο πριν από το πάτημα: ο χρόνος δεν πάει ποτέ πίσω.
+      x = Math.min(x + Math.max(0, Math.min(n - prev, 100)), goal);
       prev = n;
       setT(x);
       if (x >= goal) return setPlaying(false);
@@ -62,54 +61,30 @@ function useRun(stops: number[]) {
 
 const BTN = "min-h-11 rounded-2xl border-2 border-[#2c2825] bg-white px-6 py-2 font-semibold";
 
-function PlayButton({ run }: { run: ReturnType<typeof useRun> }) {
+function PlayButton({ run, play }: { run: ReturnType<typeof useRun>; play: string }) {
   return (
     <button type="button" onClick={run.press} className={`${BTN} w-44 shrink-0 whitespace-nowrap px-2`}>
-      {run.playing ? "Παύση" : run.done ? "Από την αρχή" : run.t > 0 ? "Συνέχισε" : "Δες την πτώση"}
+      {run.playing ? "Παύση" : run.done ? "Από την αρχή" : run.t > 0 ? "Συνέχισε" : play}
     </button>
   );
 }
 
-const Dot = ({ c, children }: { c: string; children: ReactNode }) => (
-  <span className="whitespace-nowrap">
-    <span aria-hidden className="mr-1 inline-block h-3 w-3 rounded-sm align-[-1px]" style={{ background: c }} />
-    {children}
-  </span>
-);
-
-function Legend({ x, compare }: { x: Ptosi; compare?: boolean }) {
-  const s = x.scene;
-  const lost = s.k === "far" && (s.rockets ? "πήραν οι πύραυλοι" : s.air && s.stops.at(-1) === 1 ? "πήρε ο αέρας" : "");
-  return (
-    <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-0.5 text-[13px] leading-5 text-[#5c534c]">
-      <Dot c="#1f8a70">{s.k === "near" && s.mode === "throw" ? "ταχύτητα στο πλάι" : "ταχύτητα"}</Dot>
-      {s.k === "near" && s.mode === "throw" ? <Dot c="#6a4c93">ταχύτητα προς τα κάτω</Dot> : <Dot c="#d9342b">βάρος</Dot>}
-      {lost && <Dot c="#e08a1e">{s.k === "far" && s.rockets ? "πύραυλοι" : "αντίσταση του αέρα"}</Dot>}
-      {hasBar(s) && (
-        <span>
-          <b>Κινητική ενέργεια:</b> <Dot c="#e0b04a">είχε ήδη</Dot> <Dot c="#3d7fd6">έδωσε η πτώση</Dot> {lost && <Dot c="#efa39b">{lost}</Dot>}
-        </span>
-      )}
-      <span>{compare ? "Τα σχήματα δεν είναι σε κλίμακα." : "Το σχήμα δεν είναι σε κλίμακα."}</span>
-    </p>
-  );
-}
-
-function OneFall({ x }: { x: Ptosi }) {
-  const m = useMemo(() => motionOf(x.scene), [x]);
+function OneCase({ fam, x }: { fam: AnyFamily; x: Case }) {
+  const { Vis, Legend, motionOf } = fam.vis;
+  const m = useMemo(() => motionOf(x.scene), [motionOf, x]);
   const times = useMemo(() => stopTimes(m), [m]);
   const run = useRun(times);
   const now = nowAt(m, times, run.t);
   const rest = now.p === 0;
-  const say = run.t === 0 ? x.start : rest ? x.at[now.leg - 1] : x.moving[now.leg];
+  const say = rest ? (now.leg === 0 ? x.start : x.at[now.leg - 1]) : x.moving[now.leg];
   return (
     <div>
       <div className="overflow-hidden rounded-2xl border border-black/10 bg-[#fdfcfa]">
-        <PtosiVis scene={x.scene} now={now} size="full" label={x.name} />
+        <Vis scene={x.scene} now={now} size="full" label={x.name} />
       </div>
       <Legend x={x} />
       <div className="mt-2 flex min-h-[4.5rem] items-center gap-4">
-        <PlayButton run={run} />
+        <PlayButton run={run} play={fam.play} />
         <p className="flex-1 text-[16px] font-semibold leading-6" aria-live="polite">
           <Rich t={say} />
         </p>
@@ -118,23 +93,23 @@ function OneFall({ x }: { x: Ptosi }) {
   );
 }
 
-/** Δύο πτώσεις δίπλα δίπλα, που ξεκινούν μαζί. */
-function TwoFalls({ a, b, na, nb }: { a: Ptosi; b: Ptosi; na: number; nb: number }) {
-  const [ma, mb] = useMemo(() => [motionOf(a.scene), motionOf(b.scene)], [a, b]);
+/** Δύο περιπτώσεις δίπλα δίπλα, που ξεκινούν μαζί. */
+function TwoCases({ fam, a, b, na, nb }: { fam: AnyFamily; a: Case; b: Case; na: number; nb: number }) {
+  const { Vis, Legend, motionOf } = fam.vis;
+  const [ma, mb] = useMemo(() => [motionOf(a.scene), motionOf(b.scene)], [motionOf, a, b]);
   const [ta, tb] = useMemo(() => [stopTimes(ma), stopTimes(mb)], [ma, mb]);
   const run = useRun(useMemo(() => [0, Math.max(ta[ta.length - 1], tb[tb.length - 1])], [ta, tb]));
-  // Ίδια κλίμακα στις μπάρες, μόνο όταν είναι συγκρίσιμες.
-  const max = a.scene.k === b.scene.k && a.scene.k === "far" ? Math.max(barMax(a.scene), barMax(b.scene)) : undefined;
+  const max = fam.vis.max?.(a.scene, b.scene);
   return (
     <div>
       <div className="grid grid-cols-2 gap-3">
         {([[a, ma, ta, na, "Πριν"], [b, mb, tb, nb, "Τώρα"]] as const).map(([x, m, t, n, when]) => (
           <figure key={x.id} className={`overflow-hidden rounded-2xl border-2 bg-[#fdfcfa] ${when === "Τώρα" ? "border-[#c9822f]" : "border-black/10"}`}>
             <figcaption className="px-3 pt-2 text-[14px] leading-5">
-              <b>{when}: πτώση {n}</b>
+              <b>{when}: {fam.word} {n}</b>
               <span className="block min-h-10 text-[#5c534c]">{x.name}</span>
             </figcaption>
-            <PtosiVis scene={x.scene} now={nowAt(m, t, run.t)} size="half" label={x.name} max={max} />
+            <Vis scene={x.scene} now={nowAt(m, t, run.t)} size="half" label={x.name} max={max} />
           </figure>
         ))}
       </div>
@@ -151,16 +126,15 @@ function TwoFalls({ a, b, na, nb }: { a: Ptosi; b: Ptosi; na: number; nb: number
 /* ─────────── η σχέση ─────────── */
 
 /** Όροι σε στήλες: η παλιά και η νέα σχέση, η μία κάτω από την άλλη. */
-function Terms({ before, now }: { before?: { t: string[]; n: number }; now: Extract<Rel, { now: string[][] }> }) {
+function Terms({ fam, before, now }: { fam: AnyFamily; before?: { t: string[]; n: number }; now: Extract<Rel, { now: string[][] }> }) {
   const n = Math.max(now.now[0].length, before?.t.length ?? 0);
-  const signs = ["", "+", "=", "+", "+"];
   const cells = (row: string[], mark: boolean) =>
     Array.from({ length: n }, (_, k) => (
       <td key={k} className="p-0.5 text-center align-middle">
         <span className="flex items-center justify-center gap-1">
-          <span className="w-3 shrink-0 text-center font-bold">{row[k] && !(row[k].startsWith("−") && k !== 2 && k > 0) ? signs[k] : ""}</span>
+          <span className="w-3 shrink-0 text-center font-bold">{row[k] && !(row[k].startsWith("−") && fam.signs[k] === "+") ? fam.signs[k] : ""}</span>
           {row[k] ? (
-            <span className={`whitespace-nowrap rounded-lg px-1 py-1 ${mark && now.hi.includes(k) ? "bg-[#fde7c7]" : ""} ${mark && now.un === k ? "outline outline-2 outline-dashed outline-[#1f8a70]" : ""}`}>
+            <span className={`whitespace-nowrap rounded-lg px-1 py-1 ${mark && now.hi.includes(k) ? "bg-[#fde7c7]" : ""} ${mark && [now.un].flat().includes(k) ? "outline outline-2 outline-dashed outline-[#1f8a70]" : ""}`}>
               <MBlock t={row[k]} />
             </span>
           ) : null}
@@ -171,7 +145,7 @@ function Terms({ before, now }: { before?: { t: string[]; n: number }; now: Extr
     <table className="w-full table-fixed text-[15px]">
       <thead>
         <tr className="text-[12px] leading-4 text-[#857261]">
-          {SIDES.slice(0, n).map((h) => (
+          {fam.heads.slice(0, n).map((h) => (
             <th key={h} scope="col" className="px-0.5 pb-1 font-semibold">
               {h}
             </th>
@@ -183,7 +157,7 @@ function Terms({ before, now }: { before?: { t: string[]; n: number }; now: Extr
           <>
             <tr>
               <th colSpan={n} scope="rowgroup" className="pt-1 text-left text-[14px] font-semibold text-[#857261]">
-                Στην πτώση {before.n} έγραφα:
+                Στην {fam.word} {before.n} έγραφα:
               </th>
             </tr>
             <tr className="text-[#857261]">{cells(before.t, false)}</tr>
@@ -202,9 +176,9 @@ function Terms({ before, now }: { before?: { t: string[]; n: number }; now: Extr
   );
 }
 
-const line = (t: string[]) => t.map((x, k) => (k === 0 ? x : k === 2 ? ` = ${x}` : x.startsWith("−") ? ` − ${x.slice(1)}` : ` + ${x}`)).join("");
+const line = (t: string[], signs: string[]) => t.map((x, k) => (k === 0 ? x : signs[k] === "+" && x.startsWith("−") ? ` − ${x.slice(1)}` : ` ${signs[k]} ${x}`)).join("");
 
-function Relation({ x, old, oldN }: { x: Ptosi; old?: Ptosi; oldN: number }) {
+function Relation({ fam, x, old, oldN }: { fam: AnyFamily; x: Case; old?: Case; oldN: number }) {
   const r = x.rel;
   const prev = old && "now" in old.rel ? old.rel.now[old.rel.now.length - 1] : undefined;
   return (
@@ -214,9 +188,9 @@ function Relation({ x, old, oldN }: { x: Ptosi; old?: Ptosi; oldN: number }) {
           <>
             {prev && (
               <>
-                <p className="text-[14px] font-semibold text-[#857261]">Στην πτώση {oldN} έγραφα:</p>
+                <p className="text-[14px] font-semibold text-[#857261]">Στην {fam.word} {oldN} έγραφα:</p>
                 <p className="pb-1 text-center text-[16px] text-[#857261]">
-                  <MBlock t={line(prev)} />
+                  <MBlock t={line(prev, fam.signs)} />
                 </p>
               </>
             )}
@@ -237,7 +211,7 @@ function Relation({ x, old, oldN }: { x: Ptosi; old?: Ptosi; oldN: number }) {
                 </span>
               </p>
             )}
-            <Terms before={prev && { t: prev, n: oldN }} now={r} />
+            <Terms fam={fam} before={prev && { t: prev, n: oldN }} now={r} />
             {r.after && (
               <p className="mt-1 text-[15px]">
                 <b>Μετά, στη διάσπαση: </b>
@@ -273,25 +247,28 @@ function Relation({ x, old, oldN }: { x: Ptosi; old?: Ptosi; oldN: number }) {
 
 /* ─────────── ο χάρτης ─────────── */
 
-function Family({ items, seen, onOpen, onDone }: { items: Ptosi[]; seen: number[]; onOpen: (k: number) => void; onDone: () => void }) {
+function FamilyMap({ fam, seen, onOpen, onDone }: { fam: AnyFamily; seen: number[]; onOpen: (k: number) => void; onDone: () => void }) {
+  const { Vis, thumb } = fam.vis;
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h3 className="text-2xl font-semibold tracking-tight">Μία οικογένεια: οι πτώσεις</h3>
+        <h3 className="text-2xl font-semibold tracking-tight">{fam.title}</h3>
         <button type="button" onClick={onDone} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
           Πάμε στη Μάχη
         </button>
       </div>
       <div className="mt-2 grid gap-3 text-[16px] leading-6 lg:grid-cols-2">
         <p className="rounded-2xl bg-[#e8f4f0] px-4 py-2.5">
-          <b>Τι κοινό έχουν όλες: </b>κάτι τραβάει το σώμα προς τα κάτω. Όσο πέφτει, η δυναμική του ενέργεια γίνεται κινητική.
+          <b>Τι κοινό έχουν όλες: </b>
+          <Rich t={fam.common} />
         </p>
         <p className="rounded-2xl bg-[#fdf3e4] px-4 py-2.5">
-          <b>Τι αλλάζει: </b>πώς ξεκινά, τι συναντά στον δρόμο, και πού σταματά η ερώτηση. Αυτά αλλάζουν και τη σχέση που γράφω.
+          <b>Τι αλλάζει: </b>
+          <Rich t={fam.changes} />
         </p>
       </div>
-      <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-        {FAMILY.map(([name, rel], g) => (
+      <div className={`mt-3 grid gap-3 sm:grid-cols-2 ${fam.groups.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+        {fam.groups.map(([name, rel], g) => (
           <section key={name}>
             <h4 className="border-b-4 pb-1 text-[16px] font-bold leading-5" style={{ borderColor: COLORS[g] }}>
               {LETTERS[g]}. {name}
@@ -300,12 +277,12 @@ function Family({ items, seen, onOpen, onDone }: { items: Ptosi[]; seen: number[
               </span>
             </h4>
             <ul className="mt-2 space-y-2">
-              {items.map((x, k) =>
+              {fam.items.map((x, k) =>
                 x.beat !== g ? null : (
                   <li key={x.id}>
                     <button type="button" onClick={() => onOpen(k)} className="flex w-full items-center gap-2 rounded-xl border-2 border-black/10 bg-white p-1.5 text-left hover:border-[#c9822f]">
                       <span className="w-[88px] shrink-0 overflow-hidden rounded-lg bg-[#fdfcfa]">
-                        <PtosiVis scene={x.scene} now={motionOf(x.scene).at(0, x.scene.k === "near" ? 0.5 : 0)} size="mini" label="" />
+                        <Vis scene={x.scene} now={thumb(x.scene)} size="mini" label="" />
                       </span>
                       <span className="text-[14px] font-semibold leading-[18px]">
                         {k + 1}. {x.name}
@@ -323,9 +300,10 @@ function Family({ items, seen, onOpen, onDone }: { items: Ptosi[]; seen: number[
   );
 }
 
-/* ─────────── μία πτώση ─────────── */
+/* ─────────── μία περίπτωση ─────────── */
 
-export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: { id: string; items: Ptosi[]; memory: Record<string, PtoseisMemory>; onRead: (beat: number) => void; onSolved: (src: string) => void; onAsk: (thema?: string) => void; onDone: () => void }) {
+export function Ptoseis({ id, fam, memory, onRead, onSolved, onAsk, onBattle, onHard, onDone }: { id: string; fam: AnyFamily; memory: Record<string, PtoseisMemory>; onRead: (beat: number) => void; onSolved: (src: string) => void; onAsk: (to: { thema: string } | { exercise: string }) => void; onBattle: (src: string) => void; onHard: () => void; onDone: () => void }) {
+  const items: Case[] = fam.items;
   const [st, setSt] = useState<PtoseisMemory>(memory[id] ?? { cur: null, part: 0, seen: [] });
   const top = useRef<HTMLDivElement>(null);
   const save = (n: PtoseisMemory) => {
@@ -337,7 +315,7 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
   if (st.cur === null)
     return (
       <div ref={top} className="scroll-mt-4">
-        <Family items={items} seen={st.seen} onOpen={(k) => open(k)} onDone={onDone} />
+        <FamilyMap fam={fam} seen={st.seen} onOpen={(k) => open(k)} onDone={onDone} />
       </div>
     );
 
@@ -353,7 +331,7 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
           <Rich t={x.story} />
         </p>
         <ul className="mt-3 divide-y divide-black/5 rounded-2xl bg-[#fbf8f3]">
-          {TRAITS.map((q, k) => (
+          {fam.traits.map((q, k) => (
             <li key={q} className="px-4 py-2 text-[16px] leading-6">
               <b>{q}</b>
               {old && x.changed.includes(k) && <span className="ml-2 rounded-full bg-[#fde7c7] px-2 py-0.5 text-[13px] font-semibold text-[#8a5417]">αλλάζει</span>}
@@ -395,7 +373,7 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
       "Τι άλλαξε",
       <dl key="c" className="space-y-3 text-[16px] leading-7">
         <div className="rounded-2xl bg-[#e8f4f0] px-4 py-3">
-          <dt className="font-bold">{old ? `Τι ίδιο έχει με την πτώση ${oldN}` : "Η βασική πτώση"}</dt>
+          <dt className="font-bold">{old ? `Τι ίδιο έχει με την ${fam.word} ${oldN}` : `Η βασική ${fam.word}`}</dt>
           <dd>
             <Rich t={x.same} />
           </dd>
@@ -414,7 +392,7 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
         </div>
       </dl>,
     ],
-    ["Η σχέση", <Relation key="d" x={x} old={old} oldN={oldN} />],
+    ["Η σχέση", <Relation key="d" fam={fam} x={x} old={old} oldN={oldN} />],
     [
       "Πώς λύνεται",
       <div key="e" className="text-[16px] leading-7">
@@ -440,9 +418,17 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
               <button type="button" onClick={() => onSolved((x.go as { solved: string }).solved)} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
                 Δες τη λυμένη, με τις πράξεις
               </button>
+            ) : "battle" in x.go ? (
+              <button type="button" onClick={() => onBattle((x.go as { battle: string }).battle)} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
+                Γράψε την αιτιολόγηση στη Μάχη
+              </button>
+            ) : "hard" in x.go ? (
+              <button type="button" onClick={onHard} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
+                Λύσε την στις Ασκήσεις, στις Δύσκολες
+              </button>
             ) : (
-              <button type="button" onClick={() => onAsk("thema" in x.go! ? x.go.thema : undefined)} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
-                {"thema" in x.go ? `Λύσε το στις Ασκήσεις, μέσα στο ολόκληρο θέμα (ερώτημα ${x.go.part})` : "Τις πράξεις θα τις κάνεις στις Ασκήσεις"}
+              <button type="button" onClick={() => onAsk(x.go as { thema: string } | { exercise: string })} className="min-h-10 font-semibold text-[#2f5d8a] underline underline-offset-4">
+                {"thema" in x.go ? `Λύσε το στις Ασκήσεις, μέσα ${fam.whole} (ερώτημα ${x.go.part})` : "Τις πράξεις θα τις κάνεις στις Ασκήσεις"}
               </button>
             )}
           </p>
@@ -467,16 +453,16 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
             Όλη η οικογένεια
           </button>
           <span className="text-sm font-semibold" style={{ color: COLORS[x.beat] }}>
-            {LETTERS[x.beat]}. {FAMILY[x.beat][0]}
+            {LETTERS[x.beat]}. {fam.groups[x.beat][0]}
           </span>
         </div>
         <h3 className="mb-2 mt-1.5 text-[22px] font-semibold leading-7 tracking-tight">
           {n}. {x.name}
         </h3>
-        {compare ? <TwoFalls key={`c${x.id}`} a={old} b={x} na={oldN} nb={n} /> : <OneFall key={x.id} x={x} />}
+        {compare ? <TwoCases key={`c${x.id}`} fam={fam} a={old} b={x} na={oldN} nb={n} /> : <OneCase key={x.id} fam={fam} x={x} />}
       </div>
       <div className="flex flex-col lg:min-h-[480px]">
-        <div className="flex flex-wrap gap-1" role="group" aria-label="Κομμάτια της πτώσης">
+        <div className="flex flex-wrap gap-1" role="group" aria-label="Κομμάτια της περίπτωσης">
           {parts.map(([label], k) => (
             <button key={label} type="button" aria-pressed={k === st.part} onClick={() => open(st.cur, k)} className={`rounded-full border-2 px-2 py-1 text-[13px] font-semibold ${k === st.part ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10 text-[#4d4138]"}`}>
               {label}
@@ -491,7 +477,7 @@ export function Ptoseis({ id, items, memory, onRead, onSolved, onAsk, onDone }: 
             Πίσω
           </button>
           <button type="button" onClick={next} className={`min-h-11 rounded-2xl px-5 py-2 font-semibold text-white ${lastPart ? "bg-[#2c2825]" : "bg-[#c9822f]"}`}>
-            {!lastPart ? `Μετά: ${parts[st.part + 1][0]}` : lastCase ? "Πίσω σε όλη την οικογένεια" : "Επόμενη πτώση"}
+            {!lastPart ? `Μετά: ${parts[st.part + 1][0]}` : lastCase ? "Πίσω σε όλη την οικογένεια" : `Επόμενη ${fam.word}`}
           </button>
           {lastPart && lastCase && (
             <button type="button" onClick={onDone} className="min-h-11 font-semibold text-[#2f5d8a] underline underline-offset-4">

@@ -6,12 +6,19 @@ import { STEPS_3 } from "./steps3";
 import { STEPS_5 } from "./steps5";
 import { STEPS_6 } from "./steps6";
 import { STEPS_7 } from "./steps7";
-import { DRILLS_FALL, DRILLS_MANY, DRILLS_SCALE } from "./extra";
+import { FAMILY_1 } from "./elxeis1";
+import { DRILLS_FALL, DRILLS_MANY, DRILLS_PULL, DRILLS_SCALE } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
+import type { AnyFamily } from "./family";
+import { SOLVED_1 } from "./lymenes1";
 import { SOLVED_4, type Solved } from "./lymenes4";
+import { MAXI_1 } from "./maxi1";
 import { MAXI_4, type ThemaPair } from "./maxi4";
-import { PTOSEIS_4, type Ptosi } from "./ptoseis4";
+import { FAMILY_4 } from "./ptoseis4";
+import { PULL_GROUPS } from "./scenaria1";
+import { THEMATA_1 } from "./themata1";
 import { THEMATA_4, type ThemaD } from "./themata4";
+import { TOOLS_1 } from "./tools1";
 import { TOOLS_4, type ToolGame } from "./tools4";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
@@ -41,12 +48,14 @@ export type Pista = {
   groups?: ScenarioGroup[];
   /** Ολόκληρα Θέματα Δ, πρώτα μέσα στις Ασκήσεις. */
   themata?: ThemaD[];
+  /** Πώς λέγονται, όταν δεν είναι Θέματα Δ της Τράπεζας. */
+  themataName?: string;
   /** «Ποιο εργαλείο;»: διαλέγει νόμο από τη φράση της άσκησης, πριν από τις ασκήσεις. */
   tools?: ToolGame;
   /** «Λυμένες ασκήσεις»: λύνονται μαζί με τον μαθητή, στάδιο στάδιο. */
   solved?: Solved[];
   /** «Παραδείγματα» ως οικογένεια περιπτώσεων με κίνηση. Όπου υπάρχει, παίρνει τη θέση των καρτών. */
-  family?: Ptosi[];
+  family?: AnyFamily;
   /** Η Μάχη ως Θέμα Β, με επιλογή και αιτιολόγηση. Όπου υπάρχει, παίρνει τη θέση του quiz. */
   maxi?: ThemaPair[];
   /** Ολόκληρη η θεωρία της πίστας, όταν είναι γραμμένη με τον οδηγό. Το at δείχνει την ιστορία και τη σκηνή από όπου προέρχεται. */
@@ -63,9 +72,9 @@ export const PISTES: Pista[] = [
   {
     id: "p1", steps: STEPS_1, short: "Η έλξη", title: "Δύο μάζες τραβιούνται",
     goal: "Ο νόμος του Newton, τι είναι το πεδίο και η ένταση, και πού μηδενίζεται.",
-    beats: [[5, [0, 1, 2]]], cards: ["vivlio-1", "vivlio-2", "vivlio-3"], types: [1, 2, 3],
-    quiz: ["E1", "E2", "E3", "E14", "D1", "A1"], drills: [1], theory: [101, 104], problems: [202],
-    intro: "Έχουμε δύο (ή περισσότερα) σώματα που τραβάει το ένα το άλλο. Εδώ κοιτάμε μόνο τις δυνάμεις και την ένταση. Το δυναμικό και την ενέργεια θα τα δούμε αργότερα.",
+    beats: [[5, [0, 1, 2]]], cards: ["vivlio-1", "vivlio-2", "vivlio-3"], types: [1, 2, 3], groups: PULL_GROUPS, family: FAMILY_1, tools: TOOLS_1, solved: SOLVED_1, themata: THEMATA_1, themataName: "🎯 Μεγάλες ασκήσεις", maxi: MAXI_1,
+    quiz: ["E1", "E2", "E3", "E14", "D1", "A1"], drills: [1], extraDrills: DRILLS_PULL, theory: [101], problems: [202],
+    intro: "Κάθε σώμα τραβάει κάθε άλλο. Η ερώτηση είναι σχεδόν πάντα η ίδια: ποιοι τραβάνε, και προς τα πού; Υπάρχουν τέσσερις περιπτώσεις, Α ως Δ, και θα τις ξαναβρείς στις ασκήσεις. Το δυναμικό και την ενέργεια θα τα δούμε αργότερα.",
     edit: {
       "5.0": {
         vis: { k: "two", forces: true, d: 1, v: 0, mode: "rest", U: -1 },
@@ -109,7 +118,7 @@ export const PISTES: Pista[] = [
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",
     goal: "Η δυναμική ενέργεια γίνεται κινητική.",
-    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: SCENARIA_4, family: PTOSEIS_4, tools: TOOLS_4, solved: SOLVED_4, themata: THEMATA_4, maxi: MAXI_4, add: FALL_SCENES, edit: FALL_EDITS,
+    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: SCENARIA_4, family: FAMILY_4, tools: TOOLS_4, solved: SOLVED_4, themata: THEMATA_4, maxi: MAXI_4, add: FALL_SCENES, edit: FALL_EDITS,
     intro: "Η Γη τραβάει το σώμα προς τα κάτω. Η ερώτηση είναι σχεδόν πάντα η ίδια: με πόση ταχύτητα φτάνει; Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς στις ασκήσεις.",
     quiz: ["D4", "F1", "F2", "F5", "F6", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },

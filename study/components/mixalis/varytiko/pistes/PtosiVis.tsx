@@ -3,7 +3,9 @@
 // Το σχήμα κάθε πτώσης: πλανήτης, διαδρομή, βέλη, και μία μπάρα που δείχνει από πού ήρθε η κινητική ενέργεια.
 // Όσο κινείται δεν φαίνονται αριθμοί. Η κίνηση ακολουθεί τη διατήρηση της ενέργειας.
 import { Arrow } from "../stories/Stories";
-import type { FarScene, NearScene, Ptosi } from "./ptoseis4";
+import { Dot } from "./Dot";
+import type { Case, FamilyVis } from "./family";
+import type { FallScene, FarScene, NearScene, Ptosi } from "./ptoseis4";
 
 const GROUND = 330;
 const X = 250;
@@ -350,3 +352,30 @@ export function PtosiVis({ scene, now, size, label, max }: { scene: Ptosi["scene
     </svg>
   );
 }
+
+function Legend({ x, compare }: { x: Case<FallScene>; compare?: boolean }) {
+  const s = x.scene;
+  const lost = s.k === "far" && (s.rockets ? "πήραν οι πύραυλοι" : s.air && s.stops.at(-1) === 1 ? "πήρε ο αέρας" : "");
+  return (
+    <p className="mt-1 flex flex-wrap justify-center gap-x-4 gap-y-0.5 text-[13px] leading-5 text-[#5c534c]">
+      <Dot c="#1f8a70">{s.k === "near" && s.mode === "throw" ? "ταχύτητα στο πλάι" : "ταχύτητα"}</Dot>
+      {s.k === "near" && s.mode === "throw" ? <Dot c="#6a4c93">ταχύτητα προς τα κάτω</Dot> : <Dot c="#d9342b">βάρος</Dot>}
+      {lost && <Dot c="#e08a1e">{s.k === "far" && s.rockets ? "πύραυλοι" : "αντίσταση του αέρα"}</Dot>}
+      {hasBar(s) && (
+        <span>
+          <b>Κινητική ενέργεια:</b> <Dot c="#e0b04a">είχε ήδη</Dot> <Dot c="#3d7fd6">έδωσε η πτώση</Dot> {lost && <Dot c="#efa39b">{lost}</Dot>}
+        </span>
+      )}
+      <span>{compare ? "Τα σχήματα δεν είναι σε κλίμακα." : "Το σχήμα δεν είναι σε κλίμακα."}</span>
+    </p>
+  );
+}
+
+export const FALL_VIS: FamilyVis<FallScene, Now> = {
+  motionOf,
+  Vis: PtosiVis,
+  Legend,
+  thumb: (scene) => motionOf(scene).at(0, scene.k === "near" ? 0.5 : 0),
+  // Ίδια κλίμακα στις μπάρες, μόνο όταν είναι συγκρίσιμες.
+  max: (a, b) => (a.k === "far" && b.k === "far" ? Math.max(barMax(a), barMax(b)) : undefined),
+};

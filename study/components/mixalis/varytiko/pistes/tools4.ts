@@ -12,6 +12,8 @@ export type ToolAsk = {
   no: Record<number, string>;
   /** Μόνο όταν ισχύει η ΑΔΜΕ: τι είναι μηδέν στην αρχή, και πώς το καταλαβαίνω. */
   start?: { zero: Zero; K: string; U: string };
+  /** Άλλη δεύτερη ερώτηση, στις πίστες που δεν έχουν ενέργειες. */
+  next?: { q: string; opts: [string, string, string]; ok: number; why: string; no: Record<number, string> };
   /** Η πρώτη γραμμή, πρώτα με λόγια και μετά με σύμβολα. */
   say: string;
   line: string;
