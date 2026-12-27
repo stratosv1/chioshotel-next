@@ -99,7 +99,7 @@ function SectionTitle({ children, text }: { children: ReactNode; text?: string }
   return (
     <div className="pt-2">
       <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{children}</h3>
-      {text && <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]">{text}</p>}
+      {text && <p className="mt-1 max-w-3xl text-[15px] leading-7 text-[#5c534c]"><Rich t={text} /></p>}
     </div>
   );
 }

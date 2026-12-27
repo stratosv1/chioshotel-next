@@ -305,7 +305,7 @@ export function Pagides() {
                 </span>
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/80">Παγίδα {n + 1}</p>
-                  <h3 className="text-lg font-semibold leading-tight">{t.title}</h3>
+                  <h3 className="text-lg font-semibold leading-tight"><M t={t.title} /></h3>
                 </div>
               </header>
 

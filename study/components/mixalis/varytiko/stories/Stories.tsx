@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
+import { plain } from "@/components/mixalis/pedio/AnimCard";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
 import { STORY_GOTO_EVENT } from "../BackToStory";
@@ -911,7 +912,7 @@ function StoryCard({ story }: { story: Story }) {
                 const c = CASE_BY_ID.get(id);
                 if (!c) return null;
                 return (
-                  <a key={id} href={`#k${c.n}`} title={c.title} className="rounded-full border px-2.5 py-1 font-semibold hover:bg-[#f3efe8]" style={{ borderColor: story.color, color: story.color }}>
+                  <a key={id} href={`#k${c.n}`} title={plain(c.title)} className="rounded-full border px-2.5 py-1 font-semibold hover:bg-[#f3efe8]" style={{ borderColor: story.color, color: story.color }}>
                     {id}
                   </a>
                 );
@@ -958,7 +959,7 @@ export function Stories() {
               <a href={`#k${c.n}`} className="font-semibold text-[#8a5417]">
                 {c.id}
               </a>{" "}
-              {c.title} · <span className="text-[#857261]">{c.stories.length ? `ιστορία ${c.stories.join(", ")}` : "—"}</span>
+              <Rich t={c.title} /> · <span className="text-[#857261]">{c.stories.length ? `ιστορία ${c.stories.join(", ")}` : "—"}</span>
             </li>
           ))}
         </ul>

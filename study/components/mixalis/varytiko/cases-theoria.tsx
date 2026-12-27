@@ -1391,7 +1391,7 @@ const th10Practice: Practice[] = [
     text: "Δορυφόρος μάζας m σε κυκλική τροχιά σε ύψος h = R_Γ. Η μηχανική του ενέργεια είναι:",
     options: ["−g₀·R_Γ·m/4", "−g₀·R_Γ·m/2", "−g₀·R_Γ²·m/4"],
     correct: 0,
-    answer: ans(0, "−g₀Rm/4"),
+    answer: ans(0, "−g₀·R_Γ·m/4"),
     why: "E = −G·M_Γ·m/2r με r = 2R_Γ ⇒ E = −g₀·R_Γ²·m/4R_Γ = −g₀·R_Γ·m/4. Θυμήσου: E = −K και U = −2K.",
   },
   {
