@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
 import { EX_HELP } from "./help";
 import { M } from "./MathText";
+import { OneAtATime } from "./OneAtATime";
+import { Reveal, WrongThought } from "./Reveal";
 
 /**
  * Ενότητα 2 · Απλές, εύκολες ασκήσεις. Μία για κάθε τύπο του κεφαλαίου,
@@ -53,19 +55,19 @@ const DRILLS: Drill[] = [
     id: "d4",
     tag: "g σε ύψος h",
     box: 4,
-    text: "Πόση είναι η ένταση του πεδίου της Γης σε ύψος h = R από την επιφάνεια; (g₀ = 10 m/s²)",
+    text: "Πόση είναι η ένταση του πεδίου της Γης σε ύψος h = R_Γ από την επιφάνεια; (g₀ = 10 m/s²)",
     value: 2.5,
     unit: "N/kg",
-    steps: ["r = R + h = 2R", "g = g₀·(R/r)² = 10·(1/2)²", "g = 2,5 N/kg"],
+    steps: ["r = R_Γ + h = 2R_Γ", "g = g₀·(R_Γ/r)² = 10·(1/2)²", "g = 2,5 N/kg"],
   },
   {
     id: "d5",
     tag: "Από το g βρίσκω το ύψος",
     box: 4,
-    text: "Σε ποιο ύψος h από την επιφάνεια η ένταση του πεδίου της Γης είναι g₀/9; Δώσε το h σε km. (R = 6400 km)",
+    text: "Σε ποιο ύψος h από την επιφάνεια η ένταση του πεδίου της Γης είναι g₀/9; Δώσε το h σε km. (R_Γ = 6400 km)",
     value: 12800,
     unit: "km",
-    steps: ["g₀/9 = g₀·R²/r² ⇒ r² = 9R² ⇒ r = 3R", "h = r − R = 2R", "h = 12800 km"],
+    steps: ["g₀/9 = g₀·R_Γ²/r² ⇒ r² = 9R_Γ² ⇒ r = 3R_Γ", "h = r − R_Γ = 2R_Γ", "h = 12800 km"],
   },
   {
     id: "d6",
@@ -78,84 +80,84 @@ const DRILLS: Drill[] = [
   },
   {
     id: "d7",
-    tag: "GM = g₀·R²",
+    tag: "G·M_Γ = g₀·R_Γ²",
     box: 7,
-    text: "Πόσο είναι το γινόμενο G·M_Γ για τη Γη; (g₀ = 10 m/s², R = 6,4·10⁶ m) Γράψε π.χ. 4,1e14.",
+    text: "Πόσο είναι το γινόμενο G·M_Γ για τη Γη; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m) Γράψε π.χ. 4,1e14.",
     value: 4.096e14,
     unit: "N·m²/kg",
-    steps: ["g₀ = G·M/R² ⇒ G·M = g₀·R²", "= 10·(6,4·10⁶)² = 10·40,96·10¹²", "G·M ≈ 4,1·10¹⁴ N·m²/kg"],
+    steps: ["g₀ = G·M_Γ/R_Γ² ⇒ G·M_Γ = g₀·R_Γ²", "= 10·(6,4·10⁶)² = 10·40,96·10¹²", "G·M_Γ ≈ 4,1·10¹⁴ N·m²/kg"],
   },
   {
     id: "d8",
-    tag: "M = g₀R²/G",
+    tag: "M_Γ = g₀·R_Γ²/G",
     box: 7,
     text: "Από την προηγούμενη άσκηση, πόση είναι η μάζα της Γης; (G = 6,67·10⁻¹¹ N·m²/kg²)",
     value: 6.14e24,
     unit: "kg",
-    steps: ["M = g₀·R²/G = 4,096·10¹⁴/(6,67·10⁻¹¹)", "M ≈ 6,1·10²⁴ kg"],
+    steps: ["M_Γ = g₀·R_Γ²/G = 4,096·10¹⁴/(6,67·10⁻¹¹)", "M_Γ ≈ 6,1·10²⁴ kg"],
   },
   {
     id: "d9",
-    tag: "V = −GM/r",
+    tag: "V = −G·M_Γ/r",
     box: 8,
-    text: "Πόσο είναι το δυναμικό του πεδίου της Γης στην επιφάνειά της; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Πόσο είναι το δυναμικό του πεδίου της Γης στην επιφάνειά της; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: -6.4e7,
     unit: "J/kg",
-    steps: ["V = −G·M/R = −g₀·R²/R = −g₀·R", "= −10·6,4·10⁶", "V = −6,4·10⁷ J/kg (αρνητικό!)"],
+    steps: ["V = −G·M_Γ/R_Γ = −g₀·R_Γ²/R_Γ = −g₀·R_Γ", "= −10·6,4·10⁶", "V = −6,4·10⁷ J/kg (αρνητικό!)"],
   },
   {
     id: "d10",
-    tag: "U = −GMm/r",
+    tag: "U = −G·M_Γ·m/r",
     box: 8,
-    text: "Πόση είναι η δυναμική ενέργεια του συστήματος Γη–σώμα, για σώμα 100 kg σε ύψος h = R; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Πόση είναι η δυναμική ενέργεια του συστήματος Γη–σώμα, για σώμα 100 kg σε ύψος h = R_Γ; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: -3.2e9,
     unit: "J",
-    steps: ["r = 2R", "U = −G·M·m/r = −g₀R²·m/2R = −m·g₀·R/2", "U = −100·6,4·10⁷/2 = −3,2·10⁹ J"],
+    steps: ["r = 2R_Γ", "U = −G·M_Γ·m/r = −g₀·R_Γ²·m/2R_Γ = −m·g₀·R_Γ/2", "U = −100·6,4·10⁷/2 = −3,2·10⁹ J"],
   },
   {
     id: "d11",
     tag: "W = U_A − U_B",
     box: 9,
-    text: "Το ίδιο σώμα (100 kg) ανεβαίνει από την επιφάνεια σε ύψος R. Πόσο είναι το έργο του βάρους του;",
+    text: "Το σώμα της προηγούμενης άσκησης (100 kg) ανεβαίνει από την επιφάνεια της Γης σε ύψος R_Γ. Πόσο είναι το έργο του βάρους του; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: -3.2e9,
     unit: "J",
-    steps: ["U_A (επιφάνεια) = −m·g₀·R = −6,4·10⁹ J", "U_B (ύψος R) = −3,2·10⁹ J", "W = U_A − U_B = −6,4·10⁹ + 3,2·10⁹ = −3,2·10⁹ J (αρνητικό: το σώμα ανεβαίνει)"],
+    steps: ["U_A (επιφάνεια) = −m·g₀·R_Γ = −6,4·10⁹ J", "U_B (ύψος R_Γ) = −3,2·10⁹ J", "W = U_A − U_B = −6,4·10⁹ + 3,2·10⁹ = −3,2·10⁹ J (αρνητικό: το σώμα ανεβαίνει)"],
   },
   {
     id: "d12",
-    tag: "υ_δ = √(2g₀R)",
+    tag: "υ_δ = √(2g₀·R_Γ)",
     box: 12,
-    text: "Πόση είναι η ταχύτητα διαφυγής από την επιφάνεια της Γης; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Πόση είναι η ταχύτητα διαφυγής από την επιφάνεια της Γης; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: 11314,
     unit: "m/s",
-    steps: ["υ_δ = √(2GM/R) = √(2g₀R)", "= √(2·10·6,4·10⁶) = √(1,28·10⁸)", "υ_δ ≈ 1,13·10⁴ m/s ≈ 11,3 km/s"],
+    steps: ["υ_δ = √(2·G·M_Γ/R_Γ) = √(2g₀·R_Γ)", "= √(2·10·6,4·10⁶) = √(1,28·10⁸)", "υ_δ ≈ 1,13·10⁴ m/s ≈ 11,3 km/s"],
   },
   {
     id: "d13",
     tag: "υ_δ από ύψος h",
     box: 12,
-    text: "Πόση είναι η ταχύτητα διαφυγής από ύψος h = 3R; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Πόση είναι η ταχύτητα διαφυγής από ύψος h = 3R_Γ; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: 5657,
     unit: "m/s",
-    steps: ["r = 4R", "υ_δ = √(2GM/r) = √(2g₀R²/4R) = √(g₀R/2)", "= √(3,2·10⁷) ≈ 5,66·10³ m/s"],
+    steps: ["r = 4R_Γ", "υ_δ = √(2·G·M_Γ/r) = √(2g₀·R_Γ²/4R_Γ) = √(g₀·R_Γ/2)", "= √(3,2·10⁷) ≈ 5,66·10³ m/s"],
   },
   {
     id: "d14",
-    tag: "υ = √(GM/r) δορυφόρου",
+    tag: "υ = √(G·M_Γ/r) δορυφόρου",
     box: 14,
-    text: "Δορυφόρος κινείται σε κυκλική τροχιά σε ύψος h = 8R. Πόση είναι η ταχύτητά του; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Δορυφόρος κινείται σε κυκλική τροχιά σε ύψος h = 8R_Γ. Πόση είναι η ταχύτητά του; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: 8000 / 3,
     unit: "m/s",
-    steps: ["Βάρος = κεντρομόλος ⇒ υ = √(GM/r)", "r = R + 8R = 9R ⇒ υ = √(g₀R²/9R) = √(g₀R)/3", "υ = 8·10³/3 ≈ 2,67·10³ m/s"],
+    steps: ["Βάρος = κεντρομόλος ⇒ υ = √(G·M_Γ/r)", "r = R_Γ + 8R_Γ = 9R_Γ ⇒ υ = √(g₀·R_Γ²/9R_Γ) = √(g₀·R_Γ)/3", "υ = 8·10³/3 ≈ 2,67·10³ m/s"],
   },
   {
     id: "d15",
     tag: "T = 2πr/υ",
     box: 14,
-    text: "Πόση είναι η περίοδος του ίδιου δορυφόρου; Γράψε την απάντηση π.χ. 43200π ή σε δευτερόλεπτα.",
+    text: "Πόση είναι η περίοδος του δορυφόρου της προηγούμενης άσκησης; (h = 8R_Γ, R_Γ = 6,4·10⁶ m) Γράψε την απάντηση π.χ. 43200π ή σε δευτερόλεπτα.",
     value: 43200 * Math.PI,
     unit: "s",
-    steps: ["T = 2π·r/υ = 2π·9R/υ", "= 2π·57,6·10⁶/(8·10³/3) = 2π·21600", "T = 43200π s ≈ 1,36·10⁵ s (περίπου 38 ώρες)"],
+    steps: ["T = 2π·r/υ = 2π·9R_Γ/υ", "= 2π·57,6·10⁶/(8·10³/3) = 2π·21600", "T = 43200π s ≈ 1,36·10⁵ s (περίπου 38 ώρες)"],
   },
   {
     id: "d16",
@@ -168,21 +170,21 @@ const DRILLS: Drill[] = [
   },
   {
     id: "d17",
-    tag: "E = −GMm/2r",
+    tag: "E = −G·M_Γ·m/2r",
     box: 16,
-    text: "Δορυφόρος 200 kg κινείται σε τροχιά σε ύψος h = R. Πόση είναι η μηχανική του ενέργεια; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Δορυφόρος 200 kg κινείται σε τροχιά σε ύψος h = R_Γ. Πόση είναι η μηχανική του ενέργεια; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: -3.2e9,
     unit: "J",
-    steps: ["r = 2R, E = −G·M·m/2r = −g₀R²·m/4R = −m·g₀·R/4", "E = −200·6,4·10⁷/4", "E = −3,2·10⁹ J (και K = +3,2·10⁹ J, U = −6,4·10⁹ J)"],
+    steps: ["r = 2R_Γ, E = −G·M_Γ·m/2r = −g₀·R_Γ²·m/4R_Γ = −m·g₀·R_Γ/4", "E = −200·6,4·10⁷/4", "E = −3,2·10⁹ J (και K = +3,2·10⁹ J, U = −6,4·10⁹ J)"],
   },
   {
     id: "d18",
     tag: "υ_δ = √2 · υ_{τροχιάς}",
     box: 12,
-    text: "Δορυφόρος σε κυκλική τροχιά σε ύψος h = R κινείται με 4√2·10³ m/s. Ποια ταχύτητα πρέπει να αποκτήσει στο ίδιο σημείο για να διαφύγει; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
+    text: "Δορυφόρος σε κυκλική τροχιά σε ύψος h = R_Γ κινείται με 4√2·10³ m/s. Ποια ταχύτητα πρέπει να αποκτήσει στο ίδιο σημείο για να διαφύγει; (g₀ = 10 m/s², R_Γ = 6,4·10⁶ m)",
     value: 8000,
     unit: "m/s",
-    steps: ["Στην ίδια ακτίνα: υ_{τρ} = √(GM/r) και υ_δ = √(2GM/r)", "Άρα υ_δ = √2 · υ_{τρ} = √2 · 4√2·10³", "υ_δ = 8·10³ m/s (= √(g₀R), αφού r = 2R)"],
+    steps: ["Στην ίδια ακτίνα: υ_{τρ} = √(G·M_Γ/r) και υ_δ = √(2·G·M_Γ/r)", "Άρα υ_δ = √2 · υ_{τρ} = √2 · 4√2·10³", "υ_δ = 8·10³ m/s (= √(g₀·R_Γ), αφού r = 2R_Γ)"],
   },
 ];
 
@@ -208,7 +210,7 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
     } else setState("wrong");
   };
   return (
-    <li className={`rounded-2xl border bg-white p-4 ${done ? "border-[#2e8b57]/50" : "border-black/10"}`}>
+    <div className={`mx-auto max-w-3xl rounded-2xl border bg-white p-4 ${done ? "border-[#2e8b57]/50" : "border-black/10"}`}>
       <div className="flex items-start gap-3">
         <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${done ? "bg-[#2e8b57]" : "bg-[#2c2825]"}`}>
           {done ? "✓" : n}
@@ -270,19 +272,15 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
           {state === "wrong" ? <p className="mt-1.5 text-sm text-[#c0392b]">{help?.check ? <M t={help.check} /> : "Όχι ακόμα. Έλεγξε το r (από το κέντρο!), τις μονάδες και το πρόσημο."}{help?.read ? <> <a href={help.read.href} className="font-semibold underline underline-offset-2">📖 {help.read.label}</a></> : null}</p> : null}
           {state === "bad" ? <p className="mt-1.5 text-sm text-[#c0392b]">Γράψε έναν αριθμό, π.χ. 2,5 ή −6,4e7 ή 12800π.</p> : null}
           {steps && help?.road ? <p className="mt-2 text-[15px] leading-6"><b>Γιατί αυτόν τον δρόμο:</b> <M t={help.road} /></p> : null}
+          {steps && help?.notThis ? <div className="mt-2"><WrongThought w={help.notThis} /></div> : null}
           {steps ? (
-            <ol className="mt-2 space-y-1">
-              {d.steps.map((s, i) => (
-                <li key={i} className="rounded-lg bg-[#fbf8f3] px-3 py-1.5 font-mono text-[13px] leading-6 text-[#2c2825]">
-                  <b className="mr-1 font-sans text-[#c9822f]">{i + 1}.</b>
-                  <M t={s} />
-                </li>
-              ))}
-            </ol>
+            <div className="mt-2 rounded-2xl bg-[#fbf8f3] px-4 py-3">
+              <Reveal items={d.steps.map((s) => <M key={s} t={s} />)} />
+            </div>
           ) : null}
         </div>
       </div>
-    </li>
+    </div>
   );
 }
 
@@ -325,11 +323,14 @@ export function Drills({ only, extra = [] }: { only?: number[]; extra?: Drill[] 
           <span className="font-mono">−3,2e9</span>, <span className="font-mono">12800π</span>). Η πρόοδος κρατιέται σε αυτή τη συσκευή.
         </p>
       </div>
-      <ol className="grid gap-3 lg:grid-cols-2">
-        {list.map((d, i) => (
-          <DrillCard key={d.id} d={d} n={i + 1} done={!!done[d.id]} onDone={() => mark(d.id)} />
-        ))}
-      </ol>
+      <OneAtATime
+        color="#2c2825"
+        items={list.map((d, i) => ({
+          id: d.id,
+          label: `${d.id.replace("d", "Α")}${done[d.id] ? " ✓" : ""}`,
+          node: <DrillCard d={d} n={i + 1} done={!!done[d.id]} onDone={() => mark(d.id)} />,
+        }))}
+      />
     </div>
   );
 }

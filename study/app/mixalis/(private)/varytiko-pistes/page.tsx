@@ -55,7 +55,7 @@ function Tools() {
                 </tr>
                 {g.rows.map(([a, b, refs]) => (
                   <tr key={a}>
-                    <td className={cell}>{a}</td>
+                    <td className={cell}>{subs(a)}</td>
                     <td className={cell}>{subs(b)}</td>
                     <td className={`${cell} whitespace-nowrap`}>
                       {refs.map((n, i) => (

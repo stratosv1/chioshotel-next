@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
+import { rich } from "@/components/mixalis/pedio/AnimCard";
 
 /** Ζητάει να φανεί η κάρτα με αυτό το id, αν είναι κρυμμένη. */
 export const SHOW_EVENT = "varytiko-show-item";
@@ -31,7 +32,7 @@ export function OneAtATime({ items, color }: { items: { id: string; label: strin
               className="min-h-10 rounded-full border-2 px-3 py-1 text-left text-sm font-semibold"
               style={k === at ? { borderColor: color, background: color, color: "#fff" } : { borderColor: "rgba(0,0,0,.12)" }}
             >
-              {k + 1}. {x.label}
+              {k + 1}. {rich(x.label)}
             </button>
           ))}
         </div>

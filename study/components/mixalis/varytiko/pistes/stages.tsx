@@ -332,6 +332,8 @@ function Scale({ p, where }: { p: P; where: "lift" | "orbit" | "equator" }) {
 
 const SPEED: [string, string, string] = [GREEN, "Πράσινο", "ταχύτητα"];
 const WEIGHT: [string, string, string] = [RED, "Κόκκινο", "βάρος"];
+/** Στο SpaceView οι μεγάλες αποστάσεις είναι στριμωγμένες για να χωρέσουν. */
+const NOT_TO_SCALE: [string, string, string] = ["#5c534c", "Προσοχή", "οι αποστάσεις δεν είναι σε κλίμακα"];
 const scaleLegend: [string, string, string][] = [WEIGHT, [GREEN, "Πράσινο", "δύναμη N της ζυγαριάς"]];
 const scaleCols = (p: P): Col[] => [
   { name: "Βάρος w", v: p.w, color: RED },
@@ -339,14 +341,14 @@ const scaleCols = (p: P): Col[] => [
 ];
 /** Προς το «πάρα πολύ μακριά» (r = 99) το σώμα ανεβαίνει ως την κορυφή του σχήματος, περίπου 12R. */
 const rise = (a: P, b: P, t: number): P => blend(a, { ...b, r: Math.min(b.r, 12) }, t);
-const field = (p: P) => <SpaceView r={p.r} K={0} path="rest" live still />;
+const field = (p: P) => <SpaceView r={p.r} K={0} path="rest" live earthR still />;
 
 export const STAGES: Record<string, Stage> = {
-  vertical: { draw: (p) => <SpaceView r={p.r} K={p.K / 64} path={p.dir < 0 ? "up" : p.dir > 0 ? "down" : "rest"} live />, cols: energy, legend: [SPEED, WEIGHT], mix: vertical },
-  gfield: { draw: field, cols: (p) => [{ name: "Ένταση g", v: p.r >= 50 ? 0 : 10 / (p.r * p.r), color: BLUE }], legend: [WEIGHT], mix: rise },
-  vfield: { draw: field, cols: (p) => [{ name: "Δυναμικό V", v: Uof(p.r), color: PURPLE }], legend: [WEIGHT], mix: rise },
-  lift: { draw: field, cols: (p) => [{ name: "Δυναμική U", v: Uof(p.r), color: PURPLE }], legend: [WEIGHT], mix: rise },
-  liftplain: { draw: (p) => <div className="mx-auto max-w-[270px]">{field(p)}</div>, legend: [WEIGHT] },
+  vertical: { draw: (p) => <SpaceView r={p.r} K={p.K / 64} path={p.dir < 0 ? "up" : p.dir > 0 ? "down" : "rest"} live earthR />, cols: energy, legend: [SPEED, WEIGHT, NOT_TO_SCALE], mix: vertical },
+  gfield: { draw: field, cols: (p) => [{ name: "Ένταση g", v: p.r >= 50 ? 0 : 10 / (p.r * p.r), color: BLUE }], legend: [WEIGHT, NOT_TO_SCALE], mix: rise },
+  vfield: { draw: field, cols: (p) => [{ name: "Δυναμικό V", v: Uof(p.r), color: PURPLE }], legend: [WEIGHT, NOT_TO_SCALE], mix: rise },
+  lift: { draw: field, cols: (p) => [{ name: "Δυναμική U", v: Uof(p.r), color: PURPLE }], legend: [WEIGHT, NOT_TO_SCALE], mix: rise },
+  liftplain: { draw: (p) => <div className="mx-auto max-w-[270px]">{field(p)}</div>, legend: [WEIGHT, NOT_TO_SCALE] },
   planet: { draw: (p) => <Planet p={p} />, cols: (p) => [{ name: "Ένταση g", v: (10 * p.M) / (p.R * p.R), color: BLUE }], legend: [[RED, "Κόκκινο", "βάρος του σώματος"]] },
   orbit: { draw: (p) => <Orbit p={p} />, legend: [SPEED, WEIGHT], mix: orbiting },
   orbitE: { draw: (p) => <Orbit p={p} />, cols: energy, legend: [SPEED, WEIGHT], mix: orbiting },

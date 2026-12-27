@@ -9,7 +9,7 @@ import { EC, type ECase } from "./kitE";
 
 /** Όπως το `rich`, αλλά με κανονικά κλάσματα και ρίζες (για τις κάρτες με «Πώς το σκέφτομαι»). */
 function math(node: ReactNode): ReactNode {
-  if (typeof node === "string") return <M t={node.replace(/_([\p{L}\p{N}]{2,})/gu, "_{$1}")} />;
+  if (typeof node === "string") return <M t={node.replace(/_([\p{L}\p{Nd}₀-₉]{2,})/gu, "_{$1}")} />;
   if (Array.isArray(node)) return node.map((n, i) => <span key={i}>{math(n)}</span>);
   if (isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined) {
     return cloneElement(node, undefined, Children.map(node.props.children, (c) => math(c)));
@@ -21,7 +21,7 @@ function math(node: ReactNode): ReactNode {
 export function rich(node: ReactNode): ReactNode {
   if (typeof node === "string") {
     const out: ReactNode[] = [];
-    const re = /_\{([^}]*)\}|_([\p{L}\p{N}]+)/gu;
+    const re = /_\{([^}]*)\}|_([\p{L}\p{Nd}₀-₉]+)/gu;
     let last = 0;
     let m: RegExpExecArray | null;
     let i = 0;
@@ -40,6 +40,9 @@ export function rich(node: ReactNode): ReactNode {
   }
   return node;
 }
+
+/** Για ετικέτες που δέχονται μόνο απλό κείμενο: «R_Γ» → «RΓ». */
+export const plain = (t: string) => t.replace(/_\{([^}]*)\}|_/g, "$1");
 
 const LEGEND = {
   v: { color: EC.v, label: "ταχύτητα" },
@@ -203,10 +206,10 @@ export function AnimCard({
         <div className="min-w-0">
           {data.kind ? (
             <p className="text-xs font-bold uppercase tracking-[0.08em]" style={{ color: accent }}>
-              {data.kind}
+              {rich(data.kind)}
             </p>
           ) : null}
-          <h3 className="text-lg font-semibold tracking-tight text-[#1c2433]">{data.title}</h3>
+          <h3 className="text-lg font-semibold tracking-tight text-[#1c2433]">{rich(data.title)}</h3>
         </div>
       </header>
 
@@ -251,7 +254,7 @@ export function AnimCard({
         <span className="font-semibold" style={{ color: accent }}>
           Τι βλέπεις:{" "}
         </span>
-        {data.what}
+        {rich(data.what)}
       </p>
 
       <dl className="mx-4 mt-3 grid gap-1 rounded-2xl border border-black/10 bg-[#f7f8fb] px-3 py-2 text-sm leading-6 sm:mx-5">
@@ -274,7 +277,7 @@ export function AnimCard({
           viewBox={`0 0 ${W} ${H}`}
           className="block w-full"
           role="img"
-          aria-label={`Κινούμενο σχέδιο: ${data.title}`}
+          aria-label={`Κινούμενο σχέδιο: ${plain(data.title)}`}
           fontFamily="Inter, 'Segoe UI', Roboto, Arial, sans-serif"
         >
           {Scene({ t: tt })}
@@ -295,7 +298,7 @@ export function AnimCard({
                 onClick={() => goTo(i)}
                 className="group min-w-0 text-left"
                 style={{ flexGrow: share, flexBasis: 0, minWidth: "3.2rem" }}
-                title={`Πήγαινε στο βήμα: ${p.label}`}
+                title={`Πήγαινε στο βήμα: ${plain(p.label)}`}
               >
                 <span className="block h-1.5 overflow-hidden rounded-full bg-black/10">
                   <span className="block h-full rounded-full" style={{ width: `${fill * 100}%`, backgroundColor: accent }} />
@@ -387,7 +390,7 @@ export function AnimCard({
           <div className="space-y-3">
             {data.calc?.map((part) => (
               <section key={part.t} className="text-base leading-7 text-[#2c2825]">
-                <h4 className="font-semibold text-[#1f9d55]">{part.t}</h4>
+                <h4 className="font-semibold text-[#1f9d55]">{rich(part.t)}</h4>
                 {part.rows.map((row, i) =>
                   "f" in row ? (
                     <div key={i} className="my-2 overflow-x-auto pl-3 text-lg text-[#1c2433]">
@@ -409,7 +412,7 @@ export function AnimCard({
                       {i + 1}
                     </span>
                     <span>
-                      <span className="font-semibold text-[#1c2433]">{step.t}. </span>
+                      <span className="font-semibold text-[#1c2433]">{rich(step.t)}. </span>
                       {rich(step.b)}
                     </span>
                   </li>
@@ -442,7 +445,7 @@ export function AnimCard({
       </div>
       {data.more?.map((m, i) => <MoreQuestion key={i} q={m.q} a={m.a} accent={accent} fmt={guided ? math : rich} />)}
       {study ? (
-        <StudyMark lesson={study.lesson} id={`k${data.n}`} title={`${data.badge ?? data.n}. ${data.title}`} path={study.path} className="border-t border-black/5 px-4 py-3 sm:px-5" />
+        <StudyMark lesson={study.lesson} id={`k${data.n}`} title={`${data.badge ?? data.n}. ${plain(data.title)}`} path={study.path} className="border-t border-black/5 px-4 py-3 sm:px-5" />
       ) : null}
     </article>
   );

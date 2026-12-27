@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimCard } from "@/components/mixalis/pedio/AnimCard";
+import { AnimCard, plain } from "@/components/mixalis/pedio/AnimCard";
 import type { ECase } from "@/components/mixalis/pedio/kitE";
 import { PracticeList, type Practice } from "./Practice";
 import { OneAtATime } from "./OneAtATime";
@@ -38,7 +38,7 @@ function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }
             href={`#k${c.n}`}
             className="rounded-full border bg-white px-3 py-1 text-xs font-semibold hover:bg-[#f3efe8]"
             style={{ borderColor: accent, color: accent }}
-            title={c.title}
+            title={plain(c.title)}
           >
             {c.badge} · {c.kind}
           </a>

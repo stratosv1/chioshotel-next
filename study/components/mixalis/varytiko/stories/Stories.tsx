@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState, type ReactNode, useRef } from "react";
 import TYPOLOGIO_CASES from "@/components/mixalis/varytiko/typologio-cases.json";
+import { plain } from "@/components/mixalis/pedio/AnimCard";
 import { Rich } from "../thema2/Thema2Gym";
 import { MBlock } from "../MathText";
 import { STORY_GOTO_EVENT } from "../BackToStory";
@@ -67,7 +68,9 @@ export function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number
   );
 }
 
-export function SpaceView({ r, K, path, live, air, still }: { r: number; K: number; path: Path; live?: boolean; air?: number; still?: boolean }) {
+export function SpaceView({ r, K, path, live, air, still, earthR }: { r: number; K: number; path: Path; live?: boolean; air?: number; still?: boolean; earthR?: boolean }) {
+  // Στις πίστες η ακτίνα γράφεται R με δείκτη Γ, όπως στους τύπους.
+  const gamma = earthR ? <tspan dy="4" fontSize="11">Γ</tspan> : null;
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {
     // Γη στην εστία: r_Π = 2R (50 px), r_Α = 6R (150 px), R = 25 px
@@ -161,16 +164,22 @@ export function SpaceView({ r, K, path, live, air, still }: { r: number; K: numb
         </text>
       )}
       <line x1={160} y1={ground} x2={160} y2={top - 6} stroke="#c8bfb3" strokeDasharray="4 5" />
+      {/* Στην κίνηση το λέει το υπόμνημα, με μεγαλύτερα γράμματα. */}
+      {!live && (
+        <text x={6} y={16} fontSize="12" fill="#857261">
+          όχι σε κλίμακα
+        </text>
+      )}
       {[2, 4].map((rr) => (
         <g key={rr}>
           <line x1={150} x2={170} y1={ground - reach(rr) * (ground - top)} y2={ground - reach(rr) * (ground - top)} stroke="#c8bfb3" />
           <text x={176} y={ground - reach(rr) * (ground - top) + 4} fontSize={live ? 15 : 11} fill="#857261">
-            r = {rr}R
+            r = {rr}R{gamma}
           </text>
         </g>
       ))}
       <text x={176} y={live ? ground - 8 : ground + 4} fontSize={live ? 15 : 11} fill="#857261">
-        r = R
+        r = R{gamma}
       </text>
       <text x={atInf ? 176 : 152} y={atInf ? top + 22 : top - 10} fontSize="16" fill="#857261" fontWeight="700">
         ∞{atInf && !live ? "  (g = 0: δεν το τραβάει)" : ""}
@@ -903,7 +912,7 @@ function StoryCard({ story }: { story: Story }) {
                 const c = CASE_BY_ID.get(id);
                 if (!c) return null;
                 return (
-                  <a key={id} href={`#k${c.n}`} title={c.title} className="rounded-full border px-2.5 py-1 font-semibold hover:bg-[#f3efe8]" style={{ borderColor: story.color, color: story.color }}>
+                  <a key={id} href={`#k${c.n}`} title={plain(c.title)} className="rounded-full border px-2.5 py-1 font-semibold hover:bg-[#f3efe8]" style={{ borderColor: story.color, color: story.color }}>
                     {id}
                   </a>
                 );
@@ -950,7 +959,7 @@ export function Stories() {
               <a href={`#k${c.n}`} className="font-semibold text-[#8a5417]">
                 {c.id}
               </a>{" "}
-              {c.title} · <span className="text-[#857261]">{c.stories.length ? `ιστορία ${c.stories.join(", ")}` : "—"}</span>
+              <Rich t={c.title} /> · <span className="text-[#857261]">{c.stories.length ? `ιστορία ${c.stories.join(", ")}` : "—"}</span>
             </li>
           ))}
         </ul>

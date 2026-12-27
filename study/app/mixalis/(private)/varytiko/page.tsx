@@ -271,7 +271,7 @@ export default function VarytikoPage() {
                     </tr>
                     {g.rows.map(([a, b, refs]) => (
                       <tr key={a}>
-                        <td className={td}>{a}</td>
+                        <td className={td}>{subs(a)}</td>
                         <td className={td}>{subs(b)}</td>
                         <td className={`${td} whitespace-nowrap`}>
                           {refs.map((n, i) => (
@@ -315,7 +315,7 @@ export default function VarytikoPage() {
                   ["Σταθερά", "G = 6,67·10⁻¹¹ N·m²/kg²", "k = 9·10⁹ N·m²/C²"],
                 ].map(([a, b, c]) => (
                   <tr key={a}>
-                    <td className={td}>{a}</td>
+                    <td className={td}>{subs(a)}</td>
                     <td className={td}>{b}</td>
                     <td className={td}>{c}</td>
                   </tr>

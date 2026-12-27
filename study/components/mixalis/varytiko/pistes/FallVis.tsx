@@ -113,7 +113,7 @@ function Bars({ cols, max, signed, unit, show }: { cols: Col[]; max: number; sig
   );
 }
 
-const BIG = "Δεδομένα: σώμα 1 kg, g₀ = 10 m/s², R = 6.400 km = 6.400.000 m. Γράφω «εκατ. J» για τα εκατομμύρια Joule.";
+const BIG = "Δεδομένα: σώμα 1 kg, g₀ = 10 m/s², R_Γ = 6.400 km = 6.400.000 m. Γράφω «εκατ. J» για τα εκατομμύρια Joule.";
 const FALLING = "Κοίτα τις μπάρες: η δυναμική μικραίνει, η κινητική μεγαλώνει, η ολική μένει ίδια.";
 
 /** Ό,τι χρειάζεται η σελίδα από μια κίνηση: σχήμα και μπάρες για κάθε στιγμή, μονάδα, υπόμνημα, κείμενα. */
@@ -137,7 +137,7 @@ function sceneOf(fall: Fall): { at: (seg: number, t: number) => { figure: ReactN
     at: (seg, t) => {
       const { r, K, U } = track(seg, t);
       return {
-        figure: fall.k === "far" ? <SpaceView r={r} K={K / 64} path="down" live air={fall.air?.r} /> : <NearView y={r} h={fall.stops[0].r!} v={Math.sqrt(2 * K)} />,
+        figure: fall.k === "far" ? <SpaceView r={r} K={K / 64} path="down" live earthR air={fall.air?.r} /> : <NearView y={r} h={fall.stops[0].r!} v={Math.sqrt(2 * K)} />,
         cols: STAGES.vertical.cols!({ K, U }),
       };
     },
@@ -148,8 +148,9 @@ function sceneOf(fall: Fall): { at: (seg: number, t: number) => { figure: ReactN
   };
 }
 
-/** numbers: δείχνει αριθμούς στις μπάρες μόνο όταν δίπλα φαίνονται οι υπολογισμοί τους. */
-export function useFall(fall: Fall, numbers: boolean) {
+/** numbers: δείχνει αριθμούς στις μπάρες μόνο όταν δίπλα φαίνονται οι υπολογισμοί τους.
+ *  askGuess: όσο υπάρχει, η κίνηση περιμένει την πρόβλεψη του μαθητή. */
+export function useFall(fall: Fall, numbers: boolean, askGuess?: () => void) {
   const scene = useMemo(() => sceneOf(fall), [fall]);
   const stops = fall.stops;
   const [at, setAt] = useState(0); // η τελευταία στάση που φτάσαμε
@@ -158,6 +159,10 @@ export function useFall(fall: Fall, numbers: boolean) {
   const [open, setOpen] = useState(false); // η λύση στην τελευταία στάση
   const last = at === stops.length - 1;
   const ms = stops[at + 1]?.ms ?? SEG_MS;
+  const [ended, setEnded] = useState(false); // έφτασε μία φορά ως το τέλος
+  useEffect(() => {
+    if (last) setEnded(true);
+  }, [last]);
 
   useEffect(() => {
     if (!playing) return;
@@ -222,13 +227,13 @@ export function useFall(fall: Fall, numbers: boolean) {
       <div className="my-3 flex flex-wrap items-center justify-center gap-3">
         <div className="flex gap-1.5" role="group" aria-label="Στάσεις">
           {stops.map((s, k) => (
-            <button key={s.name} type="button" aria-label={`Στάση ${k + 1}`} aria-pressed={k === at && rest} onClick={() => goTo(k)} className={`h-10 w-10 rounded-full border-2 font-bold ${k === at && rest ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-[#c8bfb3] bg-white"}`}>
+            <button key={s.name} type="button" aria-label={`Στάση ${k + 1}`} aria-pressed={k === at && rest} disabled={!!askGuess && k > 0} onClick={() => goTo(k)} className={`disabled:opacity-40 h-10 w-10 rounded-full border-2 font-bold ${k === at && rest ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-[#c8bfb3] bg-white"}`}>
               {k + 1}
             </button>
           ))}
         </div>
-        <button type="button" onClick={press} className="rounded-2xl border-2 border-[#2c2825] bg-white px-6 py-2 font-semibold">
-          {playing ? "❚❚ Pause" : last ? "↺ Από την αρχή" : "▶ Play"}
+        <button type="button" onClick={askGuess ?? press} className="rounded-2xl border-2 border-[#2c2825] bg-white px-6 py-2 font-semibold">
+          {askGuess ? "🤔 Πρώτα μάντεψε" : playing ? "❚❚ Pause" : last ? "↺ Από την αρχή" : "▶ Play"}
         </button>
       </div>
     </div>
@@ -251,7 +256,7 @@ export function useFall(fall: Fall, numbers: boolean) {
                 <Rich t={scene.data} />
               </p>
             )}
-            {stop.ask && <p className="mt-1 text-[16px] leading-7">{stop.ask}</p>}
+            {stop.ask && <p className="mt-1 text-[16px] leading-7"><Rich t={stop.ask} /></p>}
             {hide ? (
               <div>
                 <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-2xl bg-[#c9822f] px-5 py-2 font-semibold text-white">
@@ -262,7 +267,7 @@ export function useFall(fall: Fall, numbers: boolean) {
               <ol className="mt-2 space-y-2">
                 {stop.rows.map((row) => (
                   <li key={row.q} className="border-t border-black/10 pt-1">
-                    <p className="text-[15px] font-bold text-[#8a5417]">{row.q}</p>
+                    <p className="text-[15px] font-bold text-[#8a5417]"><Rich t={row.q} /></p>
                     {row.lines.map((line, k) => (
                       <p key={line} className={`text-[16px] leading-7 ${k === row.lines.length - 1 && row.lines.length > 1 ? "font-semibold" : ""}`}>
                         <Rich t={line} />
@@ -276,5 +281,5 @@ export function useFall(fall: Fall, numbers: boolean) {
         )}
       </div>
   );
-  return { graph, calc, name: rest ? `Στάση ${at + 1}` : null };
+  return { graph, calc, ended, name: rest ? `Στάση ${at + 1}` : null };
 }

@@ -3,7 +3,8 @@
 // Ένα βήμα θεωρίας σε μία οθόνη: το σχήμα μένει πάντα αριστερά, δεξιά φαίνεται ένα κομμάτι τη φορά.
 import { Fragment, useRef, useState, type ReactNode } from "react";
 import { MBlock } from "../MathText";
-import type { Example, Scene } from "../stories/data";
+import { WrongThought } from "../Reveal";
+import type { Example, Guess, Scene } from "../stories/data";
 import { Rich } from "../thema2/Thema2Gym";
 import { useFall } from "./FallVis";
 
@@ -91,16 +92,125 @@ const chunks = (t: string, n: number) => {
   return Array.from({ length: Math.ceil(p.length / n) }, (_, k) => p.slice(k * n, k * n + n).join("\n"));
 };
 
+/** Τι μάντεψε σε κάθε βήμα (−1: δεν ξέρω). Κρατιέται όσο είναι ανοιχτή η σελίδα, δεν αποθηκεύεται και δεν βαθμολογείται. */
+const GUESSED = new Map<string, number>();
+
+function GuessPart({ g, picked, ended, onPick }: { g: Guess; picked: number | undefined; ended: boolean; onPick: (n: number) => void }) {
+  const show = picked !== undefined && ended;
+  return (
+    <div>
+      <p className="text-[15px] font-bold text-[#8a5417]">Πριν δεις την κίνηση: τι νομίζεις;</p>
+      <p className="mt-1 text-[17px] font-semibold leading-7">
+        <Rich t={g.q} />
+      </p>
+      <div className="mt-3 grid gap-2">
+        {[...g.opts, "Δεν ξέρω, θέλω να το δω."].map((t, i) => {
+          const n = i < g.opts.length ? i : -1;
+          const mine = picked === n;
+          const good = show && n === g.ok;
+          if (show && !mine && !good) return null; // μετά μένουν μόνο η δική του και η σωστή
+          return (
+            <button
+              key={t}
+              type="button"
+              disabled={show}
+              aria-pressed={mine}
+              onClick={() => onPick(n)}
+              className={`rounded-2xl border-2 px-4 py-2 text-left text-[16px] leading-6 ${good ? "border-[#1f8a70] bg-[#e9f6f1]" : mine ? "border-[#c9822f] bg-[#fdf3e6]" : "border-black/10 bg-white"}`}
+            >
+              <Rich t={t} />
+              {mine ? <span className="ml-2 text-[14px] font-semibold text-[#8a5417]">← είπες</span> : null}
+            </button>
+          );
+        })}
+      </div>
+      <div aria-live="polite" className="mt-3 space-y-2">
+        {picked === undefined ? (
+          <p className="text-[15px] text-[#5c534c]">Δεν βαθμολογείται. Σκέψου και το γιατί.</p>
+        ) : !show ? (
+          <p className="font-semibold">Ωραία. Πάτα Play ως την τελευταία στάση, για να δεις αν έγινε έτσι.</p>
+        ) : (
+          <>
+            {picked >= 0 && picked !== g.ok ? (
+              <p className="rounded-2xl bg-[#fcecea] px-4 py-3 text-[#7c1d17]">
+                <b>Τι δεν στέκει στη σκέψη σου: </b>
+                <Rich t={g.no[picked]} />
+              </p>
+            ) : null}
+            <p className="rounded-2xl bg-[#e9f6f1] px-4 py-3 text-[#155c4b]">
+              <b>{picked === g.ok ? "Το βρήκες. " : "Τι έγινε: "}</b>
+              <Rich t={g.why} />
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 /** Κάθε κομμάτι έχει μία ή περισσότερες μικρές σελίδες, ώστε να χωράει στην οθόνη. */
 type Part = { id: string; label: string; pages: ReactNode[] };
 
 export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; title: string; step: string; intro?: string; onPrev?: () => void; onNext: () => void }) {
-  const [k, setK] = useState(0);
+  const guess = s.guess;
+  const [picked, setPicked] = useState(() => GUESSED.get(s.when));
+  // Το πρώτο κομμάτι είναι η πρόβλεψη. Αν την έχει κάνει ήδη, ξεκινά από το «Τι γίνεται».
+  const [k, setK] = useState(guess && picked !== undefined ? 1 : 0);
   const [page, setPage] = useState(0);
   const top = useRef<HTMLDivElement>(null);
-  const { graph, calc, name } = useFall(s.fall!, k === 2);
+  const CALC = guess ? 3 : 2;
+  const { graph, calc, ended, name } = useFall(s.fall!, k === CALC, guess && picked === undefined ? () => show(0) : undefined);
   const law = s.law!;
+  const LAW = "rounded-2xl bg-[#e8f4f0] px-4 py-4 text-[16px] leading-7";
+  const lawHead = (
+    <>
+      <p className="text-[18px] font-bold">
+        <Rich t={law.name} />
+      </p>
+      <p className="mt-1">
+        <Rich t={law.when} />
+      </p>
+      {law.why && (
+        <p className="mt-3">
+          <b>Γιατί αυτόν: </b>
+          <Rich t={law.why} />
+        </p>
+      )}
+    </>
+  );
+  const lawCompare = (
+    <>
+      <p className="font-semibold">Τι συγκρίνω:</p>
+      <ul className="mt-1 list-disc space-y-1 pl-5">
+        {law.compare.map((t) => (
+          <li key={t}>
+            <Rich t={t} />
+          </li>
+        ))}
+      </ul>
+    </>
+  );
   const parts: Part[] = [
+    ...(guess
+      ? [
+          {
+            id: "guess",
+            label: "Μάντεψε",
+            pages: [
+              <GuessPart
+                key="guess"
+                g={guess}
+                picked={picked}
+                ended={ended}
+                onPick={(n) => {
+                  GUESSED.set(s.when, n);
+                  setPicked(n);
+                }}
+              />,
+            ],
+          },
+        ]
+      : []),
     {
       id: "what",
       label: "Τι γίνεται",
@@ -136,22 +246,22 @@ export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; 
       id: "law",
       label: "Νόμος",
       pages: [
-        <div key="law" className="rounded-2xl bg-[#e8f4f0] px-4 py-4 text-[16px] leading-7">
-          <p className="text-[18px] font-bold">
-            <Rich t={law.name} />
-          </p>
-          <p className="mt-1">
-            <Rich t={law.when} />
-          </p>
-          <p className="mt-3 font-semibold">Τι συγκρίνω:</p>
-          <ul className="mt-1 list-disc space-y-1 pl-5">
-            {law.compare.map((t) => (
-              <li key={t}>
-                <Rich t={t} />
-              </li>
-            ))}
-          </ul>
-        </div>,
+        ...(law.wrong
+          ? [
+              <div key="law" className={LAW}>
+                {lawHead}
+              </div>,
+              <div key="compare" className={LAW}>
+                {lawCompare}
+              </div>,
+              <WrongThought key="wrong" w={law.wrong} />,
+            ]
+          : [
+              <div key="law" className={LAW}>
+                {lawHead}
+                <div className="mt-3">{lawCompare}</div>
+              </div>,
+            ]),
       ],
     },
     { id: "calc", label: "Υπολογίζω", pages: [calc] },
@@ -170,6 +280,11 @@ export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; 
               </p>
             </li>
           ))}
+          {s.writeKey && (
+            <li className="border-t border-black/10 pt-2 text-[14px] leading-6 text-[#4d4138]">
+              <b>Δείκτες:</b> <Rich t={s.writeKey} />
+            </li>
+          )}
         </ol>,
       ],
     },
@@ -213,9 +328,9 @@ export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; 
           <Rich t={title} />
         </h3>
         {graph}
-        {k !== 2 && name && (
+        {k !== CALC && name && (!guess || picked !== undefined) && (
           <p className="text-center">
-            <button type="button" onClick={() => show(2)} className="py-2 text-[15px] font-semibold text-[#2f5d8a] underline underline-offset-4">
+            <button type="button" onClick={() => show(CALC)} className="py-2 text-[15px] font-semibold text-[#2f5d8a] underline underline-offset-4">
               {name}: δες τους υπολογισμούς
             </button>
           </p>

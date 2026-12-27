@@ -4,6 +4,7 @@
 // στέλνει στο σωστό βήμα της θεωρίας και δίνει μία νέα παρόμοια ερώτηση.
 import { useRef, useState, type ReactNode } from "react";
 import { BANK, type BankQ } from "../quiz/bank";
+import { Reveal } from "../Reveal";
 import { Rich } from "../thema2/Thema2Gym";
 import { BATTLE_HELP, type BattleHelp } from "../help";
 import { QUIZ_EXTRA } from "./extra";
@@ -16,27 +17,6 @@ export type BattleMemory = { i: number; picked: number | null; twin: boolean; mi
 const START: BattleMemory = { i: 0, picked: null, twin: false, missed: [] };
 
 type Ask = Pick<BankQ, "stem" | "opts" | "ok" | "sol"> & { wrong?: Record<number, string> };
-
-/** Η λύση, μία πράξη τη φορά. */
-function Solution({ sol }: { sol: string[] }) {
-  const [n, setN] = useState(1);
-  return (
-    <div className="rounded-2xl bg-[#f6f2ec] p-4">
-      <ol className="list-decimal space-y-2 pl-5 text-[16px] leading-7">
-        {sol.slice(0, n).map((t) => (
-          <li key={t}>
-            <Rich t={t} />
-          </li>
-        ))}
-      </ol>
-      {n < sol.length ? (
-        <button type="button" onClick={() => setN(n + 1)} className="mt-3 min-h-10 rounded-full border-2 border-[#c9822f] bg-white px-4 py-1.5 font-semibold text-[#8a5417]">
-          Επόμενη πράξη ({n + 1} / {sol.length})
-        </button>
-      ) : null}
-    </div>
-  );
-}
 
 function Lines({ t }: { t: string }): ReactNode {
   return t.split("\n").map((x) => (
@@ -183,7 +163,11 @@ export function Battle({ p, stars, onStars, memory, onRead }: { p: Pista; stars:
               ) : null}
             </>
           )}
-          {sol ? <Solution key={`${main.id}-${twin}`} sol={q.sol} /> : null}
+          {sol ? (
+            <div key={`${main.id}-${twin}`} className="rounded-2xl bg-[#f6f2ec] p-4">
+              <Reveal items={q.sol.map((t) => <Rich key={t} t={t} />)} />
+            </div>
+          ) : null}
           <div className="flex flex-wrap gap-2">
             {right && !sol ? (
               <button type="button" onClick={() => setSol(true)} className="min-h-11 rounded-2xl border-2 border-[#c9822f] px-4 py-2 font-semibold text-[#8a5417]">
