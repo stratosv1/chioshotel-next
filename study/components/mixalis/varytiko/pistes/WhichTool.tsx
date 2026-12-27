@@ -69,7 +69,7 @@ export function ToolTable({ rows, missed = [], onRead }: { rows: ToolRow[]; miss
   );
 }
 
-export function WhichTool({ id, game, memory, onRead, onDone }: { id: string; game: ToolGame; memory: Record<string, ToolMemory>; onRead: (beat: number) => void; onDone: () => void }) {
+export function WhichTool({ id, game, memory, onRead, doneLabel, onDone }: { id: string; game: ToolGame; memory: Record<string, ToolMemory>; onRead: (beat: number) => void; doneLabel: string; onDone: () => void }) {
   const [st, setSt] = useState<ToolMemory>(memory[id] ?? START);
   const top = useRef<HTMLDivElement>(null);
   const save = (n: ToolMemory) => {
@@ -106,7 +106,7 @@ export function WhichTool({ id, game, memory, onRead, onDone }: { id: string; ga
             Ξανά από την αρχή
           </button>
           <button type="button" onClick={onDone} className="min-h-11 rounded-2xl bg-[#c9822f] px-5 py-2 font-semibold text-white">
-            ✏️ Πάμε στις ασκήσεις ▶
+            {doneLabel}
           </button>
         </div>
       </div>
