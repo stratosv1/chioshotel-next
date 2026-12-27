@@ -280,6 +280,11 @@ export function FallStep({ s, title, step, intro, onPrev, onNext }: { s: Scene; 
               </p>
             </li>
           ))}
+          {s.writeKey && (
+            <li className="border-t border-black/10 pt-2 text-[14px] leading-6 text-[#4d4138]">
+              <b>Δείκτες:</b> <Rich t={s.writeKey} />
+            </li>
+          )}
         </ol>,
       ],
     },

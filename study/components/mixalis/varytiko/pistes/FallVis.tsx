@@ -137,7 +137,7 @@ function sceneOf(fall: Fall): { at: (seg: number, t: number) => { figure: ReactN
     at: (seg, t) => {
       const { r, K, U } = track(seg, t);
       return {
-        figure: fall.k === "far" ? <SpaceView r={r} K={K / 64} path="down" live air={fall.air?.r} /> : <NearView y={r} h={fall.stops[0].r!} v={Math.sqrt(2 * K)} />,
+        figure: fall.k === "far" ? <SpaceView r={r} K={K / 64} path="down" live earthR air={fall.air?.r} /> : <NearView y={r} h={fall.stops[0].r!} v={Math.sqrt(2 * K)} />,
         cols: STAGES.vertical.cols!({ K, U }),
       };
     },

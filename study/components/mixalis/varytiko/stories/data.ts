@@ -47,6 +47,8 @@ export type Scene = {
   guess?: Guess;
   examples?: Example[];
   writeSteps?: WriteStep[];
+  /** Τι σημαίνουν οι δείκτες των συμβόλων. */
+  writeKey?: string;
   fall?: Fall;
   write: string;
   trap?: string;

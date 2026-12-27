@@ -67,7 +67,9 @@ export function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number
   );
 }
 
-export function SpaceView({ r, K, path, live, air, still }: { r: number; K: number; path: Path; live?: boolean; air?: number; still?: boolean }) {
+export function SpaceView({ r, K, path, live, air, still, earthR }: { r: number; K: number; path: Path; live?: boolean; air?: number; still?: boolean; earthR?: boolean }) {
+  // Στην Πίστα 4 η ακτίνα γράφεται R με δείκτη Γ, όπως στους τύπους.
+  const gamma = earthR ? <tspan dy="4" fontSize="11">Γ</tspan> : null;
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {
     // Γη στην εστία: r_Π = 2R (50 px), r_Α = 6R (150 px), R = 25 px
@@ -171,12 +173,12 @@ export function SpaceView({ r, K, path, live, air, still }: { r: number; K: numb
         <g key={rr}>
           <line x1={150} x2={170} y1={ground - reach(rr) * (ground - top)} y2={ground - reach(rr) * (ground - top)} stroke="#c8bfb3" />
           <text x={176} y={ground - reach(rr) * (ground - top) + 4} fontSize={live ? 15 : 11} fill="#857261">
-            r = {rr}R
+            r = {rr}R{gamma}
           </text>
         </g>
       ))}
       <text x={176} y={live ? ground - 8 : ground + 4} fontSize={live ? 15 : 11} fill="#857261">
-        r = R
+        r = R{gamma}
       </text>
       <text x={atInf ? 176 : 152} y={atInf ? top + 22 : top - 10} fontSize="16" fill="#857261" fontWeight="700">
         ∞{atInf && !live ? "  (g = 0: δεν το τραβάει)" : ""}
