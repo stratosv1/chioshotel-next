@@ -275,7 +275,7 @@ function Examples({ ns }: { ns: number[] }) {
 /** Όσες ασκήσεις λύνονται ήδη αλλού μέσα στην πίστα, για να μη μπαίνει τίποτα δύο φορές. */
 const usedIn = (p: Pista) => {
   const key = (src: string) => src.replace(/^Βιβλίο/, "Καρατζίκος").replace(/ · ερ[ωώ]τ.*$/, "");
-  const all = [...(p.maxi ?? []).flatMap((x) => [x.main.src, x.twin.src]), ...(p.solved ?? []).map((x) => x.src), ...(p.groups ?? []).flatMap((g) => g.items.map((x) => x.src))].map(key);
+  const all = [...(p.maxi ?? []).flatMap((x) => [x.main.src, x.twin.src]), ...(p.solved ?? []).map((x) => x.src), ...(p.themata ?? []).map((x) => x.src), ...(p.groups ?? []).flatMap((g) => g.items.map((x) => x.src))].map(key);
   return (src: string) => all.includes(key(src));
 };
 

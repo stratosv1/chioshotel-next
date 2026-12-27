@@ -235,7 +235,9 @@ export function WhichTool({ id, game, memory, onRead, doneLabel, onDone }: { id:
                 {full ? (
                   <div className="rounded-2xl border border-black/10 px-4 py-3">
                     <p className="font-bold">Η πρώτη γραμμή που γράφω</p>
-                    <p>{q.say}</p>
+                    <p>
+                      <Rich t={q.say} />
+                    </p>
                     <p className="py-1 text-center text-[18px]">
                       <MBlock t={q.line} />
                     </p>
