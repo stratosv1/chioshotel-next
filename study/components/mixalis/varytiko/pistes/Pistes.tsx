@@ -486,7 +486,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
         </div>
         <div role="tablist" className="mt-2 flex shrink-0 gap-1 overflow-x-auto overflow-y-hidden border-b-2 border-black/10 lg:mt-0 lg:border-b-0">
           {tabs.map(([k, name]) => (
-            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setBack(null); }} className={`-mb-0.5 shrink-0 border-b-4 px-3 py-2 font-bold ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
+            <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); setBack(null); }} className={`-mb-0.5 shrink-0 border-b-4 px-3 py-2 font-bold ${tabs.length > 5 ? "lg:px-2 lg:text-[15px]" : ""} ${tab === k ? "border-[#c2551f] text-[#c2551f]" : "border-transparent text-[#857261]"}`}>
               {name}
             </button>
           ))}

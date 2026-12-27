@@ -5,13 +5,16 @@
 import { Fragment, useRef, useState } from "react";
 import { MBlock } from "../MathText";
 import { Reveal } from "../Reveal";
-import { Rich } from "../thema2/Thema2Gym";
+import { Rich as RichText } from "../thema2/Thema2Gym";
 import { STAGES, type Solved } from "./lymenes4";
 
 /** Άσκηση που είναι ανοιχτή, στάδιο κάθε άσκησης, και απαντήσεις (−1 = «Δεν ξέρω»). */
 export type SolvedMemory = { cur: number; at: Record<string, number>; picks: Record<string, number[]> };
 const START: SolvedMemory = { cur: 0, at: {}, picks: {} };
 const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
+
+/** Αριθμός και μονάδα μένουν στην ίδια γραμμή. */
+const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/(\d) (?=[A-Za-z])/g, "$1\u00a0").replace(/≈ /g, "≈\u00a0")} />;
 
 /** Κείμενο του σχήματος, με μικρό δείκτη. */
 function Label({ t }: { t: string }) {
@@ -105,7 +108,6 @@ function Figure({ fig, done }: { fig: Solved["fig"]; done: number }) {
 function Text({ t, word }: { t: string; word?: number }) {
   let w = -1;
   return t
-    .replace(/(\d) (?=[A-Za-z])/g, "$1\u00a0")
     .split(/\[\[(.*?)\]\]/)
     .map((x, k) => {
       if (k % 2 === 0) return <Rich key={k} t={x} />;
@@ -153,7 +155,7 @@ export function Lymenes({ id, items, memory, onRead, onDone }: { id: string; ite
 
   return (
     <div ref={top} className="scroll-mt-4">
-      <div role="group" aria-label="Διάλεξε άσκηση" className="mb-4 flex flex-wrap gap-1.5">
+      <div role="group" aria-label="Διάλεξε άσκηση" className={items.length > 1 ? "mb-4 flex flex-wrap gap-1.5" : "hidden"}>
         {items.map((x, k) => (
           <button key={x.src} type="button" aria-pressed={k === st.cur} onClick={() => open(k)} className={`min-h-10 rounded-full border-2 px-4 py-1 text-sm font-semibold ${k === st.cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
             {(st.at[x.src] ?? 0) >= x.stages.length ? "✓ " : ""}
@@ -190,10 +192,10 @@ export function Lymenes({ id, items, memory, onRead, onDone }: { id: string; ite
         </div>
 
         <div className="mt-5 flex flex-col lg:mt-0 lg:min-h-[500px]">
-          <ol className="flex flex-wrap gap-x-1 gap-y-1.5 text-[13px] font-semibold" aria-label="Η σειρά που ακολουθώ">
+          <ol className="flex flex-wrap gap-1 text-[13px] font-semibold" aria-label="Η σειρά που ακολουθώ">
             {STAGES.map((name, k) => (
-              <li key={name} aria-current={!end && k === s.s ? "step" : undefined} className={`rounded-full px-2.5 py-1 ${!end && k === s.s ? "bg-[#c2551f] text-white" : end || k < s.s ? "bg-[#e9f6f1] text-[#155c4b]" : "bg-black/5 text-[#5c534c]"}`}>
-                {k + 1}. {name}
+              <li key={name} aria-current={!end && k === s.s ? "step" : undefined} className={`rounded-full px-2 py-1 ${!end && k === s.s ? "bg-[#c2551f] text-white" : end || k < s.s ? "bg-[#e9f6f1] text-[#155c4b]" : "bg-black/5 text-[#5c534c]"}`}>
+                {name}
               </li>
             ))}
           </ol>
