@@ -405,7 +405,14 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
     const onClick = (e: MouseEvent) => {
       const href = (e.target as Element | null)?.closest?.("a")?.getAttribute("href") ?? "";
       const at = href.indexOf("#");
-      if (at < 0 || !(locate(href.slice(at)) || locateStep(href.slice(at)))) return;
+      if (at < 0) return;
+      // Περιπτώσεις χωρίς πίστα (έκρηξη, κρούση, ζυγαριά): ανοίγουν στη σελίδα του κεφαλαίου, σε νέα καρτέλα, για να μη χαθεί το τεστ.
+      if (/^#k\d+$/.test(href) && !locate(href)) {
+        e.preventDefault();
+        window.open(`/mixalis/varytiko${href}`, "_blank", "noopener");
+        return;
+      }
+      if (!(locate(href.slice(at)) || locateStep(href.slice(at)))) return;
       // Και οι σύνδεσμοι προς τη θεωρία της παλιάς σελίδας μένουν εδώ, μέσα στις πίστες.
       e.preventDefault();
       jump(href.slice(at));

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { AnimCard, plain } from "@/components/mixalis/pedio/AnimCard";
 import type { ECase } from "@/components/mixalis/pedio/kitE";
 import { PracticeList, type Practice } from "./Practice";
@@ -29,6 +30,13 @@ function CaseRow({ c, practice, accent }: { c: ECase; practice: Practice[]; acce
 }
 
 function CaseList({ cases, accent }: { cases: { c: ECase; practice: Practice[] }[]; accent: string }) {
+  // Οι περιπτώσεις φορτώνουν μετά τη σελίδα, άρα ο browser δεν βρίσκει μόνος του το #k… του συνδέσμου.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!cases.some(({ c }) => `k${c.n}` === id)) return;
+    const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start" }), 600);
+    return () => clearTimeout(t);
+  }, [cases]);
   return (
     <div className="space-y-8">
       <nav aria-label="Περιπτώσεις" className="flex flex-wrap gap-1.5">
