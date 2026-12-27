@@ -14,7 +14,7 @@ const START: SolvedMemory = { cur: 0, at: {}, picks: {} };
 const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
 
 /** Αριθμός και μονάδα μένουν στην ίδια γραμμή. */
-const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹²³⁴-⁹]) (?=[A-Za-z])/g, "$1\u00a0").replace(/≈ /g, "≈\u00a0").replace(/ = (?=0)/g, "\u00a0=\u00a0")} />;
+const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹²³⁴-⁹]) (?=[A-Za-z])/g, "$1\u00a0").replace(/ ?≈ /g, "\u00a0≈\u00a0").replace(/ = (?=0)/g, "\u00a0=\u00a0")} />;
 
 /** Κείμενο του σχήματος, με μικρό δείκτη. */
 function Label({ t }: { t: string }) {
