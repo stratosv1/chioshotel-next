@@ -1,6 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { get } from "@vercel/blob";
-import { getMixalisSession } from "@/lib/mixalis/auth";
+import { getMixalisSession, verifyMixalisBasicAuth } from "@/lib/mixalis/auth";
 import {
   isPhysicsCourseCode,
   isPhysicsSourceDocumentKind,
@@ -26,7 +26,14 @@ function contentDispositionFilename(name: string) {
 
 export async function GET(request: Request) {
   const session = await getMixalisSession();
-  if (!session) {
+  const authorization = request.headers.get("authorization");
+  if (!session && authorization && !verifyMixalisBasicAuth(authorization)) {
+    return Response.json(
+      { error: "Unauthorized." },
+      { status: 401, headers: { "Cache-Control": "no-store" } },
+    );
+  }
+  if (!session && !authorization) {
     const login = new URL("/mixalis/login", request.url);
     login.searchParams.set("next", new URL(request.url).pathname + new URL(request.url).search);
     return Response.redirect(login, 303);
