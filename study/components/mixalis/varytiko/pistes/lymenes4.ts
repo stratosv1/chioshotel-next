@@ -2,6 +2,7 @@
 // Σε κάθε στάδιο απαντά πρώτα αυτός: τι λένε οι λέξεις στη φυσική, τι ξέρω και τι ζητάω,
 // ποιο εργαλείο, πρώτη γραμμή, πράξεις, έλεγχος.
 import { FALL_GROUPS } from "./falls";
+import type { PullFig } from "./PullVis";
 import { TOOLS_4 } from "./tools4";
 
 export const STAGES = ["Λέξεις", "Ξέρω, ζητάω", "Εργαλείο", "Πρώτη γραμμή", "Πράξεις", "Έλεγχος"] as const;
@@ -29,7 +30,7 @@ export type Solved = {
   title: string;
   /** Η εκφώνηση, ίδια με των Ασκήσεων. Τα [[…]] είναι οι λέξεις που πρέπει να ερμηνευτούν. */
   text: string;
-  fig: { points: FigPoint[] } | { height: string; speed: string; after: [number, number] };
+  fig: { points: FigPoint[] } | { height: string; speed: string; after: [number, number] } | PullFig;
   stages: Stage[];
   /** Βήμα της θεωρίας. */
   beat: number;

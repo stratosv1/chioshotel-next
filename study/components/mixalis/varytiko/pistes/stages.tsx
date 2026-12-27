@@ -248,6 +248,26 @@ function Mid({ p }: { p: P }) {
 }
 
 /** Ισόπλευρο τρίγωνο. a, b: οι δύο δυνάμεις στην πάνω μάζα, s: η συνισταμένη, e1–e3: τα ζευγάρια. */
+/** Σημείο έξω από τις δύο μάζες, y χιλιάδες km αριστερά από το m₁: οι δύο εντάσεις δείχνουν προς την ίδια μεριά. */
+export const outside = (y: number) => ({ g1: 400 / (y * y), g2: 1600 / ((60 + y) * (60 + y)) });
+function Out({ p }: { p: P }) {
+  const { g1, g2 } = outside(p.y);
+  const X = 172 - 2 * p.y;
+  const L = (g: number) => 10 + 34 * g;
+  return (
+    <Svg label="Μικρό σώμα έξω από τις δύο μάζες, στην ίδια ευθεία" h={170}>
+      <line x1={20} x2={296} y1={95} y2={95} stroke="#c8bfb3" strokeDasharray="5 5" />
+      <circle cx={172} cy={95} r={13} fill={ORANGE} />
+      <circle cx={286} cy={95} r={21} fill={GREEN} />
+      <T x={172} y={138}>m₁</T>
+      <T x={274} y={138}>m₂ = 4·m₁</T>
+      <Arrow x1={X} y1={30} x2={X + L(g1)} y2={30} color={ORANGE} />
+      <Arrow x1={X} y1={46} x2={X + L(g2)} y2={46} color={GREEN} />
+      <Arrow x1={X} y1={66} x2={X + L(g1) + L(g2)} y2={66} color={DARK} w={4} />
+      <circle cx={X} cy={95} r={7} fill={DARK} />
+    </Svg>
+  );
+}
 function Tri({ p }: { p: P }) {
   const pts = [[160, 40], [70, 196], [250, 196]];
   const pairs = [[0, 1], [0, 2], [1, 2]];
@@ -256,11 +276,11 @@ function Tri({ p }: { p: P }) {
       {pairs.map(([i, j], n) => (
         <line key={n} x1={pts[i][0]} y1={pts[i][1]} x2={pts[j][0]} y2={pts[j][1]} stroke={(p[`e${n + 1}`] ?? 0) > 0.5 ? PURPLE : "#c8bfb3"} strokeWidth={1.5 + 4 * (p[`e${n + 1}`] ?? 0)} strokeDasharray={(p[`e${n + 1}`] ?? 0) > 0.5 ? undefined : "5 5"} />
       ))}
-      {pts.map(([x, y]) => (
-        <circle key={x} cx={x} cy={y} r={13} fill={GREEN} />
+      {pts.map(([x, y], n) => (
+        <circle key={x} cx={x} cy={y} r={13} fill={p.a === undefined ? GREEN : [GREY, ORANGE, GREEN][n]} />
       ))}
-      <Arrow x1={160} y1={40} x2={160 - 35 * (p.a ?? 0)} y2={40 + 60.6 * (p.a ?? 0)} color={RED} />
-      <Arrow x1={160} y1={40} x2={160 + 35 * (p.b ?? 0)} y2={40 + 60.6 * (p.b ?? 0)} color={RED} />
+      <Arrow x1={160} y1={40} x2={160 - 35 * (p.a ?? 0)} y2={40 + 60.6 * (p.a ?? 0)} color={ORANGE} />
+      <Arrow x1={160} y1={40} x2={160 + 35 * (p.b ?? 0)} y2={40 + 60.6 * (p.b ?? 0)} color={GREEN} />
       <Arrow x1={160} y1={40} x2={160} y2={40 + 121 * (p.s ?? 0)} color={DARK} />
     </Svg>
   );
@@ -405,6 +425,15 @@ export const STAGES: Record<string, Stage> = {
     ],
     legend: [[ORANGE, "Πορτοκαλί", "ένταση από το m₁"], [GREEN, "Πράσινο", "ένταση από το m₂"]],
   },
+  outg: {
+    draw: (p) => <Out p={p} />,
+    cols: (p) => [
+      { name: "Ένταση g₁", v: outside(p.y).g1, color: ORANGE },
+      { name: "Ένταση g₂", v: outside(p.y).g2, color: GREEN },
+      { name: "Μέτρο ολικής", v: outside(p.y).g1 + outside(p.y).g2, color: DARK },
+    ],
+    legend: [[ORANGE, "Πορτοκαλί", "ένταση από το m₁"], [GREEN, "Πράσινο", "ένταση από το m₂"], [DARK, "Μαύρο", "η ολική"]],
+  },
   midV: {
     draw: (p) => <Mid p={p} />,
     cols: (p) => [
@@ -414,7 +443,7 @@ export const STAGES: Record<string, Stage> = {
     ],
     legend: [[ORANGE, "Πορτοκαλί", "ένταση από το m₁"], [GREEN, "Πράσινο", "ένταση από το m₂"]],
   },
-  triF: { draw: (p) => <Tri p={p} />, legend: [[RED, "Κόκκινο", "οι δύο έλξεις"], [DARK, "Μαύρο", "η συνισταμένη"]] },
+  triF: { draw: (p) => <Tri p={p} />, legend: [[ORANGE, "Πορτοκαλί", "έλξη από την αριστερή μάζα"], [GREEN, "Πράσινο", "έλξη από τη δεξιά μάζα"], [DARK, "Μαύρο", "η συνισταμένη"]] },
   triU: { draw: (p) => <Tri p={p} />, cols: (p) => [{ name: "Δυναμική U", v: -10 * (p.e1 + p.e2 + p.e3), color: PURPLE }], legend: [[PURPLE, "Μωβ", "τα ζευγάρια που μετρήσαμε"]] },
   binary: { draw: (p) => <Binary p={p} />, legend: [[RED, "Κόκκινο", "η έλξη"], [DARK, "Τελεία", "κέντρο μάζας"]], mix: linear },
   lift7: { draw: (p) => <Scale p={p} where="lift" />, cols: scaleCols, legend: scaleLegend, mix: (a, b, t) => ({ ...blend(a, b, Math.min(t * 4, 1)), cut: b.cut ?? 0, a: b.a ?? 0, f: a.f + (b.f - a.f) * t * t }) },

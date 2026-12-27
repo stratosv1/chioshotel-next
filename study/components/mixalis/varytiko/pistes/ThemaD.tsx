@@ -7,6 +7,7 @@ import { parseAnswer } from "@/components/mixalis/omali/Exercises";
 import { MBlock } from "../MathText";
 import { Reveal, WrongThought } from "../Reveal";
 import { Label, Rich as RichText } from "./Lymenes";
+import { PullFigure } from "./PullVis";
 import type { Part, Plan, ThemaD as Thema, ThemaFig } from "./themata4";
 
 type PartState = {
@@ -29,6 +30,8 @@ const NEW: PartState = { m: "", e: "", help: 0, view: 0 };
 const KEY = "varytiko-themata-d-v1";
 const NOW = "varytiko-themata-d-now";
 const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
+/** Στα σχήματα έλξης: on = γραμμή του πρώτου σχεδίου, ή PART + ερώτημα. */
+export const PART = 100;
 const HELP = ["Ερώτηση", "Νόμος", "Πράξεις"];
 
 /** Μικρές σχέσεις μέσα στο κείμενο δεν σπάνε σε δύο γραμμές. */
@@ -73,7 +76,7 @@ function judge(p: Part, v: number): { think: string; why: string; guess?: boolea
     if (p.sign) return { think: "Ο αριθμός είναι σωστός, το πρόσημο όχι.", why: p.sign };
     // Χωρίς form ζητάω μέτρο: το μείον δείχνει μόνο ποια φορά πήρε θετική.
     if (!p.form || p.way) return "ok";
-    return { think: "Ο αριθμός είναι σωστός, το μείον όχι.", why: root ? "Μέσα στη ρίζα δεν μπαίνει αρνητικός αριθμός. Κοίτα τα πρόσημα της δυναμικής ενέργειας." : "Αυτό το μέγεθος βγαίνει θετικό." };
+    return { think: "Ο αριθμός είναι σωστός, το μείον όχι.", why: root ? `Μέσα στη ρίζα δεν μπαίνει αρνητικός αριθμός. ${p.form![0].includes("υ") ? "Κοίτα τα πρόσημα της δυναμικής ενέργειας." : "Εδώ προσθέτεις τετράγωνα, και αυτά είναι θετικά."}` : "Αυτό το μέγεθος βγαίνει θετικό." };
   }
   if (root && near(v ** 2, p.value, tol)) return { think: "Έβγαλες και τη ρίζα.", why: "Εδώ γράφεις μόνο τον αριθμό που μένει μέσα στη ρίζα." };
   if (p.unit === "m/s" && near(size * 1000, p.value, tol)) return { think: "Το έγραψες σε km/s.", why: "Το ζητάω σε m/s. 1 km/s = 10³ m/s." };
@@ -81,7 +84,7 @@ function judge(p: Part, v: number): { think: string; why: string; guess?: boolea
   const hit = p.traps.map((t) => ({ t, d: t.v ? Math.abs(size - Math.abs(t.v)) / Math.abs(t.v) : size ? 1 : 0 })).sort((a, b) => a.d - b.d)[0];
   if (hit && hit.d < 0.013) return { ...hit.t, guess: true };
   const pow = Math.log10(size / Math.abs(p.value));
-  if (!p.form && size > 0 && Math.abs(pow - Math.round(pow)) < 0.007) return { think: "Τα ψηφία είναι σωστά, η δύναμη του 10 όχι.", why: "Κοίτα τις μονάδες: km σε m, τόνοι σε κιλά." };
+  if (!p.form && size > 0 && Math.abs(pow - Math.round(pow)) < 0.007) return { think: "Τα ψηφία είναι σωστά, η δύναμη του 10 όχι.", why: "Κοίτα τις μονάδες (cm και km σε m, τόνοι σε κιλά) και τους εκθέτες." };
   return { think: "Δεν βγαίνει αυτό, και δεν αναγνωρίζω από πού προέκυψε.", why: `Έλεγξε με τη σειρά: ${p.look}.` };
 }
 
@@ -286,7 +289,7 @@ function PartScreen({ p, s, set, keys, onRead }: { p: Part; s: PartState; set: (
           <>
             <span className="flex items-start">
               <b className="pt-2">· 10</b>
-              <input value={s.e} onChange={(ev) => set({ e: ev.target.value, last: undefined })} aria-label="Δύναμη του 10" autoComplete="off" className={`-mt-1 ml-0.5 h-8 w-12 text-[15px] ${input}`} />
+              <input value={s.e} onChange={(ev) => set({ e: ev.target.value, last: undefined })} aria-label="Δύναμη του 10" autoComplete="off" className={`-mt-1 ml-0.5 h-8 w-14 text-[15px] ${input}`} />
             </span>
             <b>{p.unit}</b>
           </>
@@ -439,7 +442,11 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
         <div>
           {at > 0 ? (
             <div className="mb-2">
+              {"pull" in x.fig ? (
+                <PullFigure fig={x.fig} seen={(on) => end || (on < PART ? planOk(0, on) : !!part(on - PART).ok)} ghost={ghost} />
+              ) : (
               <Figure fig={x.fig} seen={(p) => end || ((p.row === undefined || planOk(0, p.row)) && (p.part === undefined || !!part(p.part).ok))} done={(k) => end || !!part(k).ok} ghost={ghost} />
+              )}
               <p className="text-xs text-[#5b6577]">Γεμίζει με ό,τι βρίσκεις. Δεν είναι σε κλίμακα.</p>
             </div>
           ) : null}
@@ -487,9 +494,9 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
               ) : null}
               <p className="mt-2">Πάρε τετράδιο και βρες τρία πράγματα:</p>
               <ol className="mt-1 list-decimal space-y-1 pl-6">
-                <li>Πόσα σώματα έχει η ιστορία;</li>
-                <li>Σε ποια σημεία του δρόμου αλλάζει κάτι;</li>
-                <li>Τι ζητάει κάθε ερώτημα, και για ποιο σώμα;</li>
+                {("pull" in x.fig ? ["Ποιες μάζες τραβάνε;", "Ποιο σημείο ή σώμα κοιτάει κάθε ερώτημα;", "Τι ζητάει: δύναμη, ένταση, μάζα ή θέση;"] : ["Πόσα σώματα έχει η ιστορία;", "Σε ποια σημεία του δρόμου αλλάζει κάτι;", "Τι ζητάει κάθε ερώτημα, και για ποιο σώμα;"]).map((t) => (
+                  <li key={t}>{t}</li>
+                ))}
               </ol>
               <div className="mt-4">
                 <Box tone="note">
@@ -516,11 +523,14 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
                   <p className="font-bold">Άνοιξε το τετράδιό σου και σύγκρινε με τη λύση από κάτω</p>
                   <ul className="list-disc pl-5">
                     <li>Έγραψες σε κάθε ερώτημα ποιον νόμο βάζεις και γιατί ισχύει;</li>
+                    {"pull" in x.fig ? <li>Έκανες σχήμα, με ένα βέλος για κάθε έλξη;</li> : null}
                     {x.parts.some((p) => p.form) ? (
                       <>
-                        <li>
-                          <Rich t="Αντικατέστησες παντού το G·M_Γ με g₀·R_Γ²;" />
-                        </li>
+                        {"pull" in x.fig ? null : (
+                          <li>
+                            <Rich t="Αντικατέστησες παντού το G·M_Γ με g₀·R_Γ²;" />
+                          </li>
+                        )}
                         <li>Στο αποτέλεσμα έμειναν μόνο γράμματα που δίνει η εκφώνηση;</li>
                       </>
                     ) : (

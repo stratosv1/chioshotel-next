@@ -9,9 +9,12 @@ import { starsOf } from "./Battle";
 import type { ThemaB, ThemaPair } from "./maxi4";
 
 /** Στάδιο: 0 επιλογή, 1 γράφω στο τετράδιο, 2 και μετά τα βήματα, στο τέλος η διόρθωση. */
-export type ThemaMemory = { i: number; twin: boolean; pick: number | null; at: number; why: number[]; pts: number[]; twinPts: Record<number, number> };
+export type ThemaMemory = { i: number; twin: boolean; pick: number | null; at: number; why: number[]; pts: (number | undefined)[]; twinPts: Record<number, number> };
 const START: ThemaMemory = { i: 0, twin: false, pick: null, at: 0, why: [], pts: [], twinPts: {} };
+/** Ανοίγει μία ερώτηση από αλλού (Παραδείγματα), χωρίς να χάνονται οι μονάδες από τις άλλες. */
+export const openPair = (old: ThemaMemory | undefined, i: number): ThemaMemory => ({ ...START, i, pts: old?.pts ?? [], twinPts: old?.twinPts ?? {} });
 const LETTERS = ["α", "β", "γ", "δ"];
+const sumOf = (pts: (number | undefined)[]) => pts.reduce<number>((a, b) => a + (b ?? 0), 0);
 
 /** Το σύμβολο μένει στην ίδια γραμμή με το «=» και την τιμή του. */
 const Rich = ({ t }: { t: string }) => <LessonRich t={t.replace(/(^|[\s(])([^\s=]{1,9}) = /g, "$1$2\u00a0=\u00a0")} />;
@@ -39,7 +42,7 @@ export function BattleB({ id, items, stars, onStars, memory, onRead }: { id: str
   );
 
   if (i >= items.length) {
-    const sum = pts.reduce((a, b) => a + b, 0);
+    const sum = sumOf(pts);
     const max = items.reduce((a, x) => a + fullOf(x.main), 0);
     const got = starsOf(sum / max);
     return (
@@ -50,12 +53,12 @@ export function BattleB({ id, items, stars, onStars, memory, onRead }: { id: str
         </p>
         <p className="mt-1 text-[#5c534c]">{sum / max >= 0.8 ? "Ξέρεις να διαλέγεις και να αιτιολογείς. Πάμε παρακάτω." : "Ξαναδές τις ερωτήσεις όπου έχασες μονάδες και ξαναδοκίμασε. Χρειάζονται 8 στα 10."}</p>
         <ul className="mt-4 space-y-2 text-left">
-          {items.map(({ main, twin: t }, k) => (
+          {items.map(({ main, twin: t }, k) => ({ main, t, k, got: pts[k] ?? 0 })).map(({ main, t, k, got }) => (
             <li key={main.src} className="rounded-2xl bg-white p-3">
               <p className="flex justify-between gap-3 font-semibold">
                 {main.topic}
-                <span className={`whitespace-nowrap ${pts[k] >= fullOf(main) - PER_STEP ? "text-[#155c4b]" : "text-[#a3271f]"}`}>
-                  {pts[k]} / {fullOf(main)}
+                <span className={`whitespace-nowrap ${got >= fullOf(main) - PER_STEP ? "text-[#155c4b]" : "text-[#a3271f]"}`}>
+                  {got} / {fullOf(main)}
                 </span>
               </p>
               {k in twinPts ? (
@@ -63,7 +66,7 @@ export function BattleB({ id, items, stars, onStars, memory, onRead }: { id: str
                   Στην παρόμοια πήρες {twinPts[k]} / {fullOf(t)}.
                 </p>
               ) : null}
-              {pts[k] < fullOf(main) - PER_STEP ? <div className="mt-2">{readButton(main)}</div> : null}
+              {got < fullOf(main) - PER_STEP ? <div className="mt-2">{readButton(main)}</div> : null}
             </li>
           ))}
         </ul>
@@ -88,11 +91,14 @@ export function BattleB({ id, items, stars, onStars, memory, onRead }: { id: str
   const weak = points < fullOf(q) - PER_STEP;
   const needsTwin = !twin && weak;
   const next = () => {
-    const p = twin ? pts : [...pts, points];
+    const p = twin ? pts : items.map((_, n) => (n === i ? points : pts[n]));
     const t = twin ? { ...twinPts, [i]: points } : twinPts;
     if (needsTwin) return go({ ...START, i, twin: true, pts: p, twinPts: t });
-    if (i + 1 >= items.length) onStars(Math.max(stars, starsOf(p.reduce((a, b) => a + b, 0) / items.reduce((a, x) => a + fullOf(x.main), 0))));
-    go({ ...START, i: i + 1, pts: p, twinPts: t });
+    // Η επόμενη που δεν έχει κάνει. Αν ήρθε από τα Παραδείγματα, γυρίζει και στις προηγούμενες.
+    const left = items.map((_, n) => n).filter((n) => p[n] === undefined);
+    const to = left.find((n) => n > i) ?? left[0] ?? items.length;
+    if (to === items.length) onStars(Math.max(stars, starsOf(sumOf(p) / items.reduce((a, x) => a + fullOf(x.main), 0))));
+    go({ ...START, i: to, pts: p, twinPts: t });
   };
   // Οι γραμμές που έχει ήδη κερδίσει. Στη διόρθωση φαίνονται όλες.
   const paper = q.steps.slice(0, end ? total : k + (answered ? 1 : 0)).map((x) => x.line);
@@ -235,7 +241,7 @@ export function BattleB({ id, items, stars, onStars, memory, onRead }: { id: str
             {end && weak ? readButton(q) : null}
             {end ? (
               <button type="button" onClick={next} className="min-h-11 rounded-2xl bg-[#c9822f] px-5 py-2 font-semibold text-white">
-                {needsTwin ? "Δοκίμασε μία παρόμοια" : i + 1 < items.length ? "Επόμενη ερώτηση" : "Οι μονάδες μου"}
+                {needsTwin ? "Δοκίμασε μία παρόμοια" : items.some((_, n) => n !== i && pts[n] === undefined) ? "Επόμενη ερώτηση" : "Οι μονάδες μου"}
               </button>
             ) : (
               <button type="button" disabled={at > 1 && !answered} onClick={() => go({ ...st, at: at + 1 })} className="min-h-11 rounded-2xl bg-[#c9822f] px-5 py-2 font-semibold text-white disabled:opacity-40">

@@ -7,11 +7,11 @@ import { MBlock } from "../MathText";
 import { Rich } from "../thema2/Thema2Gym";
 import type { ToolGame, ToolRow, Zero } from "./tools4";
 
-export type ToolMemory = { i: number; twin: boolean; tool: number | null; zero: Zero | null; missed: number[] };
+export type ToolMemory = { i: number; twin: boolean; tool: number | null; /** Η δεύτερη απάντηση: ενέργεια που είναι μηδέν, ή θέση στο next.opts. */ zero: Zero | number | null; missed: number[] };
 const START: ToolMemory = { i: 0, twin: false, tool: null, zero: null, missed: [] };
 const ZEROS: [Zero, string][] = [["K", "Η κινητική"], ["U", "Η δυναμική"], ["both", "Και οι δύο"], ["none", "Καμία"]];
-const hasK = (z: Zero) => z === "K" || z === "both";
-const hasU = (z: Zero) => z === "U" || z === "both";
+const hasK = (z: Zero | number) => z === "K" || z === "both";
+const hasU = (z: Zero | number) => z === "U" || z === "both";
 
 /** Τι σημαίνουν τα σύμβολα που υπάρχουν στο t. */
 const keyOf = (game: ToolGame, t: string) => `${game.keys.filter(([sym]) => t.includes(sym)).map(([, say]) => say).join(", ")}.`;
@@ -115,13 +115,15 @@ export function WhichTool({ id, game, memory, onRead, doneLabel, onDone }: { id:
 
   const q = twin ? items[i].twin : items[i].ask;
   const toolOk = tool === q.tool;
-  const askZero = toolOk && !!q.start;
-  const zeroOk = !!q.start && zero === q.start.zero;
-  const done = tool !== null && (!toolOk || !q.start || zero !== null);
-  const right = done && toolOk && (!q.start || zeroOk);
+  /** Η δεύτερη μικρή ερώτηση, όταν υπάρχει. */
+  const two = q.start ? { q: "Στην αρχή, ποια ενέργεια είναι μηδέν;", opts: ZEROS, ok: q.start.zero } : q.next ? { q: q.next.q, opts: q.next.opts.map((t, k): [number, string] => [k, t]), ok: q.next.ok } : null;
+  const askZero = toolOk && !!two;
+  const zeroOk = !!two && zero === two.ok;
+  const done = tool !== null && (!toolOk || !two || zero !== null);
+  const right = done && toolOk && (!two || zeroOk);
   const miss = twin || missed.includes(i) ? missed : [...missed, i];
   const pickTool = (k: number) => tool === null && save({ ...st, tool: k, missed: k === q.tool ? missed : miss });
-  const pickZero = (z: Zero) => zero === null && save({ ...st, zero: z, missed: z === q.start!.zero ? missed : miss });
+  const pickZero = (z: Zero | number) => zero === null && save({ ...st, zero: z, missed: z === two!.ok ? missed : miss });
   const again = done && !right && !twin;
   // Σε λάθος εργαλείο δείχνουμε μόνο το γιατί: τη γραμμή θα τη φτιάξει στην παρόμοια φράση.
   const full = done && (toolOk || twin);
@@ -147,11 +149,13 @@ export function WhichTool({ id, game, memory, onRead, doneLabel, onDone }: { id:
         </div>
         {askZero ? (
           <>
-            <p className="mt-4 font-bold">2. Στην αρχή, ποια ενέργεια είναι μηδέν;</p>
-            <div role="group" aria-label="Ποια ενέργεια είναι μηδέν;" className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {ZEROS.map(([z, t]) => (
-                <button key={z} type="button" disabled={zero !== null} onClick={() => pickZero(z)} className={`min-h-12 rounded-2xl border-2 px-3 py-2 text-[16px] ${choice(z === zero, z === q.start!.zero, zero === null)}`}>
-                  {t}
+            <p className="mt-4 font-bold">
+              2. <Rich t={two!.q} />
+            </p>
+            <div role="group" aria-label={two!.q} className={`mt-2 grid gap-2 ${q.start ? "grid-cols-2 sm:grid-cols-4" : "sm:grid-cols-3"}`}>
+              {two!.opts.map(([z, t]) => (
+                <button key={z} type="button" disabled={zero !== null} onClick={() => pickZero(z)} className={`min-h-12 rounded-2xl border-2 px-3 py-2 text-[16px] ${choice(z === zero, z === two!.ok, zero === null)}`}>
+                  <Rich t={t} />
                 </button>
               ))}
             </div>
@@ -213,6 +217,19 @@ export function WhichTool({ id, game, memory, onRead, doneLabel, onDone }: { id:
                 ))}
               </div>
             ) : null}
+            {q.next && full ? (
+              <div className={`rounded-2xl px-4 py-3 ${toolOk && !zeroOk ? "bg-[#fcecea] text-[#7c1d17]" : "bg-[#f6f2ec]"}`}>
+                <p className="font-bold">{toolOk && !zeroOk ? "Όχι ακριβώς" : <Rich t={q.next.opts[q.next.ok]} />}</p>
+                {toolOk && typeof zero === "number" && !zeroOk ? (
+                  <p>
+                    <Rich t={q.next.no[zero]} />
+                  </p>
+                ) : null}
+                <p>
+                  <Rich t={q.next.why} />
+                </p>
+              </div>
+            ) : null}
             {done ? (
               <>
                 {full ? (
@@ -239,7 +256,7 @@ export function WhichTool({ id, game, memory, onRead, doneLabel, onDone }: { id:
                 </div>
               </>
             ) : (
-              <p className="px-1 text-[#5c534c]">Τώρα απάντησε και στο 2: τι έχει το σώμα τη στιγμή που ξεκινάω να γράφω.</p>
+              <p className="px-1 text-[#5c534c]">{q.start ? "Τώρα απάντησε και στο 2: τι έχει το σώμα τη στιγμή που ξεκινάω να γράφω." : "Τώρα απάντησε και στο 2."}</p>
             )}
           </>
         )}

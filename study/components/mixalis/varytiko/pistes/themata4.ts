@@ -1,3 +1,4 @@
+import type { PullFig } from "./PullVis";
 import { S2251, S2256, S2261 } from "./themata4Savvalas";
 import { T16076, T16203 } from "./themata4Trapeza";
 
@@ -15,7 +16,7 @@ export type Plan = {
   tip: string;
   opts: string[];
   rows: PlanRow[];
-  /** Όταν οι επιλογές είναι θέσεις: οι αποστάσεις από το κέντρο σε ακτίνες, για να μπαίνουν στο σχήμα. Infinity = πάρα πολύ μακριά, null = δεν μπαίνει. */
+  /** Όταν οι επιλογές είναι θέσεις: οι αποστάσεις από το κέντρο σε ακτίνες, για να μπαίνουν στο σχήμα. Infinity = πάρα πολύ μακριά, null = δεν μπαίνει. Στα σχήματα έλξης: x μέσα στο σχήμα. */
   r?: (number | null)[];
 };
 /** Λάθος αποτέλεσμα που βγαίνει συχνά, και η σκέψη που οδηγεί εκεί. */
@@ -85,7 +86,7 @@ export type ThemaD = {
   note?: string;
   /** Η εκφώνηση με τη σειρά της: κείμενο, ή η θέση ενός ερωτήματος στο parts. */
   body: (string | number)[];
-  fig: ThemaFig;
+  fig: ThemaFig | PullFig;
   plans: Plan[];
   parts: Part[];
   keys: string;

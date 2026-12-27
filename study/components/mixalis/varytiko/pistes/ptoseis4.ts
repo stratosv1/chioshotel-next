@@ -3,7 +3,8 @@
 // Κάθε περίπτωση είναι από αληθινή άσκηση. Η αφήγηση και η εξήγηση είναι δικές μας, χωρίς αριθμητικές
 // πράξεις: εδώ μετράει να φανεί τι διαφέρει η μία πτώση από την άλλη, και γιατί.
 
-import type { Wrong } from "../stories/data";
+import type { Case, Family } from "./family";
+import { FALL_VIS, type Now } from "./PtosiVis";
 
 /** Σημείο της διαδρομής που γράφεται δίπλα στο σχήμα. ask: το άγνωστο. */
 export type Mark = { r: number; name: string; t?: string; ask?: string };
@@ -30,49 +31,8 @@ export type FarScene = {
 /** Πτώση κοντά στο έδαφος της Σελήνης. */
 export type NearScene = { k: "near"; mode: "piece" | "race" | "throw" };
 
-/**
- * Η σχέση. now: όρος κάτω από όρο (K_{αρχ}, U_{αρχ}, K_{τελ}, U_{τελ} και, αν χρειάζεται, Q), για να φαίνεται
- * τι άλλαξε. hi: όροι που άλλαξαν, un: ο όρος με το άγνωστο. free: όταν ο νόμος δεν είναι πια διατήρηση.
- */
-export type Rel = { now: string[][]; first?: string; after?: string; hi: number[]; un: number } | { free: string[] };
-
-export type Ptosi = {
-  id: string;
-  /** Βήμα της θεωρίας: 0 = Α … 4 = Ε. */
-  beat: number;
-  name: string;
-  src: string;
-  /** Ίδια περίπτωση σε άλλη άσκηση. */
-  also?: string;
-  scene: FarScene | NearScene;
-  /** Λεζάντα: στην αρχή, όσο κινείται (ανά κομμάτι), σε κάθε στάση. */
-  start: string;
-  moving: string[];
-  at: string[];
-  story: string;
-  /** Τα τρία χαρακτηριστικά της οικογένειας. */
-  traits: [string, string, string];
-  /** Ποια από τα τρία αλλάζουν σε σχέση με την προηγούμενη πτώση. */
-  changed: number[];
-  /** Με ποια πτώση συγκρίνεται, τι μένει ίδιο, τι αλλάζει, και γιατί αυτό αλλάζει τη σκέψη μου. */
-  vs?: string;
-  same: string;
-  diff: string;
-  so: string;
-  ask: string;
-  know: string[];
-  seek: string;
-  law: string;
-  why: string;
-  rel: Rel;
-  /** Τι άλλαξε στη σχέση σε σχέση με πριν, και γιατί. */
-  chg: [string, string][];
-  /** Με ποια σειρά θα λυνόταν. Χωρίς πράξεις. */
-  plan: string[];
-  wrong: Wrong;
-  /** Πού λύνεται με αριθμούς μέσα στην πίστα: σε λυμένη, στα Σενάρια, ή μέσα σε ολόκληρο Θέμα Δ. */
-  go?: { solved: string } | { exercise: string } | { thema: string; part: string };
-};
+export type FallScene = FarScene | NearScene;
+export type Ptosi = Case<FallScene>;
 
 export const TRAITS = ["Πώς ξεκινά", "Τι συναντά στον δρόμο", "Πού σταματά η ερώτηση"] as const;
 /** Οι πέντε κλάδοι της οικογένειας, και τι αλλάζει ο καθένας στη σχέση. */
@@ -492,3 +452,18 @@ export const PTOSEIS_4: Ptosi[] = [
     wrong: { say: "Στην πτώση βάζω και την υ_{αρχ} της βολής.", why: "Η υ_{αρχ} είναι οριζόντια. Προς τα κάτω η πέτρα ξεκινά με ταχύτητα μηδέν." },
   },
 ];
+
+export const FAMILY_4: Family<FallScene, Now> = {
+  items: PTOSEIS_4,
+  title: "Μία οικογένεια: οι πτώσεις",
+  common: "κάτι τραβάει το σώμα προς τα κάτω. Όσο πέφτει, η δυναμική του ενέργεια γίνεται κινητική.",
+  changes: "πώς ξεκινά, τι συναντά στον δρόμο, και πού σταματά η ερώτηση. Αυτά αλλάζουν και τη σχέση που γράφω.",
+  word: "πτώση",
+  play: "Δες την πτώση",
+  whole: "στο ολόκληρο θέμα",
+  groups: FAMILY,
+  traits: TRAITS,
+  heads: ["Κινητική στην αρχή", "Δυναμική στην αρχή", "Κινητική στο τέλος", "Δυναμική στο τέλος", "Θερμότητα"],
+  signs: ["", "+", "=", "+", "+"],
+  vis: FALL_VIS,
+};

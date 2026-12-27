@@ -21,7 +21,7 @@ import { SomeCases } from "../VarytikoCases";
 import { VideoNotes } from "../VideoNotes";
 import { VarytikoIntroEmbed } from "../VarytikoIntroEmbed";
 import { Battle, type BattleMemory } from "./Battle";
-import { BattleB, type ThemaMemory } from "./BattleB";
+import { BattleB, openPair, type ThemaMemory } from "./BattleB";
 import { Scenarios } from "./Scenarios";
 import { OneAtATime, showItem } from "../OneAtATime";
 import { Diagnosi, diagnosiDone } from "./Diagnosi";
@@ -70,6 +70,8 @@ function locate(hash: string): Spot | null {
       if (PISTES[p].types.includes(n)) return { p, tab: "ex", anchor: id };
       if (PISTES[p].theory.includes(n) || PISTES[p].problems.includes(n)) return { p, tab: "ask", anchor: id };
     }
+    // Σώμα ανάμεσα σε δύο μάζες: λύνεται πια στα Παραδείγματα και στη Μάχη της Πίστας 1.
+    if (n === 104) return { p: 0, tab: "ex" };
     return FINAL_THEORY.includes(n) ? { p: FINAL_INDEX, tab: "th", anchor: id } : null;
   }
   const card = PISTES.findIndex((p) => p.cards.includes(id));
@@ -270,6 +272,13 @@ function Examples({ ns }: { ns: number[] }) {
 
 /* ------------------------------------------------ ασκήσεις */
 
+/** Όσες ασκήσεις λύνονται ήδη αλλού μέσα στην πίστα, για να μη μπαίνει τίποτα δύο φορές. */
+const usedIn = (p: Pista) => {
+  const key = (src: string) => src.replace(/^Βιβλίο/, "Καρατζίκος").replace(/ · ερ[ωώ]τ.*$/, "");
+  const all = [...(p.maxi ?? []).flatMap((x) => [x.main.src, x.twin.src]), ...(p.solved ?? []).map((x) => x.src), ...(p.groups ?? []).flatMap((g) => g.items.map((x) => x.src))].map(key);
+  return (src: string) => all.includes(key(src));
+};
+
 const LEVEL_NAMES = { whole: "🎯 Ολόκληρα Θέματα Δ", src: "📚 Σενάρια από τα βοηθήματα", easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
 
 function Exercises({ p, level, setLevel, onRead }: { p: Pista; level: Level | null; setLevel: (l: Level) => void; onRead: (beat: number) => void }) {
@@ -286,8 +295,8 @@ function Exercises({ p, level, setLevel, onRead }: { p: Pista; level: Level | nu
       {cur !== "whole" ? guide : null}
       <div className="flex flex-wrap gap-2">
         {have.map((l) => (
-          <button key={l} type="button" aria-pressed={l === cur} onClick={() => setLevel(l)} className={`rounded-full border-2 px-4 py-2 font-semibold ${l === cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
-            {LEVEL_NAMES[l]}
+          <button key={l} type="button" aria-pressed={l === cur} onClick={() => setLevel(l)} className={`rounded-full border-2 px-3.5 py-2 font-semibold ${l === cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
+            {l === "whole" ? p.themataName ?? LEVEL_NAMES.whole : LEVEL_NAMES[l]}
           </button>
         ))}
       </div>
@@ -299,8 +308,8 @@ function Exercises({ p, level, setLevel, onRead }: { p: Pista; level: Level | nu
       )}
       {cur === "src" && <Scenarios groups={p.groups!} />}
       {cur === "easy" && <Drills only={p.drills} extra={p.extraDrills} />}
-      {cur === "mid" && <SomeCases ns={p.theory} kind="theory" />}
-      {cur === "hard" && <SomeCases ns={p.problems} kind="problem" />}
+      {cur === "mid" && <SomeCases ns={p.theory} kind="theory" skip={usedIn(p)} />}
+      {cur === "hard" && <SomeCases ns={p.problems} kind="problem" skip={usedIn(p)} />}
     </div>
   );
 }
@@ -490,8 +499,9 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
       </header>
 
       <div ref={main} className="mx-auto max-w-6xl scroll-mt-2 px-4 pb-16 sm:px-8">
-        <div className="border-black/10 lg:flex lg:items-end lg:justify-between lg:gap-6 lg:border-b-2">
-        <div className="pt-2 lg:pb-2">
+        <div className={`border-black/10 lg:border-b-2 ${tabs.length > 6 ? "" : "lg:flex lg:items-end lg:justify-between lg:gap-6"}`}>
+        {/* Με επτά καρτέλες δεν χωράνε δίπλα στον τίτλο: ο τίτλος πάει από πάνω, σε μία γραμμή. */}
+        <div className={`pt-2 ${tabs.length > 6 ? "lg:flex lg:items-baseline lg:gap-3" : "lg:pb-2"}`}>
           <p className="sr-only">{final ? "Τελική μάχη" : `Πίστα ${p + 1}`}</p>
           <h2 className="text-2xl font-semibold tracking-tight">{final ? FINAL.title : `${p + 1}. ${L!.title}`}</h2>
           <p className="text-[15px] text-[#5c534c] lg:text-[13px]">{final ? "Σύνοψη, παγίδες, 40 ερωτήσεις και τεστ με χρονόμετρο." : L!.goal}</p>
@@ -541,7 +551,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
             <Ptoseis
               key={L.id}
               id={L.id}
-              items={L.family}
+              fam={L.family}
               memory={familyMemory.current}
               onRead={(b) => readStep(p, b)}
               onSolved={(src) => {
@@ -550,9 +560,22 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
                 setTab("solved");
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}
-              onAsk={(thema) => {
-                if (thema) openThema(thema);
-                setLevel(thema ? "whole" : "src");
+              onAsk={(to) => {
+                if ("thema" in to) openThema(to.thema);
+                setLevel("thema" in to ? "whole" : "src");
+                setTab("ask");
+                // Ανοίγει το ίδιο σενάριο, αφού πρώτα φανεί η καρτέλα.
+                if ("exercise" in to) window.setTimeout(() => showItem(to.exercise), 0);
+                main.current?.scrollIntoView({ behavior: "smooth" });
+              }}
+              onBattle={(src) => {
+                const cur = L.maxi!.findIndex((x) => x.main.src === src || x.twin.src === src);
+                themaMemory.current[L.id] = openPair(themaMemory.current[L.id], Math.max(cur, 0));
+                setTab("battle");
+                main.current?.scrollIntoView({ behavior: "smooth" });
+              }}
+              onHard={() => {
+                setLevel("hard");
                 setTab("ask");
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}
