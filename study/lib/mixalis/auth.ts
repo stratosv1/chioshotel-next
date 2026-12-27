@@ -127,6 +127,24 @@ export async function getMixalisSession(): Promise<MixalisSessionPayload | null>
   return verifyMixalisSessionToken(token);
 }
 
+/**
+ * Έλεγχος κεφαλίδας "Authorization: Basic" με τα ίδια στοιχεία της σελίδας σύνδεσης.
+ * Για λήψεις από εργαλεία χωρίς browser. Δεν δημιουργεί session.
+ */
+export function verifyMixalisBasicAuth(header: string | null): boolean {
+  const encoded = /^Basic\s+([A-Za-z0-9+/=]+)$/i.exec(header?.trim() ?? "")?.[1];
+  if (!encoded) return false;
+
+  const decoded = Buffer.from(encoded, "base64").toString("utf8");
+  const separatorIndex = decoded.indexOf(":");
+  if (separatorIndex <= 0) return false;
+
+  return verifyMixalisCredentials(
+    decoded.slice(0, separatorIndex),
+    decoded.slice(separatorIndex + 1),
+  );
+}
+
 export const mixalisSessionCookieOptions = {
   httpOnly: true,
   secure: process.env.NODE_ENV === "production",
