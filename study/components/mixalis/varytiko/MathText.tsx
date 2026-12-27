@@ -43,6 +43,9 @@ function matchFwd(s: string, i: number, open: string, close: string): number {
   return -1;
 }
 
+/** Η γραμμή | στη θέση i ανοίγει απόλυτη τιμή (αλλιώς την κλείνει); */
+const opensBar = (s: string, i: number) => (s.slice(0, i).split("|").length - 1) % 2 === 0;
+
 /** Βρίσκει την αρχή του αριθμητή, ξεκινώντας από τον χαρακτήρα πριν από το «/». */
 function numStart(s: string, slash: number): number {
   let i = slash - 1;
@@ -62,6 +65,12 @@ function numStart(s: string, slash: number): number {
     }
     if (c === "," && isDecimalComma(s, i)) {
       i--;
+      continue;
+    }
+    if (c === "|") {
+      // |q|·E/m: η απόλυτη τιμή είναι όλη στον αριθμητή. |Δυ/Δt|: η γραμμή μένει έξω από το κλάσμα.
+      if (opensBar(s, i)) break;
+      i = s.lastIndexOf("|", i - 1) - 1;
       continue;
     }
     if (STOP.has(c)) break;
@@ -103,6 +112,12 @@ function denEnd(s: string, slash: number): number {
       i++;
       continue;
     }
+    if (c === "|") {
+      const j = opensBar(s, i) ? s.indexOf("|", i + 1) : -1;
+      if (j < 0) break;
+      i = j + 1;
+      continue;
+    }
     if (STOP.has(c) || c === "·" || c === "." || c === "/") break;
     i++;
   }
@@ -120,7 +135,8 @@ function topSlash(s: string): { at: number; a: number; b: number } | null {
   for (let i = 0; i < s.length; i++) {
     const c = s[i];
     if (c === "(" || c === "{") depth++;
-    else if (c === ")" || c === "}") depth--;
+    // το «α)» μιας απαρίθμησης δεν κλείνει καμία παρένθεση
+    else if (c === ")" || c === "}") depth = Math.max(0, depth - 1);
     else if (c === "/" && depth === 0) {
       const a = numStart(s, i);
       const b = denEnd(s, i);

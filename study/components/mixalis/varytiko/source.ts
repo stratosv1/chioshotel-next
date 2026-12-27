@@ -55,6 +55,9 @@ export function describeSrc(src: string): SrcInfo {
   const other = src.match(/^(Σαββάλας|Φυλλάδιο|Καρατζίκος) ([\d.]+)(?: · (.+))?$/);
   if (other) return { from: other[1] === "Φυλλάδιο" ? "Φυλλάδιο Φυσικής Β΄ Λυκείου, β΄ τόμος" : other[1], num: `${other[2]}${other[3] ? `, ${other[3]}` : ""}`, short: `${other[1]} ${other[2]}` };
 
+  const sheet = src.match(/^Φυλλάδιο · (.+)$/);
+  if (sheet) return { from: "Φυλλάδιο Φυσικής Β΄ Λυκείου, β΄ τόμος", num: sheet[1], short: "Φυλλάδιο" };
+
   const book = src.match(/^Βιβλίο (.+)$/);
   if (book) {
     const rest = book[1];
