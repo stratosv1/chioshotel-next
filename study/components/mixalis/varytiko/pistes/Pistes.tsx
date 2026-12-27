@@ -25,10 +25,11 @@ import { Scenarios } from "./Scenarios";
 import { OneAtATime, showItem } from "../OneAtATime";
 import { Diagnosi, diagnosiDone } from "./Diagnosi";
 import { FallStep } from "./FallStep";
+import { ToolTable, WhichTool, type ToolMemory } from "./WhichTool";
 import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
 type Level = "src" | "easy" | "mid" | "hard";
-type Tab = "diag" | "th" | "ex" | "battle" | "ask";
+type Tab = "diag" | "th" | "ex" | "battle" | "tool" | "ask";
 type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
 
 const STARS_KEY = "mixalis-varytiko-pistes-v1";
@@ -267,12 +268,17 @@ function Examples({ ns }: { ns: number[] }) {
 
 const LEVEL_NAMES = { src: "📚 Σενάρια από τα βοηθήματα", easy: "🟢 Εύκολες", mid: "🟡 Μέτριες (θεωρίας)", hard: "🔴 Δύσκολες (προβλήματα)" };
 
-function Exercises({ p, level, setLevel }: { p: Pista; level: Level | null; setLevel: (l: Level) => void }) {
+function Exercises({ p, level, setLevel, onRead }: { p: Pista; level: Level | null; setLevel: (l: Level) => void; onRead: (beat: number) => void }) {
   const have = (["src", "easy", "mid", "hard"] as const).filter((l) => (l === "src" ? p.groups?.length : l === "easy" ? p.drills.length + (p.extraDrills?.length ?? 0) : l === "mid" ? p.theory.length : p.problems.length));
   if (!have.length) return <p className="text-[#5c534c]">Αυτή η πίστα εξασκείται με το παράδειγμα και τη μάχη.</p>;
   const cur = level && have.includes(level) ? level : have[0];
   return (
     <div className="space-y-5">
+      {p.tools ? (
+        <Fold title="🧰 Δεν ξέρεις από πού να αρχίσεις; Δες ποιο εργαλείο πότε">
+          <ToolTable rows={p.tools.rows} onRead={onRead} />
+        </Fold>
+      ) : null}
       <div className="flex flex-wrap gap-2">
         {have.map((l) => (
           <button key={l} type="button" aria-pressed={l === cur} onClick={() => setLevel(l)} className={`rounded-full border-2 px-4 py-2 font-semibold ${l === cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
@@ -313,7 +319,8 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
   const main = useRef<HTMLDivElement>(null);
   /** Πού σταμάτησε κάθε μάχη, για να μη χάνεται όταν πάει στη θεωρία και γυρίσει. */
   const battleMemory = useRef<Record<string, BattleMemory>>({});
-  /** Από πού ήρθε στη θεωρία (Μάχη ή Ασκήσεις), για το κουμπί επιστροφής. */
+  const toolMemory = useRef<Record<string, ToolMemory>>({});
+  /** Από πού ήρθε στη θεωρία (Μάχη, εργαλεία ή Ασκήσεις), για το κουμπί επιστροφής. */
   const [back, setBack] = useState<{ p: number; tab: Tab; level: Level | null } | null>(null);
   const here = useRef<{ tab: Tab; level: Level | null }>({ tab: "th", level: null });
   here.current = { tab, level };
@@ -419,7 +426,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
 
   const tabs: [Tab, string][] = final
     ? [["th", "📖 Σύνοψη"], ["battle", "⚔️ Παγίδες & Quiz"], ["ask", "⏱️ Τεστ"]]
-    : ([p === 0 && ["diag", "🧭 Διάγνωση"], ["th", "📖 Θεωρία"], L!.types.length && ["ex", "🎬 Παραδείγματα"], L!.quiz.length && ["battle", "⚔️ Μάχη"], (L!.drills.length + (L!.extraDrills?.length ?? 0) + L!.theory.length + L!.problems.length) && ["ask", "✏️ Ασκήσεις"]].filter(Boolean) as [Tab, string][]);
+    : ([p === 0 && ["diag", "🧭 Διάγνωση"], ["th", "📖 Θεωρία"], L!.types.length && ["ex", "🎬 Παραδείγματα"], L!.quiz.length && ["battle", "⚔️ Μάχη"], L!.tools && ["tool", "🧰 Ποιο εργαλείο;"], (L!.drills.length + (L!.extraDrills?.length ?? 0) + L!.theory.length + L!.problems.length) && ["ask", "✏️ Ασκήσεις"]].filter(Boolean) as [Tab, string][]);
   const nextTab = tabs[tabs.findIndex(([k]) => k === tab) + 1];
   const toNext = () => {
     if (nextTab) setTab(nextTab[0]);
@@ -503,7 +510,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
                   }}
                   className="mb-3 rounded-full bg-[#2c2825] px-5 py-2.5 font-semibold text-white"
                 >
-                  ← Πίσω {back.tab === "battle" ? "στη Μάχη" : back.tab === "ask" ? "στις Ασκήσεις" : "στα Παραδείγματα"}
+                  ← Πίσω {back.tab === "battle" ? "στη Μάχη" : back.tab === "tool" ? "στο «Ποιο εργαλείο;»" : back.tab === "ask" ? "στις Ασκήσεις" : "στα Παραδείγματα"}
                 </button>
               ) : null}
               <Learn p={L} beat={beat} setBeat={setBeat} onDone={toNext} />
@@ -517,7 +524,8 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
           )}
           {L && tab === "ex" && <Examples ns={L.types} />}
           {L && tab === "battle" && <Battle key={L.id} p={L} stars={stars[L.id] ?? 0} onStars={(n) => saveStars(L.id, n)} memory={battleMemory.current} onRead={(b) => readStep(p, b)} />}
-          {L && tab === "ask" && <Exercises p={L} level={level} setLevel={setLevel} />}
+          {L?.tools && tab === "tool" && <WhichTool key={L.id} id={L.id} game={L.tools} memory={toolMemory.current} onRead={(b) => readStep(p, b)} onDone={toNext} />}
+          {L && tab === "ask" && <Exercises p={L} level={level} setLevel={setLevel} onRead={(b) => readStep(p, b)} />}
 
           {final && tab === "th" && (
             <>
@@ -557,7 +565,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
             </>
           )}
 
-          {!(L && (tab === "th" || tab === "diag")) && !(final && tab === "ask") && (
+          {!(L && (tab === "th" || tab === "diag" || tab === "tool")) && !(final && tab === "ask") && (
             <div className="flex justify-end">
               <button type="button" onClick={toNext} className="rounded-2xl bg-[#2c2825] px-6 py-3 font-semibold text-white">
                 {nextTab ? `Συνέχεια: ${nextTab[1]} ▶` : "Επόμενη πίστα ▶"}
