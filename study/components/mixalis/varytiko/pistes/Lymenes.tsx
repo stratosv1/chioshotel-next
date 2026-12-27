@@ -14,14 +14,14 @@ const START: SolvedMemory = { cur: 0, at: {}, picks: {} };
 const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
 
 /** Αριθμός και μονάδα μένουν στην ίδια γραμμή. */
-const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/(\d) (?=[A-Za-z])/g, "$1\u00a0").replace(/≈ /g, "≈\u00a0")} />;
+const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹²³⁴-⁹]) (?=[A-Za-z])/g, "$1\u00a0").replace(/≈ /g, "≈\u00a0").replace(/ = (?=0)/g, "\u00a0=\u00a0")} />;
 
 /** Κείμενο του σχήματος, με μικρό δείκτη. */
 function Label({ t }: { t: string }) {
-  return t.split(/(_Γ)/).map((x, k) =>
-    x === "_Γ" ? (
+  return t.split(/(_[ΓΠ])/).map((x, k) =>
+    x[0] === "_" ? (
       <tspan key={k} dy="4" fontSize="11">
-        Γ
+        {x[1]}
       </tspan>
     ) : (
       <tspan key={k} dy={k ? "-4" : undefined}>
@@ -68,7 +68,7 @@ function Figure({ fig, done }: { fig: Solved["fig"]; done: number }) {
   const X = (r: number | "far") => (r === "far" ? 490 : 44 + 74 * r);
   const seen = fig.points.filter((p) => done > p.after);
   return (
-    <svg viewBox="0 0 540 170" className="w-full" role="img" aria-label="Η Γη και οι θέσεις του σώματος, με αποστάσεις από το κέντρο">
+    <svg viewBox="0 0 540 170" className="w-full" role="img" aria-label="Ο πλανήτης και οι θέσεις του σώματος, με αποστάσεις από το κέντρο">
       <circle cx="44" cy="62" r="74" fill="#dbe8f7" stroke="#8fb2e3" strokeWidth="2" />
       <circle cx="44" cy="62" r="3.5" fill="#24487f" />
       <text x="14" y="50" {...text} fill="#24487f">
@@ -157,7 +157,7 @@ export function Lymenes({ id, items, memory, onRead, onDone }: { id: string; ite
     <div ref={top} className="scroll-mt-4">
       <div role="group" aria-label="Διάλεξε άσκηση" className={items.length > 1 ? "mb-4 flex flex-wrap gap-1.5" : "hidden"}>
         {items.map((x, k) => (
-          <button key={x.src} type="button" aria-pressed={k === st.cur} onClick={() => open(k)} className={`min-h-10 rounded-full border-2 px-4 py-1 text-sm font-semibold ${k === st.cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
+          <button key={x.src} type="button" aria-pressed={k === st.cur} onClick={() => open(k)} className={`min-h-10 rounded-full border-2 px-3 py-1 text-[13px] font-semibold ${k === st.cur ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-black/10"}`}>
             {(st.at[x.src] ?? 0) >= x.stages.length ? "✓ " : ""}
             {x.title}
           </button>
@@ -202,15 +202,19 @@ export function Lymenes({ id, items, memory, onRead, onDone }: { id: string; ite
 
           {end ? (
             <div className="mt-4 rounded-3xl bg-[#fbf8f3] px-6 py-5 text-[16px] leading-7" aria-live="polite">
-              <p className="text-xl font-semibold">
+              <p className="text-lg font-semibold">
                 Η άσκηση λύθηκε. Σωστά με την πρώτη: {firstTry} στα {ex.stages.length}.
               </p>
-              <p className="mt-2 font-bold">Η σειρά που ακολούθησες, και ταιριάζει σε κάθε άσκηση:</p>
+              <p className="mt-2 rounded-2xl bg-[#fff6d6] px-4 py-2.5">
+                <b>Πώς την ξεχωρίζω από τις άλλες: </b>
+                <Rich t={ex.tell} />
+              </p>
+              <p className="mt-3 font-bold">Η σειρά που ακολούθησες, και ταιριάζει σε κάθε άσκηση:</p>
               <ol className="mt-1 list-decimal pl-5">
                 <li>Μετέφρασα κάθε λέξη-κλειδί σε φυσική.</li>
                 <li>Έγραψα τι ξέρω και τι ζητάω.</li>
                 <li>Διάλεξα εργαλείο, και είπα γιατί αυτό.</li>
-                <li>Έγραψα την πρώτη γραμμή: αρχή = τέλος.</li>
+                <li>Έγραψα την πρώτη γραμμή με σύμβολα, πριν βάλω αριθμούς.</li>
                 <li>Έκανα τις πράξεις.</li>
                 <li>Έλεγξα αν το αποτέλεσμα στέκει.</li>
               </ol>

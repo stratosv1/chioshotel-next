@@ -8,7 +8,7 @@ import { STEPS_6 } from "./steps6";
 import { STEPS_7 } from "./steps7";
 import { DRILLS_FALL, DRILLS_MANY, DRILLS_SCALE } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
-import { SOLVED_4, SOLVED_LIVE, type Solved } from "./lymenes4";
+import { SOLVED_4, type Solved } from "./lymenes4";
 import { TOOLS_4, type ToolGame } from "./tools4";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
@@ -96,7 +96,7 @@ export const PISTES: Pista[] = [
   {
     id: "p4", short: "Πτώση", title: "Πέφτει προς τη Γη",
     goal: "Η δυναμική ενέργεια γίνεται κινητική.",
-    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS, tools: TOOLS_4, solved: SOLVED_4.filter((x) => SOLVED_LIVE.includes(x.src)), add: FALL_SCENES, edit: FALL_EDITS,
+    beats: [[3, [0, 3, 4]]], cards: [], types: [11], groups: FALL_GROUPS, tools: TOOLS_4, solved: SOLVED_4, add: FALL_SCENES, edit: FALL_EDITS,
     intro: "Η Γη τραβάει το σώμα προς τα κάτω. Η ερώτηση είναι σχεδόν πάντα η ίδια: με πόση ταχύτητα φτάνει; Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς με την ίδια σειρά στις ασκήσεις.",
     quiz: ["D4", "F1", "F2", "F5", "F6", "F4"], drills: [], extraDrills: DRILLS_FALL, theory: [], problems: [],
   },
