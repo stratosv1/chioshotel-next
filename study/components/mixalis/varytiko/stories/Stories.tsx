@@ -161,6 +161,12 @@ export function SpaceView({ r, K, path, live, air, still }: { r: number; K: numb
         </text>
       )}
       <line x1={160} y1={ground} x2={160} y2={top - 6} stroke="#c8bfb3" strokeDasharray="4 5" />
+      {/* Στην κίνηση το λέει το υπόμνημα, με μεγαλύτερα γράμματα. */}
+      {!live && (
+        <text x={6} y={16} fontSize="12" fill="#857261">
+          όχι σε κλίμακα
+        </text>
+      )}
       {[2, 4].map((rr) => (
         <g key={rr}>
           <line x1={150} x2={170} y1={ground - reach(rr) * (ground - top)} y2={ground - reach(rr) * (ground - top)} stroke="#c8bfb3" />

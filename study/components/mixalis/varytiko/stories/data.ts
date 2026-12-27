@@ -21,6 +21,10 @@ export type Change = { q: string; d: "up" | "down" | "same" | "zero"; t: string 
 
 /** Μία στάση της πτώσης. r: απόσταση σε R (ή ύψος σε m κοντά στο έδαφος). ask: πρώτα δοκιμάζει ο μαθητής. */
 export type FallStop = { r?: number; p?: Record<string, number>; name: string; rows: { q: string; lines: string[] }[]; ask?: string; ms?: number };
+/** Λάθος σκέψη και γιατί είναι λάθος σε αυτή την περίπτωση (κάθε γραμμή, μία παράγραφος). */
+export type Wrong = { say: string; why: string };
+/** Πρόβλεψη πριν από το πρώτο Play. Δεν βαθμολογείται. why: τι έγινε, no: γιατί δεν στέκει κάθε λάθος επιλογή. */
+export type Guess = { q: string; opts: string[]; ok: number; why: string; no: Record<number, string> };
 /** Πτώση με στάσεις. K0: αρχική κινητική σε εκατ. J για 1 kg. air: ως πού φτάνει ο αέρας και η K στο έδαφος. */
 export type Fall = { k: "far"; K0: number; air?: { r: number; K: number }; stops: FallStop[] } | { k: "near"; stops: FallStop[] } | { k: "stage"; stage: string; unit?: string; data?: string; moving?: string[]; stops: FallStop[] };
 
@@ -39,7 +43,8 @@ export type Scene = {
   whyQ: string;
   whyA: string;
   /** Ο νόμος του βήματος, πότε ισχύει και ποιες ενέργειες συγκρίνονται. */
-  law?: { name: string; when: string; compare: string[] };
+  law?: { name: string; when: string; compare: string[]; /** Γιατί διαλέγω αυτόν. */ why?: string; wrong?: Wrong };
+  guess?: Guess;
   examples?: Example[];
   writeSteps?: WriteStep[];
   fall?: Fall;

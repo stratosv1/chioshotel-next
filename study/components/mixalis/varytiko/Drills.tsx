@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
 import { EX_HELP } from "./help";
 import { M } from "./MathText";
+import { OneAtATime } from "./OneAtATime";
+import { Reveal, WrongThought } from "./Reveal";
 
 /**
  * Ενότητα 2 · Απλές, εύκολες ασκήσεις. Μία για κάθε τύπο του κεφαλαίου,
@@ -116,7 +118,7 @@ const DRILLS: Drill[] = [
     id: "d11",
     tag: "W = U_A − U_B",
     box: 9,
-    text: "Το ίδιο σώμα (100 kg) ανεβαίνει από την επιφάνεια σε ύψος R. Πόσο είναι το έργο του βάρους του;",
+    text: "Το σώμα της προηγούμενης άσκησης (100 kg) ανεβαίνει από την επιφάνεια της Γης σε ύψος R. Πόσο είναι το έργο του βάρους του; (g₀ = 10 m/s², R = 6,4·10⁶ m)",
     value: -3.2e9,
     unit: "J",
     steps: ["U_A (επιφάνεια) = −m·g₀·R = −6,4·10⁹ J", "U_B (ύψος R) = −3,2·10⁹ J", "W = U_A − U_B = −6,4·10⁹ + 3,2·10⁹ = −3,2·10⁹ J (αρνητικό: το σώμα ανεβαίνει)"],
@@ -152,7 +154,7 @@ const DRILLS: Drill[] = [
     id: "d15",
     tag: "T = 2πr/υ",
     box: 14,
-    text: "Πόση είναι η περίοδος του ίδιου δορυφόρου; Γράψε την απάντηση π.χ. 43200π ή σε δευτερόλεπτα.",
+    text: "Πόση είναι η περίοδος του δορυφόρου της προηγούμενης άσκησης; (h = 8R, R = 6,4·10⁶ m) Γράψε την απάντηση π.χ. 43200π ή σε δευτερόλεπτα.",
     value: 43200 * Math.PI,
     unit: "s",
     steps: ["T = 2π·r/υ = 2π·9R/υ", "= 2π·57,6·10⁶/(8·10³/3) = 2π·21600", "T = 43200π s ≈ 1,36·10⁵ s (περίπου 38 ώρες)"],
@@ -208,7 +210,7 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
     } else setState("wrong");
   };
   return (
-    <li className={`rounded-2xl border bg-white p-4 ${done ? "border-[#2e8b57]/50" : "border-black/10"}`}>
+    <div className={`mx-auto max-w-3xl rounded-2xl border bg-white p-4 ${done ? "border-[#2e8b57]/50" : "border-black/10"}`}>
       <div className="flex items-start gap-3">
         <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-full text-sm font-bold text-white ${done ? "bg-[#2e8b57]" : "bg-[#2c2825]"}`}>
           {done ? "✓" : n}
@@ -270,19 +272,15 @@ function DrillCard({ d, n, done, onDone }: { d: Drill; n: number; done: boolean;
           {state === "wrong" ? <p className="mt-1.5 text-sm text-[#c0392b]">{help?.check ? <M t={help.check} /> : "Όχι ακόμα. Έλεγξε το r (από το κέντρο!), τις μονάδες και το πρόσημο."}{help?.read ? <> <a href={help.read.href} className="font-semibold underline underline-offset-2">📖 {help.read.label}</a></> : null}</p> : null}
           {state === "bad" ? <p className="mt-1.5 text-sm text-[#c0392b]">Γράψε έναν αριθμό, π.χ. 2,5 ή −6,4e7 ή 12800π.</p> : null}
           {steps && help?.road ? <p className="mt-2 text-[15px] leading-6"><b>Γιατί αυτόν τον δρόμο:</b> <M t={help.road} /></p> : null}
+          {steps && help?.notThis ? <div className="mt-2"><WrongThought w={help.notThis} /></div> : null}
           {steps ? (
-            <ol className="mt-2 space-y-1">
-              {d.steps.map((s, i) => (
-                <li key={i} className="rounded-lg bg-[#fbf8f3] px-3 py-1.5 font-mono text-[13px] leading-6 text-[#2c2825]">
-                  <b className="mr-1 font-sans text-[#c9822f]">{i + 1}.</b>
-                  <M t={s} />
-                </li>
-              ))}
-            </ol>
+            <div className="mt-2 rounded-2xl bg-[#fbf8f3] px-4 py-3">
+              <Reveal items={d.steps.map((s) => <M key={s} t={s} />)} />
+            </div>
           ) : null}
         </div>
       </div>
-    </li>
+    </div>
   );
 }
 
@@ -325,11 +323,14 @@ export function Drills({ only, extra = [] }: { only?: number[]; extra?: Drill[] 
           <span className="font-mono">−3,2e9</span>, <span className="font-mono">12800π</span>). Η πρόοδος κρατιέται σε αυτή τη συσκευή.
         </p>
       </div>
-      <ol className="grid gap-3 lg:grid-cols-2">
-        {list.map((d, i) => (
-          <DrillCard key={d.id} d={d} n={i + 1} done={!!done[d.id]} onDone={() => mark(d.id)} />
-        ))}
-      </ol>
+      <OneAtATime
+        color="#2c2825"
+        items={list.map((d, i) => ({
+          id: d.id,
+          label: `${d.id.replace("d", "Α")}${done[d.id] ? " ✓" : ""}`,
+          node: <DrillCard d={d} n={i + 1} done={!!done[d.id]} onDone={() => mark(d.id)} />,
+        }))}
+      />
     </div>
   );
 }

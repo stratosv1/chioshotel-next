@@ -1,11 +1,14 @@
 // Κοινά για τα αρχεία βοήθειας κάθε πίστας.
 import type { Step } from "../steps-trapeza";
+import type { Wrong } from "../stories/data";
 
 export type StepRef = { href: string; label: string };
 export type ExHelp = {
   hint: string;
   /** Γιατί διαλέγω αυτόν τον δρόμο. */
   road?: string;
+  /** Η λάθος σκέψη που ταιριάζει εδώ, δίπλα στη λύση. */
+  notThis?: Wrong;
   /** Για κάθε λάθος επιλογή (0 = α): η σκέψη που οδηγεί εκεί. */
   wrong?: Record<number, string>;
   /** Μήνυμα όταν ο αριθμός που έγραψε είναι λάθος. */

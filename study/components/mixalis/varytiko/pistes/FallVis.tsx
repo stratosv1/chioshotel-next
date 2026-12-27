@@ -148,8 +148,9 @@ function sceneOf(fall: Fall): { at: (seg: number, t: number) => { figure: ReactN
   };
 }
 
-/** numbers: δείχνει αριθμούς στις μπάρες μόνο όταν δίπλα φαίνονται οι υπολογισμοί τους. */
-export function useFall(fall: Fall, numbers: boolean) {
+/** numbers: δείχνει αριθμούς στις μπάρες μόνο όταν δίπλα φαίνονται οι υπολογισμοί τους.
+ *  askGuess: όσο υπάρχει, η κίνηση περιμένει την πρόβλεψη του μαθητή. */
+export function useFall(fall: Fall, numbers: boolean, askGuess?: () => void) {
   const scene = useMemo(() => sceneOf(fall), [fall]);
   const stops = fall.stops;
   const [at, setAt] = useState(0); // η τελευταία στάση που φτάσαμε
@@ -158,6 +159,10 @@ export function useFall(fall: Fall, numbers: boolean) {
   const [open, setOpen] = useState(false); // η λύση στην τελευταία στάση
   const last = at === stops.length - 1;
   const ms = stops[at + 1]?.ms ?? SEG_MS;
+  const [ended, setEnded] = useState(false); // έφτασε μία φορά ως το τέλος
+  useEffect(() => {
+    if (last) setEnded(true);
+  }, [last]);
 
   useEffect(() => {
     if (!playing) return;
@@ -222,13 +227,13 @@ export function useFall(fall: Fall, numbers: boolean) {
       <div className="my-3 flex flex-wrap items-center justify-center gap-3">
         <div className="flex gap-1.5" role="group" aria-label="Στάσεις">
           {stops.map((s, k) => (
-            <button key={s.name} type="button" aria-label={`Στάση ${k + 1}`} aria-pressed={k === at && rest} onClick={() => goTo(k)} className={`h-10 w-10 rounded-full border-2 font-bold ${k === at && rest ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-[#c8bfb3] bg-white"}`}>
+            <button key={s.name} type="button" aria-label={`Στάση ${k + 1}`} aria-pressed={k === at && rest} disabled={!!askGuess && k > 0} onClick={() => goTo(k)} className={`disabled:opacity-40 h-10 w-10 rounded-full border-2 font-bold ${k === at && rest ? "border-[#2c2825] bg-[#2c2825] text-white" : "border-[#c8bfb3] bg-white"}`}>
               {k + 1}
             </button>
           ))}
         </div>
-        <button type="button" onClick={press} className="rounded-2xl border-2 border-[#2c2825] bg-white px-6 py-2 font-semibold">
-          {playing ? "❚❚ Pause" : last ? "↺ Από την αρχή" : "▶ Play"}
+        <button type="button" onClick={askGuess ?? press} className="rounded-2xl border-2 border-[#2c2825] bg-white px-6 py-2 font-semibold">
+          {askGuess ? "🤔 Πρώτα μάντεψε" : playing ? "❚❚ Pause" : last ? "↺ Από την αρχή" : "▶ Play"}
         </button>
       </div>
     </div>
@@ -276,5 +281,5 @@ export function useFall(fall: Fall, numbers: boolean) {
         )}
       </div>
   );
-  return { graph, calc, name: rest ? `Στάση ${at + 1}` : null };
+  return { graph, calc, ended, name: rest ? `Στάση ${at + 1}` : null };
 }

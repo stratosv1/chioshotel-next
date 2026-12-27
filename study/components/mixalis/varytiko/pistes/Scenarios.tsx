@@ -1,13 +1,14 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { EX_HELP } from "../help";
 import { MBlock } from "../MathText";
 import { Rich } from "../thema2/Thema2Gym";
 import { OneAtATime } from "../OneAtATime";
+import { Reveal, WrongThought } from "../Reveal";
 import type { Scenario, ScenarioGroup } from "./falls";
 
-function Card({ s, n }: { s: Scenario; n: number }) {
+function Card({ s, g, n }: { s: Scenario; g: ScenarioGroup; n: number }) {
   const [open, setOpen] = useState(false);
   const [hint, setHint] = useState(false);
   const help = EX_HELP[s.src];
@@ -19,6 +20,17 @@ function Card({ s, n }: { s: Scenario; n: number }) {
       <p className="mt-1 text-[16px] leading-7">
         <Rich t={s.q} />
       </p>
+      <div className="mt-3 rounded-2xl bg-[#e8f4f0] px-4 py-3 text-[16px] leading-7">
+        <p>
+          <b>Νόμος:</b> <Rich t={g.tool} />
+        </p>
+        <p className="mt-1">
+          <b>Γιατί αυτόν:</b> <Rich t={g.why} />
+        </p>
+      </div>
+      <div className="mt-2">
+        <WrongThought w={g.wrong} />
+      </div>
       {help && !open ? (
         <button type="button" aria-expanded={hint} onClick={() => setHint(!hint)} className="mr-2 mt-3 min-h-10 rounded-2xl border-2 border-[#c9822f] bg-[#fdf3e6] px-4 py-2 text-sm font-semibold text-[#8a5417]">
           {hint ? "Κρύψε την υπόδειξη" : "💡 Υπόδειξη"}
@@ -44,9 +56,8 @@ function Card({ s, n }: { s: Scenario; n: number }) {
           <dl className="space-y-2 text-[16px] leading-7">
             {(
               [
-                ["👀 Τι βλέπω", s.think.see],
-                ["✏️ Τι κάνω", s.think.act],
-                ["⚠️ Πρόσεξε", s.think.watch],
+                ["👀 Τι βλέπω", s.see],
+                ["✏️ Τι κάνω", s.act],
               ] as const
             ).map(([k, v]) => (
               <div key={k}>
@@ -57,17 +68,20 @@ function Card({ s, n }: { s: Scenario; n: number }) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 border-t border-black/10 pt-2 font-bold">🔢 Με αριθμούς</p>
-          <div className="mt-2 text-center text-[16px]">
-            {s.steps.map((t) => (
-              <span key={t} className="block py-1">
-                <MBlock t={t} />
-              </span>
-            ))}
-            <span className="block py-1 font-bold">
-              <MBlock t={s.answer} />
-            </span>
+          <div className="mt-3">
+            <WrongThought w={s.wrong} />
           </div>
+          <p className="mb-2 mt-3 border-t border-black/10 pt-2 font-bold">🔢 Οι πράξεις</p>
+          <Reveal
+            items={[...s.steps, ["Τι βρήκα:", s.answer] as const].map(([why, f], k) => (
+              <Fragment key={f}>
+                <Rich t={why} />
+                <span className={`block py-1 text-center ${k === s.steps.length ? "font-bold" : ""}`}>
+                  <MBlock t={f} />
+                </span>
+              </Fragment>
+            ))}
+          />
         </div>
       )}
     </div>
@@ -82,12 +96,8 @@ export function Scenarios({ groups }: { groups: ScenarioGroup[] }) {
       label: g.title.split(" · ")[0],
       node: (
         <section className="mx-auto max-w-3xl">
-          <h3 className="text-xl font-semibold tracking-tight">{g.title}</h3>
-          <p className="mb-3 mt-1 text-[15px] leading-7 text-[#5c534c]">
-            <b>Εργαλείο: </b>
-            <Rich t={g.tool} />
-          </p>
-          <Card s={s} n={++n} />
+          <h3 className="mb-3 text-xl font-semibold tracking-tight">{g.title}</h3>
+          <Card s={s} g={g} n={++n} />
         </section>
       ),
     })),
