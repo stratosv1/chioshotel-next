@@ -113,7 +113,7 @@ function Bars({ cols, max, signed, unit, show }: { cols: Col[]; max: number; sig
   );
 }
 
-const BIG = "Δεδομένα: σώμα 1 kg, g₀ = 10 m/s², R = 6.400 km = 6.400.000 m. Γράφω «εκατ. J» για τα εκατομμύρια Joule.";
+const BIG = "Δεδομένα: σώμα 1 kg, g₀ = 10 m/s², R_Γ = 6.400 km = 6.400.000 m. Γράφω «εκατ. J» για τα εκατομμύρια Joule.";
 const FALLING = "Κοίτα τις μπάρες: η δυναμική μικραίνει, η κινητική μεγαλώνει, η ολική μένει ίδια.";
 
 /** Ό,τι χρειάζεται η σελίδα από μια κίνηση: σχήμα και μπάρες για κάθε στιγμή, μονάδα, υπόμνημα, κείμενα. */
@@ -256,7 +256,7 @@ export function useFall(fall: Fall, numbers: boolean, askGuess?: () => void) {
                 <Rich t={scene.data} />
               </p>
             )}
-            {stop.ask && <p className="mt-1 text-[16px] leading-7">{stop.ask}</p>}
+            {stop.ask && <p className="mt-1 text-[16px] leading-7"><Rich t={stop.ask} /></p>}
             {hide ? (
               <div>
                 <button type="button" onClick={() => setOpen(true)} className="mt-3 rounded-2xl bg-[#c9822f] px-5 py-2 font-semibold text-white">
@@ -267,7 +267,7 @@ export function useFall(fall: Fall, numbers: boolean, askGuess?: () => void) {
               <ol className="mt-2 space-y-2">
                 {stop.rows.map((row) => (
                   <li key={row.q} className="border-t border-black/10 pt-1">
-                    <p className="text-[15px] font-bold text-[#8a5417]">{row.q}</p>
+                    <p className="text-[15px] font-bold text-[#8a5417]"><Rich t={row.q} /></p>
                     {row.lines.map((line, k) => (
                       <p key={line} className={`text-[16px] leading-7 ${k === row.lines.length - 1 && row.lines.length > 1 ? "font-semibold" : ""}`}>
                         <Rich t={line} />

@@ -9,7 +9,7 @@ import { EC, type ECase } from "./kitE";
 
 /** Όπως το `rich`, αλλά με κανονικά κλάσματα και ρίζες (για τις κάρτες με «Πώς το σκέφτομαι»). */
 function math(node: ReactNode): ReactNode {
-  if (typeof node === "string") return <M t={node.replace(/_([\p{L}\p{N}]{2,})/gu, "_{$1}")} />;
+  if (typeof node === "string") return <M t={node.replace(/_([\p{L}\p{Nd}₀-₉]{2,})/gu, "_{$1}")} />;
   if (Array.isArray(node)) return node.map((n, i) => <span key={i}>{math(n)}</span>);
   if (isValidElement<{ children?: ReactNode }>(node) && node.props.children !== undefined) {
     return cloneElement(node, undefined, Children.map(node.props.children, (c) => math(c)));
@@ -21,7 +21,7 @@ function math(node: ReactNode): ReactNode {
 export function rich(node: ReactNode): ReactNode {
   if (typeof node === "string") {
     const out: ReactNode[] = [];
-    const re = /_\{([^}]*)\}|_([\p{L}\p{N}]+)/gu;
+    const re = /_\{([^}]*)\}|_([\p{L}\p{Nd}₀-₉]+)/gu;
     let last = 0;
     let m: RegExpExecArray | null;
     let i = 0;

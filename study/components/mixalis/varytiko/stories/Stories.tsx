@@ -68,7 +68,7 @@ export function Arrow({ x1, y1, x2, y2, color, w = 3 }: { x1: number; y1: number
 }
 
 export function SpaceView({ r, K, path, live, air, still, earthR }: { r: number; K: number; path: Path; live?: boolean; air?: number; still?: boolean; earthR?: boolean }) {
-  // Στην Πίστα 4 η ακτίνα γράφεται R με δείκτη Γ, όπως στους τύπους.
+  // Στις πίστες η ακτίνα γράφεται R με δείκτη Γ, όπως στους τύπους.
   const gamma = earthR ? <tspan dy="4" fontSize="11">Γ</tspan> : null;
   const v = Math.sqrt(Math.max(K, 0)); // σε υ_δ
   if (path === "ellipse") {

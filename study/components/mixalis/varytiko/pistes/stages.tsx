@@ -341,10 +341,10 @@ const scaleCols = (p: P): Col[] => [
 ];
 /** Προς το «πάρα πολύ μακριά» (r = 99) το σώμα ανεβαίνει ως την κορυφή του σχήματος, περίπου 12R. */
 const rise = (a: P, b: P, t: number): P => blend(a, { ...b, r: Math.min(b.r, 12) }, t);
-const field = (p: P) => <SpaceView r={p.r} K={0} path="rest" live still />;
+const field = (p: P) => <SpaceView r={p.r} K={0} path="rest" live earthR still />;
 
 export const STAGES: Record<string, Stage> = {
-  vertical: { draw: (p) => <SpaceView r={p.r} K={p.K / 64} path={p.dir < 0 ? "up" : p.dir > 0 ? "down" : "rest"} live />, cols: energy, legend: [SPEED, WEIGHT, NOT_TO_SCALE], mix: vertical },
+  vertical: { draw: (p) => <SpaceView r={p.r} K={p.K / 64} path={p.dir < 0 ? "up" : p.dir > 0 ? "down" : "rest"} live earthR />, cols: energy, legend: [SPEED, WEIGHT, NOT_TO_SCALE], mix: vertical },
   gfield: { draw: field, cols: (p) => [{ name: "Ένταση g", v: p.r >= 50 ? 0 : 10 / (p.r * p.r), color: BLUE }], legend: [WEIGHT, NOT_TO_SCALE], mix: rise },
   vfield: { draw: field, cols: (p) => [{ name: "Δυναμικό V", v: Uof(p.r), color: PURPLE }], legend: [WEIGHT, NOT_TO_SCALE], mix: rise },
   lift: { draw: field, cols: (p) => [{ name: "Δυναμική U", v: Uof(p.r), color: PURPLE }], legend: [WEIGHT, NOT_TO_SCALE], mix: rise },
