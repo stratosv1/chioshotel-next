@@ -11,7 +11,7 @@ import { QUIZ_EXTRA } from "./extra";
 import type { Pista } from "./plan";
 
 const ALL_Q = [...BANK.easy, ...BANK.medium, ...BANK.hard, ...QUIZ_EXTRA];
-const starsOf = (share: number) => (share >= 0.9 ? 3 : share >= 0.7 ? 2 : share >= 0.5 ? 1 : 0);
+export const starsOf = (share: number) => (share >= 0.9 ? 3 : share >= 0.7 ? 2 : share >= 0.5 ? 1 : 0);
 
 export type BattleMemory = { i: number; picked: number | null; twin: boolean; missed: { id: string; fixed: boolean }[] };
 const START: BattleMemory = { i: 0, picked: null, twin: false, missed: [] };
