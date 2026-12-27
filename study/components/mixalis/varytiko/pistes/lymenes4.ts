@@ -2,6 +2,8 @@
 // Σε κάθε στάδιο απαντά πρώτα αυτός: τι λένε οι λέξεις στη φυσική, τι ξέρω και τι ζητάω,
 // ποιο εργαλείο, πρώτη γραμμή, πράξεις, έλεγχος.
 import { FALL_GROUPS } from "./falls";
+import type { ReadStep } from "./family";
+import type { OrbitFig } from "./OrbitFig";
 import type { PullFig } from "./PullVis";
 import { TOOLS_4 } from "./tools4";
 
@@ -30,10 +32,12 @@ export type Solved = {
   title: string;
   /** Η εκφώνηση, ίδια με των Ασκήσεων. Τα [[…]] είναι οι λέξεις που πρέπει να ερμηνευτούν. */
   text: string;
-  fig: { points: FigPoint[] } | { height: string; speed: string; after: [number, number] } | PullFig;
+  fig: { points: FigPoint[] } | { height: string; speed: string; after: [number, number] } | PullFig | OrbitFig;
   stages: Stage[];
   /** Βήμα της θεωρίας. */
   beat: number;
+  /** Όταν η ομάδα έχει πολλά βήματα θεωρίας. */
+  read?: ReadStep;
   keys: string;
   /** Πώς ξεχωρίζω αυτή την περίπτωση από τις άλλες. Φαίνεται στο τέλος. */
   tell: string;

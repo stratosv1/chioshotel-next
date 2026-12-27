@@ -6,13 +6,14 @@ import { Fragment, useRef, useState } from "react";
 import { MBlock } from "../MathText";
 import { Reveal } from "../Reveal";
 import { Rich as RichText } from "../thema2/Thema2Gym";
+import { readOf } from "./family";
 import { STAGES, type Solved } from "./lymenes4";
+import { OrbitFigure } from "./OrbitFig";
 import { PullFigure } from "./PullVis";
 
 /** Άσκηση που είναι ανοιχτή, στάδιο κάθε άσκησης, και απαντήσεις (−1 = «Δεν ξέρω»). */
 export type SolvedMemory = { cur: number; at: Record<string, number>; picks: Record<string, number[]> };
 const START: SolvedMemory = { cur: 0, at: {}, picks: {} };
-const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
 
 /** Αριθμός και μονάδα μένουν στην ίδια γραμμή. */
 export const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹²³⁴-⁹]) (?=[A-Za-z])/g, "$1\u00a0").replace(/ ?≈ /g, "\u00a0≈\u00a0").replace(/ = (?=0)/g, "\u00a0=\u00a0")} />;
@@ -35,6 +36,7 @@ export function Label({ t }: { t: string }) {
 /** Το σχήμα γεμίζει όσο ο μαθητής ερμηνεύει τις λέξεις. */
 function Figure({ fig, done }: { fig: Solved["fig"]; done: number }) {
   if ("pull" in fig) return <PullFigure fig={fig} seen={(on) => done > on} />;
+  if ("orbit" in fig) return <OrbitFigure fig={fig} seen={(on) => done > on} />;
   const text = { fontSize: 15, fill: "#2c2825" } as const;
   if ("height" in fig) {
     const [h, v] = fig.after;
@@ -332,8 +334,8 @@ export function Lymenes({ id, items, memory, onRead, onDone }: { id: string; ite
                 Ξανά από την αρχή
               </button>
             ) : null}
-            <button type="button" onClick={() => onRead(ex.beat)} className="ml-auto min-h-10 text-sm font-semibold text-[#8a5417] underline underline-offset-2">
-              📖 Θεωρία: Βήμα {LETTERS[ex.beat]}
+            <button type="button" onClick={() => onRead(readOf(ex)[0])} className="ml-auto min-h-10 text-sm font-semibold text-[#8a5417] underline underline-offset-2">
+              📖 Θεωρία: Βήμα {readOf(ex)[1]}
             </button>
           </div>
         </div>

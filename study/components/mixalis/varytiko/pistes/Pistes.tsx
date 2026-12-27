@@ -34,7 +34,7 @@ import { FINAL, FINAL_CARDS, FINAL_THEORY, PISTES, type Pista } from "./plan";
 
 type Level = "whole" | "src" | "easy" | "mid" | "hard";
 type Tab = "diag" | "th" | "ex" | "battle" | "tool" | "solved" | "ask";
-type Spot = { p: number; tab: Tab; beat?: number; anchor?: string };
+type Spot = { p: number; tab: Tab; beat?: number; anchor?: string; solved?: string };
 
 const STARS_KEY = "mixalis-varytiko-pistes-v1";
 const FINAL_INDEX = PISTES.length;
@@ -72,6 +72,9 @@ function locate(hash: string): Spot | null {
     }
     // Σώμα ανάμεσα σε δύο μάζες: λύνεται πια στα Παραδείγματα και στη Μάχη της Πίστας 1.
     if (n === 104) return { p: 0, tab: "ex" };
+    // Έλλειψη και δορυφόρος που χαμηλώνει: στα Παραδείγματα και στις Λυμένες της Πίστας 5.
+    if (n === 110) return { p: 4, tab: "ex" };
+    if (n === 210) return { p: 4, tab: "solved", solved: "Καρατζίκος 10.96" };
     return FINAL_THEORY.includes(n) ? { p: FINAL_INDEX, tab: "th", anchor: id } : null;
   }
   const card = PISTES.findIndex((p) => p.cards.includes(id));
@@ -377,6 +380,12 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
     [open],
   );
 
+  /** Διαλέγει ποια λυμένη άσκηση θα ανοίξει. */
+  const aimSolved = useCallback((k: number, src: string) => {
+    const { id, solved } = PISTES[k];
+    solvedMemory.current[id] = { ...(solvedMemory.current[id] ?? { at: {}, picks: {} }), cur: Math.max(solved!.findIndex((x) => x.src === src), 0) };
+  }, []);
+
   /** Ανοίγει τη σωστή πίστα και καρτέλα για έναν σύνδεσμο και κυλά ως εκεί. */
   const jump = useCallback(
     (hash: string) => {
@@ -384,6 +393,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
       if (step) return readStep(step.p, step.beat);
       const spot = locate(hash);
       if (!spot) return;
+      if (spot.solved) aimSolved(spot.p, spot.solved);
       open(spot.p, spot.tab);
       const n = Number(/^k(\d+)$/.exec(spot.anchor ?? "")?.[1]);
       if (spot.p < FINAL_INDEX && n > 200) setLevel("hard");
@@ -397,7 +407,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
       };
       setTimeout(find, 50);
     },
-    [open, readStep],
+    [open, readStep, aimSolved],
   );
 
   useEffect(() => {
@@ -562,8 +572,7 @@ export function Pistes({ formulas, tools }: { formulas: ReactNode; tools: ReactN
               memory={familyMemory.current}
               onRead={(b) => readStep(p, b)}
               onSolved={(src) => {
-                const cur = L.solved!.findIndex((x) => x.src === src);
-                solvedMemory.current[L.id] = { ...(solvedMemory.current[L.id] ?? { at: {}, picks: {} }), cur: Math.max(cur, 0) };
+                aimSolved(p, src);
                 setTab("solved");
                 main.current?.scrollIntoView({ behavior: "smooth" });
               }}

@@ -7,6 +7,7 @@ import { STEPS_5 } from "./steps5";
 import { FAMILY_1 } from "./elxeis1";
 import { FAMILY_2 } from "./pedio2";
 import { FAMILY_3 } from "./diafygi3";
+import { FAMILY_5 } from "./doryforoi5";
 import { DRILLS_FALL, DRILLS_PULL } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 import type { AnyFamily } from "./family";
@@ -14,22 +15,27 @@ import { SOLVED_1 } from "./lymenes1";
 import { SOLVED_2 } from "./lymenes2";
 import { SOLVED_3 } from "./lymenes3";
 import { SOLVED_4, type Solved } from "./lymenes4";
+import { SOLVED_5 } from "./lymenes5";
 import { MAXI_1 } from "./maxi1";
 import { MAXI_2 } from "./maxi2";
 import { MAXI_3 } from "./maxi3";
 import { MAXI_4, type ThemaPair } from "./maxi4";
+import { MAXI_5 } from "./maxi5";
 import { FAMILY_4 } from "./ptoseis4";
 import { PULL_GROUPS } from "./scenaria1";
 import { FIELD_GROUPS } from "./scenaria2";
 import { UP_GROUPS } from "./scenaria3";
+import { ORBIT_GROUPS } from "./scenaria5";
 import { THEMATA_1 } from "./themata1";
 import { THEMATA_2 } from "./themata2";
 import { THEMATA_3 } from "./themata3";
 import { THEMATA_4, type ThemaD } from "./themata4";
+import { THEMATA_5 } from "./themata5";
 import { TOOLS_1 } from "./tools1";
 import { TOOLS_2 } from "./tools2";
 import { TOOLS_3 } from "./tools3";
 import { TOOLS_4, type ToolGame } from "./tools4";
+import { TOOLS_5 } from "./tools5";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
 // beats: [ιστορία, σκηνές]. types: οι τύποι με κίνηση. drills: ποιοι τύποι έχουν εύκολη άσκηση.
@@ -134,11 +140,11 @@ export const PISTES: Pista[] = [
   },
   {
     id: "p5", steps: STEPS_5,
-    intro: "Ένας δορυφόρος δεν έχει μηχανές αναμμένες. Γυρίζει μόνο επειδή τρέχει στο πλάι και το βάρος του τον στρίβει. Θα δούμε με πόση ταχύτητα γυρίζει, πόση ενέργεια έχει, και τι γίνεται όταν αλλάζει τροχιά.",
+    intro: "Ένας δορυφόρος δεν έχει μηχανές αναμμένες. Γυρίζει μόνο επειδή τρέχει στο πλάι και το βάρος του τον στρίβει. Θα δούμε με πόση ταχύτητα γυρίζει, πόση ενέργεια έχει, και τι γίνεται όταν αλλάζει τροχιά. Υπάρχουν έξι ομάδες, Α ως ΣΤ, και θα τις ξαναβρείς στις ασκήσεις.",
     short: "Δορυφόροι", title: "Δορυφόροι: ταχύτητα, περίοδος, ενέργεια",
     goal: "Βάρος = κεντρομόλος, Kepler, αλλαγή τροχιάς, γεωστατικός, έλλειψη.",
-    beats: [[4, [0, 1, 2, 3, 4, 5, 6, 7, 8]]], cards: ["vivlio-10", "vivlio-11"], types: [14, 15, 16, 17, 18],
-    quiz: ["E9", "E12", "E13", "M6", "M7", "M14", "D2", "D3", "D7", "D8", "D12", "A5", "A6", "A7"], drills: [14, 15, 16], theory: [109, 110, 112, 115], problems: [209, 210, 216, 217, 230],
+    beats: [[4, [0, 1, 2, 3, 4, 5, 6, 7, 8]]], cards: ["vivlio-10", "vivlio-11"], types: [14, 15, 16, 17, 18], groups: ORBIT_GROUPS, family: FAMILY_5, tools: TOOLS_5, solved: SOLVED_5, themata: THEMATA_5, themataName: "🎯 Μεγάλες ασκήσεις", maxi: MAXI_5,
+    quiz: ["E9", "E12", "E13", "M6", "M7", "M14", "D2", "D3", "D7", "D8", "D12", "A5", "A6", "A7"], drills: [14, 15, 16], theory: [109, 112, 115], problems: [209, 216, 217, 230],
   },
 ];
 
