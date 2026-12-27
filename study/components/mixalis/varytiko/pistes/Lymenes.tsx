@@ -17,7 +17,7 @@ const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
 export const Rich = ({ t }: { t: string }) => <RichText t={t.replace(/([\d⁰¹²³⁴-⁹]) (?=[A-Za-z])/g, "$1\u00a0").replace(/ ?≈ /g, "\u00a0≈\u00a0").replace(/ = (?=0)/g, "\u00a0=\u00a0")} />;
 
 /** Κείμενο του σχήματος, με μικρό δείκτη. */
-function Label({ t }: { t: string }) {
+export function Label({ t }: { t: string }) {
   return t.split(/(_[ΓΠ])/).map((x, k) =>
     x[0] === "_" ? (
       <tspan key={k} dy="4" fontSize="11">
