@@ -99,16 +99,17 @@ const Earth = ({ cx, cy, r }: { cx: number; cy: number; r: number }) => (
 );
 
 /** Σώμα σε κύκλο γύρω από τη Γη. pull/speed: μήκη βελών. */
-function Orbit({ p, sun, geo }: { p: P; sun?: boolean; geo?: boolean }) {
+function Orbit({ p, sun, geo, clock }: { p: P; sun?: boolean; geo?: boolean; /** Κρατά στο σχήμα την αρχή: ταχύτητα και τόξο που έκανε. */ clock?: boolean }) {
   const [cx, cy] = [160, 125];
-  const px = 22 * (p.r <= 4 ? p.r : 4.4);
+  const unit = clock ? 40 : 22;
+  const px = unit * (p.r <= 4 ? p.r : 4.4);
   const x = cx + px * Math.cos(p.turn);
   const y = cy - px * Math.sin(p.turn);
   const v = 14 + 42 * Math.sqrt(Math.max(p.K, 0) / 16);
   const f = 14 + 60 / (p.r * p.r);
   return (
     <Svg label="Σώμα σε κυκλική τροχιά">
-      {sun ? <circle cx={cx} cy={cy} r={26} fill="#f0b429" /> : <Earth cx={cx} cy={cy} r={22} />}
+      {sun ? <circle cx={cx} cy={cy} r={26} fill="#f0b429" /> : <Earth cx={cx} cy={cy} r={unit} />}
       {p.r > 1.05 && <circle cx={cx} cy={cy} r={px} fill="none" stroke={PURPLE} strokeDasharray="5 5" />}
       {geo && (
         <>
@@ -116,9 +117,43 @@ function Orbit({ p, sun, geo }: { p: P; sun?: boolean; geo?: boolean }) {
           <circle cx={cx + 22 * Math.cos(p.turn)} cy={cy - 22 * Math.sin(p.turn)} r={6} fill={ORANGE} />
         </>
       )}
+      {clock && (
+        <>
+          <polyline points={Array.from({ length: 61 }, (_, n) => [cx + px * Math.cos((p.turn * n) / 60), cy - px * Math.sin((p.turn * n) / 60)].join()).join(" ")} fill="none" stroke={ORANGE} strokeWidth={4} />
+          <g opacity={0.35}>
+            <Arrow x1={cx + px} y1={cy} x2={cx + px} y2={cy - v} color={GREEN} />
+          </g>
+          <circle cx={cx + px} cy={cy} r={5} fill="#fff" stroke={ORANGE} strokeWidth={2} />
+        </>
+      )}
       {p.K > 0.01 && <Arrow x1={x} y1={y} x2={x - v * Math.sin(p.turn)} y2={y - v * Math.cos(p.turn)} color={GREEN} />}
       {p.r > 1.05 && <Arrow x1={x} y1={y} x2={x - f * Math.cos(p.turn)} y2={y + f * Math.sin(p.turn)} color={RED} />}
       <circle cx={x} cy={y} r={sun ? 9 : 7} fill={sun ? BLUE : DARK} />
+    </Svg>
+  );
+}
+
+/** Δύο δορυφόροι, ακτίνες 1 προς 4: a και b είναι οι γύροι που έκαναν. */
+function Two({ p }: { p: P }) {
+  const [cx, cy] = [130, 125];
+  return (
+    <Svg label="Δύο δορυφόροι σε δύο κύκλους">
+      <Earth cx={cx} cy={cy} r={14} />
+      {([[28, p.a, 44, DARK, "1"], [104, p.b, 22, ORANGE, "2"]] as const).map(([R, n, v, color, name]) => {
+        const f = 2 * Math.PI * n;
+        const [x, y] = [cx + R * Math.cos(f), cy - R * Math.sin(f)];
+        return (
+          <g key={name}>
+            <circle cx={cx} cy={cy} r={R} fill="none" stroke={PURPLE} strokeDasharray="5 5" />
+            <Arrow x1={x} y1={y} x2={x - v * Math.sin(f)} y2={y - v * Math.cos(f)} color={GREEN} />
+            <circle cx={x} cy={y} r={7} fill={color} />
+            <T x={x + 14 * Math.cos(f)} y={y - 14 * Math.sin(f) + 5} c={color}>{name}</T>
+          </g>
+        );
+      })}
+      <T x={262} y={40} a="start">Γύροι</T>
+      <T x={262} y={62} a="start">1: {p.a.toFixed(1).replace(".", ",")}</T>
+      <T x={262} y={84} c={ORANGE} a="start">2: {p.b.toFixed(1).replace(".", ",")}</T>
     </Svg>
   );
 }
@@ -372,6 +407,16 @@ export const STAGES: Record<string, Stage> = {
   planet: { draw: (p) => <Planet p={p} />, cols: (p) => [{ name: "Ένταση g", v: (10 * p.M) / (p.R * p.R), color: BLUE }], legend: [[RED, "Κόκκινο", "βάρος του σώματος"]] },
   orbit: { draw: (p) => <Orbit p={p} />, legend: [SPEED, WEIGHT], mix: orbiting },
   orbitE: { draw: (p) => <Orbit p={p} />, cols: energy, legend: [SPEED, WEIGHT], mix: orbiting },
+  clock: { draw: (p) => <Orbit p={p} clock />, legend: [SPEED, WEIGHT, [ORANGE, "Πορτοκαλί", "το κομμάτι του κύκλου που έκανε"]], mix: orbiting },
+  two: {
+    draw: (p) => <Two p={p} />,
+    cols: () => [
+      { name: "Ταχύτητα υ₁", v: 5.66, color: DARK },
+      { name: "Ταχύτητα υ₂", v: 2.83, color: ORANGE },
+    ],
+    legend: [SPEED, [DARK, "Μαύρος", "ο κοντινός, 1"], [ORANGE, "Πορτοκαλί", "ο μακρινός, 2"]],
+    mix: linear,
+  },
   geo: { draw: (p) => <Orbit p={p} geo />, legend: [SPEED, WEIGHT, [ORANGE, "Πορτοκαλί", "ένα σημείο στον ισημερινό"]], mix: orbiting },
   sun: { draw: (p) => <Orbit p={p} sun />, legend: [SPEED, [RED, "Κόκκινο", "έλξη του Ήλιου"]], mix: orbiting },
   ellipse: { draw: (p) => <Ellipse p={p} />, cols: energy, legend: [SPEED], mix: kepler },

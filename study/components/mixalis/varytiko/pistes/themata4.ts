@@ -1,3 +1,5 @@
+import type { ReadStep } from "./family";
+import type { OrbitFig } from "./OrbitFig";
 import type { PullFig } from "./PullVis";
 import { S2251, S2256, S2261 } from "./themata4Savvalas";
 import { T16076, T16203 } from "./themata4Trapeza";
@@ -43,6 +45,8 @@ export type Part = {
   means: string;
   /** Βήμα της θεωρίας, όταν υπάρχει σε αυτή την πίστα. */
   beat?: number;
+  /** Όταν η ομάδα έχει πολλά βήματα θεωρίας. */
+  read?: ReadStep;
   unit: string;
   value: number;
   /** Όπως γράφεται στο τετράδιο. */
@@ -86,7 +90,7 @@ export type ThemaD = {
   note?: string;
   /** Η εκφώνηση με τη σειρά της: κείμενο, ή η θέση ενός ερωτήματος στο parts. */
   body: (string | number)[];
-  fig: ThemaFig | PullFig;
+  fig: ThemaFig | PullFig | OrbitFig;
   plans: Plan[];
   parts: Part[];
   keys: string;

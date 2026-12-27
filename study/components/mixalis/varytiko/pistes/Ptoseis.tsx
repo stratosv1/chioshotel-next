@@ -8,10 +8,9 @@ import { MBlock } from "../MathText";
 import { WrongThought } from "../Reveal";
 import { Rich } from "./Lymenes";
 import { Dot } from "./Dot";
-import type { AnyFamily, Case, Moment, Motion, Rel } from "./family";
+import { LETTERS, readOf, type AnyFamily, type Case, type Moment, type Motion, type Rel } from "./family";
 
-const LETTERS = "ΑΒΓΔΕ";
-const COLORS = ["#c2551f", "#1f7a63", "#3b6fb6", "#a33a2c", "#6a4c93"];
+const COLORS = ["#c2551f", "#1f7a63", "#3b6fb6", "#a33a2c", "#6a4c93", "#7a6416"];
 
 export type PtoseisMemory = { cur: number | null; part: number; seen: number[] };
 
@@ -181,16 +180,17 @@ const line = (t: string[], signs: string[]) => t.map((x, k) => (k === 0 ? x : si
 function Relation({ fam, x, old, oldN }: { fam: AnyFamily; x: Case; old?: Case; oldN: number }) {
   const r = x.rel;
   const prev = old && "now" in old.rel ? old.rel.now[old.rel.now.length - 1] : undefined;
+  const was = "free" in r ? (r.was ?? (prev && line(prev, fam.signs))) : undefined;
   return (
     <div>
       <div className="rounded-2xl bg-[#eef3fc] px-3 py-2">
         {"free" in r ? (
           <>
-            {prev && (
+            {was && (
               <>
                 <p className="text-[14px] font-semibold text-[#857261]">Στην {fam.word} {oldN} έγραφα:</p>
                 <p className="pb-1 text-center text-[16px] text-[#857261]">
-                  <MBlock t={line(prev, fam.signs)} />
+                  <MBlock t={was} />
                 </p>
               </>
             )}
@@ -267,7 +267,7 @@ function FamilyMap({ fam, seen, onOpen, onDone }: { fam: AnyFamily; seen: number
           <Rich t={fam.changes} />
         </p>
       </div>
-      <div className={`mt-3 grid gap-3 sm:grid-cols-2 ${fam.groups.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
+      <div className={`mt-3 grid gap-3 sm:grid-cols-2 ${fam.groups.length > 5 ? "lg:grid-cols-6" : fam.groups.length > 4 ? "lg:grid-cols-5" : "lg:grid-cols-4"}`}>
         {fam.groups.map(([name, rel], g) => (
           <section key={name}>
             <h4 className="border-b-4 pb-1 text-[16px] font-bold leading-5" style={{ borderColor: COLORS[g] }}>
@@ -281,7 +281,7 @@ function FamilyMap({ fam, seen, onOpen, onDone }: { fam: AnyFamily; seen: number
                 x.beat !== g ? null : (
                   <li key={x.id}>
                     <button type="button" onClick={() => onOpen(k)} className="flex w-full items-center gap-2 rounded-xl border-2 border-black/10 bg-white p-1.5 text-left hover:border-[#c9822f]">
-                      <span className="w-[88px] shrink-0 overflow-hidden rounded-lg bg-[#fdfcfa]">
+                      <span className={`${fam.groups.length > 5 ? "w-14" : "w-[88px]"} shrink-0 overflow-hidden rounded-lg bg-[#fdfcfa]`}>
                         <Vis scene={x.scene} now={thumb(x.scene)} size="mini" label="" />
                       </span>
                       <span className="text-[14px] font-semibold leading-[18px]">
@@ -484,8 +484,8 @@ export function Ptoseis({ id, fam, memory, onRead, onSolved, onAsk, onBattle, on
               Πάμε στη Μάχη
             </button>
           )}
-          <button type="button" onClick={() => onRead(x.beat)} className="ml-auto min-h-10 text-sm font-semibold text-[#8a5417] underline underline-offset-2">
-            📖 Θεωρία: Βήμα {LETTERS[x.beat]}
+          <button type="button" onClick={() => onRead(readOf(x)[0])} className="ml-auto min-h-10 text-sm font-semibold text-[#8a5417] underline underline-offset-2">
+            📖 Θεωρία: Βήμα {readOf(x)[1]}
           </button>
         </div>
       </div>

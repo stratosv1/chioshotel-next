@@ -6,7 +6,9 @@ import { Fragment, useRef, useState, type ReactNode } from "react";
 import { parseAnswer } from "@/components/mixalis/omali/Exercises";
 import { MBlock } from "../MathText";
 import { Reveal, WrongThought } from "../Reveal";
+import { readOf } from "./family";
 import { Label, Rich as RichText } from "./Lymenes";
+import { OrbitFigure } from "./OrbitFig";
 import { PullFigure } from "./PullVis";
 import type { Part, Plan, ThemaD as Thema, ThemaFig } from "./themata4";
 
@@ -29,8 +31,7 @@ const START: State = { at: 0, plan: {}, parts: {} };
 const NEW: PartState = { m: "", e: "", help: 0, view: 0 };
 const KEY = "varytiko-themata-d-v1";
 const NOW = "varytiko-themata-d-now";
-const LETTERS = ["Α", "Β", "Γ", "Δ", "Ε"];
-/** Στα σχήματα έλξης: on = γραμμή του πρώτου σχεδίου, ή PART + ερώτημα. */
+/** Στα σχήματα έλξης και τροχιάς: on = γραμμή του πρώτου σχεδίου, ή PART + ερώτημα. */
 export const PART = 100;
 const HELP = ["Ερώτηση", "Νόμος", "Πράξεις"];
 
@@ -100,6 +101,8 @@ function Words({ t, first, lit }: { t: string; first: number; lit: number[] }) {
     ),
   );
 }
+/** Το τελευταίο ερώτημα της εκφώνησης: «Δ4», ακόμα κι όταν το έχουμε χωρίσει σε Δ4α και Δ4β. */
+const lastAsk = (x: Thema) => ((p) => p.label ?? p.n)(x.parts.filter((p) => p.of === undefined).at(-1)!);
 const plain = (t: string) => t.replace(/\[\[|\]\]/g, "");
 const count = (t: string) => t.split("[[").length - 1;
 
@@ -243,6 +246,7 @@ function PlanScreen({ plan, k, tries, onPick }: { plan: Plan; k: number; tries: 
 /** Ένα ερώτημα: λύνει στο τετράδιο, γράφει το αποτέλεσμα, και παίρνει βοήθεια μόνο αν τη ζητήσει. */
 function PartScreen({ p, s, set, keys, onRead }: { p: Part; s: PartState; set: (n: Partial<PartState>) => void; keys: string; onRead: (beat: number) => void }) {
   const res = typeof s.last === "number" ? judge(p, s.last) : null;
+  const read = p.read ?? (p.beat === undefined ? undefined : readOf({ beat: p.beat }));
   /** Ό,τι ανοίγει να μη μένει κρυμμένο κάτω από τα κουμπιά Πίσω και Επόμενο. */
   const box = useRef<HTMLDivElement>(null);
   const show = () =>
@@ -377,9 +381,9 @@ function PartScreen({ p, s, set, keys, onRead }: { p: Part; s: PartState; set: (
             </p>
           </div>
         ) : null}
-        {s.view >= 2 && p.beat !== undefined ? (
-          <button type="button" onClick={() => onRead(p.beat!)} className="min-h-9 text-sm font-semibold text-[#8a5417] underline underline-offset-2">
-            📖 Θεωρία: Βήμα {LETTERS[p.beat]}
+        {s.view >= 2 && read ? (
+          <button type="button" onClick={() => onRead(read[0])} className="min-h-9 text-sm font-semibold text-[#8a5417] underline underline-offset-2">
+            📖 Θεωρία: Βήμα {read[1]}
           </button>
         ) : null}
       </div>
@@ -394,6 +398,8 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
   const at = Math.min(st.at, last);
   const planOk = (k: number, i: number) => (st.plan[`${k}-${i}`] ?? []).includes(x.plans[k].rows[i].ok);
   const part = (k: number) => st.parts[x.parts[k].n] ?? NEW;
+  /** Στα σχήματα έλξης και τροχιάς: φαίνεται ό,τι έχει βρεθεί. */
+  const has = (on: number) => at >= last || (on < PART ? planOk(0, on) : !!part(on - PART).ok);
   const closed = x.parts.filter((_, k) => !part(k).ok && part(k).help < 3);
   const go = (n: number) => {
     save({ ...st, at: n });
@@ -443,7 +449,9 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
           {at > 0 ? (
             <div className="mb-2">
               {"pull" in x.fig ? (
-                <PullFigure fig={x.fig} seen={(on) => end || (on < PART ? planOk(0, on) : !!part(on - PART).ok)} ghost={ghost} />
+                <PullFigure fig={x.fig} seen={has} ghost={ghost} />
+              ) : "orbit" in x.fig ? (
+                <OrbitFigure fig={x.fig} seen={has} ghost={ghost} />
               ) : (
               <Figure fig={x.fig} seen={(p) => end || ((p.row === undefined || planOk(0, p.row)) && (p.part === undefined || !!part(p.part).ok))} done={(k) => end || !!part(k).ok} ghost={ghost} />
               )}
@@ -451,7 +459,7 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
             </div>
           ) : null}
           <p className="text-xs font-semibold text-[#857261]">
-            Πηγή: {x.where ?? `${x.src} · ${x.parts.reduce((a, p) => a + (p.pts ?? 0), 0)} μονάδες · Δ1 έως ${x.parts.at(-1)!.n} = ερωτήματα 4.1 έως 4.${x.parts.at(-1)!.n.slice(1)}`}
+            Πηγή: {x.where ?? `${x.src} · ${x.parts.reduce((a, p) => a + (p.pts ?? 0), 0)} μονάδες · Δ1 έως ${lastAsk(x)} = ερωτήματα 4.1 έως 4.${lastAsk(x).slice(1)}`}
           </p>
           <div className={`mt-1 space-y-1.5 ${at ? "text-[15px] leading-6" : "text-[17px] leading-7"}`}>
             {x.body.map((b, k) => {
@@ -494,7 +502,7 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
               ) : null}
               <p className="mt-2">Πάρε τετράδιο και βρες τρία πράγματα:</p>
               <ol className="mt-1 list-decimal space-y-1 pl-6">
-                {("pull" in x.fig ? ["Ποιες μάζες τραβάνε;", "Ποιο σημείο ή σώμα κοιτάει κάθε ερώτημα;", "Τι ζητάει: δύναμη, ένταση, μάζα ή θέση;"] : ["Πόσα σώματα έχει η ιστορία;", "Σε ποια σημεία του δρόμου αλλάζει κάτι;", "Τι ζητάει κάθε ερώτημα, και για ποιο σώμα;"]).map((t) => (
+                {("pull" in x.fig ? ["Ποιες μάζες τραβάνε;", "Ποιο σημείο ή σώμα κοιτάει κάθε ερώτημα;", "Τι ζητάει: δύναμη, ένταση, μάζα ή θέση;"] : "orbit" in x.fig ? ["Ποιο σώμα είναι στο κέντρο και ποιο γυρίζει;", "Μένει στον ίδιο κύκλο, ή αλλάζει κάτι;", "Τι ζητάει κάθε ερώτημα: ταχύτητα, χρόνο, μάζα ή ενέργεια;"] : ["Πόσα σώματα έχει η ιστορία;", "Σε ποια σημεία του δρόμου αλλάζει κάτι;", "Τι ζητάει κάθε ερώτημα, και για ποιο σώμα;"]).map((t) => (
                   <li key={t}>{t}</li>
                 ))}
               </ol>
@@ -524,7 +532,7 @@ function One({ x, st, save, onRead, onNext }: { x: Thema; st: State; save: (n: S
                   <ul className="list-disc pl-5">
                     <li>Έγραψες σε κάθε ερώτημα ποιον νόμο βάζεις και γιατί ισχύει;</li>
                     {"pull" in x.fig ? <li>Έκανες σχήμα, με ένα βέλος για κάθε έλξη;</li> : null}
-                    {x.parts.some((p) => p.form && !/^(J|km|%|· U)$/.test(p.form[1])) ? (
+                    {x.parts.some((p) => p.form && !/(^|\s)(J|km|%|· U|s|h|kg|m\/s|rad\/s|N\/kg|J\/kg|ημέρες|°)$|^$/.test(p.form[1])) ? (
                       <>
                         {"pull" in x.fig ? null : (
                           <li>
