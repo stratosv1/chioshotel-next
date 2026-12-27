@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { EX_HELP } from "./help";
 import { M } from "./MathText";
+import { StepButtons } from "./Reveal";
 import { PRACTICE_STEPS, type Step } from "./steps-trapeza";
 import { describeSrc } from "./source";
 
@@ -148,11 +149,7 @@ function PracticeItem({ p, n, accent, siblings, worked }: { p: Practice; n: numb
           ) : p.why ? (
             <p className="mt-1 font-normal text-[#2c2825]"><M t={p.why} /></p>
           ) : null}
-          {steps && shown < steps.length ? (
-            <button type="button" onClick={() => setShown(shown + 1)} className="mt-2 min-h-10 rounded-full border-2 border-[#c9822f] bg-white px-4 py-1 font-semibold text-[#8a5417]">
-              Επόμενη πράξη ({shown + 1} / {steps.length})
-            </button>
-          ) : null}
+          {steps ? <StepButtons n={shown} total={steps.length} set={setShown} /> : null}
         </div>
       ) : (
         <button
