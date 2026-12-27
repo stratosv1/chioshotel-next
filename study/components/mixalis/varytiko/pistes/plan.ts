@@ -7,18 +7,24 @@ import { STEPS_5 } from "./steps5";
 import { STEPS_6 } from "./steps6";
 import { STEPS_7 } from "./steps7";
 import { FAMILY_1 } from "./elxeis1";
+import { FAMILY_2 } from "./pedio2";
 import { DRILLS_FALL, DRILLS_MANY, DRILLS_PULL, DRILLS_SCALE } from "./extra";
 import { FALL_EDITS, FALL_GROUPS, FALL_SCENES, type ScenarioGroup } from "./falls";
 import type { AnyFamily } from "./family";
 import { SOLVED_1 } from "./lymenes1";
+import { SOLVED_2 } from "./lymenes2";
 import { SOLVED_4, type Solved } from "./lymenes4";
 import { MAXI_1 } from "./maxi1";
+import { MAXI_2 } from "./maxi2";
 import { MAXI_4, type ThemaPair } from "./maxi4";
 import { FAMILY_4 } from "./ptoseis4";
 import { PULL_GROUPS } from "./scenaria1";
+import { FIELD_GROUPS } from "./scenaria2";
 import { THEMATA_1 } from "./themata1";
+import { THEMATA_2 } from "./themata2";
 import { THEMATA_4, type ThemaD } from "./themata4";
 import { TOOLS_1 } from "./tools1";
+import { TOOLS_2 } from "./tools2";
 import { TOOLS_4, type ToolGame } from "./tools4";
 
 // Η ιεράρχηση της ύλης σε πίστες: από το απλό (δύο μάζες) στο σύνθετο.
@@ -104,9 +110,9 @@ export const PISTES: Pista[] = [
   {
     id: "p2", steps: STEPS_2, short: "Πεδίο Γης", title: "Το πεδίο της Γης: ένταση και δυναμικό",
     goal: "Όσο ανεβαίνεις, τι γίνεται το g και το V, και πόσο έργο κάνει το πεδίο.",
-    beats: [[1, [0, 1, 2, 3, 4, 5]]], cards: ["vivlio-6", "vivlio-4", "vivlio-5", "vivlio-8", "vivlio-9"], types: [4, 5, 6, 7, 8, 9],
+    beats: [[1, [0, 1, 2, 3, 4, 5]]], cards: ["vivlio-6", "vivlio-4", "vivlio-5", "vivlio-8", "vivlio-9"], types: [4, 5, 6, 7, 8, 9], groups: FIELD_GROUPS, family: FAMILY_2, tools: TOOLS_2, solved: SOLVED_2, themata: THEMATA_2, themataName: "🎯 Μεγάλες ασκήσεις", maxi: MAXI_2,
     quiz: ["E4", "E5", "E6", "E8", "E11", "M2", "M3", "M4", "M11", "D10"], drills: [4, 6, 7, 8, 9],
-    intro: "Η Γη δημιουργεί γύρω της ένα πεδίο: όπου κι αν βάλεις ένα σώμα, το τραβάει. Θα το περιγράψουμε με δύο αριθμούς για κάθε σημείο: την ένταση g (πόσο δυνατά τραβάει κάθε κιλό) και το δυναμικό V (πόση δυναμική ενέργεια έχει κάθε κιλό).", theory: [102, 103, 105, 106, 113], problems: [204, 214],
+    intro: "Η Γη δημιουργεί γύρω της ένα πεδίο: όπου κι αν βάλεις ένα σώμα, το τραβάει. Θα το περιγράψουμε με δύο αριθμούς για κάθε σημείο: την ένταση g (πόσο δυνατά τραβάει κάθε κιλό) και το δυναμικό V (πόση δυναμική ενέργεια έχει κάθε κιλό). Υπάρχουν πέντε περιπτώσεις, Α ως Ε, και θα τις ξαναβρείς στις ασκήσεις.", theory: [113], problems: [204],
   },
   {
     id: "p3", steps: STEPS_3, short: "Διαφυγή", title: "Το πετάω προς τα πάνω: γυρίζει ή φεύγει;",

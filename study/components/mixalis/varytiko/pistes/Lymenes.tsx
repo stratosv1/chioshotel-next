@@ -145,7 +145,7 @@ export function Lymenes({ id, items, memory, onRead, onDone }: { id: string; ite
     toTop();
   };
   const words = [...ex.text.matchAll(/\[\[(.*?)\]\]/g)].map((m) => m[1]);
-  const notes = ex.stages.filter((s, k) => s.note && k < picks.length);
+  const notes = ex.stages.filter((s, k) => s.note && s.word !== undefined && k < picks.length);
   const end = at >= ex.stages.length;
   const s = ex.stages[Math.min(at, ex.stages.length - 1)];
   const pick = picks[at] as number | undefined;
