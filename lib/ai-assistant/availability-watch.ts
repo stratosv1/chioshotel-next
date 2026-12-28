@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { neon } from "@neondatabase/serverless";
 import nodemailer, { type Transporter } from "nodemailer";
+import { ROOM_FINDER_GUEST_EMAILS_ENABLED } from "@/lib/ai-assistant/guest-auto-emails";
 import { checkGlobalHourlyLimit } from "@/lib/ai-assistant/public-rate-limit";
 import { daysBetweenIsoDates, isStrictIsoDate, todayInAthensIso } from "@/lib/ai-assistant/room-finder-date";
 import type { AssistantLanguage } from "@/lib/ai-assistant/types";
@@ -501,6 +502,9 @@ export async function runAvailabilityWatchCheck(): Promise<WatchCheckResult> {
     returning id
   `;
   result.deleted = deleted.length;
+
+  // Off: only the clean-up above runs, nobody is emailed.
+  if (!ROOM_FINDER_GUEST_EMAILS_ENABLED) return result;
 
   // A checker that died mid-send leaves an alert in 'notifying'; release it.
   await sql`

@@ -1002,6 +1002,16 @@ function testNoAvailabilityIsOneShortCard() {
   assert(lead.includes('data-room-finder-lead-open="true"') && lead.includes('data-room-finder-lead-watch="true"'), "lead card lacks open button or alert option");
   assert(lead.includes("/api/ai-room-finder/availability-watch/"), "the alert option does not register the alert");
   assert(lead.includes("watchMissingEmail"), "the alert can be requested without an email");
+  // One switch turns off every automatic email to guests, and the offer of it.
+  const gate = "ROOM_FINDER_GUEST_EMAILS_ENABLED";
+  assert(lead.includes(`const watch = ${gate} ? requestedWatch : null;`), "the alert is offered while guest emails are off");
+  for (const [file, check] of [
+    ["app/api/ai-assistant/summary-email/route.ts", `if (${gate} && source === "ai-room-finder"`],
+    ["app/api/ai-room-finder/availability-watch/route.ts", `if (!${gate}) return reply(`],
+    ["lib/ai-assistant/availability-watch.ts", `if (!${gate}) return result;`],
+  ]) {
+    assert(fs.readFileSync(path.join(root, file), "utf8").includes(check), `${file} ignores the guest email switch`);
+  }
 }
 
 // Check-in / check-out audit (22/11/2026): every way a guest gives dates.

@@ -2,6 +2,7 @@
 
 import { BellRing, MessageCircle, Phone } from "lucide-react";
 import { useId, useState } from "react";
+import { ROOM_FINDER_GUEST_EMAILS_ENABLED } from "@/lib/ai-assistant/guest-auto-emails";
 import { trackLead } from "@/lib/analytics/lead";
 import { getRoomFinderSessionId } from "./room-finder-chat-ui";
 import type { RoomFinderLanguage } from "./room-finder-copy";
@@ -231,9 +232,11 @@ export function RoomFinderLeadCard({
   onWhatsApp,
   showForm,
   collapsed = false,
-  watch = null,
+  watch: requestedWatch = null,
   mode,
 }: LeadCardProps) {
+  // No alert is offered while the site sends no email to guests.
+  const watch = ROOM_FINDER_GUEST_EMAILS_ENABLED ? requestedWatch : null;
   const form = mode === "price" || mode === "hold" ? LEAD_MODE_FORM[mode][language] : null;
   const copy = form ? { ...LEAD_COPY[language], ...form, needContact: form.help } : LEAD_COPY[language];
   const extra = LEAD_EXTRA[language];

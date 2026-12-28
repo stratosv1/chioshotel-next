@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { guardEmailEndpoint } from "@/lib/ai-assistant/email-endpoint-guard";
 import { markRoomFinderEnquirySent } from "@/lib/ai-assistant/conversation-store";
+import { ROOM_FINDER_GUEST_EMAILS_ENABLED } from "@/lib/ai-assistant/guest-auto-emails";
 import { buildGuestConfirmationEmail, guestLanguage } from "@/lib/ai-assistant/guest-confirmation-email";
 import { checkGlobalHourlyLimit } from "@/lib/ai-assistant/public-rate-limit";
 
@@ -154,7 +155,7 @@ export async function POST(request: Request) {
     // Copy for the guest. Optional: a failure here never fails the enquiry,
     // which reception has already received.
     let guestCopySent = false;
-    if (source === "ai-room-finder" && isLikelyEmail(guestEmail) && body.guestCopy) {
+    if (ROOM_FINDER_GUEST_EMAILS_ENABLED && source === "ai-room-finder" && isLikelyEmail(guestEmail) && body.guestCopy) {
       try {
         const guestEmailContent = buildGuestConfirmationEmail({
           language: guestLanguage(body.guestCopy.language),

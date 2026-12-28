@@ -6,6 +6,7 @@ import {
   WatchLimitError,
 } from "@/lib/ai-assistant/availability-watch";
 import { isAllowedSiteOrigin } from "@/lib/ai-assistant/email-endpoint-guard";
+import { ROOM_FINDER_GUEST_EMAILS_ENABLED } from "@/lib/ai-assistant/guest-auto-emails";
 import { checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
 
 export const runtime = "nodejs";
@@ -23,6 +24,7 @@ function reply(body: Record<string, unknown>, status = 200, extra: Record<string
 
 export async function POST(request: Request) {
   if (!isAllowedSiteOrigin(request)) return reply({ ok: false, code: "FORBIDDEN" }, 403);
+  if (!ROOM_FINDER_GUEST_EMAILS_ENABLED) return reply({ ok: false, code: "ALERTS_OFF" }, 503);
 
   const rate = await checkPublicRateLimit(request, "room-finder:watch", RATE_LIMITS);
   if (rate.limited) {
