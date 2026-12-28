@@ -1038,7 +1038,9 @@ function testCheckinCheckoutAudit() {
   // Typed dates: years, ranges, formats.
   assert(dates(fallbackRoomFinderCommand("3/1", { language: "en", currentStep: "checkout", checkin: `${year + 1}-12-28` })).checkout === `${year + 2}-01-03`,
     "a departure without a year landed before its 28 December arrival");
-  assert(dates(fallbackRoomFinderCommand("28/12 - 3/1", { language: "en", currentStep: "checkin" })).checkout === `${year + 1}-01-03`,
+  // On 29–31 December the next 28 December is a year later.
+  const nextArrivalYear = today > `${year}-12-28` ? year + 1 : year;
+  assert(dates(fallbackRoomFinderCommand("28/12 - 3/1", { language: "en", currentStep: "checkin" })).checkout === `${nextArrivalYear + 1}-01-03`,
     "a range across the new year was read wrongly");
   assert(dates(fallbackRoomFinderCommand("29/2", { language: "en", currentStep: "checkin" })).checkin === "2028-02-29",
     "29/2 without a year did not find the next leap year");
