@@ -1,13 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { SEASON_NOTE } from "@/lib/pyrgos/season";
 import type { StatsResponse } from "@/lib/pyrgos/stats";
 import BreakdownButton from "./BreakdownButton";
 
 // Στατιστικά σεζόν, embedded in «Σήμερα» (owner, 2026-12-13) — replaces /staff/statistics.
 
 const MONTHS: Record<number, string> = {
-  3: "Μάρτιος", 4: "Απρίλιος", 5: "Μάιος", 6: "Ιούνιος", 7: "Ιούλιος", 8: "Αύγουστος", 9: "Σεπτέμβριος", 10: "Οκτώβριος",
+  4: "Απρίλιος", 5: "Μάιος", 6: "Ιούνιος", 7: "Ιούλιος", 8: "Αύγουστος", 9: "Σεπτέμβριος", 10: "Οκτώβριος",
 };
 const euro = (n: number) => new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 const pct = (n: number) => `${Math.round(n * 100)}%`;
@@ -248,7 +249,7 @@ export default function StatsCard() {
               </div>
 
               <p className="text-xs leading-5 text-[#5b6b80]">
-                Σεζόν 1 Μαρτίου–31 Οκτωβρίου. Νύχτες και έσοδα μετριούνται ανά βράδυ μέσα στη σεζόν. Μετράνε κρατήσεις Confirmed, New
+                Σεζόν 1 Απριλίου–31 Οκτωβρίου. {SEASON_NOTE} Νύχτες και έσοδα μετριούνται ανά βράδυ μέσα στη σεζόν. Μετράνε κρατήσεις Confirmed, New
                 και Black, όχι αιτήματα και ακυρώσεις. Καθαρά = μετά την προμήθεια Booking 15% / Expedia 20%.{" "}
                 {data.source === "report"
                   ? "Το 2025 βγαίνει από το τελευταίο report πληρωμών του Beds24 (10 δωμάτια, όλες οι χρεώσεις)."

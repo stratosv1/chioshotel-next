@@ -11,6 +11,7 @@ import {
   onTheBooks,
   reportStays,
 } from "./stats";
+import { SEASON_NOTE, countFrom, countTo } from "./season";
 import { ensurePyrgosTables, getSql } from "./store";
 
 // «Από πού βγαίνει» (owner, 2026-12-25): a click on any money figure lists every record behind
@@ -218,8 +219,8 @@ async function byCheckin(title: string, period: string, from: string, to: string
 
 async function upsells(kind: "breakfast" | "marmalade", season: number) {
   await Promise.all([ensureBookingsTable(), ensureLedgerTables(), ensurePyrgosTables()]);
-  const from = `${season}-03-01`;
-  const to = `${season}-11-01`;
+  const from = countFrom(season);
+  const to = countTo(season);
   const [rows, charges, ticked] = await Promise.all([
     readRows(from, to),
     // Same words as the boxes in today.ts: breakfast first, everything else that matches is marmalade.
@@ -272,11 +273,11 @@ async function upsells(kind: "breakfast" | "marmalade", season: number) {
   }
   return finish(
     {
-      title: `${kind === "breakfast" ? "☕ Πρωινά" : "🍊 Μαρμελάδες"} σεζόν 03–10/${season}`,
+      title: `${kind === "breakfast" ? "☕ Πρωινά" : "🍊 Μαρμελάδες"} σεζόν 04–10/${season}`,
       metric: "gross",
       hasCommission: false,
       rules: [
-        `Οι χρεώσεις που γράφτηκαν στις κρατήσεις του Πύργου, με άφιξη από 1/3 έως 31/10/${season}.`,
+        `Οι χρεώσεις που γράφτηκαν στις κρατήσεις του Πύργου, με άφιξη στη σεζόν 1/4 έως 31/10/${season}. ${SEASON_NOTE}`,
         "Ποσό = ποσότητα × τιμή. Χρεώσεις που διαγράφηκαν δεν μετράνε.",
       ],
       excluded,
@@ -301,7 +302,7 @@ async function stats({ season, month, room, channel, metric, asOf, title }: Stat
         priceSource: null,
       }))
     : season >= FIRST_LIVE_SEASON
-      ? await readRows(`${season}-03-01`, `${season}-11-01`, true)
+      ? await readRows(countFrom(season), countTo(season), true)
       : [];
   const inScope = all
     .filter((row) => (!room || row.room === room) && (!channel || row.channel === channel))
@@ -324,7 +325,7 @@ async function stats({ season, month, room, channel, metric, asOf, title }: Stat
       // The season totals on screen add up months that are already rounded to the euro.
       tolerance: month || room || channel || metric === "adr" ? 0.51 : 4.5,
       rules: [
-        `Σεζόν 1/3 έως 31/10/${season}. Μετράει κάθε βράδυ μέσα στο διάστημα: τιμή κράτησης ÷ βράδια × βράδια που πέφτουν εδώ.`,
+        `Σεζόν 1/4 έως 31/10/${season}. ${SEASON_NOTE} Μετράει κάθε βράδυ μέσα στο διάστημα: τιμή κράτησης ÷ βράδια × βράδια που πέφτουν εδώ.`,
         ...(metric === "adr" ? ["Μέση τιμή = μικτά ÷ βράδια, μόνο για κρατήσεις με τιμή."] : []),
         asOf
           ? `Όσες κρατήσεις υπήρχαν στις ${asOf.split("-").reverse().join("/")}. Μετράνε και όσες ακυρώθηκαν αργότερα.`
@@ -363,7 +364,7 @@ export async function getBreakdown(params: URLSearchParams): Promise<Breakdown |
       return byCheckin(`Έσοδα · ${name}`, `Αφίξεις μέσα στον μήνα (${name}).`, `${month}-01`, nextMonth(month), "net");
     }
     if (box === "season") {
-      return byCheckin(`Έσοδα σεζόν 03–10/${season}`, `Αφίξεις από 1/3 έως 31/10/${season}.`, `${season}-03-01`, `${season}-11-01`, "net");
+      return byCheckin(`Έσοδα σεζόν 04–10/${season}`, `Αφίξεις από 1/4 έως 31/10/${season}. ${SEASON_NOTE}`, countFrom(season), countTo(season), "net");
     }
     const label = day.split("-").reverse().join("/");
     return byCheckin(`Έσοδα από ${label} και μετά`, `Αφίξεις από ${label} και μετά.`, day, "2100-01-01", "net");
@@ -381,7 +382,7 @@ export async function getBreakdown(params: URLSearchParams): Promise<Breakdown |
   if (box === "stats") {
     return stats({
       season,
-      month: number("month", 3, 10),
+      month: number("month", 4, 10),
       room: number("room", 1, 11),
       channel: params.get("channel") || undefined,
       metric: params.get("metric") === "adr" ? "adr" : "gross",

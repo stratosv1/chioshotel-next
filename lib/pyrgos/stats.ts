@@ -1,10 +1,11 @@
 import "server-only";
 import { getSql } from "./store";
 import { COMMISSION_RATE, REVENUE_STATUSES, ensureBookingsTable, type PyrgosChannel } from "./bookings";
+import { SEASON_MONTHS, countFrom, countTo, seasonMonth } from "./season";
 
 // Στατιστικά σεζόν μέσα στο «Σήμερα» (owner, 2026-12-13): they replace the separate
 // /staff/statistics page, which read a Beds24 payments file uploaded by hand.
-// - Season = March–October (owner, 2026-11-20), all 11 units incl. Apt 11.
+// - Season = April–October, March and November folded in (season.ts), all 11 units incl. Apt 11.
 // - Live seasons (2026 on) come from the control tower base: confirmed, new and black
 //   bookings (owner: black are normal bookings).
 // - 2025 comes from the last Beds24 payments report (finished season; the live base has
@@ -14,7 +15,6 @@ import { COMMISSION_RATE, REVENUE_STATUSES, ensureBookingsTable, type PyrgosChan
 
 export const FIRST_LIVE_SEASON = 2026;
 export const REPORT_SEASON = 2025;
-const SEASON_MONTHS = [3, 4, 5, 6, 7, 8, 9, 10];
 
 export type StatsTotals = {
   bookings: number;
@@ -88,19 +88,19 @@ export function commissionOf(stay: Pick<Stay, "price" | "commission" | "channel"
 
 /** Nights of a stay that count in the season (or in one month of it) — same window as build(). */
 export function countedNights(stay: Pick<Stay, "checkin" | "checkout" | "nights">, season: number, month?: number) {
-  const from = `${season}-03-01`;
-  const to = `${season}-11-01`;
+  const from = countFrom(season);
+  const to = countTo(season);
   const start = stay.checkin > from ? stay.checkin : from;
   const end = stay.checkout < to ? stay.checkout : to;
   if (stay.nights <= 0) return 0;
   let nights = 0;
-  for (let day = start; day < end; day = addDays(day, 1)) if (!month || Number(day.slice(5, 7)) === month) nights += 1;
+  for (let day = start; day < end; day = addDays(day, 1)) if (!month || seasonMonth(day) === month) nights += 1;
   return nights;
 }
 
 function build(season: number, source: "live" | "report", roomCount: number, stays: Stay[]): SeasonStats {
-  const from = `${season}-03-01`;
-  const to = `${season}-11-01`;
+  const from = countFrom(season);
+  const to = countTo(season);
   const months = new Map<number, StatsMonth>(
     SEASON_MONTHS.map((month) => [month, { month, nights: 0, capacity: daysIn(season, month) * roomCount, gross: 0, net: 0 }]),
   );
@@ -127,7 +127,7 @@ function build(season: number, source: "live" | "report", roomCount: number, sta
     const channel = channels.get(stay.channel) ?? { channel: stay.channel, bookings: 0, nights: 0, gross: 0, net: 0 };
     channel.bookings += 1;
     for (let day = start; day < end; day = addDays(day, 1)) {
-      const month = months.get(Number(day.slice(5, 7)));
+      const month = months.get(seasonMonth(day));
       if (!month) continue;
       month.nights += 1;
       month.gross += perNight;
@@ -181,7 +181,7 @@ async function liveStays(season: number, withCancelled = false): Promise<Stay[]>
       status, to_char(cancelled_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as cancelled_at
     from public.pyrgos_bookings
     where status = any(${statuses}::text[]) and room_number is not null
-      and checkin < ${`${season}-11-01`}::date and checkout > ${`${season}-03-01`}::date
+      and checkin < ${countTo(season)}::date and checkout > ${countFrom(season)}::date
   `) as any[];
   return rows.map((row) => ({
     cancelledAt: row.status === "cancelled" ? (row.cancelled_at ?? "unknown") : null,
