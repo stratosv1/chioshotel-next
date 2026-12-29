@@ -18,8 +18,6 @@ type RoomTourViewerProps = {
   roomId: string;
   language: TourLanguage;
   onClose: () => void;
-  /** "always": the names of the things in view stay on screen. "touch": only the dots, a name opens when its dot is pointed at. */
-  labels?: "always" | "touch";
 };
 
 type View = { yaw: number; pitch: number };
@@ -244,7 +242,7 @@ function fitToTexture(image: HTMLImageElement, maxSize: number): HTMLImageElemen
   return canvas;
 }
 
-export default function RoomTourViewer({ roomId: firstRoomId, language, onClose, labels = "always" }: RoomTourViewerProps) {
+export default function RoomTourViewer({ roomId: firstRoomId, language, onClose }: RoomTourViewerProps) {
   const [roomId, setRoomId] = useState(firstRoomId);
   const tour = roomTours[roomId];
   const text = tourLabels[language];
@@ -263,7 +261,6 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose,
   const [status, setStatus] = useState<"loading" | "ready" | "unsupported">("loading");
   const [openMark, setOpenMark] = useState<number | null>(null);
   const openMarkRef = useRef<number | null>(null);
-  const labelsRef = useRef(labels);
   const [touched, setTouched] = useState(false);
   const touchedRef = useRef(false);
   const [mouse, setMouse] = useState(false);
@@ -274,8 +271,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose,
   useEffect(() => {
     holdRef.current = openMark !== null;
     openMarkRef.current = openMark;
-    labelsRef.current = labels;
-  }, [openMark, labels]);
+  }, [openMark]);
 
   function takeOver() {
     if (touchedRef.current) return;
@@ -476,7 +472,8 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose,
         element.style.transform = `translate(${point.x.toFixed(1)}px,${point.y.toFixed(1)}px)`;
 
         let place = -1;
-        if (index === open || labelsRef.current === "always" || scene.marks[index].goToRoom) {
+        // Only the mark in use shows its name, so that the photo stays clear. The way to another room always does.
+        if (index === open || scene.marks[index].goToRoom) {
           // A name keeps its place as long as it can, so that it does not jump about while the photo turns.
           const room = Boolean(scene.marks[index].goToRoom);
           if (state.place >= 0 && free(index, state.place, 2, room)) place = state.place;
