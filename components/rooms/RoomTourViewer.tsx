@@ -70,6 +70,53 @@ const AUTO_ROTATE_SPEED = 3.5; // degrees per second, until the guest takes over
 const HINT_DURATION = 7000;
 const TITLE_GAP = 16; // px kept free around the label in the corner
 
+type Box = { left: number; top: number; right: number; bottom: number };
+/** Where a name stands now: the place in LABEL_PLACES, and until when it stays hidden before it moves. */
+type LabelState = { place: number; shown: boolean; wait: number; width: number };
+
+/** End of the thin line, from its dot: right, down (px). The name stands on that end, away from the dot. Best first. */
+const LABEL_PLACES = [
+  [30, -34], [-30, -34], [52, -62], [-52, -62], [34, 52], [-34, 52], [80, -96], [-80, -96], [58, 84], [-58, 84],
+] as const;
+const LABEL_FADE = 160;
+const LABEL_FONT = "room-tour-labels";
+const labelFontFiles = [
+  ["/fonts/sofia-sans-semi-condensed-greek.woff2", "U+0384-03CE"],
+  ["/fonts/sofia-sans-semi-condensed-latin.woff2", "U+0020-007E,U+00A0-00FF,U+0131,U+0152-0153,U+2013-2026"],
+  ["/fonts/sofia-sans-semi-condensed-latin-ext.woff2", "U+0100-0130,U+0132-0151,U+0154-017E,U+0218-021B"],
+] as const;
+
+function loadLabelFont() {
+  if ([...document.fonts].some((face) => face.family.replace(/["']/g, "") === LABEL_FONT)) return;
+  for (const [url, unicodeRange] of labelFontFiles) {
+    document.fonts.add(new FontFace(LABEL_FONT, `url(${url}) format("woff2")`, { unicodeRange, weight: "500", display: "swap" }));
+  }
+}
+
+const overlap = (a: Box, b: Box, gap: number) => a.left < b.right + gap && a.right > b.left - gap && a.top < b.bottom + gap && a.bottom > b.top - gap;
+
+/** True when the line from (x, y) to its end passes over the box. */
+function lineCrosses(x: number, y: number, [dx, dy]: readonly [number, number], box: Box) {
+  for (let step = 0.2; step <= 1; step += 0.2) {
+    const px = x + dx * step;
+    const py = y + dy * step;
+    if (px > box.left - 3 && px < box.right + 3 && py > box.top - 3 && py < box.bottom + 3) return true;
+  }
+  return false;
+}
+
+type Line = { x: number; y: number; end: readonly [number, number] };
+
+function linesCross(a: Line, b: Line) {
+  const cross = a.end[0] * b.end[1] - a.end[1] * b.end[0];
+  if (Math.abs(cross) < 1e-6) return false;
+  const x = b.x - a.x;
+  const y = b.y - a.y;
+  const onA = (x * b.end[1] - y * b.end[0]) / cross;
+  const onB = (x * a.end[1] - y * a.end[0]) / cross;
+  return onA >= 0 && onA <= 1.05 && onB >= 0 && onB <= 1.05;
+}
+
 // GFS Didot has no Turkish or Polish letters, so those two languages use a similar face.
 const wallFonts = {
   didot: [
@@ -204,7 +251,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
   const backRef = useRef<HTMLButtonElement>(null);
   const titleRef = useRef<HTMLParagraphElement>(null);
   const markRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const markPoints = useRef<({ x: number; y: number } | null)[]>([]);
+  const labelStates = useRef<LabelState[]>([]);
   const viewRef = useRef<View>({ ...tour.scenes[tour.first].start });
   const closeTimer = useRef(0);
   const pointerKind = useRef("");
@@ -212,16 +259,18 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
 
   const [sceneId, setSceneId] = useState(tour.first);
   const [status, setStatus] = useState<"loading" | "ready" | "unsupported">("loading");
-  const [openMark, setOpenMark] = useState<{ index: number; left: boolean } | null>(null);
+  const [openMark, setOpenMark] = useState<number | null>(null);
+  const openMarkRef = useRef<number | null>(null);
   const [touched, setTouched] = useState(false);
   const touchedRef = useRef(false);
   const [mouse, setMouse] = useState(false);
 
   const scene: TourScene = tour.scenes[sceneId];
 
-  // The photo stands still while a box is open, so that it can be read.
+  // The photo stands still while the guest is on a mark, so that its name can be read.
   useEffect(() => {
     holdRef.current = openMark !== null;
+    openMarkRef.current = openMark;
   }, [openMark]);
 
   function takeOver() {
@@ -237,6 +286,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     const firstTour = roomTours[firstRoomId];
     Object.assign(viewRef.current, startView(firstTour.scenes[firstTour.first], canvasRef.current));
     canvasRef.current?.focus({ preventScroll: true });
+    loadLabelFont();
     setMouse(window.matchMedia("(pointer: fine)").matches);
     const { overflow, paddingRight } = document.body.style;
     const scrollbar = window.innerWidth - document.documentElement.clientWidth;
@@ -247,6 +297,33 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
       window.clearTimeout(closeTimer.current);
     };
   }, [firstRoomId]);
+
+  // A name on two lines keeps its full width in CSS: narrow it to its longest line, so that the line under it fits.
+  useEffect(() => {
+    if (status !== "ready") return;
+    const fit = () => {
+      for (const element of markRefs.current) {
+        const card = element?.querySelector<HTMLElement>("[data-card]");
+        if (!card) continue;
+        card.style.width = "";
+        const range = document.createRange();
+        const widths = [...card.children].map((line) => {
+          range.selectNodeContents(line);
+          return range.getBoundingClientRect().width;
+        });
+        const { paddingLeft, paddingRight } = getComputedStyle(card);
+        card.style.width = `${Math.ceil(Math.max(...widths) + parseFloat(paddingLeft) + parseFloat(paddingRight)) + 1}px`;
+      }
+    };
+    let current = true;
+    fit();
+    void document.fonts.ready.then(() => { if (current) fit(); });
+    window.addEventListener("resize", fit);
+    return () => {
+      current = false;
+      window.removeEventListener("resize", fit);
+    };
+  }, [status, sceneId, roomId, language]);
 
   const [hintOver, setHintOver] = useState(false);
   useEffect(() => {
@@ -269,6 +346,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     let ready = false;
     let frame = 0;
     let lastTime = 0;
+    labelStates.current = [];
     const view = viewRef.current;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -319,16 +397,113 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
       };
     }
 
-    function placeMarks(width: number, height: number) {
-      scene.marks.forEach((mark, index) => {
-        const element = markRefs.current[index];
-        if (!element) return;
+    /** Screen box around the text on the wall, which the names leave free. */
+    function wallBox(width: number, height: number): Box | null {
+      const wall = scene.wall;
+      if (!wall) return null;
+      const box = { left: Infinity, top: Infinity, right: -Infinity, bottom: -Infinity };
+      for (let i = 0; i < 36; i++) {
+        const point = project(wall.yaw, wall.x + (wall.width * (i % 6)) / 5, wall.y - (wall.height * Math.floor(i / 6)) / 5, 1, width, height);
+        if (!point || point.x < -50 || point.x > width + 50 || point.y < -50 || point.y > height + 50) continue;
+        box.left = Math.min(box.left, point.x);
+        box.right = Math.max(box.right, point.x);
+        box.top = Math.min(box.top, point.y);
+        box.bottom = Math.max(box.bottom, point.y);
+      }
+      return box.left < box.right ? box : null;
+    }
+
+    function placeMarks(width: number, height: number, time: number) {
+      const points = scene.marks.map((mark) => {
         const point = ready ? project(mark.yaw, 0, Math.sin(mark.pitch * RAD), Math.cos(mark.pitch * RAD), width, height) : null;
-        const visible = point !== null && point.x > 0 && point.x < width && point.y > 0 && point.y < height;
-        element.style.visibility = visible ? "visible" : "hidden";
-        markPoints.current[index] = visible ? point : null;
-        if (visible) element.style.transform = `translate(${point.x.toFixed(1)}px,${point.y.toFixed(1)}px)`;
+        return point !== null && point.x > 0 && point.x < width && point.y > 0 && point.y < height ? point : null;
       });
+      const cards = scene.marks.map((_, index) => markRefs.current[index]?.querySelector<HTMLElement>("[data-card]"));
+      const sizes = cards.map((card) => ({ width: card?.offsetWidth ?? 0, height: card?.offsetHeight ?? 0 }));
+
+      const open = openMarkRef.current;
+      const wall = wallBox(width, height);
+      const taken: Box[] = [{ left: width - 68, top: 0, right: width, bottom: 64 }]; // close button
+      const corner = titleRef.current ?? backRef.current;
+      if (corner && corner.style.opacity !== "0") {
+        taken.push({ left: 0, top: 0, right: corner.offsetLeft + corner.offsetWidth, bottom: corner.offsetTop + corner.offsetHeight });
+      }
+      const lines: Line[] = [];
+
+      const boxAt = (index: number, place: number): Box => {
+        const point = points[index] ?? { x: 0, y: 0 };
+        const [dx, dy] = LABEL_PLACES[place];
+        const left = dx > 0 ? point.x + dx : point.x + dx - sizes[index].width;
+        return { left, top: point.y + dy - sizes[index].height, right: left + sizes[index].width, bottom: point.y + dy };
+      };
+      const inside = (box: Box) => box.left > 6 && box.right < width - 6 && box.top > 6 && box.bottom < height - 6;
+      const free = (index: number, place: number, gap: number, overWall = false) => {
+        const box = boxAt(index, place);
+        const point = points[index];
+        if (!point || !sizes[index].width || !inside(box)) return false;
+        if (taken.some((other) => overlap(box, other, gap) || lineCrosses(point.x, point.y, LABEL_PLACES[place], other))) return false;
+        const own: Line = { ...point, end: LABEL_PLACES[place] };
+        if (lines.some((line) => lineCrosses(line.x, line.y, line.end, box) || linesCross(line, own))) return false;
+        if (wall && !overWall && overlap(box, wall, 0)) return false;
+        return !points.some((other, i) => {
+          if (!other || i === index) return false;
+          const dot = { left: other.x, top: other.y, right: other.x, bottom: other.y };
+          const size = scene.marks[i].goTo || scene.marks[i].goToRoom ? 16 : 6;
+          return overlap(box, dot, 8 + gap / 2) || lineCrosses(point.x, point.y, own.end, { left: other.x - size, top: other.y - size, right: other.x + size, bottom: other.y + size });
+        });
+      };
+
+      // The mark in use comes first, then the ways to other spaces, then the rest.
+      const rank = (index: number) => (index === open ? 0 : scene.marks[index].goToRoom || scene.marks[index].goTo ? 1 : 2);
+      const order = scene.marks.map((_, index) => index).sort((a, b) => rank(a) - rank(b) || a - b);
+
+      for (const index of order) {
+        const element = markRefs.current[index];
+        const card = cards[index];
+        const point = points[index];
+        if (!element || !card) continue;
+        element.style.visibility = point ? "visible" : "hidden";
+        const state = (labelStates.current[index] ??= { place: -1, shown: false, wait: 0, width: 0 });
+        if (!point) {
+          Object.assign(state, { place: -1, shown: false });
+          element.dataset.label = "";
+          continue;
+        }
+        element.style.transform = `translate(${point.x.toFixed(1)}px,${point.y.toFixed(1)}px)`;
+
+        let place = -1;
+        // Only the mark in use shows its name, so that the photo stays clear. The way to another room always does.
+        if (index === open || scene.marks[index].goToRoom) {
+          // A name keeps its place as long as it can, so that it does not jump about while the photo turns.
+          const room = Boolean(scene.marks[index].goToRoom);
+          if (state.place >= 0 && free(index, state.place, 2, room)) place = state.place;
+          else place = LABEL_PLACES.findIndex((_, i) => free(index, i, 8));
+          if (place < 0 && room) place = [4, 5, 0, 1].find((i) => free(index, i, 4, true)) ?? -1;
+          if (place < 0 && index === open) place = Math.max(LABEL_PLACES.findIndex((_, i) => inside(boxAt(index, i))), 0);
+        }
+        if (place !== state.place) {
+          if (state.shown) {
+            state.shown = false;
+            state.wait = time + LABEL_FADE;
+          }
+          if (time >= state.wait) state.place = place;
+        }
+        if (state.place >= 0 && state.place === place) {
+          if (!state.shown || state.width !== sizes[index].width) {
+            state.shown = true;
+            state.width = sizes[index].width;
+            const [dx, dy] = LABEL_PLACES[place];
+            const length = Math.hypot(dx, dy);
+            const start = (scene.marks[index].goTo || scene.marks[index].goToRoom ? 9 : 6) / length;
+            const path = `M${(dx * start).toFixed(1)} ${(dy * start).toFixed(1)}L${dx} ${dy}h${dx > 0 ? sizes[index].width : -sizes[index].width}`;
+            element.querySelectorAll("[data-line]").forEach((line) => line.setAttribute("d", path));
+            card.style.transform = `translate(${dx}px,${dy}px) translate(${dx > 0 ? "0" : "-100%"},-100%)`;
+          }
+          taken.push(boxAt(index, place));
+          lines.push({ x: point.x, y: point.y, end: LABEL_PLACES[place] });
+        }
+        element.dataset.label = state.shown ? "on" : "";
+      }
     }
 
     /** The label in the corner steps aside while the text on the wall passes under it. */
@@ -370,7 +545,7 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
         gl.uniform1f(uPitch, view.pitch * RAD);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       }
-      placeMarks(canvas.clientWidth, canvas.clientHeight);
+      placeMarks(canvas.clientWidth, canvas.clientHeight, time);
       placeTitle(canvas.clientWidth, canvas.clientHeight);
       frame = requestAnimationFrame(draw);
     }
@@ -491,30 +666,22 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
     canvasRef.current?.focus({ preventScroll: true });
   }
 
-  // The box opens to the side where it fits and covers no other mark.
   function showMark(index: number) {
     window.clearTimeout(closeTimer.current);
-    if (openMark?.index === index) return;
-    const point = markPoints.current[index];
-    const width = canvasRef.current?.clientWidth ?? 0;
-    const cardWidth = markRefs.current[index]?.querySelector<HTMLElement>("[data-card]")?.offsetWidth ?? 0;
-    const cost = (left: boolean) => {
-      if (!point) return 0;
-      const from = left ? point.x - cardWidth : point.x;
-      const to = from + cardWidth;
-      const covered = markPoints.current.filter((other, i) => other && i !== index && i < scene.marks.length && other.x > from - 10 && other.x < to + 10 && Math.abs(other.y - point.y) < 32).length;
-      return Math.max(0, 8 - from, to - width + 8) * 50 + covered * 100;
-    };
-    setOpenMark({ index, left: cost(true) < cost(false) });
+    setOpenMark(index);
   }
 
+  function enter(mark: TourMark) {
+    if (mark.goToRoom) goToRoom(mark.goToRoom);
+    else if (mark.goTo) goTo(mark.goTo);
+  }
+
+  // A mark that leads somewhere opens at once when its name is already on screen, so guests know where they are going.
   function onMarkClick(mark: TourMark, index: number) {
     const kind = pointerKind.current;
     pointerKind.current = "";
-    if (kind === "mouse") {
-      if (mark.goTo) goTo(mark.goTo);
-      else showMark(index);
-    } else if (openMark?.index === index) setOpenMark(null);
+    if ((mark.goTo || mark.goToRoom) && (kind === "mouse" || labelStates.current[index]?.shown)) enter(mark);
+    else if (kind !== "mouse" && openMark === index) setOpenMark(null);
     else showMark(index);
   }
 
@@ -524,12 +691,13 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
   return (
     <dialog
       ref={dialogRef}
+      lang={language}
       aria-label={title}
       onClose={onClose}
       onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}
       onCancel={(event) => {
         event.preventDefault();
-        if (openMark) setOpenMark(null);
+        if (openMark !== null) setOpenMark(null);
         else onClose();
       }}
       className="fixed inset-0 m-auto h-[min(560px,calc(100dvh-2rem))] max-h-none w-[calc(100vw-1.5rem)] max-w-none overflow-hidden rounded-2xl bg-[#1c1611] p-0 text-white shadow-2xl backdrop:bg-black/70 sm:aspect-[16/10] sm:h-auto sm:w-[min(1100px,calc(100vw-3rem),calc((100dvh-3rem)*1.6))]"
@@ -549,36 +717,21 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
 
       <div className={`pointer-events-none absolute inset-0 overflow-hidden ${status === "ready" ? "" : "hidden"}`}>
         {scene.marks.map((mark, index) => {
-          if (mark.goToRoom) {
-            const target = mark.goToRoom;
-            return (
-              <div key={`${roomId}-${sceneId}-${index}`} ref={(element) => { markRefs.current[index] = element; }} className="invisible absolute left-0 top-0 h-0 w-0">
-                <button
-                  type="button"
-                  onClick={() => goToRoom(target)}
-                  className="pointer-events-auto absolute flex w-max max-w-[230px] -translate-x-1/2 -translate-y-1/2 touch-manipulation items-center gap-2.5 rounded-2xl bg-[#2b211a]/90 px-4 py-2.5 text-left text-sm font-semibold leading-snug text-white shadow-lg transition hover:bg-[#2b211a] focus-visible:outline focus-visible:outline-4 focus-visible:outline-amber-400 sm:max-w-[330px]"
-                >
-                  {mark.title[language]}
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5 flex-none fill-none stroke-amber-300" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
-                </button>
-              </div>
-            );
-          }
-          const open = openMark?.index === index;
-          const left = open && openMark.left;
+          const leads = Boolean(mark.goTo || mark.goToRoom);
           const markTitle = mark.title[language];
-          const box = (
+          const cardClass = "invisible absolute left-0 top-0 block w-max max-w-[180px] bg-[#1c1611]/60 px-2 pb-1 pt-[5px] text-left text-white opacity-0 transition-[opacity,visibility] duration-150 group-data-[label=on]:visible group-data-[label=on]:opacity-100 motion-reduce:transition-none sm:max-w-[290px]";
+          const name = (
             <>
-              <b className="block text-[15px] font-semibold">{markTitle}</b>
-              {mark.text ? <span className={mark.goTo ? "text-amber-300 underline underline-offset-4" : ""}>{mark.text[language]}</span> : null}
+              <span className="block text-balance text-[15px] font-medium uppercase leading-[1.15] tracking-[0.05em] sm:text-[17px]">{markTitle}</span>
+              {mark.text ? <span className="mt-0.5 block text-[14px] font-medium leading-tight tracking-[0.02em] text-white/90">{mark.text[language]}</span> : null}
             </>
           );
-          const boxClass = "block w-max max-w-[158px] rounded-md bg-[#2b211a]/90 px-3.5 py-2 text-left text-sm leading-tight text-white sm:max-w-none sm:whitespace-nowrap";
           return (
             <div
               key={`${roomId}-${sceneId}-${index}`}
               ref={(element) => { markRefs.current[index] = element; }}
-              className={`invisible absolute left-0 top-0 h-0 w-0 ${open ? "z-10" : ""}`}
+              className={`group invisible absolute left-0 top-0 h-0 w-0 ${openMark === index ? "z-10" : ""}`}
+              style={{ fontFamily: `"${LABEL_FONT}", "Arial Narrow", Arial, sans-serif` }}
               onPointerEnter={(event) => { if (event.pointerType === "mouse") showMark(index); }}
               onPointerLeave={(event) => {
                 if (event.pointerType !== "mouse") return;
@@ -586,30 +739,33 @@ export default function RoomTourViewer({ roomId: firstRoomId, language, onClose 
                 closeTimer.current = window.setTimeout(() => setOpenMark(null), 180);
               }}
             >
+              <svg aria-hidden="true" className="absolute left-0 top-0 h-px w-px overflow-visible fill-none opacity-0 transition-opacity duration-150 group-data-[label=on]:opacity-100 motion-reduce:transition-none">
+                <path data-line="" className="stroke-[#1c1611]/40" strokeWidth="3.4" />
+                <path data-line="" className="stroke-white" strokeWidth="1.3" />
+              </svg>
+              {leads ? (
+                <button type="button" data-card="" tabIndex={-1} onPointerDown={takeOver} onClick={() => enter(mark)} className={`${cardClass} pointer-events-auto cursor-pointer touch-manipulation hover:bg-[#1c1611]/80`}>{name}</button>
+              ) : (
+                <div data-card="" className={cardClass}>{name}</div>
+              )}
               <button
                 type="button"
-                aria-label={`${text.info}: ${markTitle}`}
-                aria-expanded={open}
+                aria-label={leads ? [markTitle, mark.text?.[language]].filter(Boolean).join(". ") : `${text.info}: ${markTitle}`}
                 onPointerDown={(event) => { pointerKind.current = event.pointerType; takeOver(); }}
                 onClick={() => onMarkClick(mark, index)}
-                className="pointer-events-auto absolute z-10 -left-[22px] -top-[22px] flex h-11 w-11 touch-manipulation items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="pointer-events-auto absolute -left-[22px] -top-[22px] flex h-11 w-11 touch-manipulation items-center justify-center rounded-full outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                {mark.goTo && mark.goTo !== tour.first ? (
+                {leads ? (
                   <>
-                    <span aria-hidden="true" className="absolute h-7 w-7 animate-ping rounded-full bg-[#f0a04b]/80 motion-reduce:animate-none" />
-                    <span aria-hidden="true" className="relative h-[22px] w-[22px] rounded-full bg-[#f0a04b] shadow-[0_0_0_2.5px_#fff,0_0_0_4px_rgba(43,33,26,0.4)]" />
+                    {mark.goTo === tour.first ? null : <span aria-hidden="true" className="absolute h-9 w-9 animate-ping rounded-full border-2 border-white [animation-duration:2.2s] motion-reduce:hidden" />}
+                    <span aria-hidden="true" className="absolute h-[38px] w-[38px] rounded-full border border-white/70 shadow-[0_0_0_1px_rgba(28,22,17,0.3),inset_0_0_0_1px_rgba(28,22,17,0.3)]" />
+                    <span aria-hidden="true" className="absolute h-[26px] w-[26px] rounded-full border-[1.5px] border-white shadow-[0_0_0_1px_rgba(28,22,17,0.35),inset_0_0_0_1px_rgba(28,22,17,0.35)]" />
+                    <span aria-hidden="true" className="relative h-3.5 w-3.5 rounded-full bg-white shadow-[0_0_0_1px_rgba(28,22,17,0.5),0_0_8px_rgba(255,255,255,0.8)]" />
                   </>
                 ) : (
-                  <span aria-hidden="true" className={`relative h-3.5 w-3.5 rounded-full shadow-[0_0_0_1.5px_rgba(43,33,26,0.6),0_0_0_5px_rgba(255,255,255,0.35)] ${mark.goTo ? "bg-[#f0a04b]" : "bg-white"}`} />
+                  <span aria-hidden="true" className="relative h-2.5 w-2.5 rounded-full bg-white shadow-[0_0_0_1.5px_rgba(28,22,17,0.55),0_0_0_4px_rgba(255,255,255,0.3)]" />
                 )}
               </button>
-              <div
-                data-card=""
-                className={`absolute top-0 flex -translate-y-1/2 items-center transition-opacity duration-150 motion-reduce:transition-none ${left ? "right-0 flex-row-reverse pr-3.5" : "left-0 pl-3.5"} ${open ? "opacity-100" : "invisible opacity-0"} ${open && mark.goTo ? "pointer-events-auto" : ""}`}
-              >
-                <svg aria-hidden="true" viewBox="0 0 38 14" className={`h-3.5 w-[38px] flex-none fill-none stroke-white drop-shadow-[0_0_1.5px_#2b211a] ${left ? "-scale-x-100" : ""}`} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"><path d="M37 7H2M7 2L2 7l5 5" /></svg>
-                {mark.goTo ? <button type="button" onClick={() => goTo(mark.goTo as string)} className={`${boxClass} cursor-pointer hover:bg-[#2b211a]`}>{box}</button> : <div className={boxClass}>{box}</div>}
-              </div>
             </div>
           );
         })}

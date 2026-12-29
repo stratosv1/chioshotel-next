@@ -16,7 +16,7 @@ export type TourMark = {
   text?: Localized;
   /** Scene that opens from this mark. */
   goTo?: string;
-  /** Room whose tour opens instead. Shown as a link that is always open. */
+  /** Room whose tour opens instead. Its name is always on screen. */
   goToRoom?: string;
 };
 
