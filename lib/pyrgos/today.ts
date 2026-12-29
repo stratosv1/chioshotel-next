@@ -1,7 +1,7 @@
 import "server-only";
 import { getRoomDay, type RoomStay } from "@/lib/crm/room-day";
 import { listAttentionBookings } from "@/lib/crm/bookings-board";
-import { COMMISSION_RATE, ensureBookingsTable, type PyrgosChannel } from "./bookings";
+import { ensureBookingsTable } from "./bookings";
 import { listOpenHolds, type HoldListItem } from "./holds";
 import { listOpenReminders, type ReminderListItem } from "./reminders";
 import {
@@ -54,18 +54,10 @@ export type TodayData = {
   housekeeping: HousekeepingTask[];
   missing: MissingItem[];
   feed: FeedItem[];
-  month: { label: string; gross: number; net: number; bookings: number; priced: number };
-  // Owner (2026-11-20): next to the month — the season (March–October) and everything from today on.
-  season: { label: string; gross: number; net: number; bookings: number; priced: number };
-  ahead: { gross: number; net: number; bookings: number; priced: number };
-  // Owner (2026-11-26): upsell sales charged during stays (breakfast, marmalades), to watch them.
-  upsells: { breakfast: UpsellSales; marmalade: UpsellSales };
   holds: HoldListItem[];
   // Owner (2026-12-04): open reminders written on bookings («🔔 Υπενθύμιση» in the plan).
   reminders: ReminderListItem[];
 };
-
-export type UpsellSales = { season: number; month: number; bookings: number; qty: number };
 
 const toNumber = (value: unknown) => {
   const n = Number(String(value ?? "").replace(/[^0-9.\-]/g, ""));
@@ -129,13 +121,6 @@ export async function getToday(day: string): Promise<TodayData> {
   };
   const all = [...roomDay.arriving, ...roomDay.leaving, ...roomDay.staying];
   const ids = [...new Set(all.map((stay) => stay.bookingId))];
-  const month = day.slice(0, 7);
-  // Season = March–October. From November on, the coming season is next year's.
-  const dayYear = Number(day.slice(0, 4));
-  const seasonYear = Number(day.slice(5, 7)) > 10 ? dayYear + 1 : dayYear;
-  const seasonFrom = `${seasonYear}-03-01`;
-  const seasonTo = `${seasonYear}-11-01`;
-
   const remindersPromise = listOpenReminders().catch((error) => {
     console.error("[pyrgos] reminders failed", error);
     return [] as ReminderListItem[];
@@ -144,33 +129,7 @@ export async function getToday(day: string): Promise<TodayData> {
     console.error("[pyrgos] holds failed", error);
     return [] as HoldListItem[];
   });
-  const seasonPromise = ensureBookingsTable().then(
-    () =>
-      sql`select channel, price, commission from public.pyrgos_bookings
-        where status in ('confirmed', 'new', 'black') and checkin >= ${seasonFrom}::date and checkin < ${seasonTo}::date` as Promise<any[]>,
-  );
-  // Upsell charges (control tower charge lines) on season stays, by stay check-in month.
-  const upsellPromise = ensureBookingsTable()
-    .then(
-      () =>
-        sql`select c.booking_id, to_char(b.checkin, 'YYYY-MM') as month, c.qty, c.qty * c.unit_price as total,
-            case when c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast)' then 'breakfast' else 'marmalade' end as kind
-          from public.pyrgos_booking_charges c
-          join public.pyrgos_bookings b on b.booking_id = c.booking_id
-          where c.deleted_at is null and b.status in ('confirmed', 'new', 'black')
-            and b.checkin >= ${seasonFrom}::date and b.checkin < ${seasonTo}::date
-            and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast|μαρμελ|Μαρμελ|ΜΑΡΜΕΛ|marmalade)'` as Promise<any[]>,
-    )
-    .catch((error) => {
-      console.error("[pyrgos] upsell sales failed", error);
-      return [] as any[];
-    });
-  const aheadPromise = ensureBookingsTable().then(
-    () =>
-      sql`select channel, price, commission from public.pyrgos_bookings
-        where status in ('confirmed', 'new', 'black') and checkin >= ${day}::date` as Promise<any[]>,
-  );
-  const [bookingRows, extras, housekeeping, attention, monthRows, feedRows] = await Promise.all([
+  const [bookingRows, extras, housekeeping, attention, feedRows] = await Promise.all([
     ids.length
       ? // Channel and price from the control tower base (audit 2026-11-27): a Booking.com guest whose
         // real email was saved no longer shows as direct, and the price is the one set in the Πύργος.
@@ -185,11 +144,6 @@ export async function getToday(day: string): Promise<TodayData> {
       console.error("[pyrgos] attention list failed", error);
       return [];
     }),
-    ensureBookingsTable().then(
-      () =>
-        sql`select channel, price, commission from public.pyrgos_bookings
-          where status in ('confirmed', 'new', 'black') and to_char(checkin, 'YYYY-MM') = ${month}` as Promise<any[]>,
-    ),
     // Feed (owner, 2026-11-20): clear new / change / cancel, room number, year, price; up to 40, the board shows 5 and expands.
     ensureBookingsTable().then(
       () =>
@@ -279,27 +233,6 @@ export async function getToday(day: string): Promise<TodayData> {
     .filter((item) => item.missing.length > 0)
     .slice(0, 8);
 
-  const revenue = (rows: any[]) => ({
-    gross: Math.round(rows.reduce((sum, row) => sum + (toNumber(row.price) ?? 0), 0)),
-    net: Math.round(rows.reduce((sum, row) => {
-      const price = toNumber(row.price) ?? 0;
-      const commission = toNumber(row.commission) ?? price * (COMMISSION_RATE[row.channel as PyrgosChannel] ?? 0);
-      return sum + price - commission;
-    }, 0)),
-    bookings: rows.length,
-    priced: rows.filter((row) => toNumber(row.price)).length,
-  });
-  const [seasonRows, aheadRows, upsellRows] = await Promise.all([seasonPromise, aheadPromise, upsellPromise]);
-  const upsell = (kind: string): UpsellSales => {
-    const rows = upsellRows.filter((row) => row.kind === kind);
-    return {
-      season: Math.round(rows.reduce((sum, row) => sum + (Number(row.total) || 0), 0)),
-      month: Math.round(rows.filter((row) => row.month === month).reduce((sum, row) => sum + (Number(row.total) || 0), 0)),
-      bookings: new Set(rows.map((row) => row.booking_id)).size,
-      qty: Math.round(rows.reduce((sum, row) => sum + (Number(row.qty) || 0), 0)),
-    };
-  };
-
   const feed: FeedItem[] = feedRows.map((row) => {
     const cancelled = /cancel/i.test(String(row.status ?? ""));
     const name = `${row.firstname ?? ""} ${row.lastname ?? ""}`.trim() || "Χωρίς όνομα";
@@ -316,8 +249,6 @@ export async function getToday(day: string): Promise<TodayData> {
     };
   });
 
-  const monthLabel = new Intl.DateTimeFormat("el-GR", { month: "long", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
-
   return {
     day,
     arriving,
@@ -329,9 +260,5 @@ export async function getToday(day: string): Promise<TodayData> {
     feed,
     holds: await holdsPromise,
     reminders: await remindersPromise,
-    month: { label: monthLabel, ...revenue(monthRows) },
-    season: { label: `03–10/${seasonYear}`, ...revenue(seasonRows) },
-    ahead: revenue(aheadRows),
-    upsells: { breakfast: upsell("breakfast"), marmalade: upsell("marmalade") },
   };
 }

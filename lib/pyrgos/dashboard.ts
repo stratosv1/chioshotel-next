@@ -8,7 +8,7 @@ import { getBookingDetail } from "./plan";
 import { CLIMATE_FEE_PER_NIGHT, roomByNumber } from "./rooms";
 import { athensDay, commissionOf, currentSeasonFor } from "./stats";
 import { getSql } from "./store";
-import { getToday, type TodayStay } from "./today";
+import { getToday, type TodayData, type TodayStay } from "./today";
 
 // Owner dashboard at /staff (owner, 2026-12-29): the day first (who leaves and whether they paid,
 // who arrives, which beds to make), then the season against last year. Read-only except «Εξοφλήθηκε».
@@ -22,9 +22,11 @@ export type DashboardDay = {
   day: string;
   leaving: LeavingStay[];
   arriving: SourcedStay[];
+  /** Who sleeps here tonight: today's arrivals and the guests staying on, by room. */
+  tonight: SourcedStay[];
   nextLeaving: string | null;
   nextArriving: string | null;
-};
+} & Pick<TodayData, "holds" | "reminders" | "missing" | "feed">;
 
 // Alexandria Institute (Andreas): his calendar writes "Alexandria Institute" as the Beds24 referer;
 // the 2026 groups were typed by hand with Referrer "andreas" (kept only in the imported row).
@@ -86,12 +88,39 @@ async function seasonStays(season: number): Promise<NumberStay[]> {
   });
 }
 
-export async function getDashboardNumbers(): Promise<DashboardNumbers> {
+/** Revenue boxes the owner taps to see the bookings behind them: whole bookings, by arrival day. */
+export type MoneyBox = { gross: number; net: number; bookings: number; unpriced: number };
+export type MoneyBoxes = { month: MoneyBox; season: MoneyBox; ahead: MoneyBox };
+
+async function getMoneyBoxes(today: string, season: number): Promise<MoneyBoxes> {
+  const month = today.slice(0, 7);
+  const rows = (await getSql()`
+    select to_char(checkin, 'YYYY-MM-DD') as checkin, channel, price, commission from public.pyrgos_bookings
+    where status = any(${[...REVENUE_STATUSES]}::text[]) and checkin >= least(${`${month}-01`}::date, ${`${season}-03-01`}::date)
+  `) as any[];
+  const box = (counts: (checkin: string) => boolean): MoneyBox => {
+    const mine = rows.filter((row) => counts(row.checkin)).map((row) => ({ price: amount(row.price), commission: amount(row.commission), channel: String(row.channel) }));
+    return {
+      gross: Math.round(mine.reduce((sum, row) => sum + (row.price ?? 0), 0)),
+      net: Math.round(mine.reduce((sum, row) => sum + (row.price ?? 0) - (commissionOf(row) ?? 0), 0)),
+      bookings: mine.length,
+      unpriced: mine.filter((row) => !row.price).length,
+    };
+  };
+  return {
+    month: box((day) => day.startsWith(month)),
+    season: box((day) => day >= `${season}-03-01` && day < `${season}-11-01`),
+    ahead: box((day) => day >= today),
+  };
+}
+
+export async function getDashboardNumbers(): Promise<DashboardNumbers & { boxes: MoneyBoxes }> {
   await Promise.all([ensureBookingsTable(), ensureLedgerTables()]);
   const sql = getSql();
   const today = athensDay();
   const season = currentSeasonFor(today);
-  const [current, previous, cells, charges] = await Promise.all([
+  const [boxes, current, previous, cells, charges] = await Promise.all([
+    getMoneyBoxes(today, season),
     seasonStays(season),
     seasonStays(season - 1),
     // Free nights from today on, as Beds24 sells them now (rooms 1–10).
@@ -113,7 +142,7 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers> {
         and extract(year from b.checkin) in (${season}, ${season - 1}) and extract(month from b.checkin) between 3 and 10
         and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast|μαρμελ|Μαρμελ|ΜΑΡΜΕΛ|marmalade)'` as Promise<any[]>,
   ]);
-  return computeNumbers({
+  const numbers = computeNumbers({
     season,
     today,
     current,
@@ -121,6 +150,7 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers> {
     openNights: cells.map((row): OpenNights => ({ month: Number(row.month), open: Number(row.open), closed: Number(row.closed) })),
     extras: charges.map((row): NumberCharge => ({ kind: row.kind, season: Number(row.season), day: row.day, amount: Number(row.amount) || 0 })),
   });
+  return { ...numbers, boxes };
 }
 
 const bookingRows = (ids: string[]) =>
@@ -167,7 +197,7 @@ export async function getDashboardDay(day: string): Promise<DashboardDay> {
         from public.pyrgos_bookings where status = any(${[...REVENUE_STATUSES]}::text[]) and room_number is not null` as Promise<any[]>,
     ),
   ]);
-  const ids = [...new Set([...today.leaving, ...today.arriving].map((stay) => stay.bookingId))];
+  const ids = [...new Set([...today.leaving, ...today.arriving, ...today.staying].map((stay) => stay.bookingId))];
   const rows = ids.length ? await bookingRows(ids) : [];
   const payments = await paymentsFor(today.leaving.map((stay) => stay.bookingId), rows);
   const sources = new Map(rows.map((row): [string, Source] => [String(row.booking_id), row.channel === "Airbnb" ? "Airbnb" : sellerOf(String(row.channel), row.referrer)]));
@@ -177,6 +207,11 @@ export async function getDashboardDay(day: string): Promise<DashboardDay> {
     day,
     leaving: today.leaving.map((stay) => ({ ...withSource(stay), payment: payments.get(stay.bookingId) ?? { state: "unknown", amount: null } })),
     arriving: today.arriving.map(withSource),
+    tonight: [...today.arriving, ...today.staying].map(withSource).sort((a, b) => a.room - b.room),
+    holds: today.holds,
+    reminders: today.reminders,
+    missing: today.missing,
+    feed: today.feed,
     nextArriving: next[0]?.arriving ?? null,
     nextLeaving: next[0]?.leaving ?? null,
   };

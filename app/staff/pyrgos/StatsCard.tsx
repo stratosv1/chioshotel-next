@@ -30,9 +30,16 @@ export default function StatsCard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // Old links to /staff/statistics land on /staff/pyrgos/#statistika with the section open.
+  // The menu and old links land on /staff/#statistika with the section open.
   useEffect(() => {
-    if (window.location.hash === "#statistika") setOpen(true);
+    const show = () => {
+      if (window.location.hash !== "#statistika") return;
+      setOpen(true);
+      document.getElementById("statistika")?.scrollIntoView();
+    };
+    show();
+    window.addEventListener("hashchange", show);
+    return () => window.removeEventListener("hashchange", show);
   }, []);
 
   const load = useCallback(async (wanted: number | null) => {

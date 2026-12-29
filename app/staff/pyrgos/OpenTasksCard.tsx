@@ -45,7 +45,7 @@ export default function OpenTasksCard() {
               <li key={t.id} className="flex items-start gap-2 py-2 text-sm">
                 <span aria-hidden="true">{KIND_ICONS[t.kind]}</span>
                 <span className="min-w-0 flex-1">
-                  <strong>{t.room === null ? "Σπίτι" : roomByNumber(t.room)?.label}</strong> · {t.title}
+                  <strong>{t.room === null ? "Σπίτι" : roomByNumber(t.room)?.label}</strong> · <a href="/staff/pyrgos/ergasies" className="underline decoration-dotted underline-offset-2">{t.title}</a>
                   {t.priority === "urgent" && <span className="ml-2 rounded-full bg-[#fee2e2] px-2 py-0.5 text-xs font-bold text-[#991b1b]">Επείγον</span>}
                   {late && <span className="ml-2 text-xs font-bold text-[#b91c1c]">Εκπρόθεσμο</span>}
                 </span>

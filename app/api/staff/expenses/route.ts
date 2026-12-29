@@ -1,5 +1,6 @@
 import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
+import { financeLocked } from "@/lib/pyrgos/finance-pin";
 import {
   accountExists,
   accountForEntity,
@@ -312,6 +313,8 @@ export async function GET(request: NextRequest) {
   if (!isAuthorized(request)) {
     return unauthorizedResponse();
   }
+  const locked = await financeLocked(request);
+  if (locked) return locked;
 
   const sql = getSql();
   const filters = parseFilters(request);
@@ -448,6 +451,8 @@ export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) {
     return unauthorizedResponse();
   }
+  const locked = await financeLocked(request);
+  if (locked) return locked;
 
   const body = await readBody(request);
   if (!body) {
@@ -510,6 +515,8 @@ export async function PATCH(request: NextRequest) {
   if (!isAuthorized(request)) {
     return unauthorizedResponse();
   }
+  const locked = await financeLocked(request);
+  if (locked) return locked;
 
   const body = await readBody(request);
   if (!body) {
@@ -612,6 +619,8 @@ export async function DELETE(request: NextRequest) {
   if (!isAuthorized(request)) {
     return unauthorizedResponse();
   }
+  const locked = await financeLocked(request);
+  if (locked) return locked;
 
   const { searchParams } = request.nextUrl;
   const id = Number(searchParams.get("id"));

@@ -1,5 +1,6 @@
 ﻿import { neon } from "@neondatabase/serverless";
 import { NextRequest, NextResponse } from "next/server";
+import { financeLocked } from "@/lib/pyrgos/finance-pin";
 
 export const runtime = "nodejs";
 
@@ -420,6 +421,8 @@ export async function GET(request: NextRequest) {
   if (!isAuthorized(request)) {
     return unauthorizedResponse();
   }
+  const locked = await financeLocked(request);
+  if (locked) return locked;
 
   try {
     await ensureTables();
@@ -435,6 +438,8 @@ export async function POST(request: NextRequest) {
   if (!isAuthorized(request)) {
     return unauthorizedResponse();
   }
+  const locked = await financeLocked(request);
+  if (locked) return locked;
 
   try {
     await ensureTables();

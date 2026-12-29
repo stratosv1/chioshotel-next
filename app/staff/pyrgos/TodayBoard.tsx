@@ -5,18 +5,10 @@ import { useBeds24Sync } from "./useBeds24Sync";
 import type { HousekeepingTask, TodayData, TodayStay } from "@/lib/pyrgos/today";
 import PyrgosNav from "./PyrgosNav";
 import OpenTasksCard from "./OpenTasksCard";
-import StatsCard from "./StatsCard";
-import BreakdownButton from "./BreakdownButton";
+import ExtrasEditor from "./ExtrasEditor";
+import { FeedCard, HoldsCard, MissingCard, RemindersCard } from "./DayNotes";
 
-type BedSetup = "double" | "twin" | "double_single" | "double_two_singles";
 type Status = HousekeepingTask["status"];
-
-const BED_OPTIONS: { value: BedSetup; label: string }[] = [
-  { value: "double", label: "Διπλό" },
-  { value: "twin", label: "2 μονά χωριστά" },
-  { value: "double_single", label: "Διπλό + 1 μονό" },
-  { value: "double_two_singles", label: "Διπλό + 2 μονά" },
-];
 
 const athensToday = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Athens" }).format(new Date());
 const shiftDay = (day: string, delta: number) =>
@@ -27,7 +19,6 @@ const dayLabel = (day: string) =>
   );
 const shortDate = (day: string) =>
   new Intl.DateTimeFormat("el-GR", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(`${day}T12:00:00Z`));
-const euro = (n: number) => new Intl.NumberFormat("el-GR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n);
 const roomName = (room: number) => (room === 11 ? "Apt 11" : room >= 8 ? `Διαμ. ${room}` : `Δωμ. ${room}`);
 const TOTAL_ROOMS = 11;
 
@@ -74,11 +65,8 @@ function emiMessage(day: string, tasks: HousekeepingTask[]) {
 
 const card = "rounded-2xl border border-[#e3e9f0] bg-white p-5";
 
-const FEED_PREVIEW = 5;
-
 export default function TodayBoard() {
   const [day, setDay] = useState(athensToday);
-  const [feedOpen, setFeedOpen] = useState(false);
   const [data, setData] = useState<TodayData | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -173,80 +161,9 @@ export default function TodayBoard() {
 
           {data && (
             <>
-              {data.holds?.length ? (
-                <section
-                  aria-labelledby="holds"
-                  className={`rounded-2xl border-2 border-dashed p-4 ${data.holds.some((h) => h.due) ? "border-[#e8a0a0] bg-[#fff1f1]" : "border-[#f2c66d] bg-[#fff8e8]"}`}
-                >
-                  <h2 id="holds" className="text-lg font-black">
-                    ⏳ Κρατήσεις σε αναμονή
-                    {data.holds.some((h) => h.due) ? (
-                      <span className="ml-2 text-sm font-bold text-[#b42318]">{data.holds.filter((h) => h.due).length} θέλουν απόφαση: ισχύει ή διαγραφή;</span>
-                    ) : null}
-                  </h2>
-                  <p className="text-xs text-[#5b6b80]">Καταχωρημένες στο Beds24 (κλείνουν διαθεσιμότητα) αλλά δεν έχουν επιβεβαιωθεί.</p>
-                  <ul className="mt-2 divide-y divide-[#f0dfc0] text-sm">
-                    {data.holds.map((h) => (
-                      <li key={h.bookingId} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                        <span>
-                          <strong>{h.name}</strong> · {h.room ? roomName(h.room) : "χωρίς δωμάτιο"} · {shortDate(h.checkin)} → {shortDate(h.checkout)}
-                          {h.note ? <span className="block text-xs text-[#5b6b80]">{h.note}</span> : null}
-                        </span>
-                        <span className="flex items-center gap-2">
-                          <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${h.due ? "bg-[#fde2e2] text-[#b42318]" : "bg-[#fdf0d2] text-[#7c4a03]"}`}>
-                            {h.due ? "Σήμερα απόφαση" : `Υπενθύμιση ${shortDate(h.remindOn)}`}
-                          </span>
-                          <a
-                            href={`/staff/pyrgos/plano?open=${encodeURIComponent(h.bookingId)}&from=${h.checkin}`}
-                            className="min-h-9 rounded-full bg-[#e9e4fe] px-3 py-1.5 text-xs font-bold text-[#3b2f8a]"
-                          >
-                            Άνοιγμα
-                          </a>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
-              {data.reminders?.length ? (
-                <section
-                  aria-labelledby="reminders"
-                  className={`rounded-2xl border p-4 ${data.reminders.some((r) => r.overdue) ? "border-[#e8a0a0] bg-[#fff1f1]" : "border-[#f2c66d] bg-[#fffbeb]"}`}
-                >
-                  <h2 id="reminders" className="text-lg font-black">
-                    🔔 Υπενθυμίσεις κρατήσεων
-                    {data.reminders.some((r) => r.overdue) ? (
-                      <span className="ml-2 text-sm font-bold text-[#b42318]">{data.reminders.filter((r) => r.overdue).length} για σήμερα</span>
-                    ) : null}
-                  </h2>
-                  <ul className="mt-2 divide-y divide-[#f0dfc0] text-sm">
-                    {data.reminders.map((r) => (
-                      <li key={r.reminderId} className="flex flex-wrap items-center justify-between gap-2 py-2">
-                        <span className="min-w-0">
-                          <strong className="text-[#1f2a3c]">{r.text}</strong>
-                          <span className="block text-xs text-[#5b6b80]">
-                            {r.name} · {r.room ? roomName(r.room) : "χωρίς δωμάτιο"} · {shortDate(r.checkin)} → {shortDate(r.checkout)}
-                          </span>
-                        </span>
-                        <span className="flex items-center gap-2">
-                          {r.due ? (
-                            <span className={`rounded-md px-2 py-0.5 text-xs font-bold ${r.overdue ? "bg-[#fde2e2] text-[#b42318]" : "bg-[#fdf0d2] text-[#7c4a03]"}`}>
-                              {r.overdue ? (r.due === data.day ? "Σήμερα" : `Από ${shortDate(r.due)}`) : shortDate(r.due)}
-                            </span>
-                          ) : null}
-                          <a
-                            href={`/staff/pyrgos/plano?open=${encodeURIComponent(r.bookingId)}&from=${r.checkin}`}
-                            className="min-h-9 rounded-full bg-[#e9e4fe] px-3 py-1.5 text-xs font-bold text-[#3b2f8a]"
-                          >
-                            Άνοιγμα
-                          </a>
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ) : null}
-              <section aria-label="Σύνοψη ημέρας" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <HoldsCard holds={data.holds} />
+              <RemindersCard reminders={data.reminders} day={data.day} />
+              <section aria-label="Σύνοψη ημέρας" className="grid grid-cols-2 gap-3 lg:grid-cols-3">
                 <div className="rounded-2xl bg-[#ffe7bd] p-4 text-[#5a3a00]">
                   <div className="text-sm font-semibold opacity-85">Αφίξεις</div>
                   <div className="mt-1 text-3xl font-black">{data.arriving.length}</div>
@@ -262,52 +179,6 @@ export default function TodayBoard() {
                   <div className="mt-1 text-3xl font-black">{occupiedTonight} / {TOTAL_ROOMS}</div>
                   <div className="text-xs opacity-85">Πληρότητα {Math.round((occupiedTonight / TOTAL_ROOMS) * 100)}%</div>
                 </div>
-                <BreakdownButton query={`box=month&day=${data.day}`} shown={data.month.net} className="flex w-full flex-col items-start rounded-2xl bg-[#d2f3f6] p-4 text-[#0b4d55]">
-                  <span className="block text-sm font-semibold capitalize opacity-85">Έσοδα {data.month.label}</span>
-                  <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.month.net)}</span>
-                  <span className="block text-xs opacity-85">
-                    καθαρά μετά προμήθειες · μικτά {euro(data.month.gross)}
-                    {data.month.priced < data.month.bookings ? ` · ${data.month.bookings - data.month.priced} χωρίς τιμή` : ""}
-                  </span>
-                </BreakdownButton>
-                {data.season ? (
-                  <BreakdownButton query={`box=season&day=${data.day}`} shown={data.season.net} className="flex w-full flex-col items-start rounded-2xl bg-[#d9f2dd] p-4 text-[#1f5130]">
-                    <span className="block text-sm font-semibold opacity-85">Έσοδα σεζόν {data.season.label}</span>
-                    <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.season.net)}</span>
-                    <span className="block text-xs opacity-85">
-                      καθαρά · μικτά {euro(data.season.gross)} · {data.season.bookings} κρατήσεις
-                      {data.season.priced < data.season.bookings ? ` · ${data.season.bookings - data.season.priced} χωρίς τιμή` : ""}
-                    </span>
-                  </BreakdownButton>
-                ) : null}
-                {data.ahead ? (
-                  <BreakdownButton query={`box=ahead&day=${data.day}`} shown={data.ahead.net} className="flex w-full flex-col items-start rounded-2xl bg-[#fde4ec] p-4 text-[#6b1d3a]">
-                    <span className="block text-sm font-semibold opacity-85">Έσοδα από σήμερα και μετά</span>
-                    <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.ahead.net)}</span>
-                    <span className="block text-xs opacity-85">
-                      καθαρά · μικτά {euro(data.ahead.gross)} · {data.ahead.bookings} κρατήσεις
-                      {data.ahead.priced < data.ahead.bookings ? ` · ${data.ahead.bookings - data.ahead.priced} χωρίς τιμή` : ""}
-                    </span>
-                  </BreakdownButton>
-                ) : null}
-                {data.upsells ? (
-                  <>
-                    <BreakdownButton query={`box=breakfast&day=${data.day}`} shown={data.upsells.breakfast.season} className="flex w-full flex-col items-start rounded-2xl bg-[#fff3c4] p-4 text-[#5c4300]">
-                      <span className="block text-sm font-semibold opacity-85">☕ Πρωινά σεζόν {data.season?.label}</span>
-                      <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.upsells.breakfast.season)}</span>
-                      <span className="block text-xs opacity-85">
-                        {data.month.label} {euro(data.upsells.breakfast.month)} · {data.upsells.breakfast.bookings} κρατήσεις · {data.upsells.breakfast.qty} μερίδες
-                      </span>
-                    </BreakdownButton>
-                    <BreakdownButton query={`box=marmalade&day=${data.day}`} shown={data.upsells.marmalade.season} className="flex w-full flex-col items-start rounded-2xl bg-[#ffe1cc] p-4 text-[#6b2e0b]">
-                      <span className="block text-sm font-semibold opacity-85">🍊 Μαρμελάδες σεζόν {data.season?.label}</span>
-                      <span className="mt-1 block text-3xl font-black underline decoration-dotted decoration-1 underline-offset-4">{euro(data.upsells.marmalade.season)}</span>
-                      <span className="block text-xs opacity-85">
-                        {data.month.label} {euro(data.upsells.marmalade.month)} · {data.upsells.marmalade.bookings} κρατήσεις · {data.upsells.marmalade.qty} τεμ.
-                      </span>
-                    </BreakdownButton>
-                  </>
-                ) : null}
               </section>
 
               <div className="grid gap-5 xl:grid-cols-3">
@@ -426,68 +297,11 @@ export default function TodayBoard() {
               </div>
 
               <div className="grid gap-5 xl:grid-cols-2">
-                <section aria-labelledby="miss" className={`${card} space-y-2`}>
-                  <h2 id="miss" className="text-lg font-black">
-                    Λείπουν στοιχεία <span className="text-sm font-semibold text-[#5b6b80]">· επόμενες 14 μέρες</span>
-                  </h2>
-                  {data.missing.length === 0 && <p className="text-sm text-[#5b6b80]">Δεν λείπει τίποτα. 👍</p>}
-                  <ul className="divide-y divide-[#eef2f6]">
-                    {data.missing.map((item) => (
-                      <li key={item.bookingIds.join("-")} className="flex flex-wrap items-center justify-between gap-2 py-2.5">
-                        <span className="text-sm">
-                          <strong>{item.name}</strong> · {item.channel} · {shortDate(item.checkin)}
-                          <br />
-                          <span className="text-xs text-[#92400e]">{item.missing.join(", ")}</span>
-                        </span>
-                        <a href="/staff/crm" className="rounded-full border border-[#cfd9e4] px-3 py-1.5 text-xs font-bold">Ζήτησέ το</a>
-                      </li>
-                    ))}
-                  </ul>
-                </section>
+                <MissingCard items={data.missing} />
 
-                <section aria-labelledby="feed" className={`${card} space-y-1`}>
-                  <h2 id="feed" className="text-lg font-black">Τι έγινε <span className="text-sm font-semibold text-[#5b6b80]">· 3 τελευταίες μέρες</span></h2>
-                  {data.feed.length === 0 && <p className="text-sm text-[#5b6b80]">Καμία αλλαγή.</p>}
-                  <ul className={`divide-y divide-[#eef2f6] ${feedOpen ? "max-h-[28rem] overflow-y-auto pr-1" : ""}`}>
-                    {(feedOpen ? data.feed : data.feed.slice(0, FEED_PREVIEW)).map((item, i) => (
-                      <li key={i}>
-                        {(() => {
-                          const body = (
-                            <>
-                              <span className="pt-0.5 text-xs font-semibold text-[#5b6b80]">{item.time}</span>
-                              <span className="min-w-0">
-                                <strong className={item.tone === "cancel" ? "text-[#92400e]" : item.tone === "new" ? "text-[#1f6b3a]" : ""}>{item.title}</strong>
-                                <span className="block truncate text-xs text-[#4b5b70]" title={item.detail}>{item.detail}</span>
-                              </span>
-                              {item.bookingId ? <span aria-hidden="true" className="self-center text-lg text-[#8a97a8]">›</span> : <span />}
-                            </>
-                          );
-                          const grid = "grid grid-cols-[4.75rem_minmax(0,1fr)_1rem] gap-2 py-2 text-sm";
-                          return item.bookingId ? (
-                            <a
-                              href={`/staff/pyrgos/plano?open=${encodeURIComponent(item.bookingId)}${item.from ? `&from=${item.from}` : ""}`}
-                              className={`${grid} -mx-2 rounded-xl px-2 hover:bg-[#f4f7fa] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#5443c9]`}
-                              aria-label={`Άνοιγμα κράτησης: ${item.title}, ${item.detail}`}
-                            >
-                              {body}
-                            </a>
-                          ) : (
-                            <div className={grid}>{body}</div>
-                          );
-                        })()}
-                      </li>
-                    ))}
-                  </ul>
-                  {data.feed.length > FEED_PREVIEW && (
-                    <button type="button" onClick={() => setFeedOpen((open) => !open)} className="mt-1 min-h-9 rounded-full bg-[#f1f4f8] px-4 text-xs font-bold text-[#334155]">
-                      {feedOpen ? "Λιγότερα" : `Όλα (${data.feed.length})`}
-                    </button>
-                  )}
-                </section>
+                <FeedCard feed={data.feed} />
               </div>
               <OpenTasksCard />
-              <StatsCard />
-              <HistoryCard onDone={() => load(day)} />
             </>
           )}
         </main>
@@ -499,193 +313,5 @@ export default function TodayBoard() {
         </div>
       )}
     </div>
-  );
-}
-
-function ExtrasEditor({ stay, onClose, onSaved }: { stay: TodayStay; onClose: () => void; onSaved: (beds24ok: boolean) => void }) {
-  const [bedSetup, setBedSetup] = useState<BedSetup | "">(stay.bedSetup ?? "");
-  const [cot, setCot] = useState(stay.cot);
-  const [rollaway, setRollaway] = useState(stay.rollaway);
-  const [other, setOther] = useState(stay.other);
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState("");
-
-  async function save() {
-    setSaving(true);
-    setError("");
-    try {
-      const res = await fetch("/api/staff/pyrgos/", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action: "extras", bookingId: stay.bookingId, bedSetup: bedSetup || null, cot, rollaway, other }),
-      });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error);
-      onSaved(json.beds24 === "ok");
-    } catch {
-      setError("Η αποθήκευση απέτυχε. Δοκίμασε ξανά.");
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  return (
-    <div className="mt-3 grid gap-3 rounded-xl border border-[#e3e9f0] bg-white p-3 sm:grid-cols-2">
-      <label className="text-xs font-bold sm:col-span-2">
-        Κρεβάτι
-        <select value={bedSetup} onChange={(e) => setBedSetup(e.target.value as BedSetup | "")} className="mt-1 w-full rounded-lg border border-[#cfd9e4] px-3 py-2.5 text-base font-normal">
-          <option value="">—</option>
-          {BED_OPTIONS.map((option) => (
-            <option key={option.value} value={option.value}>{option.label}</option>
-          ))}
-        </select>
-      </label>
-      <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
-        <input type="checkbox" checked={cot} onChange={(e) => setCot(e.target.checked)} className="h-5 w-5" /> Κούνια
-      </label>
-      <label className="flex min-h-11 items-center gap-2 text-sm font-semibold">
-        <input type="checkbox" checked={rollaway} onChange={(e) => setRollaway(e.target.checked)} className="h-5 w-5" /> Ράντζο
-      </label>
-      <label className="text-xs font-bold sm:col-span-2">
-        Άλλο <span className="font-normal text-[#5b6b80]">(π.χ. επιπλέον μαξιλάρια)</span>
-        <input value={other} onChange={(e) => setOther(e.target.value)} maxLength={120} className="mt-1 w-full rounded-lg border border-[#cfd9e4] px-3 py-2.5 text-base font-normal" />
-      </label>
-      {error && <p className="text-sm font-semibold text-[#92400e] sm:col-span-2">{error}</p>}
-      <div className="flex justify-end gap-2 sm:col-span-2">
-        <button type="button" onClick={onClose} className="min-h-11 rounded-full px-4 text-sm font-bold text-[#4b5b70]">Άκυρο</button>
-        <button type="button" disabled={saving} onClick={save} className="min-h-11 rounded-full bg-[#e9e4fe] px-5 text-sm font-bold text-[#3b2f8a] disabled:opacity-60">
-          {saving ? "Αποθήκευση…" : "Αποθήκευση"}
-        </button>
-      </div>
-    </div>
-  );
-}
-
-type YearSummary = { year: number; bookings: number; cancelled: number; nights: number; priced: number; gross: number; net: number };
-
-// 2025 up to the end of next year (future bookings belong in the plan too).
-const MONTHS = Array.from({ length: (new Date().getFullYear() + 2 - 2025) * 12 }, (_, i) => `${2025 + Math.floor(i / 12)}-${String((i % 12) + 1).padStart(2, "0")}`);
-const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-
-function HistoryCard({ onDone }: { onDone: () => void }) {
-  const [years, setYears] = useState<YearSummary[] | null>(null);
-  const [running, setRunning] = useState(false);
-  const [progress, setProgress] = useState("");
-  const [error, setError] = useState("");
-
-  const loadSummary = useCallback(async () => {
-    try {
-      const res = await fetch("/api/staff/pyrgos/history/", { cache: "no-store" });
-      const json = await res.json();
-      if (json.ok) setYears(json.years);
-    } catch {
-      /* summary is optional */
-    }
-  }, []);
-
-  useEffect(() => {
-    loadSummary();
-  }, [loadSummary]);
-
-  async function call(body: Record<string, unknown>) {
-    const res = await fetch("/api/staff/pyrgos/history/", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(body),
-    });
-    return { status: res.status, json: await res.json().catch(() => ({})) };
-  }
-
-  async function run() {
-    setRunning(true);
-    setError("");
-    try {
-      setProgress("Αντιγραφή από τη βάση του site…");
-      const local = await call({ step: "local" });
-      if (!local.json.ok) throw new Error(local.json.error || "local");
-      let changed = 0;
-      for (let i = 0; i < MONTHS.length; i++) {
-        const month = MONTHS[i];
-        setProgress(`Beds24: ${month} (${i + 1}/${MONTHS.length})…`);
-        let attempt = 0;
-        for (;;) {
-          const result = await call({ month });
-          if (result.status === 429 && attempt < 3) {
-            attempt += 1;
-            setProgress(`Beds24 ζήτησε παύση · περιμένω 1 λεπτό (${month})…`);
-            await wait(65_000);
-            continue;
-          }
-          if (!result.json.ok) throw new Error(`${month}: ${result.json.error || result.status}`);
-          changed += Number(result.json.changed || 0);
-          break;
-        }
-        await wait(1500);
-      }
-      setProgress(`Έτοιμο · ενημερώθηκαν ${changed} κρατήσεις από το Beds24`);
-      await loadSummary();
-      onDone();
-    } catch (e) {
-      setError(`Σταμάτησε: ${e instanceof Error ? e.message : "σφάλμα"}. Πάτα ξανά για συνέχεια.`);
-    } finally {
-      setRunning(false);
-    }
-  }
-
-  return (
-    <section aria-labelledby="base" className="space-y-3 rounded-2xl border border-[#e3e9f0] bg-white p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 id="base" className="text-lg font-black">Βάση κρατήσεων</h2>
-        <button
-          type="button"
-          disabled={running}
-          onClick={run}
-          className="min-h-11 rounded-full bg-[#e9e4fe] px-4 text-sm font-bold text-[#3b2f8a] disabled:opacity-60"
-        >
-          {running ? "Ενημέρωση…" : "Ενημέρωση από Beds24"}
-        </button>
-      </div>
-      {progress && <p className="text-sm font-semibold text-[#3b2f8a]">{progress}</p>}
-      {error && <p className="rounded-xl bg-[#fff4dc] px-3 py-2 text-sm font-semibold text-[#92400e]">{error}</p>}
-      {years && years.length > 0 ? (
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[520px] text-left text-sm">
-            <thead className="text-xs text-[#5b6b80]">
-              <tr>
-                <th className="py-2 pr-3 font-bold">Έτος</th>
-                <th className="py-2 pr-3 font-bold">Κρατήσεις</th>
-                <th className="py-2 pr-3 font-bold">Νύχτες</th>
-                <th className="py-2 pr-3 font-bold">Ακυρώσεις</th>
-                <th className="py-2 pr-3 font-bold">Με τιμή</th>
-                <th className="py-2 pr-3 font-bold">Μικτά</th>
-                <th className="py-2 font-bold">Καθαρά</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#eef2f6]">
-              {years.map((y) => (
-                <tr key={y.year}>
-                  <td className="py-2 pr-3 font-black">{y.year}</td>
-                  <td className="py-2 pr-3">{y.bookings}</td>
-                  <td className="py-2 pr-3">{y.nights}</td>
-                  <td className="py-2 pr-3">{y.cancelled}</td>
-                  <td className="py-2 pr-3">{y.priced} / {y.bookings}</td>
-                  <td className="py-2 pr-3">
-                    <BreakdownButton query={`box=year&year=${y.year}&metric=gross`} shown={y.gross} className="underline decoration-dotted underline-offset-4">{euro(y.gross)}</BreakdownButton>
-                  </td>
-                  <td className="py-2">
-                    <BreakdownButton query={`box=year&year=${y.year}&metric=net`} shown={y.net} className="underline decoration-dotted underline-offset-4 font-bold">{euro(y.net)}</BreakdownButton>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <p className="text-sm text-[#5b6b80]">Η βάση είναι άδεια. Πάτα «Ενημέρωση από Beds24».</p>
-      )}
-      <p className="text-xs text-[#5b6b80]">
-        Μία φορά αρκεί. Μετά, κάθε νέα κράτηση ή αλλαγή μπαίνει αυτόματα. Το Beds24 μόνο διαβάζεται, δεν αλλάζει τίποτα εκεί.
-      </p>
-    </section>
   );
 }

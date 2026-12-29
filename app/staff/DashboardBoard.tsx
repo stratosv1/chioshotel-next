@@ -2,10 +2,16 @@
 
 import { BedDouble, CalendarCheck, Citrus, Coffee, DoorOpen, Euro, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import type { DashboardDay, LeavingStay, Source, SourcedStay } from "@/lib/pyrgos/dashboard";
+import type { DashboardDay, LeavingStay, MoneyBox, MoneyBoxes, Source, SourcedStay } from "@/lib/pyrgos/dashboard";
 import type { DashboardNumbers, RoomType, Seller, Triple } from "@/lib/pyrgos/dashboard-numbers";
 import type { TodayStay } from "@/lib/pyrgos/today";
+import FinanceGate from "./FinanceGate";
 import BreakdownButton from "./pyrgos/BreakdownButton";
+import { FeedCard, HoldsCard, MissingCard, RemindersCard } from "./pyrgos/DayNotes";
+import ExtrasEditor from "./pyrgos/ExtrasEditor";
+import HistoryCard from "./pyrgos/HistoryCard";
+import OpenTasksCard from "./pyrgos/OpenTasksCard";
+import StatsCard from "./pyrgos/StatsCard";
 import { useBeds24Sync } from "./pyrgos/useBeds24Sync";
 
 // Owner dashboard (owner, 2026-12-29). Order of importance: today's departures (paid or not),
@@ -19,6 +25,7 @@ const TYPE_LABEL: Record<RoomType, string> = { economy: "Economy", first_floor: 
 const MONTHS: Record<number, string> = { 3: "Μάρ", 4: "Απρ", 5: "Μάι", 6: "Ιούν", 7: "Ιούλ", 8: "Αύγ", 9: "Σεπ", 10: "Οκτ" };
 
 const TOP_COUNTRIES = 6;
+const ROOMS = 11;
 
 const athensToday = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Athens" }).format(new Date());
 const shiftDay = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -69,9 +76,10 @@ function bedTotals(stays: TodayStay[]) {
 export default function DashboardBoard() {
   const [day, setDay] = useState(athensToday);
   const [today, setToday] = useState<DashboardDay | null>(null);
-  const [numbers, setNumbers] = useState<DashboardNumbers | null>(null);
   const [dayError, setDayError] = useState("");
-  const [numbersError, setNumbersError] = useState("");
+  const [version, setVersion] = useState(0);
+  const [tonightOpen, setTonightOpen] = useState(false);
+  const [bedsOf, setBedsOf] = useState<string | null>(null);
   const [saving, setSaving] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [justPaid, setJustPaid] = useState<string | null>(null);
@@ -84,17 +92,11 @@ export default function DashboardBoard() {
     if (json?.ok) setToday(json.data);
     setDayError(json?.ok ? "" : json?.error || "Δεν φόρτωσε η ημέρα.");
   }, []);
-  const loadNumbers = useCallback(async () => {
-    const json = await fetch("/api/staff/dashboard/", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
-    if (json?.ok) setNumbers(json.data);
-    setNumbersError(json?.ok ? "" : json?.error || "Δεν φόρτωσαν τα νούμερα.");
-  }, []);
 
   useEffect(() => void loadDay(day), [day, loadDay]);
-  useEffect(() => void loadNumbers(), [loadNumbers]);
   const { info, syncNow } = useBeds24Sync(() => {
     loadDay(wanted.current);
-    loadNumbers();
+    setVersion((n) => n + 1);
   });
 
   async function togglePaid(stay: LeavingStay, paid: boolean) {
@@ -122,6 +124,11 @@ export default function DashboardBoard() {
           <h1 className="text-xl font-black tracking-tight">{isToday ? "Σήμερα" : "Ημέρα"}</h1>
           <p className="text-sm text-[#6d5d4e]">{longDay(day)}</p>
         </div>
+        {data && (
+          <button type="button" aria-expanded={tonightOpen} aria-controls="tonight" onClick={() => setTonightOpen((open) => !open)} className={`min-h-11 rounded-2xl border border-[#eadfce] bg-white px-4 text-sm font-bold text-[#6d5d4e] ${focus}`}>
+            Μένουν απόψε <span className="text-lg font-black text-[#2b2118] underline decoration-dotted decoration-1 underline-offset-4">{data.tonight.length} / {ROOMS}</span> · {percent(data.tonight.length / ROOMS)}
+          </button>
+        )}
         <div className="flex flex-wrap items-center gap-2">
           <button type="button" onClick={syncNow} className={`${muted} min-h-10 px-2 ${focus}`} title="Συγχρονισμός με Beds24">{info || "Beds24"}</button>
           <DayButton label="Προηγούμενη ημέρα" onClick={() => setDay(shiftDay(day, -1))}>‹</DayButton>
@@ -132,6 +139,22 @@ export default function DashboardBoard() {
       </header>
 
       {(dayError || notice) && <p role="alert" className="rounded-xl bg-[#fbe6e0] px-3 py-2 text-sm font-semibold text-[#9b2c1a]">{dayError || notice}</p>}
+
+      {data && tonightOpen && (
+        <section id="tonight" aria-label="Μένουν απόψε" className={card}>
+          {data.tonight.length === 0 ? (
+            <p className="text-sm text-[#6d5d4e]">Δεν μένει κανείς αυτό το βράδυ.</p>
+          ) : (
+            <ul className="grid gap-x-6 gap-y-2 sm:grid-cols-2 xl:grid-cols-3">
+              {data.tonight.map((stay) => (
+                <li key={`${stay.room}-${stay.bookingId}`}>
+                  <Guest stay={stay} detail={[people(stay), stay.checkout && `έως ${formatDay(stay.checkout, { day: "numeric", month: "short" })}`].filter(Boolean).join(" · ")} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
 
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
         <DayCard title="Φεύγουν" color="#c4552d" count={data ? data.leaving.length : null} note={data ? leavingNote(data.leaving) : ""}>
@@ -155,20 +178,51 @@ export default function DashboardBoard() {
         <DayCard title="Κρεβάτια για στρώσιμο" color="#2f7fb0" count={null} note={data ? bedTotals(data.arriving).join(" · ") : ""}>
           {data && data.arriving.length === 0 && <li className="py-1.5 text-sm text-[#6d5d4e]">Δεν χρειάζεται στρώσιμο για άφιξη.</li>}
           {data?.arriving.map((stay) => (
-            <li key={`${stay.room}-${stay.bookingId}`} className="flex items-baseline justify-between gap-2 py-1.5 text-sm">
-              <span className="font-black">{roomName(stay.room)}</span>
-              <span className="text-right">
-                {stay.bedsText || "Χωρίς στοιχεία"}
-                {stay.bedSuggested && <span className={muted}> (πρόταση)</span>}
-              </span>
+            <li key={`${stay.room}-${stay.bookingId}`} className="py-1 text-sm">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-black">{roomName(stay.room)}</span>
+                <span className="flex items-center gap-2 text-right">
+                  <span>
+                    {stay.bedsText || "Χωρίς στοιχεία"}
+                    {stay.bedSuggested && <span className={muted}> (πρόταση)</span>}
+                  </span>
+                  <button type="button" aria-expanded={bedsOf === stay.bookingId} aria-label={`Αλλαγή κρεβατιών: ${roomName(stay.room)}`} onClick={() => setBedsOf(bedsOf === stay.bookingId ? null : stay.bookingId)} className={`min-h-8 rounded-full border border-[#e0d2bd] px-2.5 text-xs font-bold text-[#5b3a29] ${focus}`}>Αλλαγή</button>
+                </span>
+              </div>
+              {bedsOf === stay.bookingId && (
+                <ExtrasEditor
+                  stay={stay}
+                  onClose={() => setBedsOf(null)}
+                  onSaved={(beds24ok) => {
+                    setBedsOf(null);
+                    setNotice(beds24ok ? "" : "Τα κρεβάτια αποθηκεύτηκαν εδώ, αλλά όχι στο Beds24.");
+                    loadDay(wanted.current);
+                  }}
+                />
+              )}
             </li>
           ))}
         </DayCard>
       </div>
 
-      {numbersError && <p role="alert" className="rounded-xl bg-[#fbe6e0] px-3 py-2 text-sm font-semibold text-[#9b2c1a]">{numbersError}</p>}
-      {!numbers && !numbersError && <p className="text-sm text-[#6d5d4e]">Φόρτωση νούμερων…</p>}
-      {numbers && <Numbers data={numbers} />}
+      {data && (data.holds.length > 0 || data.reminders.length > 0) && (
+        <div className={`grid grid-cols-1 items-start gap-3 ${data.holds.length > 0 && data.reminders.length > 0 ? "lg:grid-cols-2" : ""}`}>
+          <HoldsCard holds={data.holds} />
+          <RemindersCard reminders={data.reminders} day={data.day} />
+        </div>
+      )}
+
+      {data && (
+        <div className="grid grid-cols-1 items-start gap-3 lg:grid-cols-3">
+          <MissingCard items={data.missing} />
+          <FeedCard feed={data.feed} />
+          <OpenTasksCard />
+        </div>
+      )}
+
+      <FinanceGate title="Νούμερα & στατιστικά">
+        <Season version={version} />
+      </FinanceGate>
     </main>
   );
 }
@@ -218,7 +272,7 @@ function Guest({ stay, detail, from }: { stay: SourcedStay; detail?: string; fro
     <span className="flex min-w-0 items-center gap-2 text-sm">
       <span className="w-[60px] shrink-0 font-black">{roomName(stay.room)}</span>
       <span className="min-w-0 leading-tight">
-        <a href={`/staff/pyrgos/plano?open=${encodeURIComponent(stay.bookingId)}${from ? `&from=${from}` : ""}`} title={stay.name} className={`line-clamp-2 break-words hover:underline ${focus}`}>{stay.name || "Χωρίς όνομα"}</a>
+        <a href={`/staff/pyrgos/plano?open=${encodeURIComponent(stay.bookingId)}${from ? `&from=${from}` : ""}`} title={stay.name} className={`line-clamp-2 break-words underline decoration-dotted decoration-1 underline-offset-2 ${focus}`}>{stay.name || "Χωρίς όνομα"}</a>
         <span className="mt-0.5 flex flex-wrap items-center gap-x-2">
           <span className="inline-flex items-center gap-1.5 text-[13px] font-black">
             {stay.source && <Swatch color={SOURCE_COLOR[stay.source]} />}
@@ -256,6 +310,54 @@ function PaymentTag({ stay, busy, canUndo, onToggle }: { stay: LeavingStay; busy
 
 // ---------- season against last year ----------
 
+/** Everything about money and statistics: only mounted after the PIN. */
+function Season({ version }: { version: number }) {
+  const [numbers, setNumbers] = useState<(DashboardNumbers & { boxes: MoneyBoxes }) | null>(null);
+  const [error, setError] = useState("");
+  const load = useCallback(async () => {
+    const json = await fetch("/api/staff/dashboard/", { cache: "no-store" }).then((r) => r.json()).catch(() => null);
+    if (json?.ok) setNumbers(json.data);
+    setError(json?.ok ? "" : json?.error || "Δεν φόρτωσαν τα νούμερα.");
+  }, []);
+  useEffect(() => void load(), [load, version]);
+  return (
+    <div className="space-y-3">
+      {error && <p role="alert" className="rounded-xl bg-[#fbe6e0] px-3 py-2 text-sm font-semibold text-[#9b2c1a]">{error}</p>}
+      {!numbers && !error && <p className="text-sm text-[#6d5d4e]">Φόρτωση νούμερων…</p>}
+      {numbers && <MoneyRow boxes={numbers.boxes} today={numbers.asOf} season={numbers.season} />}
+      {numbers && <Numbers data={numbers} />}
+      <StatsCard />
+      <HistoryCard onDone={load} />
+    </div>
+  );
+}
+
+/** The revenue boxes of the old «Σήμερα»: tap one to see the bookings it comes from. */
+function MoneyRow({ boxes, today, season }: { boxes: MoneyBoxes; today: string; season: number }) {
+  const items: { box: string; label: string; color: string; data: MoneyBox }[] = [
+    { box: "month", label: `Έσοδα · ${formatDay(today, { month: "long", year: "numeric" })}`, color: "#2f7fb0", data: boxes.month },
+    { box: "season", label: `Έσοδα σεζόν 03–10/${season}`, color: "#6d8a3a", data: boxes.season },
+    { box: "ahead", label: "Έσοδα από σήμερα και μετά", color: "#c4552d", data: boxes.ahead },
+  ];
+  return (
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+      {items.map(({ box, label, color, data }) => (
+        <section key={box} className={`${card} flex gap-3`}>
+          <span aria-hidden="true" className="w-1 shrink-0 rounded-full" style={{ backgroundColor: color }} />
+          <div className="min-w-0">
+            <h3 className="text-sm font-bold text-[#6d5d4e]">{label}</h3>
+            <BreakdownButton query={`box=${box}&day=${today}`} shown={data.net} className="text-[28px] font-black leading-tight underline decoration-dotted decoration-1 underline-offset-4">{euro(data.net)}</BreakdownButton>
+            <p className={muted}>
+              καθαρά · μικτά {euro(data.gross)} · {int(data.bookings)} {data.bookings === 1 ? "κράτηση" : "κρατήσεις"}
+              {data.unpriced > 0 && ` · ${data.unpriced} χωρίς τιμή`}
+            </p>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}
+
 function Numbers({ data }: { data: DashboardNumbers }) {
   const last = data.season - 1;
   // Biggest countries of either year first, the rest summed in one line.
@@ -273,7 +375,7 @@ function Numbers({ data }: { data: DashboardNumbers }) {
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        <Kpi icon={Euro} label="Τζίρος" color="#c4552d" value={<BreakdownButton query={`box=stats&season=${data.season}`} shown={data.revenue.now} className="underline decoration-dotted decoration-1 underline-offset-4">{euro(data.revenue.now)}</BreakdownButton>} diff={data.revenue.now - data.revenue.same} format={(n) => euro(n)} then={euro(data.revenue.same)} foot={`όλο το ${last}: ${euro(data.revenue.final)}`} />
+        <Kpi icon={Euro} label="Τζίρος" color="#c4552d" value={euro(data.revenue.now)} diff={data.revenue.now - data.revenue.same} format={(n) => euro(n)} then={euro(data.revenue.same)} foot={`όλο το ${last}: ${euro(data.revenue.final)}`} />
         <Kpi icon={CalendarCheck} label="Κρατήσεις" color="#e0a100" value={int(data.bookings.now)} diff={data.bookings.now - data.bookings.same} format={int} then={int(data.bookings.same)} foot={`όλο το ${last}: ${int(data.bookings.final)}`} />
         <Kpi icon={BedDouble} label="Διανυκτερεύσεις" color="#7a4fa3" value={int(data.nights.now)} diff={data.nights.now - data.nights.same} format={int} then={int(data.nights.same)} foot={`όλο το ${last}: ${int(data.nights.final)}`} />
         <Kpi icon={DoorOpen} label="Ελεύθερες να πουλήσω" color="#2f7fb0" value={int(data.open)} line={<>Χωρίς κράτηση {int(data.unbooked.now)} <span className="font-semibold text-[#6d5d4e]">πέρυσι {int(data.unbooked.same)}</span></>} foot={`οι ${int(data.closed)} είναι κλειστές (δωμ. 1–10)`} />
