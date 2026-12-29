@@ -27,7 +27,7 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Οικονομικά",
     items: [
-      { href: "/staff/pyrgos/#statistika", label: "Στατιστικά" },
+      { href: "/staff/#statistika", label: "Στατιστικά" },
       { href: "/staff/expenses/", label: "Έξοδα", match: "/staff/expenses" },
       { href: "/staff/payroll/", label: "Μισθοδοσία", match: "/staff/payroll" },
     ],

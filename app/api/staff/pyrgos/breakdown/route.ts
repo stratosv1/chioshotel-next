@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { financeLocked } from "@/lib/pyrgos/finance-pin";
 import { getBreakdown } from "@/lib/pyrgos/breakdown";
 
 export const runtime = "nodejs";
@@ -9,6 +10,8 @@ export const dynamic = "force-dynamic";
 const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" };
 
 export async function GET(request: NextRequest) {
+  const locked = await financeLocked(request);
+  if (locked) return locked;
   try {
     const data = await getBreakdown(request.nextUrl.searchParams);
     if (!data) return NextResponse.json({ ok: false, error: "Μη έγκυρο αίτημα." }, { status: 400, headers });

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ExpensesApp from "./ExpensesApp";
+import FinanceGate from "../FinanceGate";
 import PyrgosShell from "../pyrgos/PyrgosShell";
 
 export const metadata: Metadata = {
@@ -17,7 +18,9 @@ export const metadata: Metadata = {
 export default function StaffExpensesPage() {
   return (
     <PyrgosShell>
-      <ExpensesApp />
+      <FinanceGate title="Έξοδα">
+        <ExpensesApp />
+      </FinanceGate>
     </PyrgosShell>
   );
 }

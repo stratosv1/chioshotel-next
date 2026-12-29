@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { financeLocked } from "@/lib/pyrgos/finance-pin";
 import { Beds24RateLimited, bookingsSummary, importFromBeds24Month, importFromLocal } from "@/lib/pyrgos/bookings";
 
 export const runtime = "nodejs";
@@ -9,7 +10,9 @@ export const maxDuration = 60;
 
 const headers = { "Cache-Control": "no-store" };
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const locked = await financeLocked(request);
+  if (locked) return locked;
   try {
     return NextResponse.json({ ok: true, years: await bookingsSummary() }, { headers });
   } catch (error) {
@@ -19,6 +22,8 @@ export async function GET() {
 }
 
 export async function POST(request: NextRequest) {
+  const locked = await financeLocked(request);
+  if (locked) return locked;
   try {
     const body = (await request.json()) as { step?: string; month?: string };
     if (body.step === "local") {

@@ -69,10 +69,10 @@ const staffLinks = [
     className: styles.performance,
   },
   {
-    href: "/staff/pyrgos/#statistika",
+    href: "/staff/#statistika",
     icon: "📈",
     label: "Στατιστικά Voulamandis House",
-    subText: "Μέσα στο «Σήμερα» · πληρότητα, έσοδα, κανάλια, σύγκριση με πέρσι",
+    subText: "Μέσα στο dashboard, με PIN · πληρότητα, έσοδα, κανάλια, σύγκριση με πέρσι",
     className: styles.performance,
   },
   {

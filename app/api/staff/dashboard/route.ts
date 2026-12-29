@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ActionError } from "@/lib/pyrgos/actions";
 import { getDashboardDay, getDashboardNumbers, markPaid } from "@/lib/pyrgos/dashboard";
+import { financeLocked } from "@/lib/pyrgos/finance-pin";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -12,6 +13,11 @@ const headers = { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollo
 export async function GET(request: NextRequest) {
   const day = request.nextUrl.searchParams.get("day");
   if (day !== null && !/^\d{4}-\d{2}-\d{2}$/.test(day)) return NextResponse.json({ ok: false, error: "Μη έγκυρη ημέρα." }, { status: 400, headers });
+  // The day is open; the season's numbers need the PIN.
+  if (day === null) {
+    const locked = await financeLocked(request);
+    if (locked) return locked;
+  }
   try {
     return NextResponse.json({ ok: true, data: day ? await getDashboardDay(day) : await getDashboardNumbers() }, { headers });
   } catch (error) {
