@@ -3,9 +3,11 @@
 // date, and last season as it finally closed. Only real bookings: no forecasts (owner's rule).
 // - A booking was "on the books" on a date by its booking date alone, minus what was already
 //   cancelled then. Same rule as «Πώς πάω» in lib/pyrgos/stats.ts.
-// - Season = March–October; nights and money are counted per night inside the season.
+// - Season = April–October, with March and November folded in (season.ts); nights and money are
+//   counted per night. Free nights are April–October only.
 
-export const SEASON_MONTHS = [3, 4, 5, 6, 7, 8, 9, 10];
+import { SEASON_MONTHS, countFrom, countTo, seasonFrom, seasonMonth, seasonTo } from "./season";
+
 const CORE_ROOMS = 10; // Rooms 1–10: Apt 11 has no Beds24 inventory, so it is left out of free nights.
 
 export type Seller = "Booking" | "Expedia" | "Private" | "Ανδρέας";
@@ -75,11 +77,11 @@ function onBooks(stay: NumberStay, asOf: string) {
 
 type Night = { day: string; month: number };
 function seasonNights(stay: NumberStay, season: number): Night[] {
-  const from = `${season}-03-01`;
-  const to = `${season}-11-01`;
+  const from = countFrom(season);
+  const to = countTo(season);
   const nights: Night[] = [];
   for (let day = stay.checkin > from ? stay.checkin : from; day < stay.checkout && day < to; day = addDays(day, 1)) {
-    nights.push({ day, month: Number(day.slice(5, 7)) });
+    nights.push({ day, month: seasonMonth(day) });
   }
   return nights;
 }
@@ -111,7 +113,7 @@ function summarise(stays: NumberStay[], season: number, asOf: string) {
       const month = months.get(night.month)!;
       month.nights += 1;
       month.revenue += gross;
-      if (stay.room <= CORE_ROOMS && night.day >= asOf) coreAhead += 1;
+      if (stay.room <= CORE_ROOMS && night.day >= asOf && night.day >= seasonFrom(season) && night.day < seasonTo(season)) coreAhead += 1;
     }
     countries.set(stay.country, (countries.get(stay.country) ?? 0) + gross * nights.length);
   }
@@ -119,8 +121,8 @@ function summarise(stays: NumberStay[], season: number, asOf: string) {
 }
 
 function capacityAhead(season: number, asOf: string) {
-  const start = asOf > `${season}-03-01` ? asOf : `${season}-03-01`;
-  const nights = Math.max(0, Math.round((Date.parse(`${season}-11-01T12:00:00Z`) - Date.parse(`${start}T12:00:00Z`)) / 86_400_000));
+  const start = asOf > seasonFrom(season) ? asOf : seasonFrom(season);
+  const nights = Math.max(0, Math.round((Date.parse(`${seasonTo(season)}T12:00:00Z`) - Date.parse(`${start}T12:00:00Z`)) / 86_400_000));
   return nights * CORE_ROOMS;
 }
 

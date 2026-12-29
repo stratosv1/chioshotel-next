@@ -6,6 +6,7 @@ import { computeNumbers, type DashboardNumbers, type NumberCharge, type NumberSt
 import { ensureLedgerTables, getCharges, getMoney } from "./ledger";
 import { getBookingDetail } from "./plan";
 import { CLIMATE_FEE_PER_NIGHT, roomByNumber } from "./rooms";
+import { countFrom, countTo, seasonFrom, seasonTo } from "./season";
 import { athensDay, commissionOf, currentSeasonFor } from "./stats";
 import { getSql } from "./store";
 import { getToday, type TodayData, type TodayStay } from "./today";
@@ -67,7 +68,7 @@ async function seasonStays(season: number): Promise<NumberStay[]> {
     from public.pyrgos_bookings p
     left join public.beds24_bookings s on s.booking_id = p.booking_id
     where p.status = any(${[...REVENUE_STATUSES, "cancelled"]}::text[]) and p.room_number is not null
-      and p.checkin < ${`${season}-11-01`}::date and p.checkout > ${`${season}-03-01`}::date
+      and p.checkin < ${countTo(season)}::date and p.checkout > ${countFrom(season)}::date
   `) as any[];
   return rows.map((row) => {
     const price = amount(row.price);
@@ -96,7 +97,7 @@ async function getMoneyBoxes(today: string, season: number): Promise<MoneyBoxes>
   const month = today.slice(0, 7);
   const rows = (await getSql()`
     select to_char(checkin, 'YYYY-MM-DD') as checkin, channel, price, commission from public.pyrgos_bookings
-    where status = any(${[...REVENUE_STATUSES]}::text[]) and checkin >= least(${`${month}-01`}::date, ${`${season}-03-01`}::date)
+    where status = any(${[...REVENUE_STATUSES]}::text[]) and checkin >= least(${`${month}-01`}::date, ${countFrom(season)}::date)
   `) as any[];
   const box = (counts: (checkin: string) => boolean): MoneyBox => {
     const mine = rows.filter((row) => counts(row.checkin)).map((row) => ({ price: amount(row.price), commission: amount(row.commission), channel: String(row.channel) }));
@@ -109,7 +110,7 @@ async function getMoneyBoxes(today: string, season: number): Promise<MoneyBoxes>
   };
   return {
     month: box((day) => day.startsWith(month)),
-    season: box((day) => day >= `${season}-03-01` && day < `${season}-11-01`),
+    season: box((day) => day >= countFrom(season) && day < countTo(season)),
     ahead: box((day) => day >= today),
   };
 }
@@ -128,7 +129,7 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers & { boxes:
         count(*) filter (where i.reason = 'PRICE_OK')::int as open,
         count(*) filter (where i.reason = 'CLOSED')::int as closed
       from booking_core.inventory i
-      where i.booking_id is null and i.stay_date >= greatest(${today}::date, ${`${season}-03-01`}::date) and i.stay_date < ${`${season}-11-01`}::date
+      where i.booking_id is null and i.stay_date >= greatest(${today}::date, ${seasonFrom(season)}::date) and i.stay_date < ${seasonTo(season)}::date
         and not exists (select 1 from public.pyrgos_bookings p
           where p.status = any(${[...REVENUE_STATUSES]}::text[]) and p.room_number = i.room_number
             and p.checkin <= i.stay_date and p.checkout > i.stay_date)
@@ -139,7 +140,7 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers & { boxes:
         case when c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast)' then 'breakfast' else 'marmalade' end as kind
       from public.pyrgos_booking_charges c join public.pyrgos_bookings b on b.booking_id = c.booking_id
       where c.deleted_at is null and b.status = any(${[...REVENUE_STATUSES]}::text[])
-        and extract(year from b.checkin) in (${season}, ${season - 1}) and extract(month from b.checkin) between 3 and 10
+        and extract(year from b.checkin) in (${season}, ${season - 1}) and extract(month from b.checkin) between 3 and 11
         and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast|μαρμελ|Μαρμελ|ΜΑΡΜΕΛ|marmalade)'` as Promise<any[]>,
   ]);
   const numbers = computeNumbers({

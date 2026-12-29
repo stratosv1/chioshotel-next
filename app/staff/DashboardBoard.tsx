@@ -4,6 +4,7 @@ import { BedDouble, CalendarCheck, Citrus, Coffee, DoorOpen, Euro, type LucideIc
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DashboardDay, LeavingStay, MoneyBox, MoneyBoxes, Source, SourcedStay } from "@/lib/pyrgos/dashboard";
 import type { DashboardNumbers, RoomType, Seller, Triple } from "@/lib/pyrgos/dashboard-numbers";
+import { SEASON_NOTE } from "@/lib/pyrgos/season";
 import type { TodayStay } from "@/lib/pyrgos/today";
 import FinanceGate from "./FinanceGate";
 import BreakdownButton from "./pyrgos/BreakdownButton";
@@ -22,7 +23,7 @@ const LAST_YEAR = "#d8bf9c";
 const SELLER_COLOR: Record<Seller, string> = { Booking: "#2f7fb0", Expedia: "#e0a100", Private: "#7a4fa3", Ανδρέας: "#c4552d" };
 const SOURCE_COLOR: Record<Source, string> = { ...SELLER_COLOR, Airbnb: "#2b2118" };
 const TYPE_LABEL: Record<RoomType, string> = { economy: "Economy", first_floor: "1ος όροφος", ground_floor: "Ισόγειο", apartment: "Διαμερίσματα", apt11: "Apt 11" };
-const MONTHS: Record<number, string> = { 3: "Μάρ", 4: "Απρ", 5: "Μάι", 6: "Ιούν", 7: "Ιούλ", 8: "Αύγ", 9: "Σεπ", 10: "Οκτ" };
+const MONTHS: Record<number, string> = { 4: "Απρ", 5: "Μάι", 6: "Ιούν", 7: "Ιούλ", 8: "Αύγ", 9: "Σεπ", 10: "Οκτ" };
 
 const TOP_COUNTRIES = 6;
 const ROOMS = 11;
@@ -220,7 +221,7 @@ export default function DashboardBoard() {
         </div>
       )}
 
-      <FinanceGate title="Νούμερα & στατιστικά">
+      <FinanceGate title="Πληροφορίες">
         <Season version={version} />
       </FinanceGate>
     </main>
@@ -322,6 +323,11 @@ function Season({ version }: { version: number }) {
   useEffect(() => void load(), [load, version]);
   return (
     <div className="space-y-3">
+      <nav aria-label="Οικονομικά" className="flex flex-wrap gap-2">
+        {[["/staff/expenses/", "Έξοδα"], ["/staff/payroll/", "Μισθοδοσία"]].map(([href, label]) => (
+          <a key={href} href={href} className={`inline-flex min-h-11 items-center rounded-full border border-[#e0d2bd] bg-white px-5 text-sm font-bold text-[#5b3a29] hover:bg-[#fbf6ee] ${focus}`}>{label}</a>
+        ))}
+      </nav>
       {error && <p role="alert" className="rounded-xl bg-[#fbe6e0] px-3 py-2 text-sm font-semibold text-[#9b2c1a]">{error}</p>}
       {!numbers && !error && <p className="text-sm text-[#6d5d4e]">Φόρτωση νούμερων…</p>}
       {numbers && <MoneyRow boxes={numbers.boxes} today={numbers.asOf} season={numbers.season} />}
@@ -336,7 +342,7 @@ function Season({ version }: { version: number }) {
 function MoneyRow({ boxes, today, season }: { boxes: MoneyBoxes; today: string; season: number }) {
   const items: { box: string; label: string; color: string; data: MoneyBox }[] = [
     { box: "month", label: `Έσοδα · ${formatDay(today, { month: "long", year: "numeric" })}`, color: "#2f7fb0", data: boxes.month },
-    { box: "season", label: `Έσοδα σεζόν 03–10/${season}`, color: "#6d8a3a", data: boxes.season },
+    { box: "season", label: `Έσοδα σεζόν 04–10/${season}`, color: "#6d8a3a", data: boxes.season },
     { box: "ahead", label: "Έσοδα από σήμερα και μετά", color: "#c4552d", data: boxes.ahead },
   ];
   return (
@@ -526,6 +532,7 @@ function MonthsCard({ data }: { data: DashboardNumbers }) {
           </tbody>
         </table>
       </div>
+      <p className={`${muted} mt-1`}>{SEASON_NOTE}</p>
     </section>
   );
 }

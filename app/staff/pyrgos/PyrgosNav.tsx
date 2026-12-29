@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 
 type NavItem = { href: string; label: string; match?: string };
 
+// Statistics, expenses and payroll are not named here (owner, 2026-12-29): their links show on
+// the dashboard after the PIN.
 const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Λειτουργία",
@@ -22,14 +24,6 @@ const groups: { title: string; items: NavItem[] }[] = [
       { href: "/staff/crm/", label: "Πελάτες (CRM)", match: "/staff/crm" },
       { href: "/staff/ai-room-finder/", label: "AI συνομιλίες", match: "/staff/ai-room-finder" },
       { href: "/staff/offers/", label: "Προσφορές & newsletter", match: "/staff/offers" },
-    ],
-  },
-  {
-    title: "Οικονομικά",
-    items: [
-      { href: "/staff/#statistika", label: "Στατιστικά" },
-      { href: "/staff/expenses/", label: "Έξοδα", match: "/staff/expenses" },
-      { href: "/staff/payroll/", label: "Μισθοδοσία", match: "/staff/payroll" },
     ],
   },
 ];
