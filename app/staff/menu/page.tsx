@@ -15,7 +15,7 @@ const staffLinks = [
     href: "/staff/",
     icon: "📊",
     label: "Dashboard",
-    subText: "Αναχωρήσεις & πληρωμές · αφίξεις · κρεβάτια · νούμερα σε σχέση με πέρυσι",
+    subText: "Αναχωρήσεις & πληρωμές · αφίξεις · κρεβάτια · βλάβες",
     className: styles.directBooking,
   },
   {
@@ -69,32 +69,11 @@ const staffLinks = [
     className: styles.performance,
   },
   {
-    href: "/staff/#statistika",
-    icon: "📈",
-    label: "Στατιστικά Voulamandis House",
-    subText: "Μέσα στο dashboard, με PIN · πληρότητα, έσοδα, κανάλια, σύγκριση με πέρσι",
-    className: styles.performance,
-  },
-  {
     href: "/staff/rooms",
     icon: "🛏️",
     label: "Δωμάτια ημέρας",
     subText: "Ποια φεύγουν, ποια έρχονται, πόσα άτομα και τι ώρα",
     className: styles.expenses,
-  },
-  {
-    href: "/staff/expenses",
-    icon: "🧾",
-    label: "Έξοδα",
-    subText: "Καταχώρηση & ανάλυση εξόδων Κάμπου, Σπιτιού και Tailormade",
-    className: styles.expenses,
-  },
-  {
-    href: "/staff/payroll",
-    icon: "💶",
-    label: "Μισθοδοσία",
-    subText: "Στοιχεία προσωπικού",
-    className: styles.payroll,
   },
 ];
 
@@ -107,7 +86,7 @@ export default function StaffPage() {
           <h1 className={styles.staffTitle}>Staff Area</h1>
           <p className={styles.staffIntro}>
             Εσωτερική σελίδα προσωπικού για γρήγορη πρόσβαση σε κρατήσεις,
-            τιμές, housekeeping, έξοδα, μισθοδοσία και στατιστικά.
+            τιμές και housekeeping.
           </p>
         </header>
 

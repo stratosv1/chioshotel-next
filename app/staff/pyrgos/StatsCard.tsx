@@ -31,7 +31,7 @@ export default function StatsCard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // The menu and old links land on /staff/#statistika with the section open.
+  // Old links land on /staff/#statistika with the section open.
   useEffect(() => {
     const show = () => {
       if (window.location.hash !== "#statistika") return;

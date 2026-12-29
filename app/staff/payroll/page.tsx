@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function StaffPayrollPage() {
   return (
     <PyrgosShell>
-      <FinanceGate title="Μισθοδοσία">
+      <FinanceGate title="Πληροφορίες">
         <PayrollApp />
       </FinanceGate>
     </PyrgosShell>

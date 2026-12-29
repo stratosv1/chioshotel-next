@@ -323,6 +323,11 @@ function Season({ version }: { version: number }) {
   useEffect(() => void load(), [load, version]);
   return (
     <div className="space-y-3">
+      <nav aria-label="Οικονομικά" className="flex flex-wrap gap-2">
+        {[["/staff/expenses/", "Έξοδα"], ["/staff/payroll/", "Μισθοδοσία"]].map(([href, label]) => (
+          <a key={href} href={href} className={`inline-flex min-h-11 items-center rounded-full border border-[#e0d2bd] bg-white px-5 text-sm font-bold text-[#5b3a29] hover:bg-[#fbf6ee] ${focus}`}>{label}</a>
+        ))}
+      </nav>
       {error && <p role="alert" className="rounded-xl bg-[#fbe6e0] px-3 py-2 text-sm font-semibold text-[#9b2c1a]">{error}</p>}
       {!numbers && !error && <p className="text-sm text-[#6d5d4e]">Φόρτωση νούμερων…</p>}
       {numbers && <MoneyRow boxes={numbers.boxes} today={numbers.asOf} season={numbers.season} />}
