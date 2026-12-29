@@ -8,6 +8,7 @@ const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Λειτουργία",
     items: [
+      { href: "/staff/", label: "Dashboard", match: "/staff" },
       { href: "/staff/pyrgos/", label: "Σήμερα", match: "/staff/pyrgos" },
       { href: "/staff/pyrgos/plano/", label: "Πλάνο κρατήσεων", match: "/staff/pyrgos/plano" },
       { href: "/staff/rooms/", label: "Αφίξεις & δωμάτια", match: "/staff/rooms" },
@@ -36,7 +37,7 @@ const groups: { title: string; items: NavItem[] }[] = [
 function isActive(pathname: string, item: NavItem) {
   if (!item.match) return false;
   const path = pathname.replace(/\/+$/, "") || "/";
-  if (item.match === "/staff/pyrgos") return path === "/staff/pyrgos";
+  if (item.match === "/staff" || item.match === "/staff/pyrgos") return path === item.match;
   return path === item.match || path.startsWith(`${item.match}/`);
 }
 
@@ -75,7 +76,7 @@ export default function PyrgosNav({ wide = "lg" }: { wide?: "lg" | "xl" }) {
           })}
         </div>
       ))}
-      <a href="/staff/" className={`${idle} ${bottom}`}>
+      <a href="/staff/menu/" className={`${idle} ${bottom}`}>
         ← Παλιό staff
       </a>
     </nav>

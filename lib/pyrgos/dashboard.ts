@@ -1,0 +1,188 @@
+import "server-only";
+import { phoneGroup } from "@/lib/crm/bulk-email";
+import { updateMoney } from "./actions";
+import { ensureBookingsTable, REVENUE_STATUSES } from "./bookings";
+import { computeNumbers, type DashboardNumbers, type NumberCharge, type NumberStay, type OpenNights, type RoomType, type Seller } from "./dashboard-numbers";
+import { ensureLedgerTables, getCharges, getMoney } from "./ledger";
+import { getBookingDetail } from "./plan";
+import { CLIMATE_FEE_PER_NIGHT, roomByNumber } from "./rooms";
+import { athensDay, commissionOf, currentSeasonFor } from "./stats";
+import { getSql } from "./store";
+import { getToday, type TodayStay } from "./today";
+
+// Owner dashboard at /staff (owner, 2026-12-29): the day first (who leaves and whether they paid,
+// who arrives, which beds to make), then the season against last year. Read-only except «Εξοφλήθηκε».
+
+export type Payment = { state: "paid" | "owes" | "agency" | "unknown"; amount: number | null };
+/** Where the booking came from (owner, 2026-12-29: must show on every arrival). */
+export type Source = Seller | "Airbnb";
+export type SourcedStay = TodayStay & { source: Source | null };
+export type LeavingStay = SourcedStay & { payment: Payment };
+export type DashboardDay = {
+  day: string;
+  leaving: LeavingStay[];
+  arriving: SourcedStay[];
+  nextLeaving: string | null;
+  nextArriving: string | null;
+};
+
+// Alexandria Institute (Andreas): his calendar writes "Alexandria Institute" as the Beds24 referer;
+// the 2026 groups were typed by hand with Referrer "andreas" (kept only in the imported row).
+function sellerOf(channel: string, referrer: string | null): Seller {
+  if (channel === "Alexandria" || /andreas|alexandria/i.test(referrer ?? "")) return "Ανδρέας";
+  return channel === "Booking" || channel === "Expedia" ? channel : "Private";
+}
+
+const DIAL: [string, string][] = [
+  ["357", "CY"], ["358", "FI"], ["359", "BG"], ["972", "IL"], ["30", "GR"], ["90", "TR"], ["49", "DE"], ["44", "GB"], ["33", "FR"], ["39", "IT"],
+  ["31", "NL"], ["32", "BE"], ["34", "ES"], ["40", "RO"], ["41", "CH"], ["43", "AT"], ["45", "DK"], ["46", "SE"], ["47", "NO"], ["48", "PL"], ["61", "AU"],
+];
+
+/** Country as recorded, else from the phone's dialling code. Unclear phones stay unknown. */
+function countryOf(country: string | null, phone: string | null) {
+  const code = String(country ?? "").trim().toUpperCase();
+  if (/^[A-Z]{2}$/.test(code)) return code === "UK" ? "GB" : code;
+  const raw = String(phone ?? "").trim();
+  if (/^(\+|00)/.test(raw)) {
+    const digits = raw.replace(/[^0-9]/g, "").replace(/^00/, "");
+    return DIAL.find(([prefix]) => digits.startsWith(prefix))?.[1] ?? null;
+  }
+  const group = phoneGroup(raw);
+  if (group === "tr") return "TR";
+  if (group === "el") return raw.replace(/[^0-9]/g, "").startsWith("357") ? "CY" : "GR";
+  return null;
+}
+
+const amount = (value: unknown) => (value === null || value === undefined || value === "" || !Number.isFinite(Number(value)) ? null : Number(value));
+
+async function seasonStays(season: number): Promise<NumberStay[]> {
+  const rows = (await getSql()`
+    select p.room_number, to_char(p.checkin, 'YYYY-MM-DD') as checkin, to_char(p.checkout, 'YYYY-MM-DD') as checkout,
+      p.nights, p.price, p.commission, p.channel, p.country, p.phone, p.status,
+      to_char(p.booked_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as booked_at,
+      to_char(p.cancelled_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as cancelled_at,
+      coalesce(p.referer, '') || ' ' || coalesce(s.raw_json::jsonb #>> '{initial_csv,Referrer}', s.raw_json::jsonb #>> '{csv,Referrer}', '') as referrer
+    from public.pyrgos_bookings p
+    left join public.beds24_bookings s on s.booking_id = p.booking_id
+    where p.status = any(${[...REVENUE_STATUSES, "cancelled"]}::text[]) and p.room_number is not null
+      and p.checkin < ${`${season}-11-01`}::date and p.checkout > ${`${season}-03-01`}::date
+  `) as any[];
+  return rows.map((row) => {
+    const price = amount(row.price);
+    const room = Number(row.room_number);
+    return {
+      room,
+      type: (roomByNumber(room)?.category ?? "apt11") as RoomType,
+      checkin: row.checkin,
+      checkout: row.checkout,
+      nights: Number(row.nights),
+      price,
+      commission: commissionOf({ price, commission: amount(row.commission), channel: String(row.channel) }),
+      seller: sellerOf(String(row.channel), row.referrer),
+      country: countryOf(row.country, row.phone),
+      bookedAt: row.booked_at ?? null,
+      cancelledAt: row.status === "cancelled" ? (row.cancelled_at ?? "unknown") : null,
+    };
+  });
+}
+
+export async function getDashboardNumbers(): Promise<DashboardNumbers> {
+  await Promise.all([ensureBookingsTable(), ensureLedgerTables()]);
+  const sql = getSql();
+  const today = athensDay();
+  const season = currentSeasonFor(today);
+  const [current, previous, cells, charges] = await Promise.all([
+    seasonStays(season),
+    seasonStays(season - 1),
+    // Free nights from today on, as Beds24 sells them now (rooms 1–10).
+    sql`select extract(month from i.stay_date)::int as month,
+        count(*) filter (where i.reason = 'PRICE_OK')::int as open,
+        count(*) filter (where i.reason = 'CLOSED')::int as closed
+      from booking_core.inventory i
+      where i.booking_id is null and i.stay_date >= greatest(${today}::date, ${`${season}-03-01`}::date) and i.stay_date < ${`${season}-11-01`}::date
+        and not exists (select 1 from public.pyrgos_bookings p
+          where p.status = any(${[...REVENUE_STATUSES]}::text[]) and p.room_number = i.room_number
+            and p.checkin <= i.stay_date and p.checkout > i.stay_date)
+      group by 1` as Promise<any[]>,
+    sql`select extract(year from b.checkin)::int as season, c.qty * c.unit_price as amount,
+        to_char(c.created_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as day
+      from public.pyrgos_booking_charges c join public.pyrgos_bookings b on b.booking_id = c.booking_id
+      where c.deleted_at is null and b.status = any(${[...REVENUE_STATUSES]}::text[])
+        and extract(year from b.checkin) in (${season}, ${season - 1}) and extract(month from b.checkin) between 3 and 10
+        and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast)'` as Promise<any[]>,
+  ]);
+  return computeNumbers({
+    season,
+    today,
+    current,
+    previous,
+    openNights: cells.map((row): OpenNights => ({ month: Number(row.month), open: Number(row.open), closed: Number(row.closed) })),
+    breakfast: charges.map((row): NumberCharge => ({ season: Number(row.season), day: row.day, amount: Number(row.amount) || 0 })),
+  });
+}
+
+const bookingRows = (ids: string[]) =>
+  getSql()`select p.booking_id, p.price, p.nights, p.channel,
+      coalesce(p.referer, '') || ' ' || coalesce(s.raw_json::jsonb #>> '{initial_csv,Referrer}', s.raw_json::jsonb #>> '{csv,Referrer}', '') as referrer
+    from public.pyrgos_bookings p left join public.beds24_bookings s on s.booking_id = p.booking_id
+    where p.booking_id = any(${ids}::text[])` as Promise<any[]>;
+
+/** Same sum as «Υπόλοιπο» inside a booking: stay + ΤΑΚΚ + charges − deposit. */
+async function paymentsFor(ids: string[], rows: any[]) {
+  const result = new Map<string, Payment>();
+  if (!ids.length) return result;
+  const [money, charges] = await Promise.all([getMoney(ids), getCharges(ids)]);
+  for (const row of rows) {
+    const id = String(row.booking_id);
+    if (!ids.includes(id)) continue;
+    const saved = money.get(id);
+    if (saved?.paid) {
+      result.set(id, { state: "paid", amount: null });
+      continue;
+    }
+    if (sellerOf(String(row.channel), row.referrer) === "Ανδρέας") {
+      result.set(id, { state: "agency", amount: null });
+      continue;
+    }
+    const stay = saved?.totalPrice ?? amount(row.price);
+    if (stay === null) {
+      result.set(id, { state: "unknown", amount: null });
+      continue;
+    }
+    const extra = (charges.get(id) ?? []).reduce((sum, charge) => sum + charge.amount, 0);
+    const owes = Math.round((stay + Number(row.nights) * CLIMATE_FEE_PER_NIGHT + extra - (saved?.deposit ?? 0)) * 100) / 100;
+    result.set(id, owes <= 0 ? { state: "paid", amount: null } : { state: "owes", amount: owes });
+  }
+  return result;
+}
+
+export async function getDashboardDay(day: string): Promise<DashboardDay> {
+  const [today, next] = await Promise.all([
+    getToday(day),
+    ensureBookingsTable().then(
+      () => getSql()`select to_char(min(checkin) filter (where checkin > ${day}::date), 'YYYY-MM-DD') as arriving,
+          to_char(min(checkout) filter (where checkout > ${day}::date), 'YYYY-MM-DD') as leaving
+        from public.pyrgos_bookings where status = any(${[...REVENUE_STATUSES]}::text[]) and room_number is not null` as Promise<any[]>,
+    ),
+  ]);
+  const ids = [...new Set([...today.leaving, ...today.arriving].map((stay) => stay.bookingId))];
+  const rows = ids.length ? await bookingRows(ids) : [];
+  const payments = await paymentsFor(today.leaving.map((stay) => stay.bookingId), rows);
+  const sources = new Map(rows.map((row): [string, Source] => [String(row.booking_id), row.channel === "Airbnb" ? "Airbnb" : sellerOf(String(row.channel), row.referrer)]));
+  // A booking not yet in the control tower base falls back to the channel read from its email.
+  const withSource = (stay: TodayStay): SourcedStay => ({ ...stay, source: sources.get(stay.bookingId) ?? (stay.channel ? sellerOf(stay.channel, null) : null) });
+  return {
+    day,
+    leaving: today.leaving.map((stay) => ({ ...withSource(stay), payment: payments.get(stay.bookingId) ?? { state: "unknown", amount: null } })),
+    arriving: today.arriving.map(withSource),
+    nextArriving: next[0]?.arriving ?? null,
+    nextLeaving: next[0]?.leaving ?? null,
+  };
+}
+
+/** «Εξοφλήθηκε» from the dashboard: same save as inside the booking, nothing else changes. */
+export async function markPaid(id: string, paid: boolean) {
+  const booking = (await getBookingDetail(id))?.booking;
+  if (!booking) return null;
+  return updateMoney({ id, priceMode: booking.priceMode, nightPrice: booking.nightPrice, totalPrice: booking.totalPrice, deposit: booking.deposit, paid });
+}
