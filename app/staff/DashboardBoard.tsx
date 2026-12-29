@@ -1,6 +1,6 @@
 "use client";
 
-import { BedDouble, CalendarCheck, Coffee, DoorOpen, Euro, type LucideIcon } from "lucide-react";
+import { BedDouble, CalendarCheck, Citrus, Coffee, DoorOpen, Euro, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DashboardDay, LeavingStay, Source, SourcedStay } from "@/lib/pyrgos/dashboard";
 import type { DashboardNumbers, RoomType, Seller, Triple } from "@/lib/pyrgos/dashboard-numbers";
@@ -277,16 +277,7 @@ function Numbers({ data }: { data: DashboardNumbers }) {
         <Kpi icon={CalendarCheck} label="Κρατήσεις" color="#e0a100" value={int(data.bookings.now)} diff={data.bookings.now - data.bookings.same} format={int} then={int(data.bookings.same)} foot={`όλο το ${last}: ${int(data.bookings.final)}`} />
         <Kpi icon={BedDouble} label="Διανυκτερεύσεις" color="#7a4fa3" value={int(data.nights.now)} diff={data.nights.now - data.nights.same} format={int} then={int(data.nights.same)} foot={`όλο το ${last}: ${int(data.nights.final)}`} />
         <Kpi icon={DoorOpen} label="Ελεύθερες να πουλήσω" color="#2f7fb0" value={int(data.open)} line={<>Χωρίς κράτηση {int(data.unbooked.now)} <span className="font-semibold text-[#6d5d4e]">πέρυσι {int(data.unbooked.same)}</span></>} foot={`οι ${int(data.closed)} είναι κλειστές (δωμ. 1–10)`} />
-        <Kpi
-          icon={Coffee}
-          label="Πρωινά"
-          color="#6d8a3a"
-          value={<BreakdownButton query={`box=breakfast&day=${data.asOf}`} shown={data.breakfast.now} className="underline decoration-dotted decoration-1 underline-offset-4">{euro(data.breakfast.now)}</BreakdownButton>}
-          diff={data.breakfast.same === null ? undefined : data.breakfast.now - data.breakfast.same}
-          format={(n) => euro(n)}
-          then={euro(data.breakfast.same ?? 0)}
-          foot={data.breakfast.same === null ? `Για το ${last} δεν έχουν καταγραφεί πρωινά` : `όλο το ${last}: ${euro(data.breakfast.final ?? 0)}`}
-        />
+        <ExtrasCard data={data} />
       </div>
 
       <div className="grid grid-cols-1 gap-3 xl:grid-cols-[minmax(0,1.65fr)_minmax(0,1fr)]">
@@ -332,6 +323,35 @@ function Kpi({ icon: Icon, label, color, value, diff, format, then, line, foot }
         {line && <p className="text-sm font-black">{line}</p>}
         <p className={muted}>{foot}</p>
       </div>
+    </section>
+  );
+}
+
+const EXTRAS = [
+  { kind: "breakfast", label: "Πρωινά", icon: Coffee, color: "#6d8a3a" },
+  { kind: "marmalade", label: "Μαρμελάδες", icon: Citrus, color: "#c96a12" },
+] as const;
+
+/** Breakfasts and marmalades side by side, each opening the charges behind it. */
+function ExtrasCard({ data }: { data: DashboardNumbers }) {
+  const last = data.season - 1;
+  const missing = EXTRAS.filter(({ kind }) => data.extras[kind].same === null);
+  return (
+    <section className={`${card} flex flex-col justify-between gap-1`}>
+      {EXTRAS.map(({ kind, label, icon: Icon, color }) => {
+        const { now, same, final } = data.extras[kind];
+        return (
+          <div key={kind} className="flex items-center gap-2.5">
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${color}22`, color }}><Icon size={18} /></span>
+            <div className="min-w-0">
+              <h3 className="text-sm font-bold leading-tight text-[#6d5d4e]">{label}</h3>
+              <BreakdownButton query={`box=${kind}&day=${data.asOf}`} shown={now} className="text-[22px] font-black leading-tight underline decoration-dotted decoration-1 underline-offset-4">{euro(now)}</BreakdownButton>
+              {same !== null && <p className={muted}>πέρυσι {euro(same)} · όλο το {last}: {euro(final ?? 0)}</p>}
+            </div>
+          </div>
+        );
+      })}
+      {missing.length > 0 && <p className={muted}>{missing.length === EXTRAS.length ? `Για το ${last} δεν έχουν καταγραφεί` : `Για το ${last} δεν έχουν καταγραφεί ${missing[0].label.toLowerCase()}`}</p>}
     </section>
   );
 }

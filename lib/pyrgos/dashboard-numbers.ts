@@ -28,7 +28,8 @@ export type NumberStay = {
   /** Athens date, "unknown" for old cancellations without a date, null for live bookings. */
   cancelledAt: string | null;
 };
-export type NumberCharge = { season: number; day: string; amount: number };
+export type ExtraKind = "breakfast" | "marmalade";
+export type NumberCharge = { kind: ExtraKind; season: number; day: string; amount: number };
 export type OpenNights = { month: number; open: number; closed: number };
 
 /** now = this season today · same = last season on the same date · final = last season, closed. */
@@ -53,7 +54,7 @@ export type DashboardNumbers = {
   sellers: { seller: Seller; revenue: Triple; share: Triple<number | null>; stay: Triple<number | null>; bookings: Triple; unpriced: number }[];
   types: { type: RoomType; net: Triple<number | null> }[];
   countries: { country: string | null; revenue: Triple }[];
-  breakfast: { now: number; same: number | null; final: number | null };
+  extras: Record<ExtraKind, { now: number; same: number | null; final: number | null }>;
 };
 
 const addDays = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -129,7 +130,7 @@ export function computeNumbers(input: {
   current: NumberStay[];
   previous: NumberStay[];
   openNights: OpenNights[];
-  breakfast: NumberCharge[];
+  extras: NumberCharge[];
 }): DashboardNumbers {
   const { season, today } = input;
   const lastYearAsOf = yearBefore(today);
@@ -144,9 +145,13 @@ export function computeNumbers(input: {
   const round = Math.round;
 
   const countryKeys = [...new Set(WINDOWS.flatMap((w) => [...by[w].countries.keys()]))];
-  const breakfastOf = (year: number, until?: string) =>
-    round(input.breakfast.filter((c) => c.season === year && (!until || c.day <= until)).reduce((sum, c) => sum + c.amount, 0));
-  const hadBreakfast = input.breakfast.some((c) => c.season === season - 1);
+  const extra = (kind: ExtraKind) => {
+    const charges = input.extras.filter((c) => c.kind === kind);
+    const total = (year: number, until?: string) =>
+      round(charges.filter((c) => c.season === year && (!until || c.day <= until)).reduce((sum, c) => sum + c.amount, 0));
+    const recorded = charges.some((c) => c.season === season - 1);
+    return { now: total(season), same: recorded ? total(season - 1, lastYearAsOf) : null, final: recorded ? total(season - 1) : null };
+  };
 
   const months = SEASON_MONTHS.map((month) => {
     const open = input.openNights.find((row) => row.month === month);
@@ -196,10 +201,6 @@ export function computeNumbers(input: {
     countries: countryKeys
       .map((country) => ({ country, revenue: triple((p) => round(p.countries.get(country) ?? 0)) }))
       .sort((a, b) => b.revenue.now - a.revenue.now || b.revenue.final - a.revenue.final),
-    breakfast: {
-      now: breakfastOf(season),
-      same: hadBreakfast ? breakfastOf(season - 1, lastYearAsOf) : null,
-      final: hadBreakfast ? breakfastOf(season - 1) : null,
-    },
+    extras: { breakfast: extra("breakfast"), marmalade: extra("marmalade") },
   };
 }

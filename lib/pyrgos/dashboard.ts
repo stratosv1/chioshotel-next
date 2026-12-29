@@ -104,12 +104,14 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers> {
           where p.status = any(${[...REVENUE_STATUSES]}::text[]) and p.room_number = i.room_number
             and p.checkin <= i.stay_date and p.checkout > i.stay_date)
       group by 1` as Promise<any[]>,
+    // Same words as «Σήμερα» and the breakdown: breakfast first, everything else that matches is marmalade.
     sql`select extract(year from b.checkin)::int as season, c.qty * c.unit_price as amount,
-        to_char(c.created_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as day
+        to_char(c.created_at at time zone 'Europe/Athens', 'YYYY-MM-DD') as day,
+        case when c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast)' then 'breakfast' else 'marmalade' end as kind
       from public.pyrgos_booking_charges c join public.pyrgos_bookings b on b.booking_id = c.booking_id
       where c.deleted_at is null and b.status = any(${[...REVENUE_STATUSES]}::text[])
         and extract(year from b.checkin) in (${season}, ${season - 1}) and extract(month from b.checkin) between 3 and 10
-        and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast)'` as Promise<any[]>,
+        and c.description ~* '(πρωιν|Πρωιν|ΠΡΩΙΝ|breakfast|μαρμελ|Μαρμελ|ΜΑΡΜΕΛ|marmalade)'` as Promise<any[]>,
   ]);
   return computeNumbers({
     season,
@@ -117,7 +119,7 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers> {
     current,
     previous,
     openNights: cells.map((row): OpenNights => ({ month: Number(row.month), open: Number(row.open), closed: Number(row.closed) })),
-    breakfast: charges.map((row): NumberCharge => ({ season: Number(row.season), day: row.day, amount: Number(row.amount) || 0 })),
+    extras: charges.map((row): NumberCharge => ({ kind: row.kind, season: Number(row.season), day: row.day, amount: Number(row.amount) || 0 })),
   });
 }
 
