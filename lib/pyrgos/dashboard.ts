@@ -14,11 +14,14 @@ import { getToday, type TodayStay } from "./today";
 // who arrives, which beds to make), then the season against last year. Read-only except «Εξοφλήθηκε».
 
 export type Payment = { state: "paid" | "owes" | "agency" | "unknown"; amount: number | null };
-export type LeavingStay = TodayStay & { payment: Payment };
+/** Where the booking came from (owner, 2026-12-29: must show on every arrival). */
+export type Source = Seller | "Airbnb";
+export type SourcedStay = TodayStay & { source: Source | null };
+export type LeavingStay = SourcedStay & { payment: Payment };
 export type DashboardDay = {
   day: string;
   leaving: LeavingStay[];
-  arriving: TodayStay[];
+  arriving: SourcedStay[];
   nextLeaving: string | null;
   nextArriving: string | null;
 };
@@ -118,20 +121,20 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers> {
   });
 }
 
+const bookingRows = (ids: string[]) =>
+  getSql()`select p.booking_id, p.price, p.nights, p.channel,
+      coalesce(p.referer, '') || ' ' || coalesce(s.raw_json::jsonb #>> '{initial_csv,Referrer}', s.raw_json::jsonb #>> '{csv,Referrer}', '') as referrer
+    from public.pyrgos_bookings p left join public.beds24_bookings s on s.booking_id = p.booking_id
+    where p.booking_id = any(${ids}::text[])` as Promise<any[]>;
+
 /** Same sum as «Υπόλοιπο» inside a booking: stay + ΤΑΚΚ + charges − deposit. */
-async function paymentsFor(ids: string[]) {
+async function paymentsFor(ids: string[], rows: any[]) {
   const result = new Map<string, Payment>();
   if (!ids.length) return result;
-  const [money, charges, rows] = await Promise.all([
-    getMoney(ids),
-    getCharges(ids),
-    getSql()`select p.booking_id, p.price, p.nights, p.channel,
-        coalesce(p.referer, '') || ' ' || coalesce(s.raw_json::jsonb #>> '{initial_csv,Referrer}', s.raw_json::jsonb #>> '{csv,Referrer}', '') as referrer
-      from public.pyrgos_bookings p left join public.beds24_bookings s on s.booking_id = p.booking_id
-      where p.booking_id = any(${ids}::text[])` as Promise<any[]>,
-  ]);
+  const [money, charges] = await Promise.all([getMoney(ids), getCharges(ids)]);
   for (const row of rows) {
     const id = String(row.booking_id);
+    if (!ids.includes(id)) continue;
     const saved = money.get(id);
     if (saved?.paid) {
       result.set(id, { state: "paid", amount: null });
@@ -162,11 +165,16 @@ export async function getDashboardDay(day: string): Promise<DashboardDay> {
         from public.pyrgos_bookings where status = any(${[...REVENUE_STATUSES]}::text[]) and room_number is not null` as Promise<any[]>,
     ),
   ]);
-  const payments = await paymentsFor(today.leaving.map((stay) => stay.bookingId));
+  const ids = [...new Set([...today.leaving, ...today.arriving].map((stay) => stay.bookingId))];
+  const rows = ids.length ? await bookingRows(ids) : [];
+  const payments = await paymentsFor(today.leaving.map((stay) => stay.bookingId), rows);
+  const sources = new Map(rows.map((row): [string, Source] => [String(row.booking_id), row.channel === "Airbnb" ? "Airbnb" : sellerOf(String(row.channel), row.referrer)]));
+  // A booking not yet in the control tower base falls back to the channel read from its email.
+  const withSource = (stay: TodayStay): SourcedStay => ({ ...stay, source: sources.get(stay.bookingId) ?? (stay.channel ? sellerOf(stay.channel, null) : null) });
   return {
     day,
-    leaving: today.leaving.map((stay) => ({ ...stay, payment: payments.get(stay.bookingId) ?? { state: "unknown", amount: null } })),
-    arriving: today.arriving,
+    leaving: today.leaving.map((stay) => ({ ...withSource(stay), payment: payments.get(stay.bookingId) ?? { state: "unknown", amount: null } })),
+    arriving: today.arriving.map(withSource),
     nextArriving: next[0]?.arriving ?? null,
     nextLeaving: next[0]?.leaving ?? null,
   };

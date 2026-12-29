@@ -2,7 +2,7 @@
 
 import { BedDouble, CalendarCheck, Coffee, DoorOpen, Euro, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import type { DashboardDay, LeavingStay } from "@/lib/pyrgos/dashboard";
+import type { DashboardDay, LeavingStay, Source, SourcedStay } from "@/lib/pyrgos/dashboard";
 import type { DashboardNumbers, RoomType, Seller, Triple } from "@/lib/pyrgos/dashboard-numbers";
 import type { TodayStay } from "@/lib/pyrgos/today";
 import BreakdownButton from "./pyrgos/BreakdownButton";
@@ -14,6 +14,7 @@ import { useBeds24Sync } from "./pyrgos/useBeds24Sync";
 const THIS_YEAR = "#5b3a29";
 const LAST_YEAR = "#d8bf9c";
 const SELLER_COLOR: Record<Seller, string> = { Booking: "#2f7fb0", Expedia: "#e0a100", Private: "#7a4fa3", Ανδρέας: "#c4552d" };
+const SOURCE_COLOR: Record<Source, string> = { ...SELLER_COLOR, Airbnb: "#2b2118" };
 const TYPE_LABEL: Record<RoomType, string> = { economy: "Economy", first_floor: "1ος όροφος", ground_floor: "Ισόγειο", apartment: "Διαμερίσματα", apt11: "Apt 11" };
 const MONTHS: Record<number, string> = { 3: "Μάρ", 4: "Απρ", 5: "Μάι", 6: "Ιούν", 7: "Ιούλ", 8: "Αύγ", 9: "Σεπ", 10: "Οκτ" };
 
@@ -137,7 +138,7 @@ export default function DashboardBoard() {
           {data && data.leaving.length === 0 && <Empty text="Καμία αναχώρηση." next={data.nextLeaving} onOpen={setDay} />}
           {data?.leaving.map((stay) => (
             <li key={`${stay.room}-${stay.bookingId}`} className="flex items-center justify-between gap-2 py-1">
-              <Guest stay={stay} detail={stay.channel ?? ""} />
+              <Guest stay={stay} />
               <PaymentTag stay={stay} busy={saving === stay.bookingId} canUndo={justPaid === stay.bookingId} onToggle={(paid) => togglePaid(stay, paid)} />
             </li>
           ))}
@@ -212,13 +213,19 @@ function Empty({ text, next, onOpen }: { text: string; next: string | null; onOp
   );
 }
 
-function Guest({ stay, detail, from }: { stay: TodayStay; detail: string; from?: string }) {
+function Guest({ stay, detail, from }: { stay: SourcedStay; detail?: string; from?: string }) {
   return (
     <span className="flex min-w-0 items-center gap-2 text-sm">
       <span className="w-[60px] shrink-0 font-black">{roomName(stay.room)}</span>
       <span className="min-w-0 leading-tight">
         <a href={`/staff/pyrgos/plano?open=${encodeURIComponent(stay.bookingId)}${from ? `&from=${from}` : ""}`} title={stay.name} className={`line-clamp-2 break-words hover:underline ${focus}`}>{stay.name || "Χωρίς όνομα"}</a>
-        <span className={muted}>{detail}</span>
+        <span className="mt-0.5 flex flex-wrap items-center gap-x-2">
+          <span className="inline-flex items-center gap-1.5 text-[13px] font-black">
+            {stay.source && <Swatch color={SOURCE_COLOR[stay.source]} />}
+            {stay.source ?? "Άγνωστο κανάλι"}
+          </span>
+          {detail && <span className={muted}>{detail}</span>}
+        </span>
       </span>
     </span>
   );
