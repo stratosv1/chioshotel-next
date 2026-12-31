@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { ROOM_FINDER_COPY, type RoomFinderLanguage } from "./room-finder-copy";
 import type { LeadMode } from "./room-finder-follow-up";
 
@@ -211,22 +211,10 @@ function trackRoomFinderMessage(message: ChatItem) {
 
 export function ChatMessage({ message }:{ message:ChatItem }) {
   const welcomeLang = welcomeLanguage(message.content);
-  const [showWelcomeFollowup, setShowWelcomeFollowup] = useState(!welcomeLang);
 
   useEffect(() => {
     trackRoomFinderMessage(message);
   }, [message.id, message.reaction]);
-
-  useEffect(() => {
-    if (!welcomeLang) {
-      setShowWelcomeFollowup(true);
-      return;
-    }
-
-    setShowWelcomeFollowup(false);
-    const timer = window.setTimeout(() => setShowWelcomeFollowup(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, [message.id, welcomeLang]);
 
   const content = message.content.replaceAll("📅", "").trim();
 
@@ -240,32 +228,24 @@ export function ChatMessage({ message }:{ message:ChatItem }) {
         <div className="w-fit rounded-[20px] rounded-bl-[7px] border border-[#ded4c8] bg-white px-4 py-3.5 text-[15px] leading-6 shadow-[0_5px_18px_rgba(70,55,35,.06)]">
           <div className="flex items-start gap-2.5"><SparkleIcon/><span>{welcome.greeting}</span></div>
         </div>
-        {showWelcomeFollowup ? (
-          <>
-            <div className="rf-followup-bubble overflow-hidden rounded-[20px] rounded-bl-[7px] border border-[#dfd3c4] bg-white shadow-[0_8px_24px_rgba(70,55,35,.07)]">
-              <div className="flex items-start gap-2.5 px-4 py-3.5 text-[15px] leading-6">
-                <DiscountIcon/>
-                <div className="min-w-0">
-                  <span className="mb-1.5 inline-flex rounded-full bg-[#fff0e4] px-2 py-0.5 text-[12px] font-black tracking-[.02em] text-[#a65329]">−10%</span>
-                  <p>{directBenefit}</p>
-                </div>
-              </div>
-              {checkInQuestion && (
-                <div className="flex items-center gap-2.5 border-t border-[#eadfd2] bg-[#faf6f0] px-4 py-3.5">
-                  <CalendarIcon/>
-                  <span className="text-[16px] font-black leading-5 text-[#3f382f]">{checkInQuestion}</span>
-                </div>
-              )}
+        {/* Shown at once: this is the largest text on the page, and holding it back
+            behind typing dots delayed the page's largest paint by over a second. */}
+        <div className="rf-followup-bubble overflow-hidden rounded-[20px] rounded-bl-[7px] border border-[#dfd3c4] bg-white shadow-[0_8px_24px_rgba(70,55,35,.07)]">
+          <div className="flex items-start gap-2.5 px-4 py-3.5 text-[15px] leading-6">
+            <DiscountIcon/>
+            <div className="min-w-0">
+              <span className="mb-1.5 inline-flex rounded-full bg-[#fff0e4] px-2 py-0.5 text-[12px] font-black tracking-[.02em] text-[#a65329]">−10%</span>
+              <p>{directBenefit}</p>
             </div>
-            <p className="rf-followup-meta px-1 text-[12px] leading-[18px] text-[#746b60]">{CHAT_STORAGE_NOTICE[welcomeLang]}</p>
-          </>
-        ) : (
-          <div className="inline-flex h-10 items-center gap-1 rounded-[18px] rounded-bl-[7px] border border-[#dfd6ca] bg-white px-4 shadow-sm" aria-label="Typing">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#9a8f82]" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#9a8f82] [animation-delay:150ms]" />
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#9a8f82] [animation-delay:300ms]" />
           </div>
-        )}
+          {checkInQuestion && (
+            <div className="flex items-center gap-2.5 border-t border-[#eadfd2] bg-[#faf6f0] px-4 py-3.5">
+              <CalendarIcon/>
+              <span className="text-[16px] font-black leading-5 text-[#3f382f]">{checkInQuestion}</span>
+            </div>
+          )}
+        </div>
+        <p className="rf-followup-meta px-1 text-[12px] leading-[18px] text-[#746b60]">{CHAT_STORAGE_NOTICE[welcomeLang]}</p>
       </div>
     </div>;
   }

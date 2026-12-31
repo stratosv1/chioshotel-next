@@ -1588,7 +1588,7 @@ export function RoomFinderProduction({
         </div>
       </div>
 
-      <form onSubmit={submitComposer} className="room-finder-composer relative shrink-0 border-t border-[#e2d9cd] bg-[#fbf8f3]/95 shadow-[0_-8px_24px_rgba(70,55,35,.04)]">
+      <form onSubmit={submitComposer} className="room-finder-composer relative shrink-0 p-3 pb-[max(.75rem,env(safe-area-inset-bottom))] border-t border-[#e2d9cd] bg-[#fbf8f3]/95 shadow-[0_-8px_24px_rgba(70,55,35,.04)]">
         {undoSnapshot && (
           <div
             role="status"

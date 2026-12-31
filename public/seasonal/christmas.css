@@ -53,10 +53,11 @@ html.vh-xmas a.vh-book { background: #8f1d1d; background-image: none; color: #ff
 html.vh-xmas .vh-ai-shell > header,
 html.vh-xmas .vh-ai-shell > [data-room-finder-summary],
 html.vh-xmas .vh-ai-shell > [data-room-finder-feed] { position: relative; z-index: 1; }
-html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div { padding-top: 60px; }
+/* No .vh-xmas here: that class arrives late from the script and would push the open chat down. */
+[data-room-finder-feed] > div { padding-top: 60px; }
 @media (max-width: 767px) {
   .vh-ai-lights { height: 28px; }
-  html.vh-xmas .vh-ai-shell [data-room-finder-feed] > div { padding-top: 40px; }
+  [data-room-finder-feed] > div { padding-top: 40px; }
 }
 
 .vh-open { overflow: visible !important; }
