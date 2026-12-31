@@ -7,7 +7,7 @@ import { ensureLedgerTables, getCharges, getMoney } from "./ledger";
 import { getBookingDetail } from "./plan";
 import { CLIMATE_FEE_PER_NIGHT, roomByNumber } from "./rooms";
 import { countFrom, countTo, seasonFrom, seasonTo } from "./season";
-import { athensDay, commissionOf, currentSeasonFor } from "./stats";
+import { REPORT_SEASON, athensDay, commissionOf, currentSeasonFor, reportStays } from "./stats";
 import { getSql } from "./store";
 import { getToday, type TodayData, type TodayStay } from "./today";
 
@@ -89,6 +89,36 @@ async function seasonStays(season: number): Promise<NumberStay[]> {
   });
 }
 
+/** 2025 comes from the Beds24 payments report, as in «Στατιστικά σεζόν»; country and Andreas from the same booking in our base. */
+async function closedReportStays(season: number): Promise<NumberStay[]> {
+  const stays = await reportStays(season);
+  const ids = stays.map((stay) => stay.bookingId).filter((id): id is string => Boolean(id));
+  if (!ids.length) return [];
+  const rows = (await getSql()`
+    select p.booking_id, p.country, p.phone,
+      coalesce(p.referer, '') || ' ' || coalesce(s.raw_json::jsonb #>> '{initial_csv,Referrer}', s.raw_json::jsonb #>> '{csv,Referrer}', '') as referrer
+    from public.pyrgos_bookings p left join public.beds24_bookings s on s.booking_id = p.booking_id
+    where p.booking_id = any(${ids}::text[])
+  `) as any[];
+  const byId = new Map(rows.map((row) => [String(row.booking_id), row]));
+  return stays.map((stay) => {
+    const row = byId.get(stay.bookingId ?? "");
+    return {
+      room: stay.room,
+      type: (roomByNumber(stay.room)?.category ?? "apt11") as RoomType,
+      checkin: stay.checkin,
+      checkout: stay.checkout,
+      nights: stay.nights,
+      price: stay.price,
+      commission: commissionOf(stay),
+      seller: sellerOf(stay.channel, row?.referrer ?? null),
+      country: countryOf(row?.country ?? null, row?.phone ?? null),
+      bookedAt: null,
+      cancelledAt: null,
+    };
+  });
+}
+
 /** Revenue boxes the owner taps to see the bookings behind them: whole bookings, by arrival day. */
 export type MoneyBox = { gross: number; net: number; bookings: number; unpriced: number };
 export type MoneyBoxes = { month: MoneyBox; season: MoneyBox; ahead: MoneyBox };
@@ -120,10 +150,11 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers & { boxes:
   const sql = getSql();
   const today = athensDay();
   const season = currentSeasonFor(today);
-  const [boxes, current, previous, cells, charges] = await Promise.all([
+  const [boxes, current, previous, older, cells, charges] = await Promise.all([
     getMoneyBoxes(today, season),
     seasonStays(season),
     seasonStays(season - 1),
+    season - 2 === REPORT_SEASON ? closedReportStays(season - 2) : seasonStays(season - 2),
     // Free nights from today on, as Beds24 sells them now (rooms 1–10).
     sql`select extract(month from i.stay_date)::int as month,
         count(*) filter (where i.reason = 'PRICE_OK')::int as open,
@@ -148,6 +179,7 @@ export async function getDashboardNumbers(): Promise<DashboardNumbers & { boxes:
     today,
     current,
     previous,
+    older,
     openNights: cells.map((row): OpenNights => ({ month: Number(row.month), open: Number(row.open), closed: Number(row.closed) })),
     extras: charges.map((row): NumberCharge => ({ kind: row.kind, season: Number(row.season), day: row.day, amount: Number(row.amount) || 0 })),
   });
