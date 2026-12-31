@@ -24,6 +24,7 @@ const groups: { title: string; items: NavItem[] }[] = [
       { href: "/staff/crm/", label: "Πελάτες (CRM)", match: "/staff/crm" },
       { href: "/staff/ai-room-finder/", label: "AI συνομιλίες", match: "/staff/ai-room-finder" },
       { href: "/staff/offers/", label: "Προσφορές & newsletter", match: "/staff/offers" },
+      { href: "/staff/#social", label: "Social" },
     ],
   },
 ];

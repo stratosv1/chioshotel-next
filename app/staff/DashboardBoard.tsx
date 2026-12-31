@@ -14,6 +14,7 @@ import HistoryCard from "./pyrgos/HistoryCard";
 import OpenTasksCard from "./pyrgos/OpenTasksCard";
 import StatsCard from "./pyrgos/StatsCard";
 import { useBeds24Sync } from "./pyrgos/useBeds24Sync";
+import SocialCard from "./social/SocialCard";
 
 // Owner dashboard (owner, 2026-12-29). Order of importance: today's departures (paid or not),
 // arrivals and beds, then the run rate against the same date last year, then the season's detail.
@@ -220,6 +221,8 @@ export default function DashboardBoard() {
           <OpenTasksCard />
         </div>
       )}
+
+      <SocialCard />
 
       <FinanceGate title="Πληροφορίες">
         <Season version={version} />
