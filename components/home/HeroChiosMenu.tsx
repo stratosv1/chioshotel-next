@@ -210,7 +210,7 @@ export function HeroChiosMenu({ locale }: { locale: LocaleCode }) {
   return (
     <nav
       aria-label={c.title}
-      className="absolute bottom-14 right-5 z-10 hidden w-[270px] rounded-2xl bg-[#fffaf3]/55 px-4 pb-3.5 pt-4 text-stone-900 shadow-[0_16px_40px_rgba(12,10,9,.22)] ring-1 ring-white/40 backdrop-blur-xl lg:block xl:right-8 xl:w-[290px]"
+      className="absolute bottom-14 right-5 z-10 hidden w-[270px] rounded-2xl bg-[#b8a898]/85 px-4 pb-3.5 pt-4 text-stone-900 shadow-[0_16px_40px_rgba(12,10,9,.22)] ring-1 ring-white/40 lg:block xl:right-8 xl:w-[290px]"
     >
       <p className="text-[1.2rem] font-black leading-tight tracking-[-0.03em] text-white [text-shadow:0_1px_8px_rgba(12,10,9,.55)]">{c.title}</p>
 
