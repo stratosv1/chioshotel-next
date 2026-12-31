@@ -73,6 +73,8 @@ A self-contained conversational room-finder feature, deliberately isolated from 
 
 - Booking/availability integrates with Beds24 (`app/api/beds24/`, `app/api/booking-core/`) and syncs on Vercel cron jobs defined in `vercel.json` (booking sync, occupancy sync, GSC/GA4 sync, SEO health, daily arrivals SMS — schedules there are the source of truth for sync cadence).
 - `app/staff/*` is an internal staff area (booker, calendar, expenses, payroll, operations, SEO tools, WhatsApp status/test) — not public-facing; check `app/api/staff/*` for its backing routes.
+- The staff dashboard's Social section reads the Buffer queue at most once an hour (`lib/social/buffer.ts`). It needs `BUFFER_API_KEY` in Vercel (Production). Claude's scheduled tasks shown there are a hand-kept list in `lib/social/claude-tasks.ts`.
+- A new or changed Vercel env var only takes effect with a new build, and `ignoreCommand` in `vercel.json` cancels a redeploy of an unchanged commit.
 - Data layer uses `@neondatabase/serverless` / `pg` (Postgres via Neon) — see `lib/ga4/store.ts`, `lib/gsc/store.ts`, `lib/seo-health/store.ts`, `data/` for query/store patterns.
 
 ## SEO subsystem
