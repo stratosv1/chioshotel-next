@@ -81,7 +81,8 @@ export async function createBooking(body: any) {
   if (!isDay(arrival) || !isDay(departure) || departure <= arrival) throw new ActionError("Έλεγξε τις ημερομηνίες.");
   const firstName = clean(body.firstName, 60);
   const lastName = clean(body.lastName, 60);
-  if (!firstName || !lastName) throw new ActionError("Συμπλήρωσε όνομα και επώνυμο.");
+  // Spoken bookings usually carry only the surname (owner, 2026-12-31).
+  if (!lastName || (!firstName && !body.surnameOnly)) throw new ActionError("Συμπλήρωσε όνομα και επώνυμο.");
   const adults = int(body.adults, 2);
   const children = int(body.children, 0);
   if (adults < 1) throw new ActionError("Τουλάχιστον 1 ενήλικας.");

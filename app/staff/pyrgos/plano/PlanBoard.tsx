@@ -9,6 +9,7 @@ import { holidaysOn, type HolidayCountry } from "@/lib/pyrgos/holidays";
 import { foreignTextInEmail, type ConfirmationData } from "@/lib/crm/booking-confirmation-email";
 import { OFFER_ROOMS, defaultOfferCode, type PlanOffer } from "@/lib/pyrgos/offer-types";
 import OfferDialog, { type OfferDraft } from "./OfferDialog";
+import VoiceBookingDialog from "./VoiceBookingDialog";
 
 // ---------- helpers ----------
 
@@ -273,7 +274,8 @@ export default function PlanBoard() {
     if (from && /^\d{4}-\d{2}-\d{2}$/.test(from)) goDay(addDays(from, -1));
     if (q.get("open")) setOpenId(q.get("open"));
   }, []);
-  const [newBooking, setNewBooking] = useState<{ room: number; checkin: string; checkout?: string } | null>(null);
+  const [newBooking, setNewBooking] = useState<{ room: number; checkin: string; checkout?: string; prefill?: Record<string, unknown> } | null>(null);
+  const [voiceOpen, setVoiceOpen] = useState(false);
   // Escape closes the dialog on top (audit 2026-12-12). With unsaved typing it asks first.
   const dialogDirty = useRef(false);
   useEffect(() => {
@@ -285,6 +287,8 @@ export default function PlanBoard() {
       else if (offerDraft) setOfferDraft(null);
       else if (newBooking) {
         if (leave()) setNewBooking(null);
+      } else if (voiceOpen) {
+        if (leave()) setVoiceOpen(false);
       } else if (openId) {
         if (leave()) setOpenId(null);
       } else if (cancelledOpen) setCancelledOpen(false);
@@ -293,10 +297,10 @@ export default function PlanBoard() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [confirm, rangePick, offerDraft, newBooking, openId, cancelledOpen]);
+  }, [confirm, rangePick, offerDraft, newBooking, voiceOpen, openId, cancelledOpen]);
   useEffect(() => {
     dialogDirty.current = false;
-  }, [newBooking, openId]);
+  }, [newBooking, voiceOpen, openId]);
 
   // Crosshair (owner, 2026-12-04): the hovered or chosen cell lights up its room row and its date
   // column in the same soft tint as the cell hover, to check room and date at a glance. Done with a
@@ -607,6 +611,7 @@ export default function PlanBoard() {
               {syncInfo && <span className="text-xs font-semibold text-[#5b6b80]">{syncInfo}</span>}
               <button type="button" onClick={() => newOffer(1, today, addDays(today, 3))} title="Προσφορά δωματίου για τη σελίδα Προσφορών (WhatsApp)" className="h-10 rounded-full bg-[#fef3c7] px-4 text-sm font-bold text-[#92400e]">+ Προσφορά</button>
               <button type="button" onClick={() => setNewBooking({ room: 0, checkin: month && `${month}-01` > today ? `${month}-01` : !month && start > today ? start : today })} className="h-10 rounded-full bg-[#e9e4fe] px-4 text-sm font-bold text-[#3b2f8a]">+ Νέα κράτηση</button>
+              <button type="button" onClick={() => setVoiceOpen(true)} title="Πες την κράτηση και γράφεται μόνη της" className="h-12 rounded-full bg-[#5443c9] px-5 text-base font-black text-white">🎤 Πες την κράτηση</button>
             </div>
           </header>
 
@@ -914,6 +919,24 @@ export default function PlanBoard() {
           onCreated={(text) => {
             setNewBooking(null);
             setToast({ text });
+            load();
+          }}
+        />
+      )}
+
+      {voiceOpen && (
+        <VoiceBookingDialog
+          api={api}
+          onClose={() => setVoiceOpen(false)}
+          dirtyRef={dialogDirty}
+          onEdit={(fields) => {
+            setVoiceOpen(false);
+            setNewBooking({ room: Number(fields.room) || 0, checkin: String(fields.checkin || today), prefill: fields });
+          }}
+          onCreated={(text, checkin) => {
+            setVoiceOpen(false);
+            setToast({ text });
+            goDay(addDays(checkin, -1));
             load();
           }}
         />
@@ -2453,7 +2476,7 @@ function NewBookingDialog({
   setConfirm,
   dirtyRef,
 }: {
-  initial: { room: number; checkin: string; checkout?: string };
+  initial: { room: number; checkin: string; checkout?: string; prefill?: Record<string, unknown> };
   onClose: () => void;
   onCreated: (text: string) => void;
   setConfirm: (c: ConfirmState) => void;
@@ -2489,6 +2512,7 @@ function NewBookingDialog({
     hold: false,
     holdRemindOn: addDays(athensToday(), 2),
     holdNote: "",
+    ...initial.prefill,
   });
   const [free, setFree] = useState<number[] | null>(null);
   const [closed, setClosed] = useState<number[]>([]);

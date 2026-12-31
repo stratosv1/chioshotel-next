@@ -1172,6 +1172,11 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // Booking by voice in the staff plan needs the microphone; the rest of the site keeps it off.
+        source: "/staff/pyrgos/plano/:path*",
+        headers: [{ key: "Permissions-Policy", value: "camera=(), microphone=(self), geolocation=()" }],
+      },
+      {
         source: "/staff-expenses.webmanifest",
         headers: [
           {
