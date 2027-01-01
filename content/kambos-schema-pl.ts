@@ -133,6 +133,6 @@ export function buildPolishKambosSchema(): SchemaObject {
     buildDestination(),
     buildRooms(),
     buildBreadcrumbs(),
-    buildFaqSchema({ path, questions: faq.map((item) => ({ ...item })) }),
+    { ...buildFaqSchema({ path, questions: faq.map((item) => ({ ...item })) }), inLanguage: "pl" },
   ]);
 }

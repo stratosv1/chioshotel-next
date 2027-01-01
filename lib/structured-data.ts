@@ -511,7 +511,7 @@ export function buildWebsiteSchema(): SchemaObject {
     publisher: {
       "@id": organizationId(),
     },
-    inLanguage: ["en", "el", "fr", "de", "it", "es", "tr"],
+    inLanguage: ["en", "el", "fr", "de", "it", "es", "tr", "pl"],
   };
 }
 
