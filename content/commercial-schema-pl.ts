@@ -42,7 +42,8 @@ function walk(value: unknown, options: PolishSchemaOptions): unknown {
   for (const [key, child] of Object.entries(source)) {
     // Schema.org keywords (@type, @id, @context) are identifiers, not labels:
     // translating "@type": "Accommodation" produced an unknown type.
-    if (key.startsWith("@")) {
+    // "@graph" is the exception: it holds the nodes that need localizing.
+    if (key.startsWith("@") && key !== "@graph") {
       localized[key] = child;
       continue;
     }
