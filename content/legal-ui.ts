@@ -15,7 +15,7 @@ type ConsentCopy = Record<"title" | "text" | "more" | "necessary" | "stats" | "a
 export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   en: {
     title: "Cookies on our site",
-    text: "We use only what the site needs to work. If you agree, we also use Google and Vercel tools to count visits and to measure our ads. You can change your mind at any time.",
+    text: "If you agree, we use Google and Vercel tools to count visits and measure our ads. You can change your mind at any time.",
     more: "Cookie policy",
     necessary: "Necessary: remember your choices, your chat and your plans. Always on.",
     stats: "Statistics: Google Analytics, Vercel Analytics and Speed Insights.",
@@ -24,7 +24,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   el: {
     title: "Cookies στο site μας",
-    text: "Χρησιμοποιούμε μόνο όσα χρειάζεται το site για να λειτουργεί. Αν συμφωνείτε, χρησιμοποιούμε και εργαλεία της Google και της Vercel για να μετράμε τις επισκέψεις και τις διαφημίσεις μας. Μπορείτε να αλλάξετε γνώμη όποτε θέλετε.",
+    text: "Αν συμφωνείτε, μετράμε τις επισκέψεις και τις διαφημίσεις μας με εργαλεία της Google και της Vercel. Αλλάζετε γνώμη όποτε θέλετε.",
     more: "Πολιτική cookies",
     necessary: "Απαραίτητα: θυμούνται τις επιλογές, τη συνομιλία και τα πλάνα σας. Πάντα ενεργά.",
     stats: "Στατιστικά: Google Analytics, Vercel Analytics και Speed Insights.",
@@ -33,7 +33,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   fr: {
     title: "Cookies sur notre site",
-    text: "Nous utilisons uniquement ce dont le site a besoin pour fonctionner. Avec votre accord, nous utilisons aussi des outils de Google et de Vercel pour compter les visites et mesurer nos publicités. Vous pouvez changer d’avis à tout moment.",
+    text: "Avec votre accord, nous comptons les visites et mesurons nos publicités avec des outils de Google et de Vercel. Vous pouvez changer d’avis à tout moment.",
     more: "Politique de cookies",
     necessary: "Nécessaires : mémorisent vos choix, votre conversation et vos projets. Toujours actifs.",
     stats: "Statistiques : Google Analytics, Vercel Analytics et Speed Insights.",
@@ -42,7 +42,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   de: {
     title: "Cookies auf unserer Website",
-    text: "Wir nutzen nur, was die Website zum Funktionieren braucht. Mit Ihrer Einwilligung nutzen wir auch Dienste von Google und Vercel, um Besuche zu zählen und unsere Werbung zu messen. Sie können Ihre Meinung jederzeit ändern.",
+    text: "Mit Ihrer Einwilligung zählen wir Besuche und messen unsere Werbung mit Diensten von Google und Vercel. Sie können Ihre Meinung jederzeit ändern.",
     more: "Cookie-Richtlinie",
     necessary: "Notwendig: merkt sich Ihre Auswahl, Ihren Chat und Ihre Pläne. Immer aktiv.",
     stats: "Statistik: Google Analytics, Vercel Analytics und Speed Insights.",
@@ -51,7 +51,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   it: {
     title: "Cookie sul nostro sito",
-    text: "Usiamo solo ciò che serve al funzionamento del sito. Con il tuo consenso usiamo anche strumenti di Google e Vercel per contare le visite e misurare i nostri annunci. Puoi cambiare idea in qualsiasi momento.",
+    text: "Con il tuo consenso contiamo le visite e misuriamo i nostri annunci con strumenti di Google e Vercel. Puoi cambiare idea in qualsiasi momento.",
     more: "Cookie policy",
     necessary: "Necessari: ricordano le tue scelte, la chat e i tuoi programmi. Sempre attivi.",
     stats: "Statistiche: Google Analytics, Vercel Analytics e Speed Insights.",
@@ -60,7 +60,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   es: {
     title: "Cookies en nuestro sitio",
-    text: "Usamos solo lo que el sitio necesita para funcionar. Si está de acuerdo, usamos también herramientas de Google y Vercel para contar las visitas y medir nuestros anuncios. Puede cambiar de opinión cuando quiera.",
+    text: "Si está de acuerdo, contamos las visitas y medimos nuestros anuncios con herramientas de Google y Vercel. Puede cambiar de opinión cuando quiera.",
     more: "Política de cookies",
     necessary: "Necesarias: recuerdan sus elecciones, su chat y sus planes. Siempre activas.",
     stats: "Estadísticas: Google Analytics, Vercel Analytics y Speed Insights.",
@@ -69,7 +69,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   tr: {
     title: "Sitemizde çerezler",
-    text: "Yalnızca sitenin çalışması için gerekenleri kullanırız. Kabul ederseniz ziyaretleri saymak ve reklamlarımızı ölçmek için Google ve Vercel araçlarını da kullanırız. Kararınızı istediğiniz zaman değiştirebilirsiniz.",
+    text: "Kabul ederseniz ziyaretleri saymak ve reklamlarımızı ölçmek için Google ve Vercel araçlarını kullanırız. Kararınızı istediğiniz zaman değiştirebilirsiniz.",
     more: "Çerez politikası",
     necessary: "Gerekli: seçimlerinizi, sohbetinizi ve planlarınızı hatırlar. Her zaman açık.",
     stats: "İstatistik: Google Analytics, Vercel Analytics ve Speed Insights.",
@@ -78,7 +78,7 @@ export const consentCopy: Record<LegalUiLanguage, ConsentCopy> = {
   },
   pl: {
     title: "Pliki cookie na naszej stronie",
-    text: "Używamy tylko tego, czego strona potrzebuje do działania. Za Twoją zgodą używamy też narzędzi Google i Vercel, aby liczyć wizyty i mierzyć nasze reklamy. Decyzję możesz zmienić w każdej chwili.",
+    text: "Za Twoją zgodą liczymy wizyty i mierzymy nasze reklamy za pomocą narzędzi Google i Vercel. Decyzję możesz zmienić w każdej chwili.",
     more: "Polityka cookie (po angielsku)",
     necessary: "Niezbędne: pamiętają Twoje wybory, czat i plany. Zawsze włączone.",
     stats: "Statystyka: Google Analytics, Vercel Analytics i Speed Insights.",
