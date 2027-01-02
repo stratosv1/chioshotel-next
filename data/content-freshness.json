@@ -3,8 +3,8 @@
   "site": "https://chioshotel.gr",
   "pages": {
     "/": {
-      "hash": "c6768d10de5430a29abd",
-      "modified": "2026-12-26"
+      "hash": "ce2555eaaf58081a9a7c",
+      "modified": "2027-01-02"
     },
     "/agents/rooms/": {
       "hash": "c04e7309326bdfeb23aa",
@@ -19,8 +19,8 @@
       "modified": "2026-11-08"
     },
     "/best-chios-travel-deals-for-chios-hotels/": {
-      "hash": "f5377a24898e6f779b5c",
-      "modified": "2026-12-25"
+      "hash": "28b65ddaeb2a4888c1b2",
+      "modified": "2027-01-02"
     },
     "/chios-accommodation/": {
       "hash": "f6a240070be522f81438",
@@ -179,7 +179,7 @@
       "modified": "2026-12-26"
     },
     "/chios/chios-map/": {
-      "hash": "5e296b8ac6c898873b01",
+      "hash": "c13510cd7e6930b0dd33",
       "modified": "2027-01-02"
     },
     "/chios/chios-museums/": {
@@ -255,8 +255,8 @@
       "modified": "2026-12-26"
     },
     "/de/": {
-      "hash": "28beb067507fa186d11d",
-      "modified": "2026-12-26"
+      "hash": "127c74d9275e0e391cf9",
+      "modified": "2027-01-02"
     },
     "/de/agents/rooms/": {
       "hash": "745b622f23938cbd0eb8",
@@ -271,8 +271,8 @@
       "modified": "2026-11-08"
     },
     "/de/beste-reiseangebote-fur-chios-hotels-auf-chios/": {
-      "hash": "2157348ad982dd09ca7c",
-      "modified": "2026-12-25"
+      "hash": "cc711497b1736406b60f",
+      "modified": "2027-01-02"
     },
     "/de/chios-entdecken/": {
       "hash": "c10af7856b24f116324e",
@@ -291,7 +291,7 @@
       "modified": "2026-12-26"
     },
     "/de/chios-karte/": {
-      "hash": "d7f172f68237a0aafcee",
+      "hash": "fdf0b4fe4d72ee842540",
       "modified": "2027-01-02"
     },
     "/de/chios-straende-fuer-kinder/": {
@@ -379,8 +379,8 @@
       "modified": "2026-11-08"
     },
     "/de/kontaktieren-voulamandis-house/": {
-      "hash": "0a974aa90621243747af",
-      "modified": "2026-11-08"
+      "hash": "d29da562a4d4f2c1ebb1",
+      "modified": "2027-01-02"
     },
     "/de/kuestendoerfer-chios/": {
       "hash": "320a109d6bb86ec8cd53",
@@ -535,8 +535,8 @@
       "modified": "2026-11-08"
     },
     "/el/": {
-      "hash": "dd25244452c88a450baa",
-      "modified": "2026-12-26"
+      "hash": "1a3dede10b55648c68c8",
+      "modified": "2027-01-02"
     },
     "/el/agents/rooms/": {
       "hash": "0d440542a05d4effa99c",
@@ -559,8 +559,8 @@
       "modified": "2026-11-08"
     },
     "/el/crazy-travel-deals-for-chios-hotels/": {
-      "hash": "97393fb3f1b228782192",
-      "modified": "2026-12-25"
+      "hash": "00fe3891236803a9e739",
+      "modified": "2027-01-02"
     },
     "/el/diakopes-sti-chio-quiz/": {
       "hash": "ab25a830ada88b1f6d3c",
@@ -595,8 +595,8 @@
       "modified": "2026-11-08"
     },
     "/el/epikoinonia-voulamandis-house/": {
-      "hash": "456345b5225a766aa3a7",
-      "modified": "2026-11-08"
+      "hash": "fd71a5d451caf29e0d11",
+      "modified": "2027-01-02"
     },
     "/el/exerevnisi-xiou/": {
       "hash": "0e3dd3f10daf5e51a614",
@@ -763,7 +763,7 @@
       "modified": "2026-12-26"
     },
     "/el/xartis-xios/": {
-      "hash": "f8be12b54c181d1e581b",
+      "hash": "f5a750c22fc178550204",
       "modified": "2027-01-02"
     },
     "/el/xenodoxeia-xios/": {
@@ -815,8 +815,8 @@
       "modified": "2026-11-08"
     },
     "/es/": {
-      "hash": "b465aad27324b3bbf49b",
-      "modified": "2026-12-26"
+      "hash": "5b4650eb83801ae677de",
+      "modified": "2027-01-02"
     },
     "/es/actividades-en-quios/": {
       "hash": "38f54c2e21cef30839fd",
@@ -847,8 +847,8 @@
       "modified": "2026-12-26"
     },
     "/es/contacta-con-voulamandis-house/": {
-      "hash": "98444b3991ff88258864",
-      "modified": "2026-11-08"
+      "hash": "0224bc8236f87eff270b",
+      "modified": "2027-01-02"
     },
     "/es/cursos-de-griego-en-quios/": {
       "hash": "8b6f8ec2c41c84d70053",
@@ -899,12 +899,12 @@
       "modified": "2026-12-31"
     },
     "/es/mapa-quios/": {
-      "hash": "4a5605a25a0e3aa42443",
+      "hash": "ae69f28fc3bfc9d00da8",
       "modified": "2027-01-02"
     },
     "/es/mejores-ofertas-de-viaje-a-quios-para-hoteles-en-quios/": {
-      "hash": "3a1afbf6ff89ad6195c9",
-      "modified": "2026-12-25"
+      "hash": "00ddb512be004f34d745",
+      "modified": "2027-01-02"
     },
     "/es/museos-chios/": {
       "hash": "f45a08e8ab59bba26204",
@@ -1099,8 +1099,8 @@
       "modified": "2026-11-08"
     },
     "/fr/": {
-      "hash": "c85c889c69b6942d891d",
-      "modified": "2026-12-26"
+      "hash": "5b81a43f4510f3990293",
+      "modified": "2027-01-02"
     },
     "/fr/activites-a-chios/": {
       "hash": "6de67f2f3fee500dc5fc",
@@ -1115,7 +1115,7 @@
       "modified": "2026-12-31"
     },
     "/fr/carte-chios/": {
-      "hash": "46f7726b19319505c673",
+      "hash": "e75362738bf11df8eed8",
       "modified": "2027-01-02"
     },
     "/fr/chambres-a-chios/": {
@@ -1151,8 +1151,8 @@
       "modified": "2026-12-26"
     },
     "/fr/contactez-nous/": {
-      "hash": "337497c46aa9bf8caf0d",
-      "modified": "2026-11-08"
+      "hash": "309b3bd4bdb53f0a77d3",
+      "modified": "2027-01-02"
     },
     "/fr/cours-de-grec-a-chios/": {
       "hash": "60cc64ebce721c5618ec",
@@ -1207,8 +1207,8 @@
       "modified": "2026-12-26"
     },
     "/fr/offres-de-voyage-pour-les-hotels-a-chios/": {
-      "hash": "564004c6c71a0c1e9fff",
-      "modified": "2026-12-25"
+      "hash": "7418ce810d0de9139dfa",
+      "modified": "2027-01-02"
     },
     "/fr/orchidees-de-chios/": {
       "hash": "a4a6ab8ec75f44aeb31f",
@@ -1387,8 +1387,8 @@
       "modified": "2026-11-08"
     },
     "/it/": {
-      "hash": "f55836c54500099a384f",
-      "modified": "2026-12-26"
+      "hash": "3e09c4a18d01ae7f4abf",
+      "modified": "2027-01-02"
     },
     "/it/agents/rooms/": {
       "hash": "8618fd69e3d0f6320311",
@@ -1423,8 +1423,8 @@
       "modified": "2026-12-26"
     },
     "/it/contattaci-voulamandis-house/": {
-      "hash": "20fd4724e54fa77e4ec8",
-      "modified": "2026-11-08"
+      "hash": "1f2556b4f89cafdea29a",
+      "modified": "2027-01-02"
     },
     "/it/corsi-di-greco-a-chios/": {
       "hash": "3023b34f791536db88a2",
@@ -1451,7 +1451,7 @@
       "modified": "2026-11-08"
     },
     "/it/mappa-chios/": {
-      "hash": "16909d80abc8b868ffe6",
+      "hash": "14faa788bba978bfc66b",
       "modified": "2027-01-02"
     },
     "/it/musei-chios/": {
@@ -1483,8 +1483,8 @@
       "modified": "2026-12-26"
     },
     "/it/offerte-di-viaggio-hotels-chios/": {
-      "hash": "48ef6c2f33bc07f6821a",
-      "modified": "2026-12-25"
+      "hash": "2f476af467a9d44ee589",
+      "modified": "2027-01-02"
     },
     "/it/orchidee-di-chios/": {
       "hash": "c381616d127e59ac8352",
@@ -1667,8 +1667,8 @@
       "modified": "2026-11-08"
     },
     "/pl/": {
-      "hash": "df9bf6083f068dfab31f",
-      "modified": "2026-12-26"
+      "hash": "b5d3832b50ba8902e407",
+      "modified": "2027-01-02"
     },
     "/pl/apartamenty-na-chios/": {
       "hash": "60ae909846a13d88f6c5",
@@ -1715,8 +1715,8 @@
       "modified": "2026-11-08"
     },
     "/tr/": {
-      "hash": "1804c72f45c7f8a718f8",
-      "modified": "2026-12-26"
+      "hash": "3659a4b695ff5a612dbc",
+      "modified": "2027-01-02"
     },
     "/tr/agents/rooms/": {
       "hash": "da10ad33da481615504e",
@@ -1767,7 +1767,7 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-haritasi/": {
-      "hash": "039575126460d9c0bf85",
+      "hash": "9c7a1c3b7ee92359af1b",
       "modified": "2027-01-02"
     },
     "/tr/sakiz-adasi-kesif/": {
@@ -1879,12 +1879,12 @@
       "modified": "2026-11-08"
     },
     "/tr/sakiz-adasi-otel-firsatlari/": {
-      "hash": "f7ee9ad208ed6803495c",
-      "modified": "2026-12-25"
+      "hash": "727aa7f24ea12f9a2df9",
+      "modified": "2027-01-02"
     },
     "/tr/sakiz-adasi-otelleri-ile-iletisim/": {
-      "hash": "7f64300f4730a56c9145",
-      "modified": "2026-11-08"
+      "hash": "67d7ece8a4854b9b23ce",
+      "modified": "2027-01-02"
     },
     "/tr/sakiz-adasi-otelleri/": {
       "hash": "9178b9d0963691ef5231",
@@ -1995,8 +1995,8 @@
       "modified": "2026-11-08"
     },
     "/voulamandis-house-contact-us-form-fill-in-the-form/": {
-      "hash": "86cdfc9e4cb546a97051",
-      "modified": "2026-11-08"
+      "hash": "4564bde069f411da994c",
+      "modified": "2027-01-02"
     }
   }
 }
