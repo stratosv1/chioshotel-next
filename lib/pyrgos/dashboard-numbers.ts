@@ -1,6 +1,6 @@
 // Numbers of the owner dashboard at /staff (owner, 2026-12-29). Pure functions, no database.
-// Everything is compared three ways: this season as of today, last season on the same calendar
-// date, and last season as it finally closed. Only real bookings: no forecasts (owner's rule).
+// Everything is compared: this season as of today, last season on the same calendar date, last
+// season as it finally closed, and the season before that, closed (owner, 2026-12-31). Only real bookings: no forecasts (owner's rule).
 // - A booking was "on the books" on a date by its booking date alone, minus what was already
 //   cancelled then. Same rule as «Πώς πάω» in lib/pyrgos/stats.ts.
 // - Season = April–October, with March and November folded in (season.ts); nights and money are
@@ -34,15 +34,17 @@ export type ExtraKind = "breakfast" | "marmalade";
 export type NumberCharge = { kind: ExtraKind; season: number; day: string; amount: number };
 export type OpenNights = { month: number; open: number; closed: number };
 
-/** now = this season today · same = last season on the same date · final = last season, closed. */
-export type Triple<T = number> = { now: T; same: T; final: T };
+/** now = this season today · same = last season on the same date · final = last season, closed · older = the season before it, closed. */
+export type Triple<T = number> = { now: T; same: T; final: T; older: T };
 type Window = keyof Triple;
-const WINDOWS: Window[] = ["now", "same", "final"];
+const WINDOWS: Window[] = ["now", "same", "final", "older"];
 
 export type DashboardNumbers = {
   season: number;
   asOf: string;
   lastYearAsOf: string;
+  /** False when there is nothing on record two seasons back: its column is hidden. */
+  hasOlder: boolean;
   revenue: Triple;
   net: Triple;
   bookings: Triple;
@@ -131,6 +133,7 @@ export function computeNumbers(input: {
   today: string;
   current: NumberStay[];
   previous: NumberStay[];
+  older: NumberStay[];
   openNights: OpenNights[];
   extras: NumberCharge[];
 }): DashboardNumbers {
@@ -141,6 +144,7 @@ export function computeNumbers(input: {
     now: summarise(input.current.filter((s) => !s.cancelledAt), season, today),
     same: summarise(input.previous.filter((s) => onBooks(s, lastYearAsOf)), season - 1, lastYearAsOf),
     final: summarise(input.previous.filter((s) => !s.cancelledAt), season - 1, lastYearAsOf),
+    older: summarise(input.older.filter((s) => !s.cancelledAt), season - 2, lastYearAsOf),
   };
   const triple = <T,>(pick: (part: ReturnType<typeof summarise>) => T) =>
     Object.fromEntries(WINDOWS.map((w) => [w, pick(by[w])])) as Triple<T>;
@@ -170,6 +174,7 @@ export function computeNumbers(input: {
     season,
     asOf: today,
     lastYearAsOf,
+    hasOlder: by.older.total.bookings > 0,
     revenue: triple((p) => round(p.total.revenue)),
     net: triple((p) => round(p.total.net)),
     bookings: triple((p) => p.total.bookings),

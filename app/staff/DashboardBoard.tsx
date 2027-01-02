@@ -21,6 +21,7 @@ import SocialCard from "./social/SocialCard";
 
 const THIS_YEAR = "#5b3a29";
 const LAST_YEAR = "#d8bf9c";
+const OLDER_YEAR = "#2f7fb0";
 const SELLER_COLOR: Record<Seller, string> = { Booking: "#2f7fb0", Expedia: "#e0a100", Private: "#7a4fa3", Ανδρέας: "#c4552d" };
 const SOURCE_COLOR: Record<Source, string> = { ...SELLER_COLOR, Airbnb: "#2b2118" };
 const TYPE_LABEL: Record<RoomType, string> = { economy: "Economy", first_floor: "1ος όροφος", ground_floor: "Ισόγειο", apartment: "Διαμερίσματα", apt11: "Apt 11" };
@@ -369,8 +370,9 @@ function MoneyRow({ boxes, today, season }: { boxes: MoneyBoxes; today: string; 
 
 function Numbers({ data }: { data: DashboardNumbers }) {
   const last = data.season - 1;
-  // Biggest countries of either year first, the rest summed in one line.
-  const known = data.countries.filter((row) => row.country).sort((a, b) => Math.max(b.revenue.now, b.revenue.final) - Math.max(a.revenue.now, a.revenue.final));
+  const closed = (values: Triple, format: (n: number) => string) => `όλο το ${last}: ${format(values.final)}${data.hasOlder ? ` · ${last - 1}: ${format(values.older)}` : ""}`;
+  // Biggest countries of any year first, the rest summed in one line.
+  const known = data.countries.filter((row) => row.country).sort((a, b) => Math.max(b.revenue.now, b.revenue.final, b.revenue.older) - Math.max(a.revenue.now, a.revenue.final, a.revenue.older));
   const rest = known.slice(TOP_COUNTRIES);
   const sum = (key: keyof Triple) => rest.reduce((total, row) => total + row.revenue[key], 0);
   const unknown = data.countries.find((row) => !row.country);
@@ -381,12 +383,13 @@ function Numbers({ data }: { data: DashboardNumbers }) {
         <p className={muted}>
           Κρατήσεις που είχαν γίνει ως {shortDay(data.asOf)}, σε σχέση με όσες είχαν γίνει ως {shortDay(data.lastYearAsOf)} για τη σεζόν {last}
         </p>
+        {data.hasOlder && last - 1 === 2025 && <p className={`${muted} w-full`}>Το 2025 βγαίνει από το report πληρωμών του Beds24: όλες οι χρεώσεις, 10 δωμάτια χωρίς το Apt 11.</p>}
       </div>
 
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
-        <Kpi icon={Euro} label="Τζίρος" color="#c4552d" value={euro(data.revenue.now)} diff={data.revenue.now - data.revenue.same} format={(n) => euro(n)} then={euro(data.revenue.same)} foot={`όλο το ${last}: ${euro(data.revenue.final)}`} />
-        <Kpi icon={CalendarCheck} label="Κρατήσεις" color="#e0a100" value={int(data.bookings.now)} diff={data.bookings.now - data.bookings.same} format={int} then={int(data.bookings.same)} foot={`όλο το ${last}: ${int(data.bookings.final)}`} />
-        <Kpi icon={BedDouble} label="Διανυκτερεύσεις" color="#7a4fa3" value={int(data.nights.now)} diff={data.nights.now - data.nights.same} format={int} then={int(data.nights.same)} foot={`όλο το ${last}: ${int(data.nights.final)}`} />
+        <Kpi icon={Euro} label="Τζίρος" color="#c4552d" value={euro(data.revenue.now)} diff={data.revenue.now - data.revenue.same} format={(n) => euro(n)} then={euro(data.revenue.same)} foot={closed(data.revenue, (n) => euro(n))} />
+        <Kpi icon={CalendarCheck} label="Κρατήσεις" color="#e0a100" value={int(data.bookings.now)} diff={data.bookings.now - data.bookings.same} format={int} then={int(data.bookings.same)} foot={closed(data.bookings, int)} />
+        <Kpi icon={BedDouble} label="Διανυκτερεύσεις" color="#7a4fa3" value={int(data.nights.now)} diff={data.nights.now - data.nights.same} format={int} then={int(data.nights.same)} foot={closed(data.nights, int)} />
         <Kpi icon={DoorOpen} label="Ελεύθερες να πουλήσω" color="#2f7fb0" value={int(data.open)} line={<>Χωρίς κράτηση {int(data.unbooked.now)} <span className="font-semibold text-[#6d5d4e]">πέρυσι {int(data.unbooked.same)}</span></>} foot={`οι ${int(data.closed)} είναι κλειστές (δωμ. 1–10)`} />
         <ExtrasCard data={data} />
       </div>
@@ -400,16 +403,17 @@ function Numbers({ data }: { data: DashboardNumbers }) {
         <section className={card}>
           <h3 className={heading}>Καθαρή τιμή ανά βραδιά</h3>
           <p className={muted}>Μέση τιμή χωρίς προμήθειες</p>
-          <TripleTable last={last} rows={data.types.map((row) => ({ key: row.type, label: TYPE_LABEL[row.type], values: row.net }))} format={(n) => euro(n)} />
+          <TripleTable last={last} older={data.hasOlder} rows={data.types.map((row) => ({ key: row.type, label: TYPE_LABEL[row.type], values: row.net }))} format={(n) => euro(n)} />
         </section>
         <section className={card}>
           <h3 className={heading}>Τζίρος ανά χώρα</h3>
           <p className={muted}>Από τη χώρα ή το τηλέφωνο της κράτησης</p>
           <TripleTable
             last={last}
+            older={data.hasOlder}
             rows={[
               ...known.slice(0, TOP_COUNTRIES).map((row) => ({ key: row.country ?? "", label: countryName(row.country), values: row.revenue })),
-              ...(rest.length ? [{ key: "rest", label: `Άλλες ${rest.length} χώρες`, values: { now: sum("now"), same: sum("same"), final: sum("final") } }] : []),
+              ...(rest.length ? [{ key: "rest", label: `Άλλες ${rest.length} χώρες`, values: { now: sum("now"), same: sum("same"), final: sum("final"), older: sum("older") } }] : []),
               ...(unknown ? [{ key: "unknown", label: "Άγνωστη", values: unknown.revenue }] : []),
             ]}
             format={(n) => euro(n)}
@@ -483,12 +487,13 @@ function MonthsCard({ data }: { data: DashboardNumbers }) {
   const [metric, setMetric] = useState<MonthMetric>("nights");
   const last = data.season - 1;
   const format = metric === "nights" ? int : (n: number) => euro(n);
-  const max = Math.max(1, ...data.months.flatMap((m) => [m[metric].now, m[metric].same, m[metric].final]));
+  const max = Math.max(1, ...data.months.flatMap((m) => [m[metric].now, m[metric].same, m[metric].final, m[metric].older]));
   const height = (n: number) => `${(n / max) * 100}%`;
   const rows: { label: string; swatch?: ReactNode; value: (m: DashboardNumbers["months"][number]) => string; strong?: boolean }[] = [
     { label: `${data.season} ως τώρα`, swatch: <Swatch color={THIS_YEAR} />, value: (m) => format(m[metric].now), strong: true },
     { label: `${last} ίδια μέρα`, swatch: <Swatch color={LAST_YEAR} />, value: (m) => format(m[metric].same) },
     { label: `${last} σύνολο`, swatch: <span aria-hidden="true" className="inline-block w-3 border-t-2 border-dashed border-[#6d5d4e]" />, value: (m) => format(m[metric].final) },
+    ...(data.hasOlder ? [{ label: `${last - 1} σύνολο`, swatch: <span aria-hidden="true" className="inline-block w-3 border-t-2 border-dotted" style={{ borderColor: OLDER_YEAR }} />, value: (m: DashboardNumbers["months"][number]) => format(m[metric].older) }] : []),
     { label: "Ελεύθερες τώρα", value: (m) => int(m.open) },
   ];
   return (
@@ -505,17 +510,18 @@ function MonthsCard({ data }: { data: DashboardNumbers }) {
       </div>
       <div className="overflow-x-auto">
         <table className="mt-2 w-full min-w-[560px] table-fixed text-xs">
-          <caption className="sr-only">{metric === "nights" ? "Διανυκτερεύσεις" : "Τζίρος"} ανά μήνα, {data.season} και {last}</caption>
+          <caption className="sr-only">{metric === "nights" ? "Διανυκτερεύσεις" : "Τζίρος"} ανά μήνα, {data.season}, {last}{data.hasOlder && ` και ${last - 1}`}</caption>
           <colgroup><col className="w-28" /></colgroup>
           <thead>
             <tr aria-hidden="true">
               <td />
               {data.months.map((m) => (
-                <td key={m.month} className="px-1" title={`${MONTHS[m.month]}: ${data.season} ${format(m[metric].now)} · ${last} ίδια μέρα ${format(m[metric].same)} · ${last} σύνολο ${format(m[metric].final)}`}>
+                <td key={m.month} className="px-1" title={`${MONTHS[m.month]}: ${data.season} ${format(m[metric].now)} · ${last} ίδια μέρα ${format(m[metric].same)} · ${last} σύνολο ${format(m[metric].final)}${data.hasOlder ? ` · ${last - 1} σύνολο ${format(m[metric].older)}` : ""}`}>
                   <div className="relative flex h-24 items-end justify-center gap-0.5 border-b border-[#d9cbb6] hover:bg-[#fbf6ee]">
                     <span className="w-4 rounded-t" style={{ height: height(m[metric].now), backgroundColor: THIS_YEAR }} />
                     <span className="w-4 rounded-t" style={{ height: height(m[metric].same), backgroundColor: LAST_YEAR }} />
                     {m[metric].final > 0 && <span className="absolute inset-x-2 border-t-2 border-dashed border-[#6d5d4e]" style={{ bottom: height(m[metric].final) }} />}
+                    {m[metric].older > 0 && <span className="absolute inset-x-2 border-t-2 border-dotted" style={{ bottom: height(m[metric].older), borderColor: OLDER_YEAR }} />}
                   </div>
                 </td>
               ))}
@@ -553,6 +559,7 @@ function SellersCard({ data }: { data: DashboardNumbers }) {
       <div className="mt-1 flex flex-wrap justify-around gap-3">
         <Donut title={`${data.season} ως τώρα`} rows={data.sellers} pick="now" total={data.revenue.now} />
         <Donut title={`${last} σύνολο`} rows={data.sellers} pick="final" total={data.revenue.final} />
+        {data.hasOlder && <Donut title={`${last - 1} σύνολο`} rows={data.sellers} pick="older" total={data.revenue.older} />}
       </div>
       <div className="overflow-x-auto">
         <table className="mt-2 w-full text-xs">
@@ -562,7 +569,8 @@ function SellersCard({ data }: { data: DashboardNumbers }) {
               <th scope="col" className="font-semibold">{data.season}</th>
               <th scope="col" className="font-semibold">{last} ίδια μέρα</th>
               <th scope="col" className="font-semibold">{last} σύνολο</th>
-              <th scope="col" className="font-semibold" title={`Μέση διάρκεια διαμονής: ${data.season} ως τώρα, και όλο το ${last}`}>Μέση διαμονή</th>
+              {data.hasOlder && <th scope="col" className="font-semibold">{last - 1} σύνολο</th>}
+              <th scope="col" className="font-semibold" title={`Μέση διάρκεια διαμονής: ${data.season} ως τώρα, όλο το ${last}${data.hasOlder ? ` και όλο το ${last - 1}` : ""}`}>Μέση διαμονή</th>
             </tr>
           </thead>
           <tbody className="tabular-nums">
@@ -572,7 +580,8 @@ function SellersCard({ data }: { data: DashboardNumbers }) {
                 <td className="font-black">{euro(row.revenue.now)}</td>
                 <td>{euro(row.revenue.same)}</td>
                 <td>{euro(row.revenue.final)}</td>
-                <td title={`${data.season}: ${row.bookings.now} κρατήσεις · ${last}: ${row.bookings.final} κρατήσεις`}><b>{oneDecimal(row.stay.now)}</b> · {oneDecimal(row.stay.final)}</td>
+                {data.hasOlder && <td>{euro(row.revenue.older)}</td>}
+                <td title={`${data.season}: ${row.bookings.now} κρατήσεις · ${last}: ${row.bookings.final} κρατήσεις${data.hasOlder ? ` · ${last - 1}: ${row.bookings.older} κρατήσεις` : ""}`}><b>{oneDecimal(row.stay.now)}</b> · {oneDecimal(row.stay.final)}{data.hasOlder && ` · ${oneDecimal(row.stay.older)}`}</td>
               </tr>
             ))}
           </tbody>
@@ -620,7 +629,7 @@ function Donut({ title, rows, pick, total }: { title: string; rows: DashboardNum
   );
 }
 
-function TripleTable({ last, rows, format }: { last: number; rows: { key: string; label: string; values: Triple<number | null> }[]; format: (n: number) => string }) {
+function TripleTable({ last, older, rows, format }: { last: number; older: boolean; rows: { key: string; label: string; values: Triple<number | null> }[]; format: (n: number) => string }) {
   const show = (n: number | null) => (n === null ? "—" : format(n));
   return (
     <table className="mt-1 w-full text-xs tabular-nums">
@@ -630,6 +639,7 @@ function TripleTable({ last, rows, format }: { last: number; rows: { key: string
           <th scope="col" className="pl-2 font-semibold">{last + 1} ως τώρα</th>
           <th scope="col" className="pl-2 font-semibold">{last} ίδια μέρα</th>
           <th scope="col" className="pl-2 font-semibold">{last} σύνολο</th>
+          {older && <th scope="col" className="pl-2 font-semibold">{last - 1} σύνολο</th>}
         </tr>
       </thead>
       <tbody>
@@ -639,6 +649,7 @@ function TripleTable({ last, rows, format }: { last: number; rows: { key: string
             <td className="font-black">{show(row.values.now)}</td>
             <td>{show(row.values.same)}</td>
             <td>{show(row.values.final)}</td>
+            {older && <td>{show(row.values.older)}</td>}
           </tr>
         ))}
       </tbody>
