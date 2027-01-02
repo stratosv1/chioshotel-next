@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
+import { ANALYTICS_READY_EVENT } from "@/lib/consent";
 
 const GA_ID = "G-844GGQ1TC7";
 
@@ -30,8 +31,15 @@ export function RoutePageViewAnalytics() {
     };
 
     // Let Next.js finish updating the document metadata before reading title.
-    const animationFrame = window.requestAnimationFrame(sendPageView);
-    return () => window.cancelAnimationFrame(animationFrame);
+    // Without consent there is no gtag: the view is sent if the visitor accepts on this page.
+    const animationFrame = window.requestAnimationFrame(() => {
+      if (typeof window.gtag === "function") sendPageView();
+      else window.addEventListener(ANALYTICS_READY_EVENT, sendPageView, { once: true });
+    });
+    return () => {
+      window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener(ANALYTICS_READY_EVENT, sendPageView);
+    };
   }, [pathname, searchParams]);
 
   return null;

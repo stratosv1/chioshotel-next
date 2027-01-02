@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { PrivacyNotice } from "@/components/legal/PrivacyNotice";
+import type { LegalUiLanguage } from "@/content/legal-ui";
 import { heroImageAlt } from "@/lib/seo/hero-image-alt";
 import { useMemo, useState, type FormEvent } from "react";
 import { trackLead } from "@/lib/analytics/lead";
@@ -286,6 +288,7 @@ export function ContactPage({ data }: ContactPageProps) {
                 <button type="submit" className="min-h-[58px] rounded-full bg-[#8b5e34] text-xs font-black uppercase tracking-[0.1em] text-white shadow-lg shadow-[#8b5e34]/20 transition hover:-translate-y-0.5">{ui.buttons.email}</button>
                 <button type="button" className="min-h-[58px] rounded-full bg-[#25d366] text-xs font-black uppercase tracking-[0.1em] text-white shadow-lg shadow-[#25d366]/20 transition hover:-translate-y-0.5" onClick={handleWhatsAppClick}>{ui.buttons.whatsapp}</button>
               </div>
+              <PrivacyNotice language={locale as LegalUiLanguage} className="mt-5 text-center" />
               {feedback && <p className="mt-5 text-center text-sm font-extrabold text-[#8b5e34]" role="status">{feedback}</p>}
             </form>
           </article>

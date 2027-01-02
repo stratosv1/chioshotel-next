@@ -18,6 +18,7 @@ const layout = read("app/layout.tsx");
 const profiler = read("components/performance/JsSelfProfilingMarkers.tsx");
 const route = read("app/api/performance/js-profile/route.ts");
 const analytics = read("components/analytics/ConsentAnalytics.tsx");
+const consent = read("lib/consent.ts");
 const nextConfig = read("next.config.ts");
 const vercelConfig = JSON.parse(read("vercel.json"));
 const packageJson = JSON.parse(read("package.json"));
@@ -55,7 +56,9 @@ must(
 
 must(
   profiler.includes('const ANALYTICS_CONSENT_KEY = "vh_cookie_consent_v1"') &&
-    analytics.includes('const LEGACY_CONSENT_KEY = "vh_cookie_consent_v1"') &&
+    consent.includes('LEGACY_ANALYTICS_KEY = "vh_cookie_consent_v1"') &&
+    consent.includes('if (choice?.stats) window.localStorage.setItem(LEGACY_ANALYTICS_KEY, "accepted")') &&
+    analytics.includes("{choice?.stats ? <Measurement") &&
     profiler.includes('window.localStorage.getItem(ANALYTICS_CONSENT_KEY) === "accepted"') &&
     profiler.includes("if (cancelled || !hasAnalyticsConsent()) return;") &&
     profiler.includes("if (!hasAnalyticsConsent() || profileAlreadyDecided()) return;"),
