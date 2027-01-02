@@ -9,6 +9,6 @@ export const legalEntity = {
   address: { el: "Δημάρχου Καλβοκορέση 117, 82100 Χίος", latin: "Dimarchou Kalvokoressi 117, 82100 Chios, Greece" },
   phone: businessData.telephone,
   email: businessData.email,
-  vatNumber: null as string | null,
+  vatNumber: "141719755" as string | null,
   gemiNumber: null as string | null,
 };
