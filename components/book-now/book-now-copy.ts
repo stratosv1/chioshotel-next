@@ -56,7 +56,6 @@ export type BookNowCopy = {
   adults: (n: number) => string;
   kids: (n: number) => string;
   days: (n: number) => string;
-  agree: string;
   checkDetails: string;
   priceChanged: string;
   tooMany: string;
@@ -106,7 +105,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => night(n, "ενήλικας", "ενήλικες"),
     kids: (n) => night(n, "παιδί", "παιδιά"),
     days: (n) => night(n, "ημέρα", "ημέρες"),
-    agree: "Συμφωνώ ότι σε περίπτωση ακύρωσης δεν επιστρέφονται χρήματα.",
     checkDetails: "Ελέγξτε τα στοιχεία σας και δοκιμάστε ξανά.",
     priceChanged: "Η τιμή άλλαξε μόλις τώρα. Δείτε τη νέα τιμή πριν συνεχίσετε.",
     tooMany: "Έγιναν πολλές προσπάθειες. Δοκιμάστε ξανά σε μία ώρα ή στείλτε μας μήνυμα.",
@@ -149,7 +147,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => night(n, "adult", "adults"),
     kids: (n) => night(n, "child", "children"),
     days: (n) => night(n, "day", "days"),
-    agree: "I accept that the booking is non-refundable if I cancel.",
     checkDetails: "Please check your details and try again.",
     priceChanged: "The price has just changed. Please see the new price before you continue.",
     tooMany: "Too many attempts. Please try again in an hour or send us a message.",
@@ -192,7 +189,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => night(n, "adulte", "adultes"),
     kids: (n) => night(n, "enfant", "enfants"),
     days: (n) => night(n, "jour", "jours"),
-    agree: "J’accepte que la réservation ne soit pas remboursable en cas d’annulation.",
     checkDetails: "Vérifiez vos coordonnées et réessayez.",
     priceChanged: "Le prix vient de changer. Consultez le nouveau prix avant de continuer.",
     tooMany: "Trop de tentatives. Réessayez dans une heure ou écrivez-nous.",
@@ -235,7 +231,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => night(n, "Erwachsener", "Erwachsene"),
     kids: (n) => night(n, "Kind", "Kinder"),
     days: (n) => night(n, "Tag", "Tage"),
-    agree: "Ich akzeptiere, dass die Buchung bei Stornierung nicht erstattet wird.",
     checkDetails: "Bitte prüfen Sie Ihre Angaben und versuchen Sie es erneut.",
     priceChanged: "Der Preis hat sich gerade geändert. Bitte sehen Sie sich den neuen Preis an.",
     tooMany: "Zu viele Versuche. Bitte versuchen Sie es in einer Stunde erneut oder schreiben Sie uns.",
@@ -278,7 +273,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => night(n, "adulto", "adulti"),
     kids: (n) => night(n, "bambino", "bambini"),
     days: (n) => night(n, "giorno", "giorni"),
-    agree: "Accetto che la prenotazione non sia rimborsabile in caso di cancellazione.",
     checkDetails: "Controllate i dati e riprovate.",
     priceChanged: "Il prezzo è appena cambiato. Guardate il nuovo prezzo prima di continuare.",
     tooMany: "Troppi tentativi. Riprovate tra un’ora o scriveteci.",
@@ -321,7 +315,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => night(n, "adulto", "adultos"),
     kids: (n) => night(n, "niño", "niños"),
     days: (n) => night(n, "día", "días"),
-    agree: "Acepto que la reserva no es reembolsable si cancelo.",
     checkDetails: "Revise sus datos e inténtelo de nuevo.",
     priceChanged: "El precio acaba de cambiar. Vea el nuevo precio antes de continuar.",
     tooMany: "Demasiados intentos. Inténtelo dentro de una hora o escríbanos.",
@@ -364,7 +357,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => `${n} yetişkin`,
     kids: (n) => `${n} çocuk`,
     days: (n) => `${n} gün`,
-    agree: "İptal edersem rezervasyon ücretinin iade edilmeyeceğini kabul ediyorum.",
     checkDetails: "Lütfen bilgilerinizi kontrol edip tekrar deneyin.",
     priceChanged: "Fiyat az önce değişti. Devam etmeden önce yeni fiyatı görün.",
     tooMany: "Çok fazla deneme yapıldı. Bir saat sonra tekrar deneyin veya bize yazın.",
@@ -407,7 +399,6 @@ export const bookNowCopy: Record<BookNowLocale, BookNowCopy> = {
     adults: (n) => polish(n, "dorosły", "dorosłych", "dorosłych"),
     kids: (n) => polish(n, "dziecko", "dzieci", "dzieci"),
     days: (n) => polish(n, "dzień", "dni", "dni"),
-    agree: "Akceptuję, że w razie anulowania rezerwacji opłata nie podlega zwrotowi.",
     checkDetails: "Sprawdź swoje dane i spróbuj ponownie.",
     priceChanged: "Cena właśnie się zmieniła. Zobacz nową cenę, zanim przejdziesz dalej.",
     tooMany: "Zbyt wiele prób. Spróbuj ponownie za godzinę lub napisz do nas.",

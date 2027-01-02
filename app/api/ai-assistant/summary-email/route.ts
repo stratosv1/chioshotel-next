@@ -17,6 +17,7 @@ type SummaryEmailBody = {
   guestCopy?: {
     language?: string;
     lines?: string[];
+    highlight?: string;
   };
   subject?: string;
   message?: string;
@@ -161,6 +162,7 @@ export async function POST(request: Request) {
           language: guestLanguage(body.guestCopy.language),
           firstName: body.guest?.firstName || body.guest?.name,
           lines: body.guestCopy.lines,
+          highlight: body.guestCopy.highlight,
         });
         if (guestEmailContent && await checkGlobalHourlyLimit("room-finder:guest-copy", GUEST_COPIES_PER_HOUR)) {
           const guestInfo = await transporter.sendMail({

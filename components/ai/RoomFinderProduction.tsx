@@ -4,6 +4,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, BedDouble, CalendarDays, Check, ChevronDown, Info, MessageCircle, Phone, RotateCcw, Send, User, Users } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { DeadlineText } from "@/components/booking/DeadlineText";
+import { cancellationForStay, cancellationRule } from "@/lib/cancellation-policy";
 import { trackLead } from "@/lib/analytics/lead";
 import {
   ROOM_FINDER_COPY,
@@ -758,6 +760,7 @@ export function RoomFinderProduction({
       ]),
       ...(finder.breakfast ? [`${copy.breakfastLabel}: ${money(breakfastTotal, language)}`] : []),
       `${copy.total}: ${money(roomTotal + breakfastTotal, language)}`,
+      ...(cancellation ? [`${cancellation.title}: ${cancellation.text}`] : []),
     ].join("\n");
     const fullName = `${contact.firstName.trim()} ${contact.lastName.trim()}`;
     const privacyAcceptedAt = new Date().toISOString();
@@ -777,7 +780,7 @@ export function RoomFinderProduction({
             privacyAcceptedAt,
           },
           // The guest receives a copy of this summary in their language.
-          ...(contact.email.trim() ? { guestCopy: { language, lines: summary.split("\n") } } : {}),
+          ...(contact.email.trim() ? { guestCopy: { language, lines: summary.split("\n"), highlight: cancellation?.date } } : {}),
         }),
       });
       if (!response.ok) throw new Error("Request send failed");
@@ -961,6 +964,13 @@ export function RoomFinderProduction({
     </div>
   ) : null;
 
+  // Nearby-date results can arrive on different days, each with its own last free day.
+  const resultArrivals = new Set(finder.visibleOffers.map(offer => offer.alternativeCheckin || finder.checkin));
+  const resultsCancellation = resultArrivals.size === 1
+    ? cancellationForStay(language, [...resultArrivals][0], todayInAthensIso())
+    : cancellationRule(language);
+  const cancellation = cancellationForStay(language, finder.checkin, todayInAthensIso());
+
   const roomResults = (
     <>
       {roomResultsVisible && (
@@ -988,6 +998,12 @@ export function RoomFinderProduction({
             onDetails={openRoomDetail}
             onSelect={offer => void finder.selectOffer(offer)}
           />
+          {resultsCancellation && (
+            <p data-room-finder-cancellation="results" className="msg ml-10 rounded-2xl border border-[#eadfce] bg-white px-3.5 py-2.5 text-[13px] leading-[18px] text-[#625b52]">
+              <strong className="block text-[#29251f]">{resultsCancellation.title}</strong>
+              <DeadlineText text={resultsCancellation.text} date={resultsCancellation.date} />
+            </p>
+          )}
           {followUpUnderCards && followUp}
           {finder.step === "selecting" && resultActions(true)}
           <section className="msg ml-10 flex flex-col items-stretch gap-3 rounded-[20px] border border-[#dfd6ca] bg-white px-4 py-3 shadow-sm min-[420px]:flex-row min-[420px]:items-center">
@@ -1466,6 +1482,13 @@ export function RoomFinderProduction({
                     <strong className="text-[20px] font-black text-[#5f7448] [font-variant-numeric:tabular-nums]">{money(roomTotal + breakfastTotal, language)}</strong>
                   </div>
                 </div>
+
+                {cancellation && (
+                  <div data-room-finder-cancellation="summary" className="border-t border-[#eee6db] px-4 py-3 text-[14px] leading-5 text-[#625b52]">
+                    <h3 className="font-bold text-[#29251f]">{cancellation.title}</h3>
+                    <p className="mt-0.5"><DeadlineText text={cancellation.text} date={cancellation.date} /></p>
+                  </div>
+                )}
 
                 <div className="border-t border-[#eee6db] bg-[#fcfaf7] px-4 pb-4 pt-3.5">
                   <h3 className="text-[16px] font-black text-[#29251f]">{copy.contactTitle}</h3>

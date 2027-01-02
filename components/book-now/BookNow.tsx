@@ -12,6 +12,8 @@ import { AmenityIcon, BedIcon, CheckIcon, GuestsIcon } from "@/components/rooms/
 import type { RoomCategoryId } from "@/lib/booking-core/category-from-prices";
 import { amenityLabels, roomCardUi } from "@/lib/room-category-facts";
 import { ROOM_CARD_CATALOG } from "@/lib/ai-assistant/room-card-catalog";
+import { DeadlineText } from "@/components/booking/DeadlineText";
+import { cancellationForStay } from "@/lib/cancellation-policy";
 import { BREAKFAST_ADULT, BREAKFAST_CHILD, breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 
 type Quote = {
@@ -145,7 +147,7 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
       const response = await fetch("/api/booking/reserve/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...query, ...details, room: selected.roomNumber, lang: locale, expectedTotal: total }),
+        body: JSON.stringify({ ...query, ...details, room: selected.roomNumber, lang: locale, expectedTotal: total, policyAccepted: true }),
       });
       const payload = await response.json().catch(() => null);
       if (payload?.ok && payload.url) {
@@ -172,6 +174,8 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
   const ready = Boolean(checkin && checkout);
   const pendingRoom = pending ? catalog.get(pending.room) : undefined;
   const stale = Boolean(result && (result.checkin !== checkin || result.checkout !== checkout || result.guests !== guests));
+
+  const resultPolicy = result ? cancellationForStay(locale, result.checkin, athensToday()) : null;
 
   return (
     <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
@@ -287,7 +291,8 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
             ) : (
               <a href={helpUrl(locale)} className={primary}>{t.noRoomsHelp}</a>
             )}
-            {result.rooms.length ? <p className="mt-5 text-center text-sm text-[#5f4e41]">{t.codeNote}</p> : null}
+            {result.rooms.length && resultPolicy ? <p className="mt-5 text-center text-sm text-[#4a3b30]"><DeadlineText text={resultPolicy.short} date={resultPolicy.date} /></p> : null}
+            {result.rooms.length ? <p className="mt-2 text-center text-sm text-[#5f4e41]">{t.codeNote}</p> : null}
           </>
         ) : null}
       </section>
@@ -450,6 +455,7 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
 
   if (!room) return null;
   const copy = roomCopy(room, locale);
+  const cancellation = cancellationForStay(locale, search.checkin, athensToday());
   // How each amount comes out. Nights with the same price share a line; without a full set of nightly prices none is shown.
   const byPrice = new Map<number, number>();
   for (const { effectivePrice } of quote.nightlyPrices ?? []) byPrice.set(effectivePrice, (byPrice.get(effectivePrice) ?? 0) + 1);
@@ -519,10 +525,6 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
             <input type="checkbox" className={box} checked={details.breakfast} onChange={(e) => set("breakfast", e.target.checked)} />
             <span><strong>{t.addBreakfast}</strong><span className="block text-sm text-[#5f4e41]">{t.breakfastPrices}</span></span>
           </label>
-          <label className={check}>
-            <input type="checkbox" className={box} required />
-            <span>{t.agree}</span>
-          </label>
           {error ? <p role="alert" className="mt-3 text-[15px] font-semibold text-[#8f2320]">{error}</p> : null}
           {notice ? <p role="status" className="mt-3 rounded-2xl bg-[#e7f5ec] px-4 py-3 text-[15px] font-semibold text-[#14532d]">{notice}</p> : null}
           <dl className="mt-5 border-t border-[#f0e7da] pt-3">
@@ -532,6 +534,16 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
             {breakfast ? <div className={row}><dt>{t.breakfastLine}{how(breakfastLines)}</dt><dd className="shrink-0">{money(breakfast)}</dd></div> : null}
             <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
           </dl>
+          {cancellation ? (
+            <div className="mt-5 rounded-2xl border border-[#eadfce] bg-[#fdfaf5] px-4 py-4 text-[#4a3b30]">
+              <h3 className="text-base font-bold text-[#2f261f]">{cancellation.title}</h3>
+              <p className="mt-1 text-[15px] leading-6"><DeadlineText text={cancellation.text} date={cancellation.date} /> {cancellation.noChargeNow}</p>
+              <label className="mt-3 flex cursor-pointer items-start gap-3 border-t border-[#eadfce] pt-3 text-[15px] leading-6 text-[#2f261f]">
+                <input type="checkbox" name="cancellation-policy" className={box} required />
+                <span><DeadlineText text={cancellation.agree} date={cancellation.date} /></span>
+              </label>
+            </div>
+          ) : null}
           <button type="submit" disabled={opening} className={`${primary} mt-5 w-full`}>
             <Lock size={17} aria-hidden="true" />
             {opening ? t.opening : `${t.next} · ${money(total)}`}

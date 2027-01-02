@@ -21,9 +21,26 @@ const HUMAN = /(μιλ[ήη]σω\s+με\s+(?:κάποιον|καποιον|άν�
 
 const BETTER_PRICE = /(καλύτερη\s+τιμή|καλυτερη\s+τιμη|έκπτωσ|εκπτωσ|πιο\s+(?:φθην|φτην|οικονομικ)|κάνετε\s+(?:κάτι\s+)?καλύτερ|better\s+(?:price|rate|deal|offer)|best\s+(?:price|rate)|any\s+discount|a\s+discount|discounts?\b|cheaper|lower\s+(?:price|rate)|rabatt|günstiger|bester\s+preis|meilleur\s+prix|réduction|remise|moins\s+cher|sconto|prezzo\s+migliore|più\s+economico|descuento|mejor\s+precio|más\s+barato|indirim|daha\s+ucuz|προσφορ(?:ές|ες|ά|α)(?!\p{L})|(?:any|special|current)\s+(?:offers?|deals?)|offers\b|deals\b|angebote\b|offres\b|offerte\b|ofertas\b|fırsat|kampanya)/iu;
 
+// "Until when can I cancel for free?": about the rule, not about a booking the
+// guest already has. Those keep going to reception (they may have other terms).
+const CANCELLATION = /ακ[υύ]ρ[ωώ]|cancel|refund|επιστροφ[ήη]\s+χρημ|stornier|rücktritt|erstatt|annul|rembours|rimbors|reembols|(?<!\p{L})iptal|(?<!\p{L})iade/iu;
+const CANCELLATION_NOUN = /ακ[υύ]ρωσ|cancell?ation|refund|επιστροφ[ήη]\s+χρημ|stornierung|erstattung|annulation|remboursement|cancellazion|rimbors|cancelaci|reembols/iu;
+const CANCELLATION_CUE = /πολιτικ|[όο]ρο[ιυ]|δωρε[άα]ν|μ[έε]χρι|(?<!\p{L})[έε]ως|(?<!\p{L})αν(?!\p{L})|μπορ[ωώ]|χρε[ώω]ν|policy|terms|free|until|when|deadline|(?<!\p{L})if(?!\p{L})|can\s+(?:i|we)|charge|penalt|kostenlos|(?<!\p{L})bis(?!\p{L})|wenn|kann|gratuit|jusqu|(?<!\p{L})si(?!\p{L})|(?<!\p{L})se(?!\p{L})|puis-je|peut-on|fino|posso|possiamo|gratis|hasta|puedo|podemos|ücretsiz|koşul|politika|kadar|edebilir|edersem/iu;
+const OWN_BOOKING = /(?:κρ[άα]τησ[ηή]|κρατ[ήη]σε[ιω]ς)\s+(?:μου|μας)|[έε]χ(?:ω|ουμε)\s+(?:[ήη]δη\s+)?(?:κ[άα]νει\s+)?(?:μ[ιί]α\s+)?κρ[άα]τηση|[έε]κανα\s+(?:μ[ιί]α\s+)?κρ[άα]τηση|(?:my|our)\s+(?:booking|reservation)|(?:have|made)\s+a\s+(?:booking|reservation)|(?:already|we|i)\s+booked|(?:meine|unsere)\s+(?:buchung|reservierung)|(?:ma|notre)\s+réservation|(?:mia|nostra)\s+prenotazione|(?:mi|nuestra)\s+reserva(?!\p{L})|rezervasyonum/iu;
+
+export function asksCancellationPolicy(text: string) {
+  return CANCELLATION.test(text)
+    && (CANCELLATION_NOUN.test(text) || CANCELLATION_CUE.test(text))
+    && (!OWN_BOOKING.test(text) || POLICY_QUESTION.test(text));
+}
+
+// The same message also asks how to pay: that part still needs the verified answer.
+const PAYMENT = /πληρ[ωώ]|προκαταβολ|κ[άα]ρτα|pay|deposit|(?<!\p{L})card|zahl|karte|pai|paye|acompte|carte|pag[ao]|anticipo|carta|tarjeta|öde|kart/iu;
+export const asksAboutPayment = (text: string) => PAYMENT.test(text);
+
 export function detectSupportIntent(text: string): SupportIntent | null {
   const message = text.trim();
-  if (!message) return null;
+  if (!message || asksCancellationPolicy(message)) return null;
   if (EXISTING_BOOKING.test(message) && !POLICY_QUESTION.test(message)) return "existing_booking";
   if (HUMAN.test(message)) return "human";
   // A discount question with booking facts ("10/6 2 nights, any discount?")

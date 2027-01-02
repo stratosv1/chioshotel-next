@@ -89,7 +89,11 @@ const { detectRoomInfoRequest } = executeCommonJs(transpile(roomInfoIntentPath))
 const { avoidRepeatedQuestion } = executeCommonJs(transpile(repeatGuardPath));
 const { mentionsEarlyMorningArrival, nightBefore } = executeCommonJs(transpile(earlyArrivalPath));
 const { extractArrivalTime } = executeCommonJs(transpile(arrivalTimePath));
-const { detectSupportIntent } = executeCommonJs(transpile(supportIntentPath));
+const { detectSupportIntent, asksCancellationPolicy } = executeCommonJs(transpile(supportIntentPath));
+const cancellationPolicy = executeCommonJs(transpile(path.join(root, "lib/cancellation-policy.ts")), id => {
+  if (id === "@/lib/ai-assistant/room-finder-date") return dateUtils;
+  return require(id);
+});
 const { extractChildren } = executeCommonJs(transpile(childrenPath));
 const { detectSmallTalk, stripCorrectionNo } = executeCommonJs(transpile(smallTalkPath));
 const salesIntelligence = executeCommonJs(transpile(salesIntelligencePath));
@@ -858,6 +862,51 @@ function testSupportRequestsAreNotSearches() {
   assert(/supportIntent === "better_price" \? "normal" : "contact"/.test(hook), "existing booking / person do not show the call and WhatsApp buttons");
 }
 
+// Owner (2027-01-02): free cancellation up to 60 days before arrival, then 100%.
+function testCancellationDeadline() {
+  const { freeCancellationDeadline, canCancelFree, cancellationForStay, cancellationAnswer } = cancellationPolicy;
+  for (const [checkin, deadline] of [
+    ["2027-08-10", "2027-06-11"],
+    ["2027-03-01", "2026-12-31"],
+    ["2028-04-29", "2028-02-29"],
+    ["2027-04-10", "2027-02-09"], // across the change to summer time
+  ]) {
+    assert(freeCancellationDeadline(checkin) === deadline, `${checkin}: wrong last free day ${freeCancellationDeadline(checkin)}`);
+    assert(canCancelFree(checkin, deadline), `${checkin}: the last free day itself must be free`);
+    assert(!canCancelFree(checkin, dateUtils.addDaysToIsoDate(deadline, 1)), `${checkin}: the day after the deadline must not be free`);
+  }
+  assert(freeCancellationDeadline("2027-02-30") === "", "an impossible date got a deadline");
+  for (const locale of ["en", "el", "fr", "de", "it", "es", "tr", "pl"]) {
+    const free = cancellationForStay(locale, "2027-08-10", "2027-01-02");
+    assert(free.free && /\b11\b.*2027/.test(free.text) && /\b11\b.*2027/.test(free.agree) && free.text.includes("100"), `${locale}: the deadline is missing`);
+    assert(free.date && [free.short, free.text, free.agree, cancellationAnswer(locale, "2027-08-10", "2027-01-02")].every(text => text.includes(free.date)), `${locale}: the highlighted date is not in the texts`);
+    const late = cancellationForStay(locale, "2027-01-20", "2027-01-02");
+    assert(!late.free && late.date === "" && !/2027/.test(late.text) && late.text.includes("100") && late.agree.includes("100"), `${locale}: a late booking must say there is no free cancellation`);
+    assert(/\b10\b.*\b11\b/.test(cancellationAnswer(locale, "2027-08-10", "2027-01-02")), `${locale}: the chat answer misses the dates`);
+    assert(cancellationAnswer(locale, "", "2027-01-02").includes("60"), `${locale}: the chat answer without dates misses the rule`);
+  }
+  for (const message of [
+    "Ποια είναι η πολιτική ακύρωσης;", "μέχρι πότε μπορώ να ακυρώσω δωρεάν;", "Αν έρθω 10 Αυγούστου μέχρι πότε ακυρώνω δωρεάν;", "ακύρωση;",
+    "Is there free cancellation?", "Can I cancel for free?", "until when can I cancel?", "Is it refundable?",
+    "Bis wann kann ich kostenlos stornieren?", "Jusqu’à quand puis-je annuler ?", "Fino a quando posso cancellare gratis?",
+    "¿Hasta cuándo puedo cancelar gratis?", "Ne zamana kadar ücretsiz iptal edebilirim?",
+  ]) {
+    assert(asksCancellationPolicy(message), `"${message}" did not get the cancellation policy`);
+    assert(detectSupportIntent(message) === null, `"${message}" went to reception instead of the policy`);
+  }
+  for (const message of ["θέλω να ακυρώσω την κράτησή μου", "Ich möchte meine Buchung stornieren", "Can I cancel my booking?", "Θέλω δωμάτιο για 2 άτομα", "any discount?", "10/8 - 15/8"]) {
+    assert(!asksCancellationPolicy(message), `"${message}" wrongly got the cancellation policy`);
+  }
+  const production = fs.readFileSync(productionPath, "utf8");
+  assert(production.includes('data-room-finder-cancellation="results"') && production.includes('data-room-finder-cancellation="summary"'), "the Room Finder does not show the last free cancellation day");
+  const bookNow = fs.readFileSync(path.join(root, "components/book-now/BookNow.tsx"), "utf8");
+  assert(/name="cancellation-policy" className=\{box\} required/.test(bookNow), "Book now can continue without accepting the cancellation policy");
+  const payment = JSON.parse(fs.readFileSync(path.join(root, "db/seeds/property-knowledge.json"), "utf8")).find(entry => entry.id === "payment-confirmation");
+  for (const [language, { answer }] of Object.entries(payment.translations)) {
+    assert(answer.includes(cancellationPolicy.cancellationRule(language).text), `${language}: the FAQ cancellation rule differs from lib/cancellation-policy.ts`);
+  }
+}
+
 // Ref 15: a past date with the wrong year is offered one year later.
 function testWrongYearIsOfferedNextYear() {
   const today = new Date();
@@ -1078,6 +1127,7 @@ function main() {
   testStrictDates();
   testChildrenThanksAndCorrections();
   testSupportRequestsAreNotSearches();
+  testCancellationDeadline();
   testWrongYearIsOfferedNextYear();
   testArrivalTimeReachesReception();
   testSecondAuditScenarios();
