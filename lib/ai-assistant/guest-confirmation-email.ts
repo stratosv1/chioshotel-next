@@ -121,6 +121,8 @@ export function buildGuestConfirmationEmail(input: {
   language: AssistantLanguage;
   firstName: unknown;
   lines: unknown;
+  /** Part of a line shown bold and underlined: the last free cancellation day. */
+  highlight?: unknown;
 }) {
   const copy = COPY[input.language] || COPY.en;
   const name = cleanGuestText(input.firstName, 60) || "";
@@ -129,6 +131,10 @@ export function buildGuestConfirmationEmail(input: {
     .map(line => cleanGuestText(line, MAX_LINE_CHARS))
     .filter(Boolean);
   if (!lines.length) return null;
+  const highlight = escapeHtml(cleanGuestText(input.highlight, 40));
+  const lineHtml = (line: string) => highlight
+    ? escapeHtml(line).replace(highlight, () => `<strong><u>${highlight}</u></strong>`)
+    : escapeHtml(line);
 
   const greeting = name ? copy.greeting(name) : copy.greeting("").replace(/\s+([,:])$/, "$1");
   const text = [
@@ -151,7 +157,7 @@ export function buildGuestConfirmationEmail(input: {
       <p>${escapeHtml(greeting)}</p>
       <p>${escapeHtml(copy.intro)}</p>
       <p style="margin-bottom:6px"><strong>${escapeHtml(copy.summaryTitle)}</strong></p>
-      <ul style="margin-top:0;padding-left:20px">${lines.map(line => `<li>${escapeHtml(line)}</li>`).join("")}</ul>
+      <ul style="margin-top:0;padding-left:20px">${lines.map(line => `<li>${lineHtml(line)}</li>`).join("")}</ul>
       <p style="color:#625b52;font-size:14px">${escapeHtml(copy.priceNote)}</p>
       <p>${escapeHtml(copy.contact)}</p>
       <p style="color:#625b52">${escapeHtml(copy.signature)}</p>

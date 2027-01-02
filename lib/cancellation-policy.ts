@@ -165,6 +165,8 @@ export function cancellationForStay(locale: CancellationLocale, checkin: string,
   return {
     free,
     deadline,
+    /** The deadline as written in the texts, to highlight it; "" when there is no free cancellation. */
+    date: free ? date : "",
     title: copy.title,
     short,
     text: `${short} ${copy.why}`,
@@ -175,7 +177,7 @@ export function cancellationForStay(locale: CancellationLocale, checkin: string,
 
 /** The rule on its own, for when several arrival dates are on screen. */
 export function cancellationRule(locale: CancellationLocale) {
-  return { title: COPY[locale].title, text: `${COPY[locale].rule} ${COPY[locale].why}` };
+  return { title: COPY[locale].title, date: "", text: `${COPY[locale].rule} ${COPY[locale].why}` };
 }
 
 /** Chat answer to a cancellation question: the exact date when arrival is known, otherwise the rule. */

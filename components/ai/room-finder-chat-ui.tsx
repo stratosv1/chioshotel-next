@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, type ReactNode } from "react";
+import { DeadlineText } from "@/components/booking/DeadlineText";
 import { ROOM_FINDER_COPY, type RoomFinderLanguage } from "./room-finder-copy";
 import type { LeadMode } from "./room-finder-follow-up";
 
@@ -11,6 +12,8 @@ export type ChatItem = {
   role: "assistant" | "user";
   content: string;
   staffContent?: string;
+  /** The part of the answer to highlight: the last free cancellation day. */
+  highlight?: string;
   kind?: MessageKind;
   reaction?: Reaction;
   /** The room a "room_info" answer is about. */
@@ -253,7 +256,7 @@ export function ChatMessage({ message }:{ message:ChatItem }) {
   return <div className={`msg flex items-end gap-2 ${message.role === "user" ? "justify-end" : "justify-start"}`}>
     {message.role === "assistant" && <AssistantAvatar />}
     <div className="relative min-w-0 max-w-[85%] sm:max-w-[75%]">
-      <div className={`whitespace-pre-line break-words px-4 py-3 text-[15px] leading-6 shadow-[0_5px_18px_rgba(70,55,35,.06)] ${message.role === "user" ? "rounded-[20px] rounded-br-[7px] bg-[#62594d] text-white" : "rounded-[20px] rounded-bl-[7px] border border-[#ded4c8] bg-white"}`}>{content}</div>
+      <div className={`whitespace-pre-line break-words px-4 py-3 text-[15px] leading-6 shadow-[0_5px_18px_rgba(70,55,35,.06)] ${message.role === "user" ? "rounded-[20px] rounded-br-[7px] bg-[#62594d] text-white" : "rounded-[20px] rounded-bl-[7px] border border-[#ded4c8] bg-white"}`}><DeadlineText text={content} date={message.highlight} /></div>
       {message.role === "user" && message.reaction && (
         <span aria-hidden="true" className="reaction relative z-10 -mt-2 ml-2 flex h-7 w-7 items-center justify-center rounded-full border border-[#ded4c8] bg-white text-[15px] leading-none shadow-[0_2px_8px_rgba(70,55,35,.14)]">{message.reaction}</span>
       )}

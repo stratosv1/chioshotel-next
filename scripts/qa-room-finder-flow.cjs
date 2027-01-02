@@ -879,8 +879,9 @@ function testCancellationDeadline() {
   for (const locale of ["en", "el", "fr", "de", "it", "es", "tr", "pl"]) {
     const free = cancellationForStay(locale, "2027-08-10", "2027-01-02");
     assert(free.free && /\b11\b.*2027/.test(free.text) && /\b11\b.*2027/.test(free.agree) && free.text.includes("100"), `${locale}: the deadline is missing`);
+    assert(free.date && [free.short, free.text, free.agree, cancellationAnswer(locale, "2027-08-10", "2027-01-02")].every(text => text.includes(free.date)), `${locale}: the highlighted date is not in the texts`);
     const late = cancellationForStay(locale, "2027-01-20", "2027-01-02");
-    assert(!late.free && !/2027/.test(late.text) && late.text.includes("100") && late.agree.includes("100"), `${locale}: a late booking must say there is no free cancellation`);
+    assert(!late.free && late.date === "" && !/2027/.test(late.text) && late.text.includes("100") && late.agree.includes("100"), `${locale}: a late booking must say there is no free cancellation`);
     assert(/\b10\b.*\b11\b/.test(cancellationAnswer(locale, "2027-08-10", "2027-01-02")), `${locale}: the chat answer misses the dates`);
     assert(cancellationAnswer(locale, "", "2027-01-02").includes("60"), `${locale}: the chat answer without dates misses the rule`);
   }

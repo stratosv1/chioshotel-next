@@ -11,6 +11,7 @@ import { AmenityIcon, BedIcon, CheckIcon, GuestsIcon } from "@/components/rooms/
 import type { RoomCategoryId } from "@/lib/booking-core/category-from-prices";
 import { amenityLabels, roomCardUi } from "@/lib/room-category-facts";
 import { ROOM_CARD_CATALOG } from "@/lib/ai-assistant/room-card-catalog";
+import { DeadlineText } from "@/components/booking/DeadlineText";
 import { cancellationForStay } from "@/lib/cancellation-policy";
 import { BREAKFAST_ADULT, BREAKFAST_CHILD, breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
 
@@ -173,6 +174,8 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
   const pendingRoom = pending ? catalog.get(pending.room) : undefined;
   const stale = Boolean(result && (result.checkin !== checkin || result.checkout !== checkout || result.guests !== guests));
 
+  const resultPolicy = result ? cancellationForStay(locale, result.checkin, athensToday()) : null;
+
   return (
     <div className="mx-auto w-[min(1180px,calc(100%-32px))]">
       {pending ? (
@@ -287,7 +290,7 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
             ) : (
               <a href={helpUrl(locale)} className={primary}>{t.noRoomsHelp}</a>
             )}
-            {result.rooms.length ? <p className="mt-5 text-center text-sm text-[#4a3b30]">{cancellationForStay(locale, result.checkin, athensToday())?.short}</p> : null}
+            {result.rooms.length && resultPolicy ? <p className="mt-5 text-center text-sm text-[#4a3b30]"><DeadlineText text={resultPolicy.short} date={resultPolicy.date} /></p> : null}
             {result.rooms.length ? <p className="mt-2 text-center text-sm text-[#5f4e41]">{t.codeNote}</p> : null}
           </>
         ) : null}
@@ -533,10 +536,10 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
           {cancellation ? (
             <div className="mt-5 rounded-2xl border border-[#eadfce] bg-[#fdfaf5] px-4 py-4 text-[#4a3b30]">
               <h3 className="text-base font-bold text-[#2f261f]">{cancellation.title}</h3>
-              <p className="mt-1 text-[15px] leading-6">{cancellation.text} {cancellation.noChargeNow}</p>
+              <p className="mt-1 text-[15px] leading-6"><DeadlineText text={cancellation.text} date={cancellation.date} /> {cancellation.noChargeNow}</p>
               <label className="mt-3 flex cursor-pointer items-start gap-3 border-t border-[#eadfce] pt-3 text-[15px] leading-6 text-[#2f261f]">
                 <input type="checkbox" name="cancellation-policy" className={box} required />
-                <span>{cancellation.agree}</span>
+                <span><DeadlineText text={cancellation.agree} date={cancellation.date} /></span>
               </label>
             </div>
           ) : null}

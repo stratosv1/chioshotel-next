@@ -104,7 +104,7 @@ import { earlyArrivalMessage } from "./room-finder-early-arrival";
 import { extractArrivalTime } from "@/lib/ai-assistant/arrival-time";
 import { arrivalTimeMessage } from "./room-finder-arrival-time";
 import { asksAboutPayment, asksCancellationPolicy, detectSupportIntent } from "@/lib/ai-assistant/support-intent";
-import { cancellationAnswer } from "@/lib/cancellation-policy";
+import { cancellationAnswer, cancellationForStay } from "@/lib/cancellation-policy";
 import { fetchDirectDiscounts, fetchLiveOfferLines, supportMessage } from "./room-finder-support";
 import { extractChildren, type ChildrenInfo } from "@/lib/ai-assistant/children";
 import { detectSmallTalk, stripCorrectionNo } from "@/lib/ai-assistant/small-talk";
@@ -847,6 +847,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     content: string,
     kind: MessageKind = "normal",
     staffContent?: string,
+    highlight?: string,
   ) => {
     let trackedContent = staffContent;
     if (role === "assistant" && pendingStaffNote.current) {
@@ -863,7 +864,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     setMessages(current => {
       // Ref 6: never ask the same question twice in a row.
       const rephrased = promptType ? avoidRepeatedQuestion(current, content, promptType, language) : null;
-      if (!rephrased) return [...current, { id: rid(), role, content, kind, staffContent: trackedContent }];
+      if (!rephrased) return [...current, { id: rid(), role, content, kind, staffContent: trackedContent, ...(highlight ? { highlight } : {}) }];
       return [...current, {
         id: rid(),
         role,
@@ -873,6 +874,12 @@ export function useRoomFinder(language: RoomFinderLanguage) {
         ...rephrased.info,
       }];
     });
+  };
+
+  const addCancellationAnswer = (arrival: string) => {
+    const today = todayInAthensIso();
+    const highlight = cancellationForStay(language, arrival, today)?.date;
+    add("assistant", cancellationAnswer(language, arrival, today), "normal", undefined, highlight);
   };
 
   // The booking questions (and the "nothing changed" reply) the repeat guard
@@ -1842,7 +1849,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     const cancellationAsked = Boolean(guestText) && asksCancellationPolicy(guestText);
     if (cancellationAsked) {
       const arrival = [...command.actions].reverse().find(action => action.checkin)?.checkin || flow.draft.checkin;
-      add("assistant", cancellationAnswer(language, arrival, todayInAthensIso()));
+      addCancellationAnswer(arrival);
     }
 
     const knowledgeActions = command.actions.filter(action => {
@@ -2199,7 +2206,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
     if (asksCancellationPolicy(value) && !/\d/.test(value) && !asksAboutPayment(value)) {
       if (!await beginUserTurn(value, "normal", "👍")) return;
       try {
-        add("assistant", cancellationAnswer(language, checkin, todayInAthensIso()));
+        addCancellationAnswer(checkin);
         repromptCurrentStep();
       } finally {
         endUserTurn();

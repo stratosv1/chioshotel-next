@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { ArrowDown, ArrowLeft, BedDouble, CalendarDays, Check, ChevronDown, Info, MessageCircle, Phone, RotateCcw, Send, User, Users } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
+import { DeadlineText } from "@/components/booking/DeadlineText";
 import { cancellationForStay, cancellationRule } from "@/lib/cancellation-policy";
 import { trackLead } from "@/lib/analytics/lead";
 import {
@@ -779,7 +780,7 @@ export function RoomFinderProduction({
             privacyAcceptedAt,
           },
           // The guest receives a copy of this summary in their language.
-          ...(contact.email.trim() ? { guestCopy: { language, lines: summary.split("\n") } } : {}),
+          ...(contact.email.trim() ? { guestCopy: { language, lines: summary.split("\n"), highlight: cancellation?.date } } : {}),
         }),
       });
       if (!response.ok) throw new Error("Request send failed");
@@ -1000,7 +1001,7 @@ export function RoomFinderProduction({
           {resultsCancellation && (
             <p data-room-finder-cancellation="results" className="msg ml-10 rounded-2xl border border-[#eadfce] bg-white px-3.5 py-2.5 text-[13px] leading-[18px] text-[#625b52]">
               <strong className="block text-[#29251f]">{resultsCancellation.title}</strong>
-              {resultsCancellation.text}
+              <DeadlineText text={resultsCancellation.text} date={resultsCancellation.date} />
             </p>
           )}
           {followUpUnderCards && followUp}
@@ -1485,7 +1486,7 @@ export function RoomFinderProduction({
                 {cancellation && (
                   <div data-room-finder-cancellation="summary" className="border-t border-[#eee6db] px-4 py-3 text-[14px] leading-5 text-[#625b52]">
                     <h3 className="font-bold text-[#29251f]">{cancellation.title}</h3>
-                    <p className="mt-0.5">{cancellation.text}</p>
+                    <p className="mt-0.5"><DeadlineText text={cancellation.text} date={cancellation.date} /></p>
                   </div>
                 )}
 
