@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PrivacyNotice } from "@/components/legal/PrivacyNotice";
 import { track } from "@vercel/analytics";
 
 export type NewsletterLocale = "en" | "el" | "fr" | "de" | "it" | "es" | "tr" | "pl";
@@ -225,6 +226,7 @@ export function NewsletterSignupForm({
         <input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} className="mt-0.5 h-4 w-4 shrink-0 accent-amber-800" />
         <span>{labels.consent}</span>
       </label>
+      <PrivacyNotice language={locale} className="mt-2 text-left" />
       {error ? <p className="mt-3 text-sm font-bold text-red-700" role="alert">{error}</p> : null}
       {compact ? null : (
         <button

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent, type ReactNod
 import { bookNowCopy, type BookNowLocale } from "./book-now-copy";
 import { helpUrl, roomCardFacts, roomCopy, roomDetailsUrl } from "./room-texts";
 import { BookNowCalendar } from "./BookNowCalendar";
+import { PrivacyNotice } from "@/components/legal/PrivacyNotice";
 import { MarkerText } from "@/components/effects/MarkerText";
 import { AmenityIcon, BedIcon, CheckIcon, GuestsIcon } from "@/components/rooms/RoomCard";
 import type { RoomCategoryId } from "@/lib/booking-core/category-from-prices";
@@ -536,6 +537,7 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
             {opening ? t.opening : `${t.next} · ${money(total)}`}
           </button>
           <p className="mt-3 text-center text-[13px] leading-5 text-[#6f6257]">{t.secure}</p>
+          <PrivacyNotice language={locale} withTerms className="mt-2 text-center" />
         </form>
         <button type="button" onClick={() => dialogRef.current?.close()} className="mx-auto mt-2 flex min-h-11 items-center gap-1.5 text-sm font-semibold text-[#9a3412]"><ArrowLeft size={16} aria-hidden="true" />{t.back}</button>
       </div>
