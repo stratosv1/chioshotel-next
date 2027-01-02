@@ -24,6 +24,7 @@ export function legalMetadata(language: LanguageCode, kind: LegalPageKind): Meta
 export function LegalPolicyPage({ language, kind }: { language: LanguageCode; kind: LegalPageKind }) {
   const copy = legalPages[language][kind];
   const shared = legalShared[language];
+  const cookieRows = copy.sections.flatMap((section) => section.rows ?? []);
   const script = language === "el" ? "el" : "latin";
   const identity = [
     [shared.labels.name, `Voulamandis House, ${legalEntity.name[script]}`],
@@ -55,19 +56,23 @@ export function LegalPolicyPage({ language, kind }: { language: LanguageCode; ki
         <section key={section.title} className="mt-10">
           <h2 className={heading}>{section.title}</h2>
           {section.text.map((paragraph) => <p key={paragraph} className={text}>{paragraph}</p>)}
-          {section.rows ? (
-            <dl className="mt-4">
-              {section.rows.map(([name, purpose, duration]) => (
-                <div key={name} className="border-t border-[#eadfce] py-3 text-[15px] leading-6 text-[#574b3f]">
-                  <dt className="font-mono text-[14px] text-[#2f261f] [overflow-wrap:anywhere]"><span className="sr-only">{shared.columns[0]}: </span>{name}</dt>
-                  <dd>{purpose}</dd>
-                  <dd>{shared.columns[2]}: {duration}</dd>
-                </div>
-              ))}
-            </dl>
-          ) : null}
         </section>
       ))}
+
+      {cookieRows.length ? (
+        <details className="mt-10 rounded-2xl border border-[#eadfce] px-5">
+          <summary className="min-h-12 cursor-pointer py-3 text-[17px] font-semibold text-[#2f261f]">{shared.list}</summary>
+          <dl>
+            {cookieRows.map(([name, purpose, duration]) => (
+              <div key={name} className="border-t border-[#eadfce] py-3 text-[15px] leading-6 text-[#574b3f]">
+                <dt className="font-mono text-[14px] text-[#2f261f] [overflow-wrap:anywhere]"><span className="sr-only">{shared.columns[0]}: </span>{name}</dt>
+                <dd>{purpose}</dd>
+                <dd>{shared.columns[2]}: {duration}</dd>
+              </div>
+            ))}
+          </dl>
+        </details>
+      ) : null}
 
       {kind === "cookies" ? (
         <CookieSettingsButton label={shared.settings} className="mt-10 min-h-12 rounded-full bg-amber-800 px-6 text-[15px] font-bold text-white hover:bg-amber-900" />

@@ -9,6 +9,8 @@ type Props = { language: LegalUiLanguage; current: ConsentChoice | null; onChoos
 // Accept and reject look the same and need one click each (Hellenic DPA guidance, 25/2/2020).
 const button =
   "min-h-11 flex-1 rounded-full border border-stone-800 bg-white px-4 text-[14px] font-bold text-stone-900 hover:bg-amber-50 sm:flex-none sm:px-6";
+// On phones the banner sits above the sticky booking bar, so the booking button stays in reach.
+const aboveBookingBar = "max-md:[body:has([data-mobile-bottom-bar],[data-mobile-sticky-contact])_&]:bottom-[calc(5.75rem+env(safe-area-inset-bottom))]";
 const option = "flex items-start gap-3 text-[14px] leading-5 text-stone-700";
 
 export function CookieBanner({ language, current, onChoose }: Props) {
@@ -21,7 +23,7 @@ export function CookieBanner({ language, current, onChoose }: Props) {
     <section
       aria-label={t.title}
       data-freshness="ignore"
-      className="fixed inset-x-2 bottom-2 z-[3000] mx-auto max-h-[85vh] max-w-3xl overflow-y-auto rounded-3xl border border-amber-900/15 bg-[#fffdfa] p-4 text-left shadow-2xl shadow-stone-900/30 sm:bottom-4 sm:p-5"
+      className={`fixed inset-x-2 bottom-2 z-[3000] mx-auto max-h-[85vh] max-w-3xl overflow-y-auto rounded-3xl border border-amber-900/15 bg-[#fffdfa] p-4 text-left shadow-2xl shadow-stone-900/30 sm:p-5 md:bottom-4 ${aboveBookingBar}`}
     >
       <h2 className="text-[17px] font-bold text-stone-900">{t.title}</h2>
       <p className="mt-1.5 text-[14px] leading-5 text-stone-700">
