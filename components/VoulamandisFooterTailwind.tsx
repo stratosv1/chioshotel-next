@@ -43,6 +43,18 @@ const footerCopy: Record<LanguageCode, FooterCopy> = {
   tr: { description: "Sakız Adası’nın tarihi Kambos bölgesinde, şehir merkezine, havaalanına, plajlara, köylere ve kültürel noktalara kolay erişimli sakin odalar ve daireler.", allRightsReserved: "Tüm hakları saklıdır.", groups: { stay: "Konaklama", exploreChios: "Sakız Adası’nı keşfedin", popularGuides: "Popüler rehberler" }, links: { rooms: "Odalar", travelAgents: "Seyahat Acenteleri · B2B", ratesAvailability: "Fiyatlar & Müsaitlik", contact: "İletişim", faq: "Sık Sorulan Sorular", chiosIslandGuide: "Sakız Adası Rehberi", beaches: "Sakız Adası Plajları", villages: "Sakız Adası Köyleri", museums: "Sakız Adası Müzeleri", holidayQuiz: "Sakız Adası Tatil Testi" } },
 };
 
+// Operation notification numbers (γνωστοποίηση λειτουργίας) from openbusiness.gov.gr.
+const operationNotificationNumbers = ["1347587", "1350688"];
+const operationNotificationLabels: Record<LanguageCode, string> = {
+  en: "Operation notification nos.",
+  el: "Αρ. γνωστοποίησης λειτουργίας",
+  fr: "N° de déclaration d’exploitation",
+  de: "Betriebsanzeige-Nr.",
+  it: "N. notifica di esercizio",
+  es: "N.º de notificación de actividad",
+  tr: "Faaliyet bildirim no.",
+};
+
 export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
   const copy = footerCopy[language] || footerCopy.en;
   const year = new Date().getFullYear();
@@ -100,6 +112,7 @@ export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
             <div className="min-w-0 text-[11px] font-bold uppercase leading-[1.45] tracking-[0.04em] text-stone-500 sm:text-[11px] sm:tracking-[0.09em] md:text-xs">
               <p>© {year} Voulamandis House. {copy.allRightsReserved}</p>
               <p className="mt-0.5 text-stone-400">{footerTagline}</p>
+              <p className="mt-0.5 normal-case">{operationNotificationLabels[language] || operationNotificationLabels.en}: {operationNotificationNumbers.join(" · ")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
               <a href="https://www.instagram.com/chioshotels/" target="_blank" rel="noopener" aria-label="Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-900/15 bg-white/80 text-stone-700 shadow-sm shadow-amber-950/10 transition hover:bg-amber-100 hover:text-stone-950 sm:h-12 sm:w-12">

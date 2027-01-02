@@ -75,6 +75,7 @@ export function PolishFooterTailwind() {
       <div className="relative border-t border-white/10 px-4 py-4 md:py-5">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 text-[10px] font-bold uppercase tracking-[0.1em] text-white/42 sm:flex-row sm:items-center sm:justify-between md:text-xs md:tracking-[0.12em]">
           <p>© {year} Voulamandis House. Wszelkie prawa zastrzeżone.</p>
+          <p className="normal-case">Nr zgłoszenia działalności: 1347587 · 1350688</p>
           <p>Pokoje i apartamenty na Chios · Rezerwacja bezpośrednia</p>
         </div>
       </div>
