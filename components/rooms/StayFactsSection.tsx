@@ -1,8 +1,9 @@
+import { FREE_CANCELLATION_DAYS } from "@/lib/cancellation-policy";
 import type { CompareLocale } from "@/components/rooms/RoomsCompareSection";
 
 /**
  * Practical facts every traveller (and every AI assistant reading the page) looks for.
- * Owner-confirmed 2026-12-16; keep in step with db/seeds/property-knowledge.json.
+ * Owner-confirmed 2026-12-16, cancellation 2027-01-02 (lib/cancellation-policy.ts); keep in step with db/seeds/property-knowledge.json.
  */
 const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [label: string, value: string][] }> = {
   en: {
@@ -14,7 +15,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Parking", "Free, private, at the property"],
       ["Chios Airport", "About 3 km away"],
       ["Pets", "Not allowed"],
-      ["Cancellation", "Direct bookings are non-refundable"],
+      ["Cancellation", `Free up to ${FREE_CANCELLATION_DAYS} days before arrival, then 100% charge`],
     ],
   },
   el: {
@@ -26,7 +27,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Πάρκινγκ", "Δωρεάν, ιδιωτικό, στο κατάλυμα"],
       ["Αεροδρόμιο Χίου", "Περίπου 3 χλμ."],
       ["Κατοικίδια", "Δεν επιτρέπονται"],
-      ["Ακύρωση", "Χωρίς επιστροφή χρημάτων στις απευθείας κρατήσεις"],
+      ["Ακύρωση", `Δωρεάν έως ${FREE_CANCELLATION_DAYS} ημέρες πριν από την άφιξη, μετά χρέωση 100%`],
     ],
   },
   fr: {
@@ -38,7 +39,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Parking", "Gratuit, privé, sur place"],
       ["Aéroport de Chios", "À environ 3 km"],
       ["Animaux", "Non admis"],
-      ["Annulation", "Les réservations directes ne sont pas remboursables"],
+      ["Annulation", `Gratuite jusqu’à ${FREE_CANCELLATION_DAYS} jours avant l’arrivée, puis 100 % facturé`],
     ],
   },
   de: {
@@ -50,7 +51,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Parken", "Kostenlos, privat, am Haus"],
       ["Flughafen Chios", "Etwa 3 km entfernt"],
       ["Haustiere", "Nicht erlaubt"],
-      ["Stornierung", "Direktbuchungen sind nicht erstattbar"],
+      ["Stornierung", `Kostenlos bis ${FREE_CANCELLATION_DAYS} Tage vor Anreise, danach 100 % Gebühr`],
     ],
   },
   it: {
@@ -62,7 +63,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Parcheggio", "Gratuito, privato, in struttura"],
       ["Aeroporto di Chios", "A circa 3 km"],
       ["Animali", "Non ammessi"],
-      ["Cancellazione", "Le prenotazioni dirette non sono rimborsabili"],
+      ["Cancellazione", `Gratuita fino a ${FREE_CANCELLATION_DAYS} giorni prima dell’arrivo, poi addebito del 100%`],
     ],
   },
   es: {
@@ -74,7 +75,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Aparcamiento", "Gratuito, privado, en el alojamiento"],
       ["Aeropuerto de Quíos", "A unos 3 km"],
       ["Mascotas", "No se admiten"],
-      ["Cancelación", "Las reservas directas no son reembolsables"],
+      ["Cancelación", `Gratuita hasta ${FREE_CANCELLATION_DAYS} días antes de la llegada, después se cobra el 100 %`],
     ],
   },
   tr: {
@@ -86,7 +87,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Otopark", "Ücretsiz, özel, tesiste"],
       ["Sakız Adası Havalimanı", "Yaklaşık 3 km"],
       ["Evcil hayvan", "Kabul edilmez"],
-      ["İptal", "Doğrudan rezervasyonlar iade edilmez"],
+      ["İptal", `Varıştan ${FREE_CANCELLATION_DAYS} gün öncesine kadar ücretsiz, sonrasında %100 ücret`],
     ],
   },
   pl: {
@@ -98,7 +99,7 @@ const stayFacts: Record<CompareLocale, { kicker: string; title: string; facts: [
       ["Parking", "Bezpłatny, prywatny, na miejscu"],
       ["Lotnisko na Chios", "Około 3 km"],
       ["Zwierzęta", "Niedozwolone"],
-      ["Anulowanie", "Rezerwacje bezpośrednie są bezzwrotne"],
+      ["Anulowanie", `Bezpłatne do ${FREE_CANCELLATION_DAYS} dni przed przyjazdem, później opłata 100%`],
     ],
   },
 };

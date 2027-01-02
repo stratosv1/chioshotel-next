@@ -103,7 +103,8 @@ import { mentionsEarlyMorningArrival, nightBefore } from "@/lib/ai-assistant/ear
 import { earlyArrivalMessage } from "./room-finder-early-arrival";
 import { extractArrivalTime } from "@/lib/ai-assistant/arrival-time";
 import { arrivalTimeMessage } from "./room-finder-arrival-time";
-import { detectSupportIntent } from "@/lib/ai-assistant/support-intent";
+import { asksAboutPayment, asksCancellationPolicy, detectSupportIntent } from "@/lib/ai-assistant/support-intent";
+import { cancellationAnswer } from "@/lib/cancellation-policy";
 import { fetchDirectDiscounts, fetchLiveOfferLines, supportMessage } from "./room-finder-support";
 import { extractChildren, type ChildrenInfo } from "@/lib/ai-assistant/children";
 import { detectSmallTalk, stripCorrectionNo } from "@/lib/ai-assistant/small-talk";
@@ -1837,6 +1838,13 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       action.type === "set_stay_destination" && action.destinationKind === "other",
     );
 
+    // The exact last free day is computed here, never by the AI.
+    const cancellationAsked = Boolean(guestText) && asksCancellationPolicy(guestText);
+    if (cancellationAsked) {
+      const arrival = [...command.actions].reverse().find(action => action.checkin)?.checkin || flow.draft.checkin;
+      add("assistant", cancellationAnswer(language, arrival, todayInAthensIso()));
+    }
+
     const knowledgeActions = command.actions.filter(action => {
       const isKnowledgeAnswer = action.type === "answer_property_question"
         && typeof action.answer === "string"
@@ -1845,6 +1853,7 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       // Never answer a stay somewhere else with Voulamandis House room facts.
       if (staysElsewhere) return false;
       const ids = action.knowledgeIds || [];
+      if (cancellationAsked && (!action.grounded || (ids.includes("payment-confirmation") && !asksAboutPayment(guestText)))) return false;
       // The breakfast price is only for breakfast questions.
       if (ids.includes("breakfast") && !mentionsBreakfast(guestText)) return false;
       // The room-types answer replaces one-floor / amenity descriptions.
@@ -1857,7 +1866,8 @@ export function useRoomFinder(language: RoomFinderLanguage) {
 
     const executableActions = command.actions.filter(action =>
       action.type !== "answer_property_question"
-      && !(knowledgeActions.length > 0 && action.type === "no_change"),
+      && !(knowledgeActions.length > 0 && action.type === "no_change")
+      && !(cancellationAsked && (action.type === "no_change" || action.type === "acknowledge_contact")),
     );
     if (priceWithoutDates || roomOverview) {
       // Make sure the room-types answer runs even when the AI only returned
@@ -2178,6 +2188,19 @@ export function useRoomFinder(language: RoomFinderLanguage) {
       try {
         clearSearchSelectionState();
         await runAvailabilitySearch(retry.draft, retry.roomInterest);
+      } finally {
+        endUserTurn();
+      }
+      return;
+    }
+
+    // "Is there free cancellation?" without other facts needs no AI. A message
+    // with dates or a payment question goes on, and applyCommand answers it.
+    if (asksCancellationPolicy(value) && !/\d/.test(value) && !asksAboutPayment(value)) {
+      if (!await beginUserTurn(value, "normal", "👍")) return;
+      try {
+        add("assistant", cancellationAnswer(language, checkin, todayInAthensIso()));
+        repromptCurrentStep();
       } finally {
         endUserTurn();
       }

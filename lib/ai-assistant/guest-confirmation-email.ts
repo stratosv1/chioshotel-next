@@ -9,8 +9,8 @@ import type { AssistantLanguage } from "@/lib/ai-assistant/types";
 // to send arbitrary content.
 
 const SUPPORTED: AssistantLanguage[] = ["el", "en", "de", "fr", "it", "es", "tr"];
-const MAX_LINES = 12;
-const MAX_LINE_CHARS = 200;
+const MAX_LINES = 16;
+const MAX_LINE_CHARS = 240;
 const CALL_NUMBER = "+30 694 476 4654";
 const WHATSAPP_NUMBER = "+30 694 447 4226";
 

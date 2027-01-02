@@ -2,6 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { after, NextRequest, NextResponse } from "next/server";
 import { isAllowedSiteOrigin } from "@/lib/ai-assistant/email-endpoint-guard";
 import { checkGlobalHourlyLimit, checkPublicRateLimit } from "@/lib/ai-assistant/public-rate-limit";
+import { canCancelFree, freeCancellationDeadline } from "@/lib/cancellation-policy";
 import { BOOK_NOW_NOTE, BOOK_NOW_REFERER } from "@/lib/direct-booking/card-first";
 import { alertFailedBookNow } from "@/lib/direct-booking/failure-alert";
 import { breakfastTotal, CITY_TAX_PER_NIGHT, MAX_ONLINE_GUESTS } from "@/lib/direct-booking/limits";
@@ -55,6 +56,8 @@ export async function POST(request: NextRequest) {
   if (!Number.isInteger(room) || room < 1 || room > 10) return answer({ ok: false, code: "BAD_ROOM" }, 400);
   if (!Number.isInteger(guests) || guests < 1 || guests > MAX_ONLINE_GUESTS) return answer({ ok: false, code: "REQUEST_ONLY" }, 400);
   if (!Number.isInteger(children) || children < 0 || children >= guests) return answer({ ok: false, code: "BAD_GUESTS" }, 400);
+  // The form cannot be sent without the cancellation checkbox; neither can a request made around it.
+  if (body.policyAccepted !== true) return answer({ ok: false, code: "BAD_DETAILS" }, 400);
   if (!firstName || !lastName || !EMAIL.test(email) || phone.replace(/\D/g, "").length < 8) return answer({ ok: false, code: "BAD_DETAILS" }, 400);
 
   // The guest did everything right and we failed: the owner gets the details by email, after the answer has left.
@@ -115,6 +118,7 @@ export async function POST(request: NextRequest) {
       // Everything goes to Internal Notes, the guest's own words too (owner, 2026-12-25).
       notes: [
         `${BOOK_NOW_NOTE}: Δωμάτιο ${room}, σύνολο €${total}. Κλείνει μόλις μπει κάρτα.`,
+        `Ο επισκέπτης αποδέχτηκε την πολιτική ακύρωσης: ${canCancelFree(checkin, today) ? `δωρεάν έως και ${freeCancellationDeadline(checkin)}, μετά 100%` : "χωρίς δωρεάν ακύρωση, χρέωση 100%"}.`,
         arrivalTime && `Ώρα άφιξης: ${arrivalTime}`,
         message && `Μήνυμα επισκέπτη: ${message}`,
       ].filter(Boolean).join("\n"),
