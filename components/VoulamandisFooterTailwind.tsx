@@ -6,7 +6,7 @@ import { chiosMapIsPublic, chiosMapMenuLabels, chiosMapPaths } from "@/content/c
 import { getFooterPopularGuides } from "@/content/footer-popular-guides";
 import { agentRoomGuidePaths } from "@/content/agent-room-guide";
 import { getSiteNavigationPath } from "@/lib/site-navigation";
-import { accommodationRegistryLabels, accommodationRegistryNumbers } from "@/lib/accommodation-registry";
+import { accommodationRegistryNumbers } from "@/lib/accommodation-registry";
 
 type FooterProps = {
   language?: LanguageCode;
@@ -47,7 +47,6 @@ const footerCopy: Record<LanguageCode, FooterCopy> = {
 export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
   const copy = footerCopy[language] || footerCopy.en;
   const year = new Date().getFullYear();
-  const registryLabels = accommodationRegistryLabels[language] || accommodationRegistryLabels.en;
   const locationLabel = language === "tr" ? "Kambos, Sakız Adası" : language === "el" ? "Κάμπος, Χίος" : language === "fr" ? "Kambos, Chios" : language === "de" ? "Kambos, Chios" : language === "it" ? "Kambos, Chios" : language === "es" ? "Kambos, Quíos" : "Kambos, Chios";
   const footerTagline = language === "tr" ? "Sakız Adası odaları & daireleri · Doğrudan konaklama" : language === "el" ? "Δωμάτια & διαμερίσματα στη Χίο · Απευθείας διαμονή" : language === "fr" ? "Chambres & appartements à Chios · Réservation directe" : language === "de" ? "Zimmer & Apartments auf Chios · Direkt buchen" : language === "it" ? "Camere & appartamenti a Chios · Prenotazione diretta" : language === "es" ? "Habitaciones & apartamentos en Quíos · Reserva directa" : "Chios rooms & apartments · Direct stay";
   const phoneLabel = businessData.telephone.replace(/^\+30(\d{5})(\d+)$/, "+30 $1 $2");
@@ -102,10 +101,7 @@ export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
             <div className="min-w-0 text-[11px] font-bold uppercase leading-[1.45] tracking-[0.04em] text-stone-500 sm:text-[11px] sm:tracking-[0.09em] md:text-xs">
               <p>© {year} Voulamandis House. {copy.allRightsReserved}</p>
               <p className="mt-0.5 text-stone-400">{footerTagline}</p>
-              <p className="mt-2 text-xs font-medium normal-case leading-5 tracking-normal text-stone-600">
-                <span className="block">{registryLabels.rooms} – ΜΗΤΕ: {accommodationRegistryNumbers.rooms}</span>
-                <span className="block">{registryLabels.furnishedResidences} – ΜΗΤΕ: {accommodationRegistryNumbers.furnishedResidences}</span>
-              </p>
+              <p className="mt-2 text-xs font-medium normal-case leading-5 tracking-normal text-stone-600">ΜΗΤΕ: {accommodationRegistryNumbers.join(" · ")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
               <a href="https://www.instagram.com/chioshotels/" target="_blank" rel="noopener" aria-label="Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-900/15 bg-white/80 text-stone-700 shadow-sm shadow-amber-950/10 transition hover:bg-amber-100 hover:text-stone-950 sm:h-12 sm:w-12">
