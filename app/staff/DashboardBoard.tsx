@@ -1,6 +1,6 @@
 "use client";
 
-import { BedDouble, CalendarCheck, Citrus, Coffee, DoorOpen, Euro, type LucideIcon } from "lucide-react";
+import { BedDouble, CalendarCheck, CalendarPlus, Citrus, Coffee, DoorOpen, Euro, Receipt, Search, type LucideIcon } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { DashboardDay, LeavingStay, MoneyBox, MoneyBoxes, Source, SourcedStay } from "@/lib/pyrgos/dashboard";
 import type { DashboardNumbers, RoomType, Seller, Triple } from "@/lib/pyrgos/dashboard-numbers";
@@ -28,6 +28,13 @@ const MONTHS: Record<number, string> = { 4: "Απρ", 5: "Μάι", 6: "Ιούν"
 
 const TOP_COUNTRIES = 6;
 const ROOMS = 11;
+
+/** The owner's own entry tools, one tap from the dashboard (owner, 2027-01-02). */
+const TOOLS: { href: string; label: string; icon: LucideIcon; color: string }[] = [
+  { href: "/staff/booker/", label: "Νέα κράτηση & τιμές", icon: CalendarPlus, color: "#5d7a34" },
+  { href: "/staff/room-agreements/", label: "Αναζήτηση & συμφωνία", icon: Search, color: "#2f7fb0" },
+  { href: "/staff/expenses/", label: "Έξοδα", icon: Receipt, color: "#c4552d" },
+];
 
 const athensToday = () => new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Athens" }).format(new Date());
 const shiftDay = (day: string, n: number) => new Date(Date.parse(`${day}T12:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -139,6 +146,15 @@ export default function DashboardBoard() {
           {!isToday && <button type="button" onClick={() => setDay(athensToday())} className={`h-10 rounded-full bg-[#5b3a29] px-4 text-sm font-bold text-white ${focus}`}>Σήμερα</button>}
         </div>
       </header>
+
+      <nav aria-label="Καταχώρηση" className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        {TOOLS.map(({ href, label, icon: Icon, color }) => (
+          <a key={href} href={href} className={`flex min-h-12 items-center gap-3 rounded-2xl border border-[#eadfce] bg-white px-4 py-2 text-[15px] font-black text-[#2b2118] hover:bg-[#fbf6ee] ${focus}`}>
+            <span aria-hidden="true" className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full" style={{ backgroundColor: `${color}22`, color }}><Icon size={17} /></span>
+            {label}
+          </a>
+        ))}
+      </nav>
 
       {(dayError || notice) && <p role="alert" className="rounded-xl bg-[#fbe6e0] px-3 py-2 text-sm font-semibold text-[#9b2c1a]">{dayError || notice}</p>}
 
