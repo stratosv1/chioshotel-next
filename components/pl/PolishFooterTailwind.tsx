@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { LegalLinks } from "@/components/legal/LegalLinks";
+import { accommodationRegistryNumbers } from "@/lib/accommodation-registry";
 
 export function PolishFooterTailwind() {
   const year = new Date().getFullYear();
@@ -79,6 +80,7 @@ export function PolishFooterTailwind() {
           <p>© {year} Voulamandis House. Wszelkie prawa zastrzeżone.</p>
           <p>Pokoje i apartamenty na Chios · Rezerwacja bezpośrednia</p>
         </div>
+        <p className="mx-auto mt-3 max-w-7xl text-xs leading-5 text-white/70">ΜΗΤΕ: {accommodationRegistryNumbers.join(" · ")}</p>
       </div>
     </footer>
   );

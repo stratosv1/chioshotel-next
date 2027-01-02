@@ -7,6 +7,7 @@ import { chiosMapIsPublic, chiosMapMenuLabels, chiosMapPaths } from "@/content/c
 import { getFooterPopularGuides } from "@/content/footer-popular-guides";
 import { agentRoomGuidePaths } from "@/content/agent-room-guide";
 import { getSiteNavigationPath } from "@/lib/site-navigation";
+import { accommodationRegistryNumbers } from "@/lib/accommodation-registry";
 
 type FooterProps = {
   language?: LanguageCode;
@@ -103,6 +104,7 @@ export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
             <div className="min-w-0 text-[11px] font-bold uppercase leading-[1.45] tracking-[0.04em] text-stone-500 sm:text-[11px] sm:tracking-[0.09em] md:text-xs">
               <p>© {year} Voulamandis House. {copy.allRightsReserved}</p>
               <p className="mt-0.5 text-stone-400">{footerTagline}</p>
+              <p className="mt-2 text-xs font-medium normal-case leading-5 tracking-normal text-stone-600">ΜΗΤΕ: {accommodationRegistryNumbers.join(" · ")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-2.5">
               <a href="https://www.instagram.com/chioshotels/" target="_blank" rel="noopener" aria-label="Instagram" className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-amber-900/15 bg-white/80 text-stone-700 shadow-sm shadow-amber-950/10 transition hover:bg-amber-100 hover:text-stone-950 sm:h-12 sm:w-12">
