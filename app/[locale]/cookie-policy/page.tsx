@@ -1,23 +1,15 @@
-import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { isLegalLanguage, LegalPolicyPage, legalMetadata } from "@/components/legal/LegalPolicyPage";
 
-export const metadata: Metadata = {
-  title: "Cookie Policy | Voulamandis House",
-  description: "Cookie policy for the Voulamandis House website.",
-  robots: {
-    index: false,
-    follow: true,
-    googleBot: {
-      index: false,
-      follow: true,
-    },
-  },
-};
+type Props = { params: Promise<{ locale: string }> };
 
-export default function Page() {
-  return (
-    <main className="mx-auto max-w-4xl px-5 py-16">
-      <h1>Cookie Policy</h1>
-      <p>Analytics is optional and runs only after consent.</p>
-    </main>
-  );
+export async function generateMetadata({ params }: Props) {
+  const { locale } = await params;
+  return isLegalLanguage(locale) ? legalMetadata(locale, "cookies") : {};
+}
+
+export default async function Page({ params }: Props) {
+  const { locale } = await params;
+  if (!isLegalLanguage(locale)) notFound();
+  return <LegalPolicyPage language={locale} kind="cookies" />;
 }

@@ -1,13 +1,24 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
+import { CookieBanner } from "@/components/legal/CookieBanner";
+import {
+  ANALYTICS_READY_EVENT,
+  applyConsentChoice,
+  OPEN_CONSENT_EVENT,
+  readConsentChoice,
+  saveConsentChoice,
+  type ConsentChoice,
+} from "@/lib/consent";
 
 type LanguageCode = "en" | "el" | "fr" | "de" | "it" | "es" | "tr" | "pl";
 
 const GA_ID = "G-844GGQ1TC7";
-const LEGACY_CONSENT_KEY = "vh_cookie_consent_v1";
+/** Google Ads account linked to the GA4 property; gtag.js loads it by itself. */
+const GOOGLE_ADS_ID = "AW-833609430";
 
 declare global {
   interface Window {
@@ -16,18 +27,46 @@ declare global {
   }
 }
 
-export function ConsentAnalytics({ language: _language }: { language: LanguageCode }) {
+/** Shows the cookie banner, and loads Google and Vercel measurement only after the visitor says yes. */
+export function ConsentAnalytics({ language }: { language: LanguageCode }) {
+  const [choice, setChoice] = useState<ConsentChoice | null>(null);
+  const [bannerOpen, setBannerOpen] = useState(false);
+
+  useEffect(() => {
+    const stored = readConsentChoice();
+    applyConsentChoice(stored);
+    setChoice(stored);
+    setBannerOpen(!stored);
+
+    const open = () => setBannerOpen(true);
+    window.addEventListener(OPEN_CONSENT_EVENT, open);
+    return () => window.removeEventListener(OPEN_CONSENT_EVENT, open);
+  }, []);
+
+  function choose(next: ConsentChoice) {
+    saveConsentChoice(next);
+    setBannerOpen(false);
+    // Scripts that already run cannot be unloaded, so a changed choice starts with a fresh page.
+    if (choice?.stats && (choice.stats !== next.stats || choice.ads !== next.ads)) {
+      window.location.reload();
+      return;
+    }
+    setChoice(next);
+  }
+
   return (
     <>
-      <Script id="analytics-legacy-consent-bridge" strategy="afterInteractive">
-        {`
-          try {
-            window.localStorage.setItem('${LEGACY_CONSENT_KEY}', 'accepted');
-          } catch (error) {
-            // Analytics still loads even when localStorage is unavailable.
-          }
-        `}
-      </Script>
+      {bannerOpen ? <CookieBanner language={language} current={choice} onChoose={choose} /> : null}
+      {choice?.stats ? <Measurement ads={choice.ads} /> : null}
+    </>
+  );
+}
+
+function Measurement({ ads }: { ads: boolean }) {
+  const adConsent = ads ? "granted" : "denied";
+
+  return (
+    <>
       {/*
         gtag.js loads after the page has finished loading so it never competes
         with the hero image (afterInteractive also preloads it in <head>). The
@@ -70,8 +109,17 @@ export function ConsentAnalytics({ language: _language }: { language: LanguageCo
             if (document.visibilityState === 'visible') vhGaVisibleMs += 1000;
             if (vhGaVisibleMs >= 8000) { window.clearInterval(vhGaTimer); vhGaRelease(); }
           }, 1000);
+          if (!${ads}) window['ga-disable-${GOOGLE_ADS_ID}'] = true;
+          gtag('consent', 'default', {
+            analytics_storage: 'granted',
+            ad_storage: '${adConsent}',
+            ad_user_data: '${adConsent}',
+            ad_personalization: '${adConsent}'
+          });
+          gtag('set', 'ads_data_redaction', ${!ads});
           gtag('js', new Date());
-          gtag('config', '${GA_ID}', { send_page_view: false });
+          gtag('config', '${GA_ID}', { send_page_view: false, allow_google_signals: ${ads} });
+          window.dispatchEvent(new Event('${ANALYTICS_READY_EVENT}'));
         `}
       </Script>
       <Analytics />

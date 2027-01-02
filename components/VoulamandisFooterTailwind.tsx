@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { LegalLinks } from "@/components/legal/LegalLinks";
 import type { LanguageCode } from "@/lib/languages";
 import { businessData } from "@/lib/structured-data";
 import { propertyFaqPaths } from "@/content/property-faq";
@@ -95,6 +96,8 @@ export function VoulamandisFooterTailwind({ language = "en" }: FooterProps) {
               </section>
             ))}
           </nav>
+
+          <LegalLinks language={language} />
 
           <div className="flex flex-col items-start justify-between gap-3 border-t border-amber-900/10 px-3 py-3 sm:flex-row sm:items-center sm:px-5 sm:py-4 md:px-6">
             <div className="min-w-0 text-[11px] font-bold uppercase leading-[1.45] tracking-[0.04em] text-stone-500 sm:text-[11px] sm:tracking-[0.09em] md:text-xs">
