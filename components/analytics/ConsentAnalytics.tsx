@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -31,6 +32,9 @@ declare global {
 export function ConsentAnalytics({ language }: { language: LanguageCode }) {
   const [choice, setChoice] = useState<ConsentChoice | null>(null);
   const [bannerOpen, setBannerOpen] = useState(false);
+  // The Room Finder chat fills the screen, so the banner would cover its buttons. Without a choice
+  // nothing is measured there, and the next page asks.
+  const inRoomFinder = /\/ai-assistant\/?$/.test(usePathname() ?? "");
 
   useEffect(() => {
     const stored = readConsentChoice();
@@ -56,7 +60,7 @@ export function ConsentAnalytics({ language }: { language: LanguageCode }) {
 
   return (
     <>
-      {bannerOpen ? <CookieBanner language={language} current={choice} onChoose={choose} /> : null}
+      {bannerOpen && !inRoomFinder ? <CookieBanner language={language} current={choice} onChoose={choose} /> : null}
       {choice?.stats ? <Measurement ads={choice.ads} /> : null}
     </>
   );
