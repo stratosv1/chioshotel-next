@@ -4,8 +4,8 @@ import { usePathname } from "next/navigation";
 
 type NavItem = { href: string; label: string; match?: string };
 
-// Statistics, expenses and payroll are not named here (owner, 2026-12-29): their links show on
-// the dashboard after the PIN.
+// Statistics and payroll are not named here (owner, 2026-12-29): they show on the dashboard after
+// the PIN. Expenses are back in the menu (owner, 2027-01-02); the page itself still asks for the PIN.
 const groups: { title: string; items: NavItem[] }[] = [
   {
     title: "Λειτουργία",
@@ -16,6 +16,14 @@ const groups: { title: string; items: NavItem[] }[] = [
       { href: "/staff/rooms/", label: "Αφίξεις & δωμάτια", match: "/staff/rooms" },
       { href: "/staff/pyrgos/#katharismos", label: "Καθαριότητα" },
       { href: "/staff/pyrgos/ergasies/", label: "Βλάβες & εργασίες", match: "/staff/pyrgos/ergasies" },
+    ],
+  },
+  {
+    title: "Καταχώρηση",
+    items: [
+      { href: "/staff/booker/", label: "Νέα κράτηση & τιμές", match: "/staff/booker" },
+      { href: "/staff/room-agreements/", label: "Αναζήτηση & συμφωνία", match: "/staff/room-agreements" },
+      { href: "/staff/expenses/", label: "Έξοδα", match: "/staff/expenses" },
     ],
   },
   {
