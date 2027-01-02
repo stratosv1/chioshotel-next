@@ -118,7 +118,7 @@ export async function POST(request: NextRequest) {
       // Everything goes to Internal Notes, the guest's own words too (owner, 2026-12-25).
       notes: [
         `${BOOK_NOW_NOTE}: Δωμάτιο ${room}, σύνολο €${total}. Κλείνει μόλις μπει κάρτα.`,
-        `Ο επισκέπτης αποδέχτηκε την πολιτική ακύρωσης: ${canCancelFree(checkin, today) ? `δωρεάν έως και ${freeCancellationDeadline(checkin)}, μετά 100%` : "χωρίς δωρεάν ακύρωση, χρέωση 100%"}.`,
+        `Ο επισκέπτης αποδέχτηκε τους όρους της ειδικής εκπτωτικής τιμής: ${canCancelFree(checkin, today) ? `δωρεάν έως και ${freeCancellationDeadline(checkin)}, μετά 100%` : "χωρίς δωρεάν ακύρωση, χρέωση 100%"}.`,
         arrivalTime && `Ώρα άφιξης: ${arrivalTime}`,
         message && `Μήνυμα επισκέπτη: ${message}`,
       ].filter(Boolean).join("\n"),

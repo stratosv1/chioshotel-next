@@ -1483,8 +1483,8 @@ export function RoomFinderProduction({
                 </div>
 
                 {cancellation && (
-                  <div data-room-finder-cancellation="summary" className="border-t border-[#eee6db] bg-[#fbf0e2] px-4 py-3 text-[14px] leading-5 text-[#5b2a12]">
-                    <h3 className="font-black">{cancellation.title}</h3>
+                  <div data-room-finder-cancellation="summary" className="border-t border-[#eee6db] px-4 py-3 text-[14px] leading-5 text-[#625b52]">
+                    <h3 className="font-bold text-[#29251f]">{cancellation.title}</h3>
                     <p className="mt-0.5">{cancellation.text}</p>
                   </div>
                 )}

@@ -287,7 +287,7 @@ export function BookNow({ locale, today: renderedToday, descriptions }: { locale
             ) : (
               <a href={helpUrl(locale)} className={primary}>{t.noRoomsHelp}</a>
             )}
-            {result.rooms.length ? <p className="mt-5 text-center text-sm font-semibold text-[#4a3b30]">{cancellationForStay(locale, result.checkin, athensToday())?.text}</p> : null}
+            {result.rooms.length ? <p className="mt-5 text-center text-sm text-[#4a3b30]">{cancellationForStay(locale, result.checkin, athensToday())?.short}</p> : null}
             {result.rooms.length ? <p className="mt-2 text-center text-sm text-[#5f4e41]">{t.codeNote}</p> : null}
           </>
         ) : null}
@@ -531,10 +531,10 @@ function Summary({ locale, quote, search, money, day, opening, error, notice, de
             <div className="mt-2 flex items-baseline justify-between gap-4 border-t border-[#f0e7da] pt-3 text-xl font-bold"><dt>{t.total}</dt><dd>{money(total)}</dd></div>
           </dl>
           {cancellation ? (
-            <div className="mt-5 rounded-2xl bg-[#fbeee0] px-4 py-4 text-[#5b2a12]">
-              <h3 className="text-base font-bold">{cancellation.title}</h3>
-              <p className="mt-1 text-[15px] leading-6">{cancellation.text}</p>
-              <label className="mt-3 flex cursor-pointer items-start gap-3 border-t border-[#ecd6bd] pt-3 text-[15px] font-semibold leading-6 text-[#2f261f]">
+            <div className="mt-5 rounded-2xl border border-[#eadfce] bg-[#fdfaf5] px-4 py-4 text-[#4a3b30]">
+              <h3 className="text-base font-bold text-[#2f261f]">{cancellation.title}</h3>
+              <p className="mt-1 text-[15px] leading-6">{cancellation.text} {cancellation.noChargeNow}</p>
+              <label className="mt-3 flex cursor-pointer items-start gap-3 border-t border-[#eadfce] pt-3 text-[15px] leading-6 text-[#2f261f]">
                 <input type="checkbox" name="cancellation-policy" className={box} required />
                 <span>{cancellation.agree}</span>
               </label>
