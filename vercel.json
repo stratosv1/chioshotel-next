@@ -22,6 +22,10 @@
       "schedule": "17 5 * * 2"
     },
     {
+      "path": "/api/cron/price-proposals/",
+      "schedule": "37 5 * * 1"
+    },
+    {
       "path": "/api/cron/availability-watch/",
       "schedule": "17 6 * * *"
     },
